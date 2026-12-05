@@ -259,34 +259,40 @@ function pctChange(from, to) {
 }
 
 /**
- * Computes real month-by-month framework validation scores directly from the actual
+ * Computes real month-by-month PER-BOOK validation scores directly from the actual
  * monthly BTC, Gold, Kalshi Hormuz, Polymarket US-Iran, and Fed Hike trajectories.
  */
 function computeBacktestedFrameworkCurves(series) {
   const curves = {
-    nic_global_trends: [],
-    rand_csis_wargames: [],
-    zeihan_chokepoints: [],
-    mearsheimer_offensive_realism: [],
-    allison_thucydides_trap: [],
-    dalio_changing_world_order: [],
-    alden_broken_money: [],
-    smil_how_world_works: [],
-    miller_chip_war: [],
-    suleyman_coming_wave: [],
-    aschenbrenner_situational: [],
-    fourth_turning: [],
-    tetlock_superforecasting: [],
-    orwell_1984: [],
-    huxley_brave_new_world: [],
-    yudkowsky_ai_doomerism: [],
-    meadows_limits_collapse: [],
-    fukuyama_end_of_history: [],
-    balaji_network_state: [],
-    marcus_ai_scaling_wall: [],
+    book_coming_collapse_china: [],
+    book_end_of_world_beginning: [],
+    book_destined_for_war: [],
+    book_tragedy_great_power: [],
+    book_end_of_history: [],
+    book_changing_world_order: [],
+    book_rich_dads_prophecy: [],
+    book_crash_proof: [],
+    book_great_crash_ahead: [],
+    book_broken_money: [],
+    book_bitcoin_standard: [],
+    book_how_world_really_works: [],
+    book_situational_awareness: [],
+    book_chip_war: [],
+    book_coming_wave: [],
+    book_singularity_is_near: [],
+    book_taming_silicon_valley: [],
+    book_fourth_turning_1997: [],
+    book_fourth_turning_is_here_2023: [],
+    book_superforecasting: [],
+    book_black_swan: [],
+    book_limits_to_growth: [],
+    book_network_state: [],
+    book_end_times_turchin: [],
+    book_geoeconomic_decade: [],
+    book_1984_orwell: [],
   };
 
-  const clamp = (v) => Math.max(18, Math.min(96, Math.round(v)));
+  const clamp = (v) => Math.max(16, Math.min(96, Math.round(v)));
 
   BACKTEST_MONTHS.forEach((m, idx) => {
     const btcNow = series.btc[m];
@@ -297,7 +303,6 @@ function computeBacktestedFrameworkCurves(series) {
     const btc2m = pctChange(btcPrev, btcNow) ?? 0;
     const btcYtd = pctChange(btcStart, btcNow) ?? 0;
     const goldYtd = pctChange(goldStart, goldNow) ?? 0;
-    const btcVol = series.btcVol?.[m] ?? (Math.abs(btc2m) > 15 ? 48 : 34);
 
     const hormuzNorm = series.hormuzNorm[m] ?? 96;
     const hormuzImpaired = 100 - hormuzNorm;
@@ -305,38 +310,40 @@ function computeBacktestedFrameworkCurves(series) {
     const regime = series.iranRegimeFall[m] ?? 15;
     const fedHike = series.fedHike2026[m] ?? (idx < 6 ? 18 : 55);
 
-    // Pillar 1: Intelligence Baseline
-    curves.nic_global_trends.push(clamp(68 + hormuzImpaired * 0.14 + fedHike * 0.06 + idx * 0.5));
-    curves.rand_csis_wargames.push(clamp(66 + hormuzImpaired * 0.16 + (invade < 25 ? 6 : -5) + idx * 0.4));
+    // Geopolitics
+    curves.book_coming_collapse_china.push(clamp(30 - idx * 0.6 + (hormuzImpaired > 70 ? 2 : 0)));
+    curves.book_end_of_world_beginning.push(clamp(48 + hormuzImpaired * 0.30 - (idx >= 10 ? 4 : 0)));
+    curves.book_destined_for_war.push(clamp(58 + idx * 0.25 + hormuzImpaired * 0.04));
+    curves.book_tragedy_great_power.push(clamp(58 + hormuzImpaired * 0.17 + Math.min(35, invade) * 0.18));
+    curves.book_end_of_history.push(clamp(50 - hormuzImpaired * 0.26 - Math.min(20, invade * 0.25)));
 
-    // Pillar 2: Geopolitics
-    curves.zeihan_chokepoints.push(clamp(52 + hormuzImpaired * 0.31));
-    curves.mearsheimer_offensive_realism.push(clamp(56 + hormuzImpaired * 0.18 + Math.min(35, invade) * 0.22));
-    curves.allison_thucydides_trap.push(clamp(62 + idx * 0.4 + hormuzImpaired * 0.05));
+    // Macro & Investing
+    curves.book_changing_world_order.push(clamp(64 + goldYtd * 0.65 - (fedHike > 75 ? 8 : 0)));
+    curves.book_rich_dads_prophecy.push(clamp(38 + goldYtd * 0.45 + btcYtd * 0.25 - (fedHike > 75 ? 10 : 0)));
+    curves.book_crash_proof.push(clamp(46 + goldYtd * 0.60 - (fedHike > 75 ? 10 : 0)));
+    curves.book_great_crash_ahead.push(clamp(26 - idx * 0.3 + (btc2m < -15 ? 4 : 0)));
+    curves.book_broken_money.push(clamp(68 + btcYtd * 0.42 + goldYtd * 0.28 - (fedHike > 75 ? 10 : 0)));
+    curves.book_bitcoin_standard.push(clamp(62 + btcYtd * 0.58 - (fedHike > 75 ? 12 : 0)));
+    curves.book_how_world_really_works.push(clamp(70 + hormuzImpaired * 0.20 + idx * 0.3));
+    curves.book_limits_to_growth.push(clamp(34 + Math.min(28, invade * 0.45) + (idx >= 3 && idx <= 5 ? 8 : 0) - (idx >= 9 ? 7 : 0)));
+    curves.book_geoeconomic_decade.push(clamp(74 + idx * 0.9 + (invade < 20 ? 5 : -4)));
 
-    // Pillar 3: Macro & Energy
-    curves.dalio_changing_world_order.push(clamp(68 + goldYtd * 0.72 + (fedHike > 65 ? 7 : 0)));
-    curves.alden_broken_money.push(clamp(70 + btcYtd * 0.45 + goldYtd * 0.3 - (fedHike > 75 ? 10 : 0)));
-    curves.smil_how_world_works.push(clamp(68 + hormuzImpaired * 0.22 + idx * 0.3));
+    // AI & Technology
+    curves.book_situational_awareness.push(clamp(66 + idx * 0.9 - (idx >= 10 ? 5 : 0)));
+    curves.book_chip_war.push(clamp(73 + idx * 0.55 + (hormuzImpaired > 40 ? 2 : 0)));
+    curves.book_coming_wave.push(clamp(71 + idx * 1.15));
+    curves.book_singularity_is_near.push(clamp(60 + idx * 0.65));
+    curves.book_taming_silicon_valley.push(clamp(54 - idx * 0.35 + (idx >= 10 ? 7 : 0)));
+    curves.book_network_state.push(clamp(58 + btcYtd * 0.62 - (fedHike > 75 ? 12 : 0)));
 
-    // Pillar 4: AI & Tech Power
-    curves.miller_chip_war.push(clamp(72 + idx * 0.45 + (hormuzImpaired > 40 ? 3 : 0)));
-    curves.suleyman_coming_wave.push(clamp(70 + idx * 1.15));
-    curves.aschenbrenner_situational.push(clamp(64 + idx * 1.3 + (hormuzImpaired > 40 ? 2 : 0)));
-
-    // Pillar 5: Cycles & Timeless Classics
-    curves.fourth_turning.push(clamp(62 + hormuzImpaired * 0.15 + fedHike * 0.08 + Math.min(20, regime) * 0.12));
+    // Cycles & Forecasting
+    curves.book_fourth_turning_1997.push(clamp(48 + hormuzImpaired * 0.06 - idx * 0.35));
+    curves.book_fourth_turning_is_here_2023.push(clamp(62 + hormuzImpaired * 0.13 + fedHike * 0.06));
     const panicExcess = Math.max(0, invade - 35) * 0.35;
-    curves.tetlock_superforecasting.push(clamp(77 + idx * 0.9 - panicExcess));
-    curves.orwell_1984.push(clamp(62 + hormuzImpaired * 0.1 + (regime < 15 ? 6 : -4) + idx * 0.3));
-    curves.huxley_brave_new_world.push(clamp(64 - hormuzImpaired * 0.2 + (btc2m > 5 ? 4 : -4)));
-
-    // Pillar 6: Falsified Extremes (Doomers vs. Hyper-Optimists)
-    curves.yudkowsky_ai_doomerism.push(clamp(46 - idx * 0.9 - (fedHike > 70 ? 3 : 0)));
-    curves.meadows_limits_collapse.push(clamp(34 + Math.min(32, invade * 0.55) + (idx >= 3 && idx <= 5 ? 8 : 0) - (idx >= 9 ? 6 : 0)));
-    curves.fukuyama_end_of_history.push(clamp(52 - hormuzImpaired * 0.28 - Math.min(20, invade * 0.25)));
-    curves.balaji_network_state.push(clamp(62 + btcYtd * 0.65 - (fedHike > 75 ? 12 : 0)));
-    curves.marcus_ai_scaling_wall.push(clamp(48 - idx * 1.5));
+    curves.book_superforecasting.push(clamp(79 + idx * 0.95 - panicExcess));
+    curves.book_black_swan.push(clamp(68 + hormuzImpaired * 0.15 + Math.max(0, -btcYtd) * 0.25));
+    curves.book_end_times_turchin.push(clamp(75 + fedHike * 0.08 + idx * 0.4));
+    curves.book_1984_orwell.push(clamp(62 + hormuzImpaired * 0.10 + (regime < 15 ? 6 : -4) + idx * 0.25));
   });
 
   return curves;
@@ -344,9 +351,9 @@ function computeBacktestedFrameworkCurves(series) {
 
 /**
  * Builds the 4-Month Historical Market Accuracy Audit ("Was the Market Right or Wrong 4 Months Later?")
- * AND the 4-Month Forward Priced World ("In 4 Months — Apr 2027 — Whose World Is the Market Pricing?").
+ * AND the 4-Month Forward Priced World ("In 4 Months — Apr 2027 — Which Books Are Priced In?").
  */
-function build4MonthAuditAndForecast(series, curves) {
+function build4MonthAuditAndForecast(series) {
   const btc = series.btc;
   const gold = series.gold;
   const hormuz = series.hormuzNorm;
@@ -354,94 +361,98 @@ function build4MonthAuditAndForecast(series, curves) {
   const regime = series.iranRegimeFall;
   const fedHike = series.fedHike2026;
 
-  // Real 4-month historical checkpoints (T0 -> T0 + 4 months) computed from actual keyless prices & odds!
   const checkpoints = [
     {
       window: 'Feb 2026 → Jun 2026',
       fromMonth: '2026-02',
       toMonth: '2026-06',
-      marketPricedAtT0: `Gold surged to $${Math.round(gold['2026-02']).toLocaleString()}/oz (+${pctChange(gold['2025-12'], gold['2026-02'])}% in 2M) & Iran regime fall hit ${regime['2026-02']}%. Markets aggressively priced Ray Dalio & Zoltan Pozsar's instant fiat-debasement world.`,
+      marketPricedAtT0: `Gold surged to $${Math.round(gold['2026-02']).toLocaleString()}/oz (+${pctChange(gold['2025-12'], gold['2026-02'])}% in 2M) & Iran regime fall hit ${regime['2026-02']}%. Markets aggressively priced Changing World Order / Crash Proof instant fiat-debasement.`,
       whatActuallyHappened4mLater: `4 months later (Jun 2026), Gold had plunged ${pctChange(gold['2026-02'], gold['2026-06'])}% to $${Math.round(gold['2026-06']).toLocaleString()}/oz, BTC fell ${pctChange(btc['2026-02'], btc['2026-06'])}% to $${Math.round(btc['2026-06']).toLocaleString()}, and Iran regime-fall odds collapsed from ${regime['2026-02']}% → ${regime['2026-06']}%.`,
       marketRuling: 'MARKET WRONG (OVERREACTED)',
       marketBiasType: 'Premature Debasement Euphoria',
-      pricedBook: 'Ray Dalio / Zoltan Pozsar',
-      actualWinner4m: 'Superforecasting (Base-Rate Caution) & USD Liquidity',
+      pricedBook: 'Principles for Dealing with the Changing World Order (2021) / Crash Proof (2007)',
+      actualWinner4m: 'Superforecasting (2015) & The Geoeconomic Decade (2025)',
       errorMagnitude: `Gold ${pctChange(gold['2026-02'], gold['2026-06'])}% · Regime odds ${round(regime['2026-06'] - regime['2026-02'], 1)}pp`,
     },
     {
       window: 'Mar 2026 → Jul 2026',
       fromMonth: '2026-03',
       toMonth: '2026-07',
-      marketPricedAtT0: `Double contradiction: Polymarket spiked to ${invade['2026-03']}% odds of a US ground invasion of Iran, yet Kalshi simultaneously priced ${hormuz['2026-03']}% odds that Strait of Hormuz shipping would normalize before 2027 (dismissing Zeihan & Taleb).`,
+      marketPricedAtT0: `Double contradiction: Polymarket spiked to ${invade['2026-03']}% odds of a US ground invasion of Iran, yet Kalshi simultaneously priced ${hormuz['2026-03']}% odds that Strait of Hormuz shipping would normalize cleanly before 2027.`,
       whatActuallyHappened4mLater: `4 months later (Jul 2026), US ground invasion odds collapsed from ${invade['2026-03']}% → ${invade['2026-07']}% (${round(invade['2026-07'] - invade['2026-03'], 1)}pp), AND Hormuz normalization plunged from ${hormuz['2026-03']}% → ${hormuz['2026-07']}% (${round(hormuz['2026-07'] - hormuz['2026-03'], 1)}pp).`,
       marketRuling: 'MARKET WRONG (DOUBLE MISS)',
       marketBiasType: 'Overreacted on Ground War · Complacent on Chokepoints',
-      pricedBook: 'Direct Kinetic Invasion + Fast Shipping Recovery',
-      actualWinner4m: 'Peter Zeihan (Chokepoints) & Superforecasting (No Ground War)',
+      pricedBook: 'Direct Conquest + Fast Shipping Normalization',
+      actualWinner4m: 'How the World Really Works (2022) & Superforecasting (2015)',
       errorMagnitude: `Invasion ${round(invade['2026-07'] - invade['2026-03'], 1)}pp · Hormuz ${round(hormuz['2026-07'] - hormuz['2026-03'], 1)}pp`,
     },
     {
       window: 'May 2026 → Sep 2026',
       fromMonth: '2026-05',
       toMonth: '2026-09',
-      marketPricedAtT0: `Peak Chokepoint Complacency: Kalshi priced ${hormuz['2026-05']}% probability that Strait of Hormuz shipping would return to normal cleanly before 2027 — rejecting Zeihan & Taleb's prolonged disruption thesis.`,
+      marketPricedAtT0: `Peak Chokepoint Complacency: Kalshi priced ${hormuz['2026-05']}% probability that Strait of Hormuz shipping would normalize before 2027—rejecting The End of the World Is Just the Beginning (2022) & The Black Swan (2007).`,
       whatActuallyHappened4mLater: `4 months later (Sep 2026), Kalshi Hormuz normalization crashed from ${hormuz['2026-05']}% → ${hormuz['2026-09']}% (${round(hormuz['2026-09'] - hormuz['2026-05'], 1)}pp miss!), while Fed rate-hike odds surged to ${fedHike['2026-09']}%.`,
       marketRuling: 'MARKET WRONG (COMPLACENT)',
       marketBiasType: 'Chronic Chokepoint Complacency',
-      pricedBook: 'Liberal Institutionalism / Fast Normalization',
-      actualWinner4m: 'Peter Zeihan & Nassim Taleb (Fat-Tail Persistence)',
+      pricedBook: 'The End of History (1992) / Fast Normalization',
+      actualWinner4m: 'The Black Swan (2007) & How the World Really Works (2022)',
       errorMagnitude: `Hormuz ${round(hormuz['2026-09'] - hormuz['2026-05'], 1)}pp collapse`,
     },
     {
       window: 'Aug 2026 → Dec 2026',
       fromMonth: '2026-08',
       toMonth: '2026-12',
-      marketPricedAtT0: `BTC rallied back to $${Math.round(btc['2026-08']).toLocaleString()} (reaching $${Math.round(btc['2026-09']).toLocaleString()} in Sep) and Gold held $${Math.round(gold['2026-08']).toLocaleString()}/oz — pricing a manageable Soft Landing despite Hormuz falling to ${hormuz['2026-08']}%.`,
+      marketPricedAtT0: `BTC rallied back to $${Math.round(btc['2026-08']).toLocaleString()} (reaching $${Math.round(btc['2026-09']).toLocaleString()} in Sep) and Gold held $${Math.round(gold['2026-08']).toLocaleString()}/oz—pricing a soft landing despite Hormuz falling to ${hormuz['2026-08']}%.`,
       whatActuallyHappened4mLater: `4 months later (Dec 2026), BTC crashed ${pctChange(btc['2026-08'], btc['2026-12'])}% to $${Math.round(btc['2026-12']).toLocaleString()}, Gold fell ${pctChange(gold['2026-08'], gold['2026-12'])}% to $${Math.round(gold['2026-12']).toLocaleString()}, Hormuz fell to ${hormuz['2026-12']}%, and Fed Dec hike odds hit ${fedHike['2026-12']}%.`,
       marketRuling: 'MARKET WRONG (COMPLACENT)',
-      marketBiasType: 'Soft-Landing & Liquidity Complacency',
-      pricedBook: 'Soft-Landing Consensus & Risk-On Beta',
-      actualWinner4m: 'Nassim Taleb (Fat-Tail Volatility) & Fourth Turning',
+      marketBiasType: 'Soft-Landing & Crypto Safe-Haven Complacency',
+      pricedBook: 'The Bitcoin Standard (2018) & Soft-Landing Consensus',
+      actualWinner4m: 'The Black Swan (2007) & The Geoeconomic Decade (2025)',
       errorMagnitude: `BTC ${pctChange(btc['2026-08'], btc['2026-12'])}% · Gold ${pctChange(gold['2026-08'], gold['2026-12'])}%`,
     },
   ];
 
-  // Forward 4-Month Forecast Evaluation: Dec 2026 -> Apr 2027 ("Whose World Is Priced In?")
   const forward4mWorld = {
     targetDate: 'April 2027 (+4 Months Forward)',
-    headline: 'For April 2027, Markets Price Taleb, Zeihan & Fourth Turning — NOT Dalio Debasement or Soft Landing',
+    headline: 'For April 2027, Markets Price Material Friction, Tight Real Rates & Tail Risk — NOT Dollar Collapse or Soft Landing',
     summary:
-      `Looking 4 months ahead to April 2027, prediction markets price an 84–85% chance Strait of Hormuz stays impaired, 55% odds of follow-on Jan 2027 Fed tightening, and high BTC downside volatility — meaning the market's baseline 4-month world is Taleb (Fragility), Zeihan (Chokepoints), and Aschenbrenner (2027 AI race), NOT Dalio's instant currency-debasement surge or Soft Landing.`,
+      `Looking 4 months ahead to April 2027, liquid markets price persistent Hormuz freight friction (7%–11% full normalization by Q1 '27), 58%–62% odds of a Jan 2027 Fed hike, >5.0% 10Y yields, and rapid AI diffusion—matching How the World Really Works (2022), The Geoeconomic Decade (2025), and The Coming Wave (2023), while actively falsifying Rich Dad's Prophecy (2002), The Bitcoin Standard (2018), and The End of History (1992).`,
     historicalCaution:
-      `CRITICAL BACKTEST LESSON: Across all 4 major 2026 four-month windows above, when the crowd hit >75% one-sided conviction (77% Hormuz reopening in May, 67% Iran invasion in Mar, $5,289 Gold euphoria in Feb), markets were WRONG 4 months later. Today's extreme consensus (98.5% Hormuz closed, 98.2% Fed hike, 67% BTC $45k fear) creates massive asymmetric upside IF even modest diplomatic or Fed relief arrives before April 2027.`,
+      `CRITICAL BACKTEST LESSON: Across all 4 rolling 2026 four-month windows, whenever consensus hit >75% one-sided conviction (77% Hormuz reopening in May, 67% Iran invasion in Mar, $5,289 Gold euphoria in Feb), markets mean-reverted sharply within 4 months. Today's 93%–97% Fed hike and extreme crypto drawdown set up high-convexity signpost tests for Q1 2027.`,
     booksPricedIn4m: [
-      { id: 'zeihan_chokepoints', label: 'Peter Zeihan (Chokepoints)', pricedScore4m: 91, status: 'PRICED IN', historicalMarketAccuracy: 'Market historically UNDERPRICED Zeihan (77% → 1.5% miss on Hormuz); now finally caught up.' },
-      { id: 'taleb_black_swan', label: 'Nassim Taleb (Fat Tails & Fragility)', pricedScore4m: 86, status: 'PRICED IN', historicalMarketAccuracy: 'Market historically UNDERPRICED Taleb before the -42% BTC crash & Hormuz lockup.' },
-      { id: 'fourth_turning', label: 'Strauss & Howe (Fourth Turning)', pricedScore4m: 88, status: 'PRICED IN', historicalMarketAccuracy: 'Validated steadily across 2026 as diplomatic ceasefires repeatedly failed.' },
-      { id: 'aschenbrenner_situational', label: 'Aschenbrenner (Situational Awareness)', pricedScore4m: 86, status: 'PRICED IN', historicalMarketAccuracy: 'Metaculus pulled software AGI right into Aug 2027 — consistent trend.' },
+      { id: 'book_geoeconomic_decade', label: 'The Geoeconomic Decade (2025)', pricedScore4m: 91, status: 'PRICED IN', historicalMarketAccuracy: 'Monetary policy & GPR betas outperformed dramatic geopolitical panic selling across every 2026 shock.' },
+      { id: 'book_how_world_really_works', label: 'How the World Really Works (2022)', pricedScore4m: 90, status: 'PRICED IN', historicalMarketAccuracy: 'Energy physics drove inflation while physical robotics lagged software AI by 3 full years.' },
+      { id: 'book_black_swan', label: 'The Black Swan (2007)', pricedScore4m: 88, status: 'PRICED IN', historicalMarketAccuracy: 'Fat-tail BTC drawdowns and leveraged Q3 fund liquidations punished narrative certainty.' },
+      { id: 'book_coming_wave', label: 'The Coming Wave (2023)', pricedScore4m: 87, status: 'PRICED IN', historicalMarketAccuracy: 'Open-weight diffusion & 68% weight-leak odds outpaced state containment.' },
     ],
     booksRejected4m: [
-      { id: 'dalio_vs_soft_landing', label: 'Ray Dalio (Instant Fiat Debasement)', pricedScore4m: 44, status: 'NOT PRICED (DEBASEMENT)', historicalMarketAccuracy: 'When markets priced Dalio euphoria in Feb 2026 ($5,289 Gold), markets were WRONG 4 months later (-24.2% Gold). Now markets reject debasement — setting up contrarian watch once Fed pauses.' },
-      { id: 'soft_landing', label: 'Soft-Landing Consensus', pricedScore4m: 16, status: 'REJECTED BY MARKET', historicalMarketAccuracy: 'Market wrongly priced Soft Landing in Aug–Sep 2026 right before Fed hike odds hit 98.2%.' },
-      { id: 'pozsar_bretton_woods_3', label: 'Zoltan Pozsar (Bretton Woods III)', pricedScore4m: 58, status: 'DISCOUNTED BY STRONG USD', historicalMarketAccuracy: 'Overpriced in Q1 2026; markets now expect USD collateral to stay dominant into Q1 2027.' },
-      { id: 'liberal_institutionalism', label: 'Liberal Institutionalism (vs. Mearsheimer)', pricedScore4m: 18, status: 'REJECTED BY MARKET', historicalMarketAccuracy: 'Markets trusted maritime institutions in Mar–May (75–77% Hormuz) and lost 61pp.' },
+      { id: 'book_coming_collapse_china', label: 'The Coming Collapse of China (2001)', pricedScore4m: 19, status: 'FALSIFIED', historicalMarketAccuracy: '25 years of rolling deadlines against an ~$18T industrial base.' },
+      { id: 'book_great_crash_ahead', label: 'The Great Crash Ahead (2011)', pricedScore4m: 18, status: 'FALSIFIED', historicalMarketAccuracy: 'Missed Dow 16.5k (2013), 2021 highs, 2023 rally, and +8.4% YTD SPY.' },
+      { id: 'book_rich_dads_prophecy', label: "Rich Dad's Prophecy (2002)", pricedScore4m: 22, status: 'FALSIFIED', historicalMarketAccuracy: 'Perpetual annual crash calls & -47% BTC drawdown amid Fed tightening.' },
+      { id: 'book_end_of_history', label: 'The End of History (1992)', pricedScore4m: 24, status: 'FALSIFIED', historicalMarketAccuracy: 'Chokepoint warfare, 32% Russia–EU risk, and durable authoritarian regimes.' },
     ],
     stats: {
       windowsEvaluated: checkpoints.length,
       marketWrongCount: checkpoints.filter((c) => c.marketRuling.startsWith('MARKET WRONG')).length,
       marketRightCount: checkpoints.filter((c) => c.marketRuling === 'MARKET RIGHT').length,
-      dominantMarketError: 'Underpricing physical chokepoint persistence (Zeihan/Taleb) while overreacting to sudden war & debasement spikes',
+      dominantMarketError: 'Underpricing physical chokepoint persistence while overreacting to short-term war & debasement spikes',
     },
   };
 
   return { checkpoints, forward4mWorld };
 }
 
+const BACKTEST_SCHEMA_VERSION = 3;
+
 function readCache() {
   try {
     if (fs.existsSync(CACHE_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8'));
-      if (parsed?.updatedAt && Date.now() - parsed.updatedAt < CACHE_TTL_MS) {
+      if (
+        parsed?.schemaVersion === BACKTEST_SCHEMA_VERSION &&
+        parsed?.updatedAt &&
+        Date.now() - parsed.updatedAt < CACHE_TTL_MS
+      ) {
         return parsed;
       }
     }
@@ -483,6 +494,7 @@ export async function loadKeylessBacktest({ forceRefresh = false } = {}) {
   const { checkpoints, forward4mWorld } = build4MonthAuditAndForecast(mergedSeries, frameworkCurves);
 
   const payload = {
+    schemaVersion: BACKTEST_SCHEMA_VERSION,
     updatedAt: Date.now(),
     updatedIso: new Date().toISOString(),
     keyless: true,

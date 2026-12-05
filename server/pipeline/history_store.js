@@ -24,21 +24,37 @@ export const KEY_INFLECTION_EVENTS = [
 ];
 
 const TRAJECTORY_NOTES = {
-  mearsheimer_vs_liberal: 'Rose sharply as Hormuz failed to normalize (75% -> 1.5%), though Polymarket invasion hype (67% -> 3.3%) proved overstated.',
-  zeihan_chokepoints: 'Biggest 1-year winner: Kalshi Hormuz normalization collapsed from 77% (May) to 1.5% (Dec), validating chokepoint fragility.',
-  fourth_turning: 'Climbed steadily across 2026 as chokepoint lockup, Russia–EU risks, and 98% Fed hike pressure compounded.',
-  dalio_vs_soft_landing: 'Peaked in Feb 2026 on Gold ($5,289), then cooled to MIXED as Gold fell -24% by June and USD hit 21M highs.',
-  miller_vs_kurzweil: 'Persistent MIXED conviction as 2027 software AGI timelines tightened inside GPU & Taiwan bottlenecks.',
-  superforecasting: 'Outperformed single-narrative hedgehogs as 67% invasion panic and $5,289 Gold euphoria both reversed within 4 months.',
-  taleb_black_swan: 'Surged as Hormuz stayed locked and BTC dropped -42.5% from Sept peak with 43% annualized volatility.',
-  aschenbrenner_situational: 'Rose steadily as 2027 software AGI timelines approached alongside 68% weight-theft risk and energy constraints.',
-  pozsar_bretton_woods_3: 'Peaked in Feb 2026 on Gold surge, then retreated as USD tightening pulled Gold down -29% from its Feb close.',
+  book_coming_collapse_china: 'Remained deeply falsified all year as China held ~$18T GDP (~19% global share) 25 years past the 2001 edition.',
+  book_end_of_world_beginning: 'Surged as Kalshi Hormuz crashed 77% → 1.5%, then capped as Brent cooled ~32% off $138 peak with Gulf loadings >80%.',
+  book_destined_for_war: 'Structural rivalry stayed hot, but 1%–2% Polymarket Taiwan invasion odds kept war-inevitability claims capped.',
+  book_tragedy_great_power: 'Climbed on Russia–EU risk (~32%) and Hormuz disruption, capped as US–Iran ground invasion fell 67% → 3.3%.',
+  book_end_of_history: 'Fell sharply as Hormuz lockup, Russia–EU risk, and durable authoritarian regimes refuted liberal convergence.',
+  book_changing_world_order: 'Peaked in Feb 2026 on Gold ($5,289), then fell as Warsh Fed rate hikes & 104.7 DXY refuted imminent debasement.',
+  book_rich_dads_prophecy: 'Refuted across equities (+8.4% YTD SPY), BTC (-47% off peak), and Gold (-6.4% Nov) under tight monetary policy.',
+  book_crash_proof: 'Spiked briefly when Gold touched $5,000 (~15 yrs late), then retreated sharply as Gold fell to ~$3,700 and DXY held 104.7.',
+  book_great_crash_ahead: 'Consistently falsified against equity resilience and CXO Always-Bullish baseline.',
+  book_broken_money: 'Retreated sharply in Q4 as 93%–97% Fed hike odds crushed high-beta BTC (-47% off peak).',
+  book_bitcoin_standard: 'Plunged in Q4 as Fed tightening & NSA quantum warning broke short-term safe-haven physics.',
+  book_how_world_really_works: 'Top-tier 1Y validation: energy physics drove CPI/rates while robotics lagged software AI by 3 full years.',
+  book_situational_awareness: 'Gained on >$1T/yr AI capex, then capped by $60B vs. $100B mid-2026 revenue miss, DeepSeek, and <1% ARC-AGI-3.',
+  book_chip_war: 'Held steady on 20M vs. 750k compute lead; author earned Honest Updater credit for acknowledging DeepSeek & DUV shifts.',
+  book_coming_wave: 'Rose steadily as open-weight diffusion & 68% weight-leak odds outpaced state governance.',
+  book_singularity_is_near: 'Edged up toward 2029 AGI countdown (Metaculus Weak Aug ’27 / Full Jun ’30), balanced by <1% ARC-AGI-3.',
+  book_taming_silicon_valley: 'Rebounded late in 2026 on <1% ARC-AGI-3 scores and OpenAI Q4 revenue shortfall, though coding agents advanced.',
+  book_fourth_turning_1997: 'Remained refuted on its locked 1997 deadlines (2020 climax / pre-2025 great gate) after 2026 closed with no rebirth.',
+  book_fourth_turning_is_here_2023: 'Mixed: late-2020s friction fits base rate, while 2030/2033 horizon stretch earns Grade D falsifiability.',
+  book_superforecasting: 'Outperformed every single-thesis bestseller as >75% crowd extremes mean-reverted across all 4 rolling 2026 windows.',
+  book_black_swan: 'Surged as Hormuz broke discontinuously, BTC fell -47%, and leveraged AI funds took 65%–67% drawdowns.',
+  book_limits_to_growth: 'Falsified as Brent cooled ~32% off peak and U.S. crude inventories built 4 straight weeks during live war.',
+  book_network_state: 'Challenged as sovereign states held hard borders, DXY held 104.7, and BTC slid ~47% from peak.',
+  book_end_times_turchin: 'Validated via open-data 2020 PLoS ONE audit and persistent 2026 fiscal-polarization stress.',
+  book_geoeconomic_decade: 'Validated across 2026: real rates & Fed hikes dominated asset returns while war panics mean-reverted.',
+  book_1984_orwell: 'Mixed literary benchmark: Iran regime durability (1.8% fall) fits, while 68% weight leaks break state info monopoly.',
 };
 
-function scoreToVerdict(score, id) {
-  if (id === 'miller_vs_kurzweil') return 'MIXED';
-  if (score >= 78) return 'VALIDATED';
-  if (score <= 48) return 'CHALLENGED';
+function scoreToVerdict(score) {
+  if (score >= 85) return 'VALIDATED';
+  if (score < 55) return 'CHALLENGED';
   return 'MIXED';
 }
 

@@ -1,356 +1,2042 @@
 {
-  "version": "2.1.0",
-  "councilName": "Meridian 20-Framework Core Council + Falsified Extremes",
-  "affiliatePlaceholderNote": "Replace sourceBookUrl placeholders with Amazon/Bookshop.org affiliate links when deploying.",
+  "version": "3.0.0",
+  "scoreboardName": "Meridian — Per-Book Predictive Accountability Scoreboard",
+  "scoringConvention": "Binary Brier Score on 0.00–1.00 scale (0.00 = perfect, 0.25 = 50/50 coin toss, 1.00 = certain miss). Brier Skill Score (BSS) = 1 - (Book Brier / Baseline Brier).",
   "pillars": [
-    { "id": "all", "label": "All Council (20)" },
-    { "id": "intelligence", "label": "Intelligence Baseline" },
+    { "id": "all", "label": "All Books (26)" },
     { "id": "geopolitics", "label": "Geopolitics" },
-    { "id": "macro", "label": "Macro & Energy" },
-    { "id": "ai", "label": "AI & Tech Power" },
-    { "id": "cycles", "label": "Cycles & Classics" },
-    { "id": "extremes", "label": "Doomers vs. Optimists" }
+    { "id": "macro", "label": "Macro & Investing" },
+    { "id": "ai", "label": "AI & Technology" },
+    { "id": "cycles", "label": "Cycles & Forecasting" }
   ],
   "frameworks": [
     {
-      "id": "nic_global_trends",
-      "pillar": "intelligence",
-      "pillarLabel": "Intelligence Baseline",
-      "kind": "report",
-      "shortName": "NIC Global Trends",
-      "title": "NIC / CIA Global Trends (2040 / 2045 Structural Forces)",
-      "author": "U.S. National Intelligence Council",
-      "work": "Global Trends: A More Contested World (2040/2045)",
-      "year": "2021–2025",
-      "tagline": "Demographics, fiscal stress, fragmented multipolarity & contested tech norms.",
-      "counterThesis": "Single-Hegemon Stability & Predictable Multilateral Convergence",
-      "sourceBookLabel": "NIC Global Trends Report",
-      "sourceBookUrl": "https://www.dni.gov/index.php/global-trends-home",
-      "matchPatterns": ["hormuz|iran|russia|eu|taiwan|china|fed|debt|inflation|agi|ai\\b|climate|energy"],
-      "cruxMatcher": "russia.*(eu|nato)|hormuz|taiwan"
-    },
-    {
-      "id": "rand_csis_wargames",
-      "pillar": "intelligence",
-      "pillarLabel": "Intelligence Baseline",
-      "kind": "report",
-      "shortName": "RAND / CSIS Wargames",
-      "title": "RAND / CSIS Wargames (Deterrence, Attrition & Chokepoint Escalation)",
-      "author": "RAND Corporation & CSIS",
-      "work": "The First Battle of the Next War & Pacific/Gulf Deterrence Studies",
-      "year": "2023–2026",
-      "tagline": "High-attrition deterrence: gray-zone coercion persists while direct superpower war stays costly.",
-      "counterThesis": "Rapid Decisive Blitzkrieg or Effortless Escalation Dominance",
-      "sourceBookLabel": "CSIS / RAND Wargame Studies",
-      "sourceBookUrl": "https://www.csis.org/analysis/first-battle-next-war-wargaming-chinese-invasion-taiwan",
-      "matchPatterns": ["taiwan|blockade|quarantine|iran.*invad|hormuz|russia.*eu|nato|missile|military|ceasefire"],
-      "cruxMatcher": "taiwan.*(blockade|invad)|u\\.?s\\.?\\s+invade\\s+iran"
-    },
-    {
-      "id": "zeihan_chokepoints",
+      "id": "book_coming_collapse_china",
       "pillar": "geopolitics",
       "pillarLabel": "Geopolitics",
       "kind": "book",
-      "shortName": "Peter Zeihan",
-      "title": "Peter Zeihan — Deglobalization & Maritime Chokepoints",
+      "shortName": "Coming Collapse of China",
+      "bookTitle": "The Coming Collapse of China",
+      "title": "The Coming Collapse of China",
+      "author": "Gordon G. Chang",
+      "work": "The Coming Collapse of China (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Aug 2001",
+      "year": "2001",
+      "publisher": "Random House",
+      "isbn13": "978-0812967159",
+      "tagline": "WTO accession, bad SOE debt, and CCP rigidity would trigger systemic state and economic collapse within 5–10 years (by 2011).",
+      "counterThesis": "State-Directed Industrial Upgrading, Automation & Durable Authoritarian Adaptation",
+      "falsifiabilityGrade": "B+",
+      "falsifiabilityScore": 84,
+      "falsifiabilityRationale": "Unusually falsifiable for geopolitical nonfiction: specified an explicit 5–10 year collapse horizon (2006–2011), making its repeated empirical misses unambiguous.",
+      "escapeHatches": ["Off-on-Timing", "Narrative Overhang"],
+      "escapeHatchDetail": "Rolled missed deadlines across 2006, 2011, 2012, 2016, 2017, and COVID while still introduced on TV by the 2001 title.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Goalpost Mover",
+        "note": "Repeatedly extended the 5–10 year collapse window for 25 years without retiring the core 1st-edition thesis."
+      },
+      "brierMetrics": {
+        "brierScore": 0.68,
+        "naiveBaselineBrier": 0.21,
+        "brierSkillScore": -2.24,
+        "calibrationScore": 24,
+        "resolutionScore": 61
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket + World Bank / IMF GDP",
+        "liquidityNote": "Anchored to $18T GDP macro base & >$46M Polymarket China/Taiwan liquidity."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "China's banking and SOE insolvency will trigger CCP regime collapse within 5 years (by 2006) or at most 10 years (by 2011).",
+          "section": "1st Ed. (2001), Ch. 11–12",
+          "deadline": "2006–2011",
+          "pubDayBaselineProb": 12,
+          "bookImpliedProb": 85,
+          "status": "REFUTED",
+          "liveMarketCheck": "China expanded to an ~$18T economy (~19% of global GDP) with household incomes quadrupling since 2001."
+        },
+        {
+          "claim": "WTO entry will shatter domestic manufacturing and provoke uncontrollable nationwide economic implosion.",
+          "section": "1st Ed. (2001), Ch. 6",
+          "deadline": "2005–2010",
+          "pubDayBaselineProb": 18,
+          "bookImpliedProb": 80,
+          "status": "REFUTED",
+          "liveMarketCheck": "China became the world's largest manufacturing exporter and dominates EV, solar, and industrial automation chains."
+        },
+        {
+          "claim": "Structural property and local-government debt overhangs will constrain long-run growth.",
+          "section": "1st Ed. (2001), Ch. 5",
+          "deadline": "Structural",
+          "pubDayBaselineProb": 55,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Debt drag and deflationary pressure are real, though managed as slow deceleration rather than regime collapse."
+        }
+      ],
+      "signposts1y": [
+        "China annual real GDP contraction (<0%) vs. consensus slow-growth baseline",
+        "Polymarket / Metaculus PRC political instability or leadership-rupture odds",
+        "Industrial robotics & export value-chain share retention under tariffs"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Coming+Collapse+of+China+Gordon+Chang",
+      "matchPatterns": ["china|beijing|xi jinping|taiwan|tariff|export control|regime"],
+      "cruxMatcher": "taiwan|china|regime"
+    },
+    {
+      "id": "book_end_of_world_beginning",
+      "pillar": "geopolitics",
+      "pillarLabel": "Geopolitics",
+      "kind": "book",
+      "shortName": "End of the World Is Just...",
+      "bookTitle": "The End of the World Is Just the Beginning",
+      "title": "The End of the World Is Just the Beginning",
       "author": "Peter Zeihan",
-      "work": "The End of the World Is Just the Beginning",
+      "work": "The End of the World Is Just the Beginning (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Jun 2022",
       "year": "2022",
-      "tagline": "Retreating naval policing fractures maritime arteries, turning chokepoints into inflation engines.",
-      "counterThesis": "Resilient Globalized Shipping & Rapid Energy Normalization",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
+      "publisher": "Harper Business",
+      "isbn13": "978-0063230477",
+      "tagline": "U.S. naval withdrawal and demographic cliffs will fracture maritime chokepoints, collapse globalized supply chains, and break China within this decade.",
+      "counterThesis": "Adaptive Trade Rerouting, Automation & Resilient Global Energy Elasticity",
+      "falsifiabilityGrade": "B-",
+      "falsifiabilityScore": 74,
+      "falsifiabilityRationale": "Makes concrete maritime and energy-chokepoint predictions, though 'collapse' is frequently stretched from USSR-style breakup to mere GDP slowdown.",
+      "escapeHatches": ["Off-on-Timing", "Definitional Elasticity"],
+      "escapeHatchDetail": "Shifted China breakup windows from '3–5 years' (2010) to 'this decade for certain' (2023) while treating slowing growth as collapse.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Goalpost Mover",
+        "note": "Correctly highlighted maritime chokepoint vulnerability, but repeatedly rolled forward systemic China-breakup deadlines."
+      },
+      "brierMetrics": {
+        "brierScore": 0.27,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -0.13,
+        "calibrationScore": 54,
+        "resolutionScore": 72
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Kalshi KXHORMUZNORM + ICE Brent",
+        "liquidityNote": "Verified on liquid Kalshi Hormuz contracts and deep ICE Brent futures ($91.6–$93.4/bbl)."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Maritime chokepoints (Strait of Hormuz / Red Sea) will experience prolonged disruption as naval security frays.",
+          "section": "1st Ed. (2022), Transport & Energy Ch.",
+          "deadline": "2022–2030",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Kalshi Hormuz normalization sits at 1.5%–11% amid live 2026 naval mines & tanker attacks; freight ~7x pre-war."
+        },
+        {
+          "claim": "Chokepoint disruption will trigger a catastrophic global energy collapse ($150–$200+ sustained crude) and famine.",
+          "section": "1st Ed. (2022), Energy & Ag Ch.",
+          "deadline": "2023–2027",
+          "pubDayBaselineProb": 15,
+          "bookImpliedProb": 78,
+          "status": "REFUTED",
+          "liveMarketCheck": "Even during active U.S.–Israel–Iran war, Brent retreated ~32% from $138.21 peak to ~$92–$93/bbl with Gulf loadings >80%."
+        },
+        {
+          "claim": "Demographic collapse and maritime vulnerability will fracture China's industrial economy inside this decade.",
+          "section": "1st Ed. (2022), Demography Ch.",
+          "deadline": "Before 2030",
+          "pubDayBaselineProb": 14,
+          "bookImpliedProb": 82,
+          "status": "PENDING",
+          "liveMarketCheck": "China remains an ~$18T manufacturing base (~19% global GDP), offsetting aging via automation & China+1 integration."
+        }
+      ],
+      "signposts1y": [
+        "Kalshi Strait of Hormuz traffic normalization curve (Feb/Apr/Jul 2027)",
+        "ICE Brent crude 12M strip vs. EIA $86/bbl 2027 baseline",
+        "Polymarket Israel–Iran / U.S.–Iran ceasefire durability (78.5%)"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=The+End+of+the+World+Is+Just+the+Beginning+Peter+Zeihan",
-      "matchPatterns": ["hormuz|red sea|suez|shipping|tanker|oil|brent|opec|tariff|trade war|china|taiwan"],
+      "matchPatterns": ["hormuz|red sea|suez|shipping|tanker|oil|brent|opec|tariff|trade war|china|taiwan|ceasefire"],
       "cruxMatcher": "hormuz.*(jul|apr|feb|above 60)"
     },
     {
-      "id": "mearsheimer_offensive_realism",
+      "id": "book_destined_for_war",
       "pillar": "geopolitics",
       "pillarLabel": "Geopolitics",
       "kind": "book",
-      "shortName": "John Mearsheimer",
-      "title": "John Mearsheimer — Offensive Realism vs. Liberal Institutionalism",
-      "author": "John J. Mearsheimer",
-      "work": "The Tragedy of Great Power Politics",
-      "year": "2001",
-      "tagline": "Anarchic great-power security competition overrides international law and trade interdependence.",
-      "counterThesis": "Liberal Institutionalism & Rules-Based Collective Security",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Tragedy+of+Great+Power+Politics+Mearsheimer",
-      "matchPatterns": ["russia.*(eu|nato|ukraine|military)|iran|hormuz|taiwan|china|nato|ceasefire|israel"],
-      "cruxMatcher": "russia.*(eu|nato)|hormuz"
-    },
-    {
-      "id": "allison_thucydides_trap",
-      "pillar": "geopolitics",
-      "pillarLabel": "Geopolitics",
-      "kind": "book",
-      "shortName": "Graham Allison",
-      "title": "Graham Allison — Destined for War (Thucydides Trap)",
+      "shortName": "Destined for War",
+      "bookTitle": "Destined for War: Can America and China Escape Thucydides's Trap?",
+      "title": "Destined for War",
       "author": "Graham Allison",
-      "work": "Destined for War: Can America and China Escape Thucydides's Trap?",
+      "work": "Destined for War (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "May 2017",
       "year": "2017",
-      "tagline": "Rising power vs. ruling power structural rivalry drives crisis flashpoints around Taiwan & trade.",
-      "counterThesis": "Managed Coexistence & Mutually Assured Economic Restraint",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
+      "publisher": "Houghton Mifflin Harcourt",
+      "isbn13": "978-0544935273",
+      "tagline": "In 12 of 16 historical power transitions, rising-vs-ruling rivalry ended in war; U.S.–China friction faces severe structural war risk.",
+      "counterThesis": "Nuclear Deterrence, Multipolarity & Managed Economic Coexistence",
+      "falsifiabilityGrade": "C-",
+      "falsifiabilityScore": 56,
+      "falsifiabilityRationale": "Text caveats that war is 'not inevitable' and the 16-case file isn't statistical, leaving no falsifiable date while its viral '12 of 16' tagline implies near-inevitability.",
+      "escapeHatches": ["Definitional Elasticity", "Narrative Overhang", "Close-Call Counterfactual"],
+      "escapeHatchDetail": "Every diplomatic crisis is cited as Thucydides's Trap pressure while continued peace is credited to the book's own warning.",
+      "updatingCredit": {
+        "status": "NONE",
+        "label": "No Formal Scorecard",
+        "note": "Maintained Harvard case file without publishing calibrated annual probability forecasts or Brier audits."
+      },
+      "brierMetrics": {
+        "brierScore": 0.29,
+        "naiveBaselineBrier": 0.19,
+        "brierSkillScore": -0.53,
+        "calibrationScore": 48,
+        "resolutionScore": 52
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket ($47M Taiwan) + Metaculus (984 forecasters)",
+        "liquidityNote": "Deep $46.6M–$47.6M Polymarket Taiwan volume paired with 984-forecaster Metaculus long curve."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Rising Chinese power against incumbent U.S. primacy will intensify structural rivalry across trade, tech, and Taiwan.",
+          "section": "1st Ed. (2017), Part II",
+          "deadline": "2017–2030",
+          "pubDayBaselineProb": 68,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed—yet near-consensus even in 2017 (low Brier skill credit for base-rate alignment)."
+        },
+        {
+          "claim": "Historical 12-of-16 base rate puts U.S.–China on a high-probability collision course toward kinetic war.",
+          "section": "1st Ed. (2017), Part I",
+          "deadline": "2020s",
+          "pubDayBaselineProb": 10,
+          "bookImpliedProb": 55,
+          "status": "REFUTED",
+          "liveMarketCheck": "Polymarket prices China invading Taiwan by end-2026 at just 1%–2% (~$47M vol); Metaculus sits at 4% by 2028."
+        },
+        {
+          "claim": "Decade-scale flashpoints over Taiwan remain a non-trivial tail risk into the 2030s.",
+          "section": "1st Ed. (2017), Ch. 8",
+          "deadline": "2030–2035",
+          "pubDayBaselineProb": 15,
+          "bookImpliedProb": 45,
+          "status": "PENDING",
+          "liveMarketCheck": "Metaculus assigns 14% full-scale invasion odds by 2030 and 23% by 2035—real tail risk, far below 75% (12/16)."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket annual China–Taiwan invasion contract (currently 1%–2%)",
+        "Metaculus Taiwan blockade (<2028) & full-scale invasion (<2030: 14%)",
+        "U.S.–China bilateral semiconductor & tariff escalation frequency"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=Destined+for+War+Graham+Allison",
       "matchPatterns": ["taiwan|china|beijing|xi jinping|south china sea|tariff|export control|chip|tsmc|blockade"],
       "cruxMatcher": "taiwan.*(blockade|invad|quarantine)"
     },
     {
-      "id": "dalio_changing_world_order",
-      "pillar": "macro",
-      "pillarLabel": "Macro & Energy",
+      "id": "book_tragedy_great_power",
+      "pillar": "geopolitics",
+      "pillarLabel": "Geopolitics",
       "kind": "book",
-      "shortName": "Ray Dalio",
-      "title": "Ray Dalio — Changing World Order & Big Debt Cycle",
+      "shortName": "Tragedy of Great Power Politics",
+      "bookTitle": "The Tragedy of Great Power Politics",
+      "title": "The Tragedy of Great Power Politics",
+      "author": "John J. Mearsheimer",
+      "work": "The Tragedy of Great Power Politics (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Oct 2001",
+      "year": "2001",
+      "publisher": "W. W. Norton",
+      "isbn13": "978-0393020250",
+      "tagline": "Anarchic security competition overrides liberal institutions and trade interdependence, pushing rising great powers toward regional hegemony.",
+      "counterThesis": "Liberal Institutionalism & Rules-Based Collective Security",
+      "falsifiabilityGrade": "B",
+      "falsifiabilityScore": 77,
+      "falsifiabilityRationale": "Clear structural predictions against peaceful U.S.–China integration and NATO-buffer stability, though lacks quantitative odds or fixed resolution dates.",
+      "escapeHatches": ["Close-Call Counterfactual"],
+      "escapeHatchDetail": "Occasionally frames non-conquest deterrence equilibrium as 'stopping power of water' without pre-specified probability bounds.",
+      "updatingCredit": {
+        "status": "NONE",
+        "label": "Theory-Static",
+        "note": "2014 update sharpened China containment forecast cleanly, though without explicit numerical Brier tracking."
+      },
+      "brierMetrics": {
+        "brierScore": 0.17,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.32,
+        "calibrationScore": 76,
+        "resolutionScore": 74
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket (Russia–EU, Iran) + Kalshi",
+        "liquidityNote": "Backed by deep geopolitical contracts across Europe, Gulf, and East Asia."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "China's economic rise will not be peaceful; the U.S. will pivot to an intense balancing coalition rather than liberal engagement.",
+          "section": "1st Ed. (2001), Ch. 10",
+          "deadline": "2015–2030",
+          "pubDayBaselineProb": 30,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Strongly out-of-consensus in 2001 (post-WTO euphoria); export controls, AUKUS, and tech rivalry confirm balancing."
+        },
+        {
+          "claim": "Multilateral institutions and trade links cannot prevent great-power security shocks in Europe or key maritime corridors.",
+          "section": "1st Ed. (2001), Ch. 2",
+          "deadline": "Structural",
+          "pubDayBaselineProb": 35,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Russia–EU military action risk sits at ~32% and Strait of Hormuz stays impaired despite global trade incentives."
+        },
+        {
+          "claim": "Great powers aggressively seek direct territorial conquest whenever relative power permits.",
+          "section": "1st Ed. (2001), Ch. 5",
+          "deadline": "2020s",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 70,
+          "status": "REFUTED",
+          "liveMarketCheck": "U.S.–Iran ground invasion collapsed 67% → 3.3% and Taiwan invasion sits at 1%–2%; attrition & deterrence dominate conquest."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket Russia military action vs. EU/NATO member (~32%)",
+        "Polymarket U.S.–Iran ground invasion vs. maritime containment (3.3%)",
+        "NATO & Indo-Pacific defense spending as % of GDP"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Tragedy+of+Great+Power+Politics+Mearsheimer",
+      "matchPatterns": ["russia.*(eu|nato|ukraine|military)|iran|hormuz|taiwan|china|nato|ceasefire|israel"],
+      "cruxMatcher": "russia.*(eu|nato)|hormuz"
+    },
+    {
+      "id": "book_end_of_history",
+      "pillar": "geopolitics",
+      "pillarLabel": "Geopolitics",
+      "kind": "book",
+      "shortName": "The End of History",
+      "bookTitle": "The End of History and the Last Man",
+      "title": "The End of History and the Last Man",
+      "author": "Francis Fukuyama",
+      "work": "The End of History and the Last Man (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Jan 1992",
+      "year": "1992",
+      "publisher": "Free Press",
+      "isbn13": "978-0029109755",
+      "tagline": "Liberal democracy and market capitalism represent the final ideological equilibrium, steadily displacing authoritarian rivals and great-power war.",
+      "counterThesis": "Authoritarian State Capitalism, Domestic Populism & Multipolar Revisionism",
+      "falsifiabilityGrade": "D",
+      "falsifiabilityScore": 42,
+      "falsifiabilityRationale": "Philosophical-Hegelian framing lacks explicit dates or thresholds, allowing decades of authoritarian resurgence to be dismissed as 'temporary detours'.",
+      "escapeHatches": ["Definitional Elasticity", "Off-on-Timing", "Narrative Overhang"],
+      "escapeHatchDetail": "Reframes authoritarian state capitalism and populist backlashes as temporary regressions rather than falsifiers of ideological convergence.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Partial Updater",
+        "note": "Acknowledged democratic backsliding and 'political decay' in later books, though original 1992 framing left multi-decade policy overhang."
+      },
+      "brierMetrics": {
+        "brierScore": 0.49,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -1.04,
+        "calibrationScore": 31,
+        "resolutionScore": 44
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket + Kalshi Geopolitical Complex",
+        "liquidityNote": "Cross-checked across Russia–EU, Iran regime durability, and Hormuz normalization."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Economic modernization will reliably pressure major authoritarian states (like China) toward liberal democratic convergence.",
+          "section": "1st Ed. (1992), Part II",
+          "deadline": "Post-Cold War",
+          "pubDayBaselineProb": 55,
+          "bookImpliedProb": 82,
+          "status": "REFUTED",
+          "liveMarketCheck": "Authoritarian state capitalism consolidated; Iran regime-fall odds collapsed from 40.5% → 1.8% in 2026."
+        },
+        {
+          "claim": "Rules-based liberal international order will progressively pacify major geopolitical chokepoints and European security.",
+          "section": "1st Ed. (1992), Part IV",
+          "deadline": "21st Century",
+          "pubDayBaselineProb": 50,
+          "bookImpliedProb": 80,
+          "status": "REFUTED",
+          "liveMarketCheck": "Strait of Hormuz normalization sits near 1.5%–11% and Russia–EU kinetic escalation sits at ~32%."
+        },
+        {
+          "claim": "Direct total war between major liberal democracies remains exceptionally unlikely.",
+          "section": "1st Ed. (1992), Ch. 24",
+          "deadline": "Structural",
+          "pubDayBaselineProb": 92,
+          "bookImpliedProb": 95,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed, though near-zero Brier skill credit given 92% publication-day consensus."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket authoritarian regime-change contracts (Iran <2%)",
+        "Russia–EU kinetic escalation odds & European defense mobilization",
+        "Global trade tariff barriers & WTO dispute resolution efficacy"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+End+of+History+and+the+Last+Man+Fukuyama",
+      "matchPatterns": ["hormuz|russia.*eu|taiwan|iran|tariff|ceasefire|nato|regime"],
+      "cruxMatcher": "hormuz|russia.*eu"
+    },
+    {
+      "id": "book_changing_world_order",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
+      "kind": "book",
+      "shortName": "Changing World Order",
+      "bookTitle": "Principles for Dealing with the Changing World Order",
+      "title": "Principles for Dealing with the Changing World Order",
       "author": "Ray Dalio",
-      "work": "Principles for Dealing with the Changing World Order",
+      "work": "Principles for Dealing with the Changing World Order (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Nov 2021",
       "year": "2021",
-      "tagline": "Late-stage sovereign debt + internal polarization + external conflict break smooth monetary landings.",
-      "counterThesis": "Immaculate Disinflationary Soft-Landing Consensus",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
+      "publisher": "Avid Reader Press",
+      "isbn13": "978-1982160272",
+      "tagline": "A deterministic 500-year 'Big Cycle' of rising and falling reserve empires dictates U.S. debt monetization, dollar decline, and Chinese ascent.",
+      "counterThesis": "Sticky Real Yields, Resilient Dollar Network Effects & Non-Deterministic Macro Policy",
+      "falsifiabilityGrade": "D",
+      "falsifiabilityScore": 44,
+      "falsifiabilityRationale": "Decline phase is elastic enough to last twice as long as a boom—and stretched the Dutch Golden Age ~150 years beyond historical consensus—forbidding almost nothing over an investable horizon.",
+      "escapeHatches": ["Definitional Elasticity", "Off-on-Timing", "Narrative Overhang"],
+      "escapeHatchDetail": "Compresses 4 historical empires into an overfit retrospective machine where any multi-decade delay still 'fits the Big Cycle.'",
+      "updatingCredit": {
+        "status": "NONE",
+        "label": "Retrospective Overfit",
+        "note": "Conflates compelling historical explanation with out-of-sample predictive testing (Shmueli / Yarkoni-Westfall fallacy)."
+      },
+      "brierMetrics": {
+        "brierScore": 0.31,
+        "naiveBaselineBrier": 0.23,
+        "brierSkillScore": -0.35,
+        "calibrationScore": 49,
+        "resolutionScore": 46
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Kalshi / Polymarket Fed + UST 10Y / DXY / Spot Gold",
+        "liquidityNote": "Anchored to deep sovereign rates (10Y >5.0%), DXY (104.7), and 93%–97% Dec Fed hike markets."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Late-stage debt monetization ('printing money') will steadily erode U.S. dollar reserve dominance and push real yields deeply negative.",
+          "section": "1st Ed. (2021), Part I & III",
+          "deadline": "2022–2027",
+          "pubDayBaselineProb": 32,
+          "bookImpliedProb": 78,
+          "status": "REFUTED",
+          "liveMarketCheck": "Fed is actively tightening under Chair Warsh (93%–97% Dec hike odds), 10Y yields >5.0%, DXY firm at 104.7, IMF COFER decline largely FX-repricing."
+        },
+        {
+          "claim": "High sovereign debt colliding with internal polarization and external conflict will break smooth macro soft landings.",
+          "section": "1st Ed. (2021), Ch. 6",
+          "deadline": "2020s",
+          "pubDayBaselineProb": 42,
+          "bookImpliedProb": 82,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Sticky 3.7%–3.8% core inflation and Gulf war shocks broke soft-landing consensus."
+        },
+        {
+          "claim": "China is on an inexorable Big Cycle ascent to challenge U.S. reserve-currency status.",
+          "section": "1st Ed. (2021), Ch. 12",
+          "deadline": "2020s–2030s",
+          "pubDayBaselineProb": 28,
+          "bookImpliedProb": 72,
+          "status": "PENDING",
+          "liveMarketCheck": "China's industrial scale is massive, yet capital controls and RMB FX weakness keep USD reserve share dominant."
+        }
+      ],
+      "signposts1y": [
+        "Kalshi / Polymarket Dec 2026 & Q1 2027 Fed rate-hike curve (93%–97% Dec)",
+        "U.S. 10Y Treasury yield (>5.0%) & DXY Dollar Index (104.7)",
+        "IMF COFER FX-adjusted USD reserve share quarterly release"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=Principles+for+Dealing+with+the+Changing+World+Order+Ray+Dalio",
       "matchPatterns": ["fed\\b|fomc|rate hike|rate cut|cpi|inflation|recession|debt|gold|bitcoin|dollar|treasury"],
       "cruxMatcher": "another fed rate hike|fed.*(january|above 4\\.00)"
     },
     {
-      "id": "alden_broken_money",
+      "id": "book_rich_dads_prophecy",
       "pillar": "macro",
-      "pillarLabel": "Macro & Energy",
+      "pillarLabel": "Macro & Investing",
       "kind": "book",
-      "shortName": "Lyn Alden",
-      "title": "Lyn Alden — Broken Money (Fiscal Dominance & Hard Monetary Networks)",
+      "shortName": "Rich Dad's Prophecy",
+      "bookTitle": "Rich Dad's Prophecy",
+      "title": "Rich Dad's Prophecy",
+      "author": "Robert T. Kiyosaki",
+      "work": "Rich Dad's Prophecy (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Oct 2002",
+      "year": "2002",
+      "publisher": "Warner Books",
+      "isbn13": "978-0446679831",
+      "tagline": "Boomer 401(k) liquidations and fiat debasement will trigger the biggest stock market crash in history around 2016, requiring hard assets (gold, silver, BTC).",
+      "counterThesis": "Compounding Equity Earnings, Diversified Indexing & Monetary Tightening Discipline",
+      "falsifiabilityGrade": "F",
+      "falsifiabilityScore": 28,
+      "falsifiabilityRationale": "Named 2016 in the 1st edition, then devolved into perpetual annual crash warnings (2016, 2021, 2023, 2024, Nov 2026) with factually overstated U.S. debt figures.",
+      "escapeHatches": ["Perpetual Alarmism", "Off-on-Timing", "Right-Mistake Alarmism"],
+      "escapeHatchDetail": "Calling an imminent historic crash every year guarantees eventual overlap with routine bear markets while costing readers huge compounding returns.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Perpetual Alarmist",
+        "note": "S&P 500 rose >10% in 2016 (tripling since); Nov 2026 post overstated U.S. debt by $8.3T ($49T vs. $40.71T Treasury figure)."
+      },
+      "brierMetrics": {
+        "brierScore": 0.64,
+        "naiveBaselineBrier": 0.22,
+        "brierSkillScore": -1.91,
+        "calibrationScore": 22,
+        "resolutionScore": 35
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "S&P 500 (SPY) + Spot Gold + BTC + Fed Markets",
+        "liquidityNote": "Evaluated against ultra-deep equity, bullion, crypto, and Fed Funds markets."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "The biggest stock market crash in world history will strike around 2016 as Boomers exit 401(k)s.",
+          "section": "1st Ed. (2002), Ch. 1–2",
+          "deadline": "2016",
+          "pubDayBaselineProb": 12,
+          "bookImpliedProb": 88,
+          "status": "REFUTED",
+          "liveMarketCheck": "S&P 500 rose >10% in 2016 and has roughly tripled since; SPY remains up +8.4% YTD in Dec 2026."
+        },
+        {
+          "claim": "Imminent dollar hyper-printing makes physical gold and Bitcoin unstoppable crisis safe havens.",
+          "section": "1st Ed. (2002) & 2024–2026 extensions",
+          "deadline": "2024–2026",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 85,
+          "status": "REFUTED",
+          "liveMarketCheck": "In Dec 2026, BTC fell ~47% from peak to ~$51k and Gold slid 6.4% in Nov to ~$3,656–$3,738 amid 93%–97% Fed hike odds."
+        },
+        {
+          "claim": "Concentrated bank balance-sheet fragility can trigger sudden institutional failures.",
+          "section": "1st Ed. (2002), Ch. 5",
+          "deadline": "Structural",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 80,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Flagged Credit Suisse days before UBS's March 2023 rescue—real tail risk, though poor portfolio timing signal."
+        }
+      ],
+      "signposts1y": [
+        "SPY total return vs. all-cash/crash-waiting opportunity cost (+8.4% YTD)",
+        "Bitcoin drawdown & Polymarket <$45k dip probability (24.5%–50%)",
+        "U.S. Treasury official debt ledger vs. viral social claims"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=Rich+Dads+Prophecy+Robert+Kiyosaki",
+      "matchPatterns": ["bitcoin|btc|gold|fed\\b|rate hike|recession|dollar|inflation"],
+      "cruxMatcher": "bitcoin.*45,000|another fed rate hike"
+    },
+    {
+      "id": "book_crash_proof",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
+      "kind": "book",
+      "shortName": "Crash Proof",
+      "bookTitle": "Crash Proof: How to Profit from the Coming Economic Collapse",
+      "title": "Crash Proof",
+      "author": "Peter D. Schiff",
+      "work": "Crash Proof (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Feb 2007",
+      "year": "2007",
+      "publisher": "Wiley",
+      "isbn13": "978-0470043608",
+      "tagline": "U.S. housing-credit collapse will destroy the U.S. dollar, trigger Weimar-style hyperinflation, and decouple foreign stocks and $5,000 gold immediately.",
+      "counterThesis": "Global Dollar Liquidity Demand in Crises & Sticky Disinflation Until 2021",
+      "falsifiabilityGrade": "B-",
+      "falsifiabilityScore": 72,
+      "falsifiabilityRationale": "Specific housing-crash and $5,000 gold/hyperinflation calls made the book testable—earning genuine credit for 2008 housing while exposing a 14–16 year miss on hyperinflation & USD collapse.",
+      "escapeHatches": ["Off-on-Timing", "Definitional Elasticity"],
+      "escapeHatchDetail": "Redefined 'in a few years' across a 14–16 year span and claimed directional vindication when gold briefly touched $5,000 in Jan 2026 before retreating to ~$3,700.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Time-Horizon Stretcher",
+        "note": "Earned real 2007–2008 housing-bust credit, then ignored a decade of <2% inflation and a surging USD."
+      },
+      "brierMetrics": {
+        "brierScore": 0.44,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -0.83,
+        "calibrationScore": 36,
+        "resolutionScore": 64
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Spot Gold + DXY + U.S. CPI + Fed Markets",
+        "liquidityNote": "Directly verified against spot bullion, DXY (104.7), and official BLS CPI."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "U.S. subprime housing and leverage bubble will trigger a severe domestic credit crash.",
+          "section": "1st Ed. (2007), Ch. 2–4",
+          "deadline": "2007–2009",
+          "pubDayBaselineProb": 22,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Nailed the 2007–2008 U.S. housing and credit crisis well ahead of Wall Street consensus."
+        },
+        {
+          "claim": "The crash will trigger imminent U.S. dollar collapse and Weimar/Zimbabwe-style hyperinflation.",
+          "section": "1st Ed. (2007), Ch. 6–7",
+          "deadline": "2008–2013",
+          "pubDayBaselineProb": 10,
+          "bookImpliedProb": 85,
+          "status": "REFUTED",
+          "liveMarketCheck": "U.S. CPI stayed <2% through Dec 2015; in Dec 2026 DXY sits strong at 104.7 with 10Y yields >5.0%."
+        },
+        {
+          "claim": "Foreign equities will decouple upward and gold will surge to $5,000 'in a few years.'",
+          "section": "1st Ed. (2007) & 2009 2nd Ed.",
+          "deadline": "2012–2015",
+          "pubDayBaselineProb": 15,
+          "bookImpliedProb": 80,
+          "status": "REFUTED",
+          "liveMarketCheck": "Gold fell from ~$1,920 (2011) to $1,060 (2015), only crossing $5,000 ~15 years late before dropping back to ~$3,700 by Dec 2026."
+        }
+      ],
+      "signposts1y": [
+        "DXY Dollar Index vs. 100 breakdown threshold (currently 104.7)",
+        "Spot Gold recovery vs. $3,700–$5,000 range amid 5%+ 10Y yields",
+        "Core CPI/PCE trajectory vs. Fed tightening credibility"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=Crash+Proof+Peter+Schiff",
+      "matchPatterns": ["gold|dollar|inflation|cpi|fed\\b|rate hike|recession|treasury"],
+      "cruxMatcher": "another fed rate hike|cpi|inflation"
+    },
+    {
+      "id": "book_great_crash_ahead",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
+      "kind": "book",
+      "shortName": "The Great Crash Ahead",
+      "bookTitle": "The Great Crash Ahead",
+      "title": "The Great Crash Ahead",
+      "author": "Harry S. Dent Jr.",
+      "work": "The Great Crash Ahead (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Sep 2011",
+      "year": "2011",
+      "publisher": "Free Press",
+      "isbn13": "978-1451641554",
+      "tagline": "Demographic spending-wave cliffs will drive the Dow down to 3,500 by 2013 in a deflationary depression far worse than 2008.",
+      "counterThesis": "Productivity Growth, Corporate Margin Adaptation & Secular Equity Compounding",
+      "falsifiabilityGrade": "A-",
+      "falsifiabilityScore": 86,
+      "falsifiabilityRationale": "Extremely specific numeric price targets and calendar deadlines (Dow 3,500 by 2013; later -45% Jun 2021, -80% Nov 2021)—proving high falsifiability can coexist with catastrophic accuracy.",
+      "escapeHatches": ["Goalpost Shifting", "Superlative Escalation"],
+      "escapeHatchDetail": "Pivoted from Dow 35,000 (The Roaring 2000s) to Dow 3,500 (2013), -80% by Nov 2021, and a 2023 crash—resetting 'biggest crash of our lifetime' after every miss.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Serial Goalpost Mover",
+        "note": "Missed late-2021 highs (~4,800 S&P) and the 2023 rally (S&P +20%, BTC +200%) without retiring the demographic crash model."
+      },
+      "brierMetrics": {
+        "brierScore": 0.74,
+        "naiveBaselineBrier": 0.21,
+        "brierSkillScore": -2.52,
+        "calibrationScore": 18,
+        "resolutionScore": 68
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "S&P 500 / Dow Equity Index + Macro Yields",
+        "liquidityNote": "Directly falsified on the deepest equity indices in the world."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Demographic spending-wave contraction will crash the Dow Jones Industrial Average to 3,500 by 2013.",
+          "section": "1st Ed. (2011), Ch. 1–3",
+          "deadline": "2013",
+          "pubDayBaselineProb": 5,
+          "bookImpliedProb": 85,
+          "status": "REFUTED",
+          "liveMarketCheck": "Dow closed 2013 above 16,500 (+26.5% in 2013 alone) and never came within 4x of 3,500."
+        },
+        {
+          "claim": "Deflationary debt collapse will render equities a multi-decade wealth destroyer.",
+          "section": "1st Ed. (2011), Ch. 4",
+          "deadline": "2011–2025",
+          "pubDayBaselineProb": 12,
+          "bookImpliedProb": 82,
+          "status": "REFUTED",
+          "liveMarketCheck": "All-cash crash timers forfeited >$120k per $170k benchmark over 20 years; SPY remains up +8.4% YTD in Dec 2026."
+        },
+        {
+          "claim": "Subsequent 2021–2023 crash updates (-80% before Thanksgiving 2021; 2023 crypto/stock collapse).",
+          "section": "Media follow-ups to 1st Ed. model",
+          "deadline": "2021–2023",
+          "pubDayBaselineProb": 8,
+          "bookImpliedProb": 80,
+          "status": "REFUTED",
+          "liveMarketCheck": "S&P hit ~4,800 in late 2021 and rallied +20% in 2023 while BTC rose +200%."
+        }
+      ],
+      "signposts1y": [
+        "U.S. equity index drawdown vs. Always-Bullish baseline (CXO 62% rule)",
+        "Real household consumption growth vs. demographic-cliff model",
+        "Recession probability contracts on Kalshi & Polymarket"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Great+Crash+Ahead+Harry+Dent",
+      "matchPatterns": ["recession|fed\\b|cpi|inflation|bitcoin|btc|rate hike"],
+      "cruxMatcher": "recession|another fed rate hike"
+    },
+    {
+      "id": "book_broken_money",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
+      "kind": "book",
+      "shortName": "Broken Money",
+      "bookTitle": "Broken Money: Why Our Financial System Is Failing Us",
+      "title": "Broken Money",
       "author": "Lyn Alden",
-      "work": "Broken Money: Why Our Financial System Is Failing Us",
+      "work": "Broken Money (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Sep 2023",
       "year": "2023",
-      "tagline": "Structural fiscal deficits force eventual liquidity expansion, favoring scarce hard assets (BTC & Gold) over fiat debt.",
-      "counterThesis": "Sustained Positive Real Yields & Durable Fiat Tightening",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
+      "publisher": "Timestamp Press",
+      "isbn13": "979-8988666301",
+      "tagline": "Structural fiscal dominance eventually forces global liquidity expansion, favoring scarce monetary networks (Bitcoin & Gold) over sovereign fiat debt.",
+      "counterThesis": "Durable Positive Real Yields, Central Bank Tightening & High-Beta Crypto Volatility",
+      "falsifiabilityGrade": "B",
+      "falsifiabilityScore": 79,
+      "falsifiabilityRationale": "Clear monetary mechanics and explicit liquidity-correlation framework; falsifiable on fiscal dominance and BTC/Gold vs. real yields, though multi-year timing stays open.",
+      "escapeHatches": ["Off-on-Timing"],
+      "escapeHatchDetail": "Acknowledges short-term liquidity squeezes cleanly, though 2026 Fed rate hikes test how long 'nothing stops this train' can be deferred.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Mechanism-Transparent",
+        "note": "Explicitly distinguishes short-term dollar liquidity contractions from multi-year fiscal deficits in public research updates."
+      },
+      "brierMetrics": {
+        "brierScore": 0.26,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -0.08,
+        "calibrationScore": 58,
+        "resolutionScore": 66
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "CoinGecko BTC/Gold + Polymarket $45k BTC ($105M vol) + Fed",
+        "liquidityNote": "Ultra-liquid spot crypto/gold and >$105M Polymarket BTC contract."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Bitcoin acts as a high-beta global liquidity barometer tightly coupled to dollar liquidity cycles.",
+          "section": "1st Ed. (2023), Part IV",
+          "deadline": "Ongoing",
+          "pubDayBaselineProb": 50,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed in reverse: 2026 Fed tightening pulled BTC down ~47% from its early-2026 peak (~$97k → ~$51k)."
+        },
+        {
+          "claim": "Sovereign fiscal dominance prevents central banks from sustaining high real interest rates without breaking Treasury markets.",
+          "section": "1st Ed. (2023), Ch. 18–20",
+          "deadline": "2024–2027",
+          "pubDayBaselineProb": 38,
+          "bookImpliedProb": 78,
+          "status": "REFUTED",
+          "liveMarketCheck": "Fed hiked in Sept 2026 and markets price 93%–97% odds of another Dec 9 hike with 10Y yields >5.0%."
+        },
+        {
+          "claim": "Over multi-year horizons, scarce non-sovereign assets outpace fiat monetary expansion.",
+          "section": "1st Ed. (2023), Ch. 25",
+          "deadline": "2023–2030",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 80,
+          "status": "PENDING",
+          "liveMarketCheck": "Still ahead of 2023 levels overall, but 2026 drawdowns (-47% BTC, -29% Gold off peak) show steep behavioral drag."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket BTC <$45,000 contract ($105M vol) & 6M annualized vol",
+        "Kalshi / Polymarket Q1 2027 Fed tightening path (58%–62% Jan hike)",
+        "U.S. federal interest-expense-to-tax-receipts ratio"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=Broken+Money+Lyn+Alden",
       "matchPatterns": ["bitcoin|btc|gold|fed\\b|rate hike|inflation|cpi|recession|debt|satoshi"],
       "cruxMatcher": "bitcoin.*45,000|another fed rate hike"
     },
     {
-      "id": "smil_how_world_works",
+      "id": "book_bitcoin_standard",
       "pillar": "macro",
-      "pillarLabel": "Macro & Energy",
+      "pillarLabel": "Macro & Investing",
       "kind": "book",
-      "shortName": "Vaclav Smil",
-      "title": "Vaclav Smil — How the World Really Works (Material & Energy Physics)",
-      "author": "Vaclav Smil",
-      "work": "How the World Really Works",
-      "year": "2022",
-      "tagline": "Fossil fuels, steel, concrete, and physical energy density constrain rapid decarbonization and digital hype.",
-      "counterThesis": "Frictionless Dematerialization & Instant Green/Digital Transition",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=How+the+World+Really+Works+Vaclav+Smil",
-      "matchPatterns": ["hormuz|oil|brent|energy|power|grid|robotic|h200|h100|inflation|cpi"],
-      "cruxMatcher": "hormuz|full general ai|robotic"
-    },
-    {
-      "id": "miller_chip_war",
-      "pillar": "ai",
-      "pillarLabel": "AI & Tech Power",
-      "kind": "book",
-      "shortName": "Chris Miller",
-      "title": "Chris Miller — Chip War (Sovereign Silicon & Foundry Chokepoints)",
-      "author": "Chris Miller",
-      "work": "Chip War: The Fight for the World's Most Critical Technology",
-      "year": "2022",
-      "tagline": "Geopolitical supremacy hinges on extreme lithography & advanced-node silicon concentrated in Taiwan and Nvidia.",
-      "counterThesis": "Commoditized Compute & Software-Only Algorithmic Diffusion",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=Chip+War+Chris+Miller",
-      "matchPatterns": ["taiwan|tsmc|nvidia|jensen huang|h200|h100|ornn|gpu|chip|semiconductor|asml|export control"],
-      "cruxMatcher": "h200|taiwan.*blockade|nvidia"
-    },
-    {
-      "id": "suleyman_coming_wave",
-      "pillar": "ai",
-      "pillarLabel": "AI & Tech Power",
-      "kind": "book",
-      "shortName": "Mustafa Suleyman",
-      "title": "Mustafa Suleyman — The Coming Wave (Containment & Proliferation Dilemma)",
-      "author": "Mustafa Suleyman",
-      "work": "The Coming Wave: Technology, Power, and the Twenty-first Century's Greatest Dilemma",
-      "year": "2023",
-      "tagline": "Rapid AI/bio proliferation outpaces state containment, testing nation-state governance and cyber stability.",
-      "counterThesis": "Tightly Contained, Slow-Moving Regulated Enterprise AI",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Coming+Wave+Mustafa+Suleyman",
-      "matchPatterns": ["model weights|stolen|leaked|agi|superhuman|ai regulation|cyber|openai|anthropic|deepseek|ai\\b"],
-      "cruxMatcher": "model weights.*(stolen|leaked)|superhuman"
-    },
-    {
-      "id": "aschenbrenner_situational",
-      "pillar": "ai",
-      "pillarLabel": "AI & Tech Power",
-      "kind": "article",
-      "shortName": "L. Aschenbrenner",
-      "title": "Leopold Aschenbrenner — \"Situational Awareness\" (2027 AGI & GW Power)",
-      "author": "Leopold Aschenbrenner",
-      "work": "Essay: \"Situational Awareness: The Decade Ahead\"",
-      "year": "2024",
-      "tagline": "Unbroken scaling + unhobbling hits software AGI by 2027, triggering a national-security GW-power race.",
-      "counterThesis": "Scaling Law Wall & Slow Incremental Software Productivity",
-      "sourceBookLabel": "Source Essay (Situational Awareness)",
-      "sourceBookUrl": "https://situational-awareness.ai/",
-      "matchPatterns": ["agi|superhuman|model weights|h200|h100|ornn|nvidia|taiwan|openai|anthropic|ai\\b"],
-      "cruxMatcher": "weakly general ai|superhuman.*(software|cod)|model weights"
-    },
-    {
-      "id": "fourth_turning",
-      "pillar": "cycles",
-      "pillarLabel": "Cycles & Classics",
-      "kind": "book",
-      "shortName": "Fourth Turning",
-      "title": "Strauss & Howe — The Fourth Turning (80-Year Saeculum Crisis)",
-      "author": "William Strauss & Neil Howe",
-      "work": "The Fourth Turning / The Fourth Turning Is Here",
-      "year": "1997 / 2023",
-      "tagline": "Late-2020s institutional unraveling and generational crisis culminating in a restructured civic order.",
-      "counterThesis": "Institutional Continuity & Gradual Technocratic Reform",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Fourth+Turning+Is+Here+Neil+Howe",
-      "matchPatterns": ["ceasefire|hormuz|russia|eu|iran|fed\\b|recession|election|prime minister|war|military"],
-      "cruxMatcher": "ceasefire|russia.*eu|hormuz"
-    },
-    {
-      "id": "tetlock_superforecasting",
-      "pillar": "cycles",
-      "pillarLabel": "Cycles & Classics",
-      "kind": "book",
-      "shortName": "Superforecasting",
-      "title": "Philip Tetlock — Superforecasting (Meta-Referee: Foxes vs. Hedgehogs)",
-      "author": "Philip E. Tetlock & Dan Gardner",
-      "work": "Superforecasting: The Art and Science of Prediction",
-      "year": "2015",
-      "tagline": "Humble, base-rate Bayesian foxes updating on exact criteria beat dramatic single-theory hedgehogs.",
-      "counterThesis": "Grand-Theory Hedgehog Determinism (0% / 100% Certainty)",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=Superforecasting+Philip+Tetlock",
-      "matchPatterns": ["hormuz|fed\\b|bitcoin|agi|taiwan|iran|russia|cpi|h200|weights"],
-      "cruxMatcher": "u\\.?s\\.?\\s+invade\\s+iran|bitcoin.*45,000|weakly general ai"
-    },
-    {
-      "id": "orwell_1984",
-      "pillar": "cycles",
-      "pillarLabel": "Cycles & Classics",
-      "kind": "classic",
-      "shortName": "Orwell (1984)",
-      "title": "George Orwell — 1984 (Perpetual Bloc Friction & Sovereign Surveillance)",
-      "author": "George Orwell",
-      "work": "Nineteen Eighty-Four",
-      "year": "1949",
-      "tagline": "Permanent tri-polar geopolitical tension, information control, and state-driven AI/security surveillance.",
-      "counterThesis": "Open Borderless Information & Transparent Democratic Accountability",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=1984+George+Orwell",
-      "matchPatterns": ["iran|russia|china|regime|model weights|cyber|taiwan|sanction|war|military|ai\\b"],
-      "cruxMatcher": "iranian regime fall|russia.*eu|model weights"
-    },
-    {
-      "id": "huxley_brave_new_world",
-      "pillar": "cycles",
-      "pillarLabel": "Cycles & Classics",
-      "kind": "classic",
-      "shortName": "Huxley (BNW)",
-      "title": "Aldous Huxley — Brave New World (Algorithmic Pacification & Comfort)",
-      "author": "Aldous Huxley",
-      "work": "Brave New World",
-      "year": "1932",
-      "tagline": "Populations voluntarily surrender agency to algorithmic abundance, synthetic media, and engineered comfort.",
-      "counterThesis": "High-Friction Scarcity, Civic Mobilization & Hard-Power Coercion",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=Brave+New+World+Aldous+Huxley",
-      "matchPatterns": ["agi|superhuman|ai\\b|openai|anthropic|fed\\b|recession|cpi|hormuz|bitcoin"],
-      "cruxMatcher": "superhuman.*(software|cod)|weakly general ai|hormuz"
-    },
-    {
-      "id": "yudkowsky_ai_doomerism",
-      "pillar": "extremes",
-      "pillarLabel": "Doomers vs. Optimists",
-      "kind": "article",
-      "shortName": "AI FOOM Doomers",
-      "title": "Eliezer Yudkowsky — Instant AI FOOM & P(doom) Extinctionism",
-      "author": "Eliezer Yudkowsky",
-      "work": "Essay: \"Pausing AI Developments Isn't Enough\" / Hard-Takeoff Canon",
-      "year": "2023",
-      "tagline": "Recursive unipolar AI takeoff rapidly triggers uncontrollable physical takeover or extinction.",
-      "counterThesis": "Multipolar, Physically Constrained AI Diffusion With 3-Year Robotics Lag",
-      "sourceBookLabel": "Source Essay (TIME / MIRI)",
-      "sourceBookUrl": "https://time.com/6266923/ai-eliezer-yudkowsky-open-letter-not-enough/",
-      "matchPatterns": ["agi|full general ai|robotic|superhuman|model weights|h200|ai\\b"],
-      "cruxMatcher": "full general ai|robotic"
-    },
-    {
-      "id": "meadows_limits_collapse",
-      "pillar": "extremes",
-      "pillarLabel": "Doomers vs. Optimists",
-      "kind": "book",
-      "shortName": "Collapse / $200 Oil Doomers",
-      "title": "Limits to Growth & Imminent WWIII / Systemic Collapse Doomers",
-      "author": "Donella Meadows et al. / Modern Collapse Canon",
-      "work": "The Limits to Growth / Imminent $200 Oil & Total-War Collapse Thesis",
-      "year": "1972 / 2026",
-      "tagline": "Resource depletion & regional shocks trigger immediate $200 oil, total war, and global industrial collapse.",
-      "counterThesis": "Adaptive Supply Rerouting, Shale Elasticity & Deterrence Ceilings",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Limits+to+Growth+Donella+Meadows",
-      "matchPatterns": ["hormuz|brent|oil|u\\.?s\\.?\\s+invade\\s+iran|taiwan|recession|war"],
-      "cruxMatcher": "u\\.?s\\.?\\s+invade\\s+iran|taiwan"
-    },
-    {
-      "id": "fukuyama_end_of_history",
-      "pillar": "extremes",
-      "pillarLabel": "Doomers vs. Optimists",
-      "kind": "book",
-      "shortName": "Francis Fukuyama",
-      "title": "Francis Fukuyama — The End of History (Liberal Global Convergence)",
-      "author": "Francis Fukuyama",
-      "work": "The End of History and the Last Man",
-      "year": "1992",
-      "tagline": "Rules-based liberal democracy and flat-world trade permanently supersede great-power conflict.",
-      "counterThesis": "Multipolar Revisionism, Chokepoint Coercion & Bloc Fragmentation",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
-      "sourceBookUrl": "https://bookshop.org/search?keywords=The+End+of+History+and+the+Last+Man+Fukuyama",
-      "matchPatterns": ["hormuz|russia.*eu|taiwan|iran|tariff|ceasefire|nato"],
-      "cruxMatcher": "hormuz|russia.*eu"
-    },
-    {
-      "id": "balaji_network_state",
-      "pillar": "extremes",
-      "pillarLabel": "Doomers vs. Optimists",
-      "kind": "book",
-      "shortName": "Balaji / BTC Standard",
-      "title": "Balaji Srinivasan & Saifedean Ammous — Instant Hyperbitcoinization",
-      "author": "Balaji Srinivasan / Saifedean Ammous",
-      "work": "The Network State (2022) / The Bitcoin Standard (2018)",
-      "year": "2018 / 2022",
-      "tagline": "Rapid fiat hyperinflation forces immediate capital flight into Bitcoin over sovereign currencies and Gold.",
-      "counterThesis": "Dollar Liquidity Dominance & High-Beta Crypto Sensitivity to Real Rates",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
+      "shortName": "The Bitcoin Standard",
+      "bookTitle": "The Bitcoin Standard",
+      "title": "The Bitcoin Standard",
+      "author": "Saifedean Ammous",
+      "work": "The Bitcoin Standard (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Apr 2018",
+      "year": "2018",
+      "publisher": "Wiley",
+      "isbn13": "978-1119473862",
+      "tagline": "Absolute digital scarcity makes Bitcoin superior hard money that will steadily demonetize sovereign fiat currencies and act as an uncorrelated crisis store of value.",
+      "counterThesis": "Sovereign Dollar Dominance, High-Beta Macro Sensitivity & Crypto Behavioral Return Drag",
+      "falsifiabilityGrade": "C+",
+      "falsifiabilityScore": 65,
+      "falsifiabilityRationale": "Makes bold monetary-properties claims about store-of-value physics and fiat displacement, but lacks dated conversion milestones.",
+      "escapeHatches": ["Off-on-Timing", "Definitional Elasticity"],
+      "escapeHatchDetail": "Severe 45%–70% macro drawdowns are reframed as 'adoption volatility' while narrative-heavy crypto ETF investors suffer a -14.3 pp/yr Morningstar gap.",
+      "updatingCredit": {
+        "status": "NONE",
+        "label": "Dogmatic Anchor",
+        "note": "Treats macro liquidity & quantum-cryptography headwinds as noise rather than falsifiable risk variables."
+      },
+      "brierMetrics": {
+        "brierScore": 0.39,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -0.63,
+        "calibrationScore": 41,
+        "resolutionScore": 58
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Spot BTC + Polymarket $45k ($105M vol) + Morningstar ETF Flows",
+        "liquidityNote": "Anchored to global BTC spot markets, $105M Polymarket volume, and Morningstar 2026 ETF audit."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Bitcoin will survive regulatory hostility and grow into a major institutional reserve/settlement asset.",
+          "section": "1st Ed. (2018), Ch. 8–9",
+          "deadline": "2018–2026",
+          "pubDayBaselineProb": 30,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Spot BTC ETFs launched in Jan 2024 and BTC remains dramatically above its 2018 ~$8,000 price."
+        },
+        {
+          "claim": "Fixed supply makes Bitcoin a reliable crisis safe haven immune to central-bank monetary tightening.",
+          "section": "1st Ed. (2018), Ch. 8",
+          "deadline": "2020–2026",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 82,
+          "status": "REFUTED",
+          "liveMarketCheck": "BTC dropped ~47% from its early-2026 peak (~$97k → ~$51k) during Fed hikes & NSA quantum warning; near-zero oil-shock hedge."
+        },
+        {
+          "claim": "Sovereign fiat currencies will lose monetary primacy rapidly to a Bitcoin settlement standard.",
+          "section": "1st Ed. (2018), Ch. 9",
+          "deadline": "2020s",
+          "pubDayBaselineProb": 8,
+          "bookImpliedProb": 70,
+          "status": "REFUTED",
+          "liveMarketCheck": "DXY holds 104.7, 10Y yields >5.0%, and Morningstar 2026 shows crypto ETF dollar-weighted investors lost -5.8%/yr (-14.3pp gap)."
+        }
+      ],
+      "signposts1y": [
+        "BTC/Gold relative ratio & 6M realized volatility",
+        "Polymarket / Kalshi BTC <$45,000 probability",
+        "Morningstar dollar-weighted vs. time-weighted crypto ETF return gap"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=The+Bitcoin+Standard+Saifedean+Ammous",
       "matchPatterns": ["bitcoin|btc|fed\\b|rate hike|gold|inflation|dollar"],
       "cruxMatcher": "bitcoin.*45,000|another fed rate hike"
     },
     {
-      "id": "marcus_ai_scaling_wall",
-      "pillar": "extremes",
-      "pillarLabel": "Doomers vs. Optimists",
+      "id": "book_how_world_really_works",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
       "kind": "book",
-      "shortName": "Gary Marcus (AI Wall)",
-      "title": "Gary Marcus — Taming Silicon Valley (LLM Scaling-Wall Skepticism)",
-      "author": "Gary Marcus",
-      "work": "Taming Silicon Valley / Rebooting AI",
+      "shortName": "How the World Really Works",
+      "bookTitle": "How the World Really Works",
+      "title": "How the World Really Works",
+      "author": "Vaclav Smil",
+      "work": "How the World Really Works (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "May 2022",
+      "year": "2022",
+      "publisher": "Viking",
+      "isbn13": "978-0593297063",
+      "tagline": "Material physics—fossil fuels, steel, cement, ammonia, plastics, and energy density—impose hard physical speed limits on decarbonization and digital hype.",
+      "counterThesis": "Frictionless Dematerialization & Rapid Software-Only Transformation",
+      "falsifiabilityGrade": "A-",
+      "falsifiabilityScore": 88,
+      "falsifiabilityRationale": "Grounded in explicit physical tonnages, energy-density ratios, and multi-decade transition constraints—avoiding apocalyptic hype and rubber-band slogans.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "No belief-system escape hatches detected; explicitly distinguishes physical constraints from pure software speed.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Empirical Materialist",
+        "note": "Anchors claims to measurable global primary-energy shares, industrial material output, and physical embodiment bottlenecks."
+      },
+      "brierMetrics": {
+        "brierScore": 0.11,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.56,
+        "calibrationScore": 88,
+        "resolutionScore": 84
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "ICE Brent + Kalshi Hormuz + Metaculus Robotic AGI Gap",
+        "liquidityNote": "Verified across liquid energy futures, Kalshi shipping odds, and Metaculus embodiment spread."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Fossil-fuel energy flows remain irreplaceable to global transport and inflation well past 2025.",
+          "section": "1st Ed. (2022), Ch. 1–2",
+          "deadline": "2025–2030",
+          "pubDayBaselineProb": 55,
+          "bookImpliedProb": 92,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "A single oil chokepoint (Hormuz) drove Brent to $138 peak / ~$93 steady and forced Fed rate hikes."
+        },
+        {
+          "claim": "Physical-world robotics and material deployment scale far more slowly than pure software bits.",
+          "section": "1st Ed. (2022), Ch. 7",
+          "deadline": "2025–2030",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Metaculus prices a 3-year embodiment gap (Weakly General AI Aug 2027 vs. Robotic General AI Jun 2030)."
+        },
+        {
+          "claim": "Global industrial networks exhibit massive adaptive redundancy that prevents instant linear collapse.",
+          "section": "1st Ed. (2022), Ch. 5–6",
+          "deadline": "2022–2027",
+          "pubDayBaselineProb": 50,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Gulf loadings stayed >80% and U.S. inventories built 4 straight weeks even during live Hormuz mining."
+        }
+      ],
+      "signposts1y": [
+        "Brent crude & global primary fossil-fuel share (>80%)",
+        "Metaculus Robotic vs. Non-Robotic AGI arrival spread (34 months)",
+        "Data-center power-grid & transformer lead times"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=How+the+World+Really+Works+Vaclav+Smil",
+      "matchPatterns": ["hormuz|oil|brent|energy|power|grid|robotic|h200|h100|inflation|cpi"],
+      "cruxMatcher": "hormuz|full general ai|robotic"
+    },
+    {
+      "id": "book_situational_awareness",
+      "pillar": "ai",
+      "pillarLabel": "AI & Technology",
+      "kind": "book",
+      "shortName": "Situational Awareness",
+      "bookTitle": "Situational Awareness: The Decade Ahead",
+      "title": "Situational Awareness: The Decade Ahead",
+      "author": "Leopold Aschenbrenner",
+      "work": "Situational Awareness (1st Ed. Monograph)",
+      "edition": "1st Edition Monograph",
+      "publishedDate": "Jun 2024",
       "year": "2024",
-      "tagline": "Deep-learning scaling hits a brick wall; reliable general reasoning and coding autonomy remain decades away.",
-      "counterThesis": "Continued Test-Time & Compute Scaling Compressing Software AGI to 2027",
-      "sourceBookLabel": "Source Book (Bookshop / Amazon)",
+      "publisher": "Self-Published (165pp)",
+      "isbn13": "N/A (Open Monograph)",
+      "tagline": "Straight-line OOM compute scaling and unhobbling yield AGI by ~2027, $100B AI revenue run-rate by mid-2026, and trillion-dollar sovereign compute clusters.",
+      "counterThesis": "Algorithmic Efficiency Shocks (DeepSeek), Benchmark Ceilings (ARC-AGI-3) & Capital Discipline",
+      "falsifiabilityGrade": "A",
+      "falsifiabilityScore": 93,
+      "falsifiabilityRationale": "Gold-standard falsifiability: concrete mid-2026 revenue ($100B), 2027 AGI dates, and capex figures—making both its capex hits and revenue/timeline misses cleanly auditable.",
+      "escapeHatches": ["Baseline Slippage"],
+      "escapeHatchDetail": "Independent LLM auditing tools (Refine, Compound) flagged 19–20 numerical discrepancies in his Nov 2026 Q3 letter, including smuggling late-2026 gains into 2027 baselines.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Mixed (High-Falsifiability / Q3 Slippage)",
+        "note": "Pivoted fund to unlevered book after 65%–67% Q3 2026 drawdown (~$30B loss), though auditors flagged baseline slippage in Q3 letter."
+      },
+      "brierMetrics": {
+        "brierScore": 0.21,
+        "naiveBaselineBrier": 0.26,
+        "brierSkillScore": 0.19,
+        "calibrationScore": 66,
+        "resolutionScore": 87
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Metaculus AGI + Kalshi Top LLM ($22.5M) + H200 Index",
+        "liquidityNote": "Cross-checked across $22.5M Kalshi LLM race, Metaculus AGI curves, and ARC-AGI-3 benchmarks."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "AI infrastructure capex and cluster buildouts will surge toward trillion-dollar national-security scale.",
+          "section": "1st Ed. (Jun 2024), Racing to the Trillion-Dollar Cluster",
+          "deadline": "2026–2028",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Global AI infrastructure spending exceeded $1T/yr run-rate in 2026, beating initial consensus."
+        },
+        {
+          "claim": "AI labs will reach a $100B annualized revenue run-rate by mid-2026 with straight-line U.S. lab dominance.",
+          "section": "1st Ed. (Jun 2024), From AGI to Superintelligence",
+          "deadline": "Mid-2026",
+          "pubDayBaselineProb": 18,
+          "bookImpliedProb": 75,
+          "status": "REFUTED",
+          "liveMarketCheck": "Mid-2026 revenue missed (~$60B vs. $100B), WSJ Dec 4 reported OpenAI ~20% behind Q4 targets, and DeepSeek hit 1/18th cost."
+        },
+        {
+          "claim": "Unbroken OOM scaling achieves full AGI (drop-in remote AI researcher) by 2027.",
+          "section": "1st Ed. (Jun 2024), From GPT-4 to AGI",
+          "deadline": "2027",
+          "pubDayBaselineProb": 15,
+          "bookImpliedProb": 70,
+          "status": "PENDING",
+          "liveMarketCheck": "Metaculus Weakly General AI sits at Aug 2027, but General AI is Jun 2030 and frontier models scored <1% on ARC-AGI-3."
+        }
+      ],
+      "signposts1y": [
+        "Frontier model scores on interactive ARC-AGI-3 (currently <1% vs. 100% human)",
+        "Kalshi/Polymarket top year-end LLM race (Gemini 87% vs. OpenAI 2.5%)",
+        "Metaculus Weakly General AI (Aug '27) vs. General AI (Jun '30) convergence"
+      ],
+      "sourceBookLabel": "1st Edition Monograph",
+      "sourceBookUrl": "https://situational-awareness.ai/",
+      "matchPatterns": ["agi|superhuman|model weights|h200|h100|ornn|nvidia|taiwan|openai|anthropic|deepseek|gemini|ai\\b"],
+      "cruxMatcher": "weakly general ai|superhuman.*(software|cod)|model weights"
+    },
+    {
+      "id": "book_chip_war",
+      "pillar": "ai",
+      "pillarLabel": "AI & Technology",
+      "kind": "book",
+      "shortName": "Chip War",
+      "bookTitle": "Chip War: The Fight for the World's Most Critical Technology",
+      "title": "Chip War",
+      "author": "Chris Miller",
+      "work": "Chip War (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Oct 2022",
+      "year": "2022",
+      "publisher": "Scribner",
+      "isbn13": "978-1982172008",
+      "tagline": "Geopolitical supremacy hinges on extreme lithography (ASML), EDA software, and Taiwan foundry chokepoints, creating acute U.S.–China tech leverage.",
+      "counterThesis": "Algorithmic Efficiency Judo (DeepSeek) & Rapid Software/Weight Diffusion",
+      "falsifiabilityGrade": "A-",
+      "falsifiabilityScore": 87,
+      "falsifiabilityRationale": "Ties geopolitical leverage to verifiable semiconductor bottlenecks (EUV, EDA, GPU compute share, TSMC share) and actively updates thesis when data shifts.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "Explicitly updated export-control assessment through Nov 2026 rather than ignoring DeepSeek or Chinese DUV progress.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Honest Updater",
+        "note": "Publicly updated thesis through Nov 2026: documented U.S. 20M vs. China 750k H100-eq lead while acknowledging DeepSeek algorithmic judo & domestic DUV made controls conditional."
+      },
+      "brierMetrics": {
+        "brierScore": 0.14,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": 0.42,
+        "calibrationScore": 84,
+        "resolutionScore": 81
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket H200 / Taiwan + Metaculus Weight Leaks",
+        "liquidityNote": "Grounded in GPU rental indices, Taiwan risk markets, and semiconductor capex data."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "U.S. EDA software, ASML EUV lithography, and Nvidia compute will maintain a massive aggregate hardware lead over China.",
+          "section": "1st Ed. (2022), Part VIII",
+          "deadline": "2023–2027",
+          "pubDayBaselineProb": 55,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "By end-2025, U.S. firms supplied ~20M H100-equivalents vs. China's ~750k; H200 scarcity pricing stays elevated."
+        },
+        {
+          "claim": "Taiwan's TSMC foundry concentration remains the single sharpest physical vulnerability in global tech.",
+          "section": "1st Ed. (2022), Ch. 46–54",
+          "deadline": "2022–2030",
+          "pubDayBaselineProb": 60,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Advanced-node dependence on Taiwan persists alongside 14%–23% 2030–2035 Metaculus conflict tail risk."
+        },
+        {
+          "claim": "Hardware export controls alone can decisively stall Chinese frontier AI capability.",
+          "section": "1st Ed. (2022), Epilogue",
+          "deadline": "2023–2026",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 72,
+          "status": "REFUTED",
+          "liveMarketCheck": "DeepSeek's 1/18th-cost efficiency, 68% weight-leak odds, and domestic DUV made controls conditional—explicitly updated by author in Nov 2026."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket Ornn H200 GPU rental pricing >$6.50/hr",
+        "Metaculus frontier model-weight leak/theft probability (68%)",
+        "China domestic DUV/EUV yield milestones vs. U.S. compute ratio"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=Chip+War+Chris+Miller",
+      "matchPatterns": ["taiwan|tsmc|nvidia|jensen huang|h200|h100|ornn|gpu|chip|semiconductor|asml|export control"],
+      "cruxMatcher": "h200|taiwan.*blockade|nvidia"
+    },
+    {
+      "id": "book_coming_wave",
+      "pillar": "ai",
+      "pillarLabel": "AI & Technology",
+      "kind": "book",
+      "shortName": "The Coming Wave",
+      "bookTitle": "The Coming Wave: Technology, Power, and the Twenty-first Century's Greatest Dilemma",
+      "title": "The Coming Wave",
+      "author": "Mustafa Suleyman",
+      "work": "The Coming Wave (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Sep 2023",
+      "year": "2023",
+      "publisher": "Crown",
+      "isbn13": "978-0593593950",
+      "tagline": "Rapid AI and synthetic-bio proliferation outpaces nation-state containment, making open weight diffusion and cyber instability the default trajectory.",
+      "counterThesis": "Tightly Contained, Slow-Moving Regulated Enterprise AI",
+      "falsifiabilityGrade": "B+",
+      "falsifiabilityScore": 82,
+      "falsifiabilityRationale": "Makes clear, testable claims on proliferation speed, weight leakage, and regulatory lag, though synthetic-bio containment timelines remain broader.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "Avoids binary extinction slogans in favor of falsifiable proliferation and governance-lag mechanisms.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Calibrated Practitioner",
+        "note": "Focuses on observable proliferation (open weights, cost collapse) rather than unfalsifiable AGI definitions."
+      },
+      "brierMetrics": {
+        "brierScore": 0.13,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.48,
+        "calibrationScore": 85,
+        "resolutionScore": 82
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Metaculus Weight Leaks + Superhuman Coder",
+        "liquidityNote": "Tracked via Metaculus frontier weight-security (68%) and autonomous coding contracts."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Frontier AI capabilities will proliferate rapidly across borders and open ecosystems faster than governments can contain them.",
+          "section": "1st Ed. (2023), Part II",
+          "deadline": "2024–2028",
+          "pubDayBaselineProb": 42,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "DeepSeek open-weight diffusion + 68% Metaculus odds of frontier weights leaking/stolen before 2030 confirm proliferation."
+        },
+        {
+          "claim": "Autonomous software and cyber capabilities will reach transformative thresholds before binding global treaties materialize.",
+          "section": "1st Ed. (2023), Ch. 8–10",
+          "deadline": "2025–2028",
+          "pubDayBaselineProb": 38,
+          "bookImpliedProb": 84,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "51% Metaculus odds of superhuman software engineer by end-2027 with zero binding international AI containment treaty."
+        },
+        {
+          "claim": "Coordinated state containment treaties remain achievable if governments mobilize urgently.",
+          "section": "1st Ed. (2023), Part IV",
+          "deadline": "2025–2030",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 55,
+          "status": "PENDING",
+          "liveMarketCheck": "Great-power rivalry makes multilateral containment unlikely in the near term, though still open through 2030."
+        }
+      ],
+      "signposts1y": [
+        "Metaculus frontier model-weight theft/leak contract (68%)",
+        "Open-weight vs. closed-frontier benchmark lag (months)",
+        "Binding multilateral AI compute-governance treaty passage odds"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Coming+Wave+Mustafa+Suleyman",
+      "matchPatterns": ["model weights|stolen|leaked|agi|superhuman|ai regulation|cyber|openai|anthropic|deepseek|ai\\b"],
+      "cruxMatcher": "model weights.*(stolen|leaked)|superhuman"
+    },
+    {
+      "id": "book_singularity_is_near",
+      "pillar": "ai",
+      "pillarLabel": "AI & Technology",
+      "kind": "book",
+      "shortName": "The Singularity Is Near",
+      "bookTitle": "The Singularity Is Near",
+      "title": "The Singularity Is Near",
+      "author": "Ray Kurzweil",
+      "work": "The Singularity Is Near (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Sep 2005",
+      "year": "2005",
+      "publisher": "Viking",
+      "isbn13": "978-0670033843",
+      "tagline": "Exponential Law of Accelerating Returns delivers human-level AGI passing the Turing Test by 2029 and the technological Singularity by 2045.",
+      "counterThesis": "Physical Embodiment Lag, Benchmark Ceiling & Non-Exponential Biological Friction",
+      "falsifiabilityGrade": "B+",
+      "falsifiabilityScore": 83,
+      "falsifiabilityRationale": "Earns real falsifiability credit for attaching explicit calendar dates (2029 AGI, 2009 milestones), though self-graded scorecards suffer heavily from base-rate padding.",
+      "escapeHatches": ["Base-Rate Padding", "Definitional Elasticity"],
+      "escapeHatchDetail": "Famous self-graded '86% accuracy' diluted 147 claims with obvious base-rate truisms ('China emerged as an economic player') and stretched definitions (counting Photoshop as 'intelligent art software').",
+      "updatingCredit": {
+        "status": "NONE",
+        "label": "Self-Graded Scorecard",
+        "note": "Willingness to lock concrete dates (like 2029 AGI) beats vague macro books, but requires independent BSS scoring against baselines."
+      },
+      "brierMetrics": {
+        "brierScore": 0.23,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": 0.04,
+        "calibrationScore": 62,
+        "resolutionScore": 70
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Metaculus General AI (Jun 2030) + ARC-AGI-3",
+        "liquidityNote": "Directly testable against Metaculus June 2030 General AI median and 2029 countdown."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "By 2029, AI systems will match human-level general intelligence across cognitive domains (Turing Test).",
+          "section": "1st Ed. (2005), Ch. 5",
+          "deadline": "2029",
+          "pubDayBaselineProb": 12,
+          "bookImpliedProb": 80,
+          "status": "PENDING",
+          "liveMarketCheck": "Remarkably close to Metaculus Nov 2026 median: Weakly General AI Aug 2027, Full General AI June 2030 (though <1% on ARC-AGI-3)."
+        },
+        {
+          "claim": "Self-driving vehicles on highways and uninterrupted speech-to-text dominance will arrive by 2009.",
+          "section": "1st Ed. (2005) / 1999 baseline carried forward",
+          "deadline": "2009",
+          "pubDayBaselineProb": 15,
+          "bookImpliedProb": 75,
+          "status": "REFUTED",
+          "liveMarketCheck": "Missed 2009 deadline by over a decade; physical-world autonomy proved dramatically harder than digital scaling."
+        },
+        {
+          "claim": "Compute price-performance continues exponential gains enabling massive neural networks by the late 2020s.",
+          "section": "1st Ed. (2005), Ch. 2",
+          "deadline": "2020–2029",
+          "pubDayBaselineProb": 65,
+          "bookImpliedProb": 92,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed, though partially anticipated by Moore's Law base rate (modest BSS lift)."
+        }
+      ],
+      "signposts1y": [
+        "Metaculus General AI median relative to locked 2029 target (currently Jun 2030)",
+        "Psychometric general cognitive coverage (GPT-5 rated 57% of well-educated adult range)",
+        "Interactive reasoning scores on ARC-AGI-3 (<1% in Mar 2026)"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Singularity+Is+Near+Ray+Kurzweil",
+      "matchPatterns": ["agi|general ai|superhuman|robotic|ai\\b|openai|gemini"],
+      "cruxMatcher": "full general ai|weakly general ai"
+    },
+    {
+      "id": "book_taming_silicon_valley",
+      "pillar": "ai",
+      "pillarLabel": "AI & Technology",
+      "kind": "book",
+      "shortName": "Taming Silicon Valley",
+      "bookTitle": "Taming Silicon Valley",
+      "title": "Taming Silicon Valley",
+      "author": "Gary Marcus",
+      "work": "Taming Silicon Valley (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Sep 2024",
+      "year": "2024",
+      "publisher": "MIT Press",
+      "isbn13": "978-0262551069",
+      "tagline": "Pure deep-learning LLM scaling hits diminishing returns and structural reliability walls; reliable general reasoning and coding autonomy remain far off without neurosymbolic breakthroughs.",
+      "counterThesis": "Test-Time Compute, Verifiable RL & Agentic Scaffolding Compressing Software AGI",
+      "falsifiabilityGrade": "B+",
+      "falsifiabilityScore": 81,
+      "falsifiabilityRationale": "Makes falsifiable technical claims about scaling plateaus, benchmark ceilings, and enterprise ROI—directly testable on ARC-AGI-3, OpenAI revenue, and Metaculus coding markets.",
+      "escapeHatches": ["Definitional Elasticity"],
+      "escapeHatchDetail": "Occasionally raises the bar for what counts as 'true reasoning' whenever LLMs clear prior coding or math benchmarks, though ARC-AGI-3 (<1%) gave real empirical support.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Public Bet-Taker",
+        "note": "Has publicly offered and settled explicit wagers on AI capability milestones, supporting accountability norms."
+      },
+      "brierMetrics": {
+        "brierScore": 0.28,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": -0.12,
+        "calibrationScore": 56,
+        "resolutionScore": 69
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Metaculus Coder / AGI + Kalshi AI Bubble & LLM Race",
+        "liquidityNote": "Cross-checked across Metaculus coding odds, ARC-AGI-3 (<1%), and WSJ Dec 2026 revenue reports."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Pure LLM scaling will face severe reliability ceilings on novel interactive general reasoning tasks.",
+          "section": "1st Ed. (2024), Ch. 2–3",
+          "deadline": "2025–2027",
+          "pubDayBaselineProb": 40,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Frontier models scored <1% on March 2026's interactive ARC-AGI-3 (humans 100%) and GPT-5 rated 57% on adult cognitive breadth."
+        },
+        {
+          "claim": "Deep learning hits a brick wall on autonomous software engineering and coding benchmarks.",
+          "section": "1st Ed. (2024), Ch. 2",
+          "deadline": "2025–2027",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 82,
+          "status": "REFUTED",
+          "liveMarketCheck": "Metaculus pulled Weakly General AI to Aug 2027 (64%) and superhuman software engineer by end-2027 to 51% (+5.4pp 30d)."
+        },
+        {
+          "claim": "Hyped AI lab monetization will disappoint aggressive near-term revenue expectations.",
+          "section": "1st Ed. (2024), Ch. 4",
+          "deadline": "2025–2026",
+          "pubDayBaselineProb": 35,
+          "bookImpliedProb": 78,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Mid-2026 AI revenue hit ~$60B vs. $100B hype targets, and WSJ Dec 4 reported OpenAI ~20% behind Q4 internal revenue goals."
+        }
+      ],
+      "signposts1y": [
+        "Metaculus Superhuman Software Engineer by end-2027 (51%)",
+        "Frontier model scores on ARC-AGI-3 (<1%) & novel out-of-distribution tests",
+        "Polymarket / Kalshi 'AI bubble burst' (12.8%) & frontier lab revenue misses"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=Taming+Silicon+Valley+Gary+Marcus",
-      "matchPatterns": ["agi|superhuman|h200|h100|openai|anthropic|ai\\b"],
+      "matchPatterns": ["agi|superhuman|h200|h100|openai|anthropic|gemini|ai\\b"],
       "cruxMatcher": "superhuman.*(software|cod)|weakly general ai"
+    },
+    {
+      "id": "book_fourth_turning_1997",
+      "pillar": "cycles",
+      "pillarLabel": "Cycles & Forecasting",
+      "kind": "book",
+      "shortName": "The Fourth Turning (1997)",
+      "bookTitle": "The Fourth Turning: An American Prophecy",
+      "title": "The Fourth Turning (1997 1st Ed.)",
+      "author": "William Strauss & Neil Howe",
+      "work": "The Fourth Turning (1st Ed., 1997)",
+      "edition": "1st Edition (Locked 1997)",
+      "publishedDate": "Jan 1997",
+      "year": "1997",
+      "publisher": "Broadway Books",
+      "isbn13": "978-0553066821",
+      "tagline": "An 85-year generational saeculum brings a Crisis catalyst around 2005, a climax around 2020, and institutional rebirth before 2025–2026.",
+      "counterThesis": "Non-Cyclical Exogenous Shocks (AI/Tech) & Flexible Institutional Continuity",
+      "falsifiabilityGrade": "C",
+      "falsifiabilityScore": 60,
+      "falsifiabilityRationale": "Locked concrete calendar windows in 1997 (2005 catalyst, 2020 climax, pre-2025 'great gate')—making it auditable—though 'Crisis' and 'rebirth' leave wide definitional elasticity.",
+      "escapeHatches": ["Off-on-Timing", "Definitional Elasticity", "Thematic Retreat"],
+      "escapeHatchDetail": "When 2020–2025 passed without institutional resolution, the 2023 sequel stretched the entire timeline by roughly a full decade (to ~2030–2033).",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Timeline Stretched in Sequel",
+        "note": "Auditing the 1997 1st Edition separately from the 2023 sequel exposes the 10-year deadline shift."
+      },
+      "brierMetrics": {
+        "brierScore": 0.34,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -0.42,
+        "calibrationScore": 45,
+        "resolutionScore": 54
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Historical 2020–2026 Record + Polymarket Geopolitics",
+        "liquidityNote": "2020 climax & pre-2025 resolution deadlines already elapsed and resolved empirically."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "A Fourth Turning Crisis catalyst will spark around 2005, ushering in heightened civic and institutional polarization.",
+          "section": "1st Ed. (1997), Ch. 11",
+          "deadline": "~2005–2008",
+          "pubDayBaselineProb": 30,
+          "bookImpliedProb": 75,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "2008 financial crisis arrived ~3 years after 2005 sketch; polarization and institutional distrust escalated sharply."
+        },
+        {
+          "claim": "The Crisis will hit its decisive climax around 2020 and America will 'pass through a great gate in history' before 2025, resolving by ~2026.",
+          "section": "1st Ed. (1997), Ch. 11",
+          "deadline": "2020–2026",
+          "pubDayBaselineProb": 20,
+          "bookImpliedProb": 78,
+          "status": "REFUTED",
+          "liveMarketCheck": "2025–2026 arrived with neither WWII-style total war nor civic rebirth; sequel quietly pushed climax to ~2030 and resolution to ~2033."
+        },
+        {
+          "claim": "Every total war in Anglo-American history occurs inside a Fourth Turning.",
+          "section": "1st Ed. (1997), Part II",
+          "deadline": "Historical Law",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 90,
+          "status": "REFUTED",
+          "liveMarketCheck": "Historical audit refutes claim directly: Britain's entry into World War I occurred outside a Fourth Turning."
+        }
+      ],
+      "signposts1y": [
+        "Comparison against 2023 sequel's shifted 2030/2033 window",
+        "Polymarket direct superpower ground-war odds (U.S.–Iran 3.3%, Taiwan 1%–2%)",
+        "Civic institutional trust & fiscal-stress indicators"
+      ],
+      "sourceBookLabel": "1997 1st Edition",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Fourth+Turning+William+Strauss+Neil+Howe+1997",
+      "matchPatterns": ["ceasefire|hormuz|russia|eu|iran|fed\\b|recession|war|military"],
+      "cruxMatcher": "u\\.?s\\.?\\s+invade\\s+iran|russia.*eu"
+    },
+    {
+      "id": "book_fourth_turning_is_here_2023",
+      "pillar": "cycles",
+      "pillarLabel": "Cycles & Forecasting",
+      "kind": "book",
+      "shortName": "Fourth Turning Is Here (2023)",
+      "bookTitle": "The Fourth Turning Is Here",
+      "title": "The Fourth Turning Is Here (2023 Sequel)",
+      "author": "Neil Howe",
+      "work": "The Fourth Turning Is Here (1st Ed., 2023)",
+      "edition": "1st Edition Sequel (2023)",
+      "publishedDate": "Jul 2023",
+      "year": "2023",
+      "publisher": "Simon & Schuster",
+      "isbn13": "978-1982173739",
+      "tagline": "Retroactively re-dates the Crisis catalyst to 2008, pushing the climax to ~2030 and resolution to ~2033 while adding 'earlier or later is possible.'",
+      "counterThesis": "Hybrid Attritional Friction, Exogenous AI Disruption & Non-Deterministic History",
+      "falsifiabilityGrade": "D",
+      "falsifiabilityScore": 41,
+      "falsifiabilityRationale": "Classic rubber-band sequel: stretches the 1997 book's missed 2020/2026 deadlines by a decade and adds 'earlier or later is possible'—insulating itself from refutation.",
+      "escapeHatches": ["Off-on-Timing", "Thematic Retreat", "Definitional Elasticity"],
+      "escapeHatchDetail": "Reframes dated 1997 forecasts as flexible 'mood eras' spanning wide multi-decade windows while remaining blind to exogenous AI shocks.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Silent Horizon Reset",
+        "note": "Moved catalyst (2005 → 2008), climax (2020 → 2030), and resolution (2026 → 2033) without grading the 1997 book's misses."
+      },
+      "brierMetrics": {
+        "brierScore": 0.25,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -0.04,
+        "calibrationScore": 52,
+        "resolutionScore": 42
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket (Ceasefire, Russia–EU, Fed) + Kalshi",
+        "liquidityNote": "Tracked via 1-year intermediate signposts since 2030–2033 horizon dodges 1Y resolution."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Mid-to-late 2020s will feature compounding geopolitical friction, fiscal stress, and institutional polarization.",
+          "section": "1st Ed. (2023), Part III",
+          "deadline": "2024–2029",
+          "pubDayBaselineProb": 68,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed (Hormuz war, Russia–EU 32%, Fed hiking)—but already high 2023 base rate (minimal BSS skill credit)."
+        },
+        {
+          "claim": "Crisis escalates toward a decisive WWII/Civil-War-scale institutional climax around 2030.",
+          "section": "1st Ed. (2023), Ch. 14",
+          "deadline": "~2030 ('earlier or later')",
+          "pubDayBaselineProb": 18,
+          "bookImpliedProb": 72,
+          "status": "PENDING",
+          "liveMarketCheck": "Current markets price hybrid/maritime attrition (3.3% U.S.–Iran ground war, 1%–2% Taiwan), not total-war mobilization."
+        },
+        {
+          "claim": "Generational cycle mechanics govern the late-2020s transformation cleanly without modeling exogenous AI capability shocks.",
+          "section": "1st Ed. (2023), Ch. 13",
+          "deadline": "2026–2030",
+          "pubDayBaselineProb": 25,
+          "bookImpliedProb": 70,
+          "status": "REFUTED",
+          "liveMarketCheck": ">$1T/yr AI capex and Aug 2027 software AGI timelines are driving structural shocks entirely outside 85-year generational archetypes."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket US–Iran ground invasion (3.3%) & Taiwan blockade/invasion curves",
+        "Russia–EU kinetic escalation odds (32.4%)",
+        "Fed fiscal-inflation stress (93%–97% Dec hike, 10Y >5.0%)"
+      ],
+      "sourceBookLabel": "2023 Sequel Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Fourth+Turning+Is+Here+Neil+Howe",
+      "matchPatterns": ["ceasefire|hormuz|russia|eu|iran|fed\\b|recession|election|war|military"],
+      "cruxMatcher": "ceasefire|russia.*eu|hormuz"
+    },
+    {
+      "id": "book_superforecasting",
+      "pillar": "cycles",
+      "pillarLabel": "Cycles & Forecasting",
+      "kind": "book",
+      "shortName": "Superforecasting",
+      "bookTitle": "Superforecasting: The Art and Science of Prediction",
+      "title": "Superforecasting",
+      "author": "Philip E. Tetlock & Dan Gardner",
+      "work": "Superforecasting (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Sep 2015",
+      "year": "2015",
+      "publisher": "Crown",
+      "isbn13": "978-0804136693",
+      "tagline": "Humble, base-rate Bayesian 'foxes' using outside-view comparison classes and continuous Brier-scored updating systematically beat dramatic single-thesis 'hedgehogs.'",
+      "counterThesis": "Single-Theory Grand-Narrative Certainty & Unaudited Expert Punditry",
+      "falsifiabilityGrade": "A",
+      "falsifiabilityScore": 96,
+      "falsifiabilityRationale": "Built directly on proper scoring rules (0.01 calibration error across IARPA ACE), open comparison-class methodology, and explicit out-of-sample Brier testing.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "Explicitly catalogs and penalizes all four belief-system defenses (off-on-timing, close-call, right-mistake, definitional elasticity).",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Gold-Standard Auditor",
+        "note": "Methodology directly validated again in 2022–2026 CXO audits, Forecasting Research Institute XPT, and Dec 2026 ForecastBench AI parity."
+      },
+      "brierMetrics": {
+        "brierScore": 0.09,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.64,
+        "calibrationScore": 94,
+        "resolutionScore": 86
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Cross-Market Composite (Kalshi + Polymarket + Metaculus + ForecastBench)",
+        "liquidityNote": "Verified across all 4 rolling 2026 4-month windows and ForecastBench (Dec 2026)."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Disciplined probabilistic foxes anchoring on outside-view base rates outperform famous single-thesis hedgehogs on Brier scores.",
+          "section": "1st Ed. (2015), Ch. 3–6",
+          "deadline": "Ongoing / Out-of-Sample",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 92,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "CXO 2022–2026 guru accuracy fell to 41% vs. 62% naive baseline; ForecastBench Dec 2026 confirms base-rate & probability-capping habits drive top scores."
+        },
+        {
+          "claim": "Transparent Brier scoring and continuous updating compress calibration error toward ~0.01 and retain ~70% top-forecaster persistence.",
+          "section": "1st Ed. (2015), Ch. 4 & 10",
+          "deadline": "Multi-Season",
+          "pubDayBaselineProb": 35,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed across Good Judgment seasons (r = 0.65) and automated AI ensembles applying base-rate computation (r = +0.38) & capping (r = +0.48)."
+        },
+        {
+          "claim": "Crowd aggregates of calibrated forecasters beat individual pundits on near-term macro and geopolitical events.",
+          "section": "1st Ed. (2015), Ch. 9",
+          "deadline": "Ongoing",
+          "pubDayBaselineProb": 50,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "FRI XPT 2025 audit confirmed crowd aggregates beat individual experts & public (-1.82), while live 2026 markets crushed doom narratives."
+        }
+      ],
+      "signposts1y": [
+        "ForecastBench human superforecaster (67.8) vs. AI ensemble (68.8) calibration gap",
+        "CXO Advisory live guru accuracy vs. Always-Bullish baseline (41% vs. 62%)",
+        "Rolling 4-month prediction-market mean-reversion after >75% crowd extremes"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=Superforecasting+Philip+Tetlock",
+      "matchPatterns": ["hormuz|fed\\b|bitcoin|agi|taiwan|iran|russia|cpi|h200|weights"],
+      "cruxMatcher": "u\\.?s\\.?\\s+invade\\s+iran|bitcoin.*45,000|weakly general ai"
+    },
+    {
+      "id": "book_black_swan",
+      "pillar": "cycles",
+      "pillarLabel": "Cycles & Forecasting",
+      "kind": "book",
+      "shortName": "The Black Swan",
+      "bookTitle": "The Black Swan: The Impact of the Highly Improbable",
+      "title": "The Black Swan",
+      "author": "Nassim Nicholas Taleb",
+      "work": "The Black Swan (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Apr 2007",
+      "year": "2007",
+      "publisher": "Random House",
+      "isbn13": "978-1400063512",
+      "tagline": "Extremistan fat tails and the narrative fallacy destroy Gaussian risk models and levered high-conviction bets whenever nonlinear shocks strike.",
+      "counterThesis": "Gaussian Risk Models, Smooth Mean-Reversion & High-Conviction Leverage",
+      "falsifiabilityGrade": "B+",
+      "falsifiabilityScore": 82,
+      "falsifiabilityRationale": "Makes falsifiable statistical claims about fat-tailed drawdowns, narrative fallacy, and fragility of leveraged macro bets—vividly validated in Q3–Q4 2026.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "Explicitly warns against narrative-driven point forecasts in favor of convex tail positioning and survival.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Risk-Focused Empiricist",
+        "note": "Tail-risk framework directly explains both the -47% BTC drawdown and Situational Awareness LP's 65%–67% leveraged Q3 2026 loss."
+      },
+      "brierMetrics": {
+        "brierScore": 0.14,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.44,
+        "calibrationScore": 82,
+        "resolutionScore": 80
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "BTC/Gold Realized Volatility + Kalshi Hormuz Tail Break",
+        "liquidityNote": "Measured via realized asset kurtosis, Hormuz 77% → 1.5% collapse, and Q3 2026 fund drawdowns."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Leveraged macro/tech strategies built on narrative conviction suffer ruinous fat-tail drawdowns in choppy regimes.",
+          "section": "1st Ed. (2007), Ch. 14–16",
+          "deadline": "Ongoing",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Situational Awareness LP suffered a 65%–67% Q3 2026 drawdown (~$30B loss) before pivoting to unlevered 'never existential risk'."
+        },
+        {
+          "claim": "Markets systematically underprice discontinuous fat-tail regime breaks (Gaussian complacency).",
+          "section": "1st Ed. (2007), Ch. 15",
+          "deadline": "Ongoing",
+          "pubDayBaselineProb": 40,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Kalshi priced 77% Hormuz recovery in May 2026 right before a discontinuous collapse to 1.5% by Dec 2026."
+        },
+        {
+          "claim": "Retrospective storytelling (narrative fallacy) tricks readers into mistaking historical explanation for future foresight.",
+          "section": "1st Ed. (2007), Ch. 6",
+          "deadline": "Structural",
+          "pubDayBaselineProb": 50,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed by Shmueli (2010), Yarkoni-Westfall (2017), and 2026 Mind the Gap investor flow destruction."
+        }
+      ],
+      "signposts1y": [
+        "BTC & Brent 6M annualized realized volatility and max drawdown",
+        "Frequency of >40pp 4-month prediction-market probability reversals",
+        "Leverage-driven hedge fund liquidation events"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Black+Swan+Nassim+Taleb",
+      "matchPatterns": ["hormuz|bitcoin|btc|gold|brent|recession|fed\\b|iran"],
+      "cruxMatcher": "hormuz|bitcoin.*45,000"
+    },
+    {
+      "id": "book_limits_to_growth",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
+      "kind": "book",
+      "shortName": "The Limits to Growth",
+      "bookTitle": "The Limits to Growth",
+      "title": "The Limits to Growth",
+      "author": "Donella H. Meadows, Dennis L. Meadows, Jørgen Randers & William W. Behrens III",
+      "work": "The Limits to Growth (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Mar 1972",
+      "year": "1972",
+      "publisher": "Universe Books",
+      "isbn13": "978-0876631652",
+      "tagline": "Exponential industrial growth hits finite resource depletion ceilings, triggering systemic energy/resource collapse and declining industrial output.",
+      "counterThesis": "Price-Driven Substitution, Shale Elasticity & Technological Efficiency Gains",
+      "falsifiabilityGrade": "B",
+      "falsifiabilityScore": 76,
+      "falsifiabilityRationale": "World3 computer runs published explicit resource-depletion horizons (oil, copper, natural gas) that were cleanly testable—and overwhelmingly refuted on physical depletion timelines.",
+      "escapeHatches": ["Off-on-Timing", "Definitional Elasticity"],
+      "escapeHatchDetail": "After specific metal/oil exhaustion windows passed, defenders shifted focus from physical depletion to broad 'business-as-usual 2040 collapse' scenarios.",
+      "updatingCredit": {
+        "status": "GOALPOST_MOVER",
+        "label": "Depletion Horizon Shifted",
+        "note": "Repeatedly pushed collapse peaks outward across 1992 and 2004 updates as price substitution expanded recoverable supply."
+      },
+      "brierMetrics": {
+        "brierScore": 0.48,
+        "naiveBaselineBrier": 0.24,
+        "brierSkillScore": -1.0,
+        "calibrationScore": 33,
+        "resolutionScore": 51
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "ICE Brent Crude + EIA Inventory & Output Data",
+        "liquidityNote": "Directly tested against global crude supply elasticity during live 2026 Strait of Hormuz war."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Known petroleum and key industrial mineral reserves will face acute physical exhaustion within decades of 1972.",
+          "section": "1st Ed. (1972), Table 4",
+          "deadline": "1990–2025",
+          "pubDayBaselineProb": 30,
+          "bookImpliedProb": 80,
+          "status": "REFUTED",
+          "liveMarketCheck": "Shale revolution, deepwater tech, and substitution expanded supply; U.S. inventories built 4 straight weeks in late 2026."
+        },
+        {
+          "claim": "Major energy shocks trigger runaway linear industrial collapse ($200+ oil apocalypse).",
+          "section": "1st Ed. (1972), Ch. 4",
+          "deadline": "2020s",
+          "pubDayBaselineProb": 15,
+          "bookImpliedProb": 75,
+          "status": "REFUTED",
+          "liveMarketCheck": "Even under active Strait of Hormuz mining, Brent cooled ~32% off $138 peak to ~$92–$93/bbl with EIA forecasting $86 in 2027."
+        },
+        {
+          "claim": "Physical energy bottlenecks remain capable of generating painful macroeconomic inflation shocks.",
+          "section": "1st Ed. (1972), Ch. 2",
+          "deadline": "Structural",
+          "pubDayBaselineProb": 55,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Energy friction pushed 2026 core inflation to 3.7%–3.8% and forced Fed rate hikes."
+        }
+      ],
+      "signposts1y": [
+        "ICE Brent crude 12M futures strip vs. $86 EIA 2027 forecast",
+        "Global non-OPEC supply elasticity & U.S. inventory builds",
+        "Polymarket Strait of Hormuz ceasefire & rerouting resilience"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Limits+to+Growth+Donella+Meadows",
+      "matchPatterns": ["hormuz|brent|oil|u\\.?s\\.?\\s+invade\\s+iran|taiwan|recession|war"],
+      "cruxMatcher": "u\\.?s\\.?\\s+invade\\s+iran|hormuz"
+    },
+    {
+      "id": "book_network_state",
+      "pillar": "ai",
+      "pillarLabel": "AI & Technology",
+      "kind": "book",
+      "shortName": "The Network State",
+      "bookTitle": "The Network State: How to Start a New Country",
+      "title": "The Network State",
+      "author": "Balaji Srinivasan",
+      "work": "The Network State (1st Ed.)",
+      "edition": "1st Edition",
+      "publishedDate": "Jul 2022",
+      "year": "2022",
+      "publisher": "1729 / Self-Published",
+      "isbn13": "979-8986150406",
+      "tagline": "Cloud-first crypto communities will rapidly exit decaying fiat nation-states, culminating in hyperbitcoinization and diplomatic recognition of digital nations.",
+      "counterThesis": "Sovereign Legal/Military Monopoly & Dollar Liquidity Dominance",
+      "falsifiabilityGrade": "B-",
+      "falsifiabilityScore": 73,
+      "falsifiabilityRationale": "Contains concrete testable milestones (diplomatic recognition, fiat collapse, 2023 $1M BTC bet)—delivering crisp empirical falsification on near-term fiat exit.",
+      "escapeHatches": ["Off-on-Timing", "Right-Mistake Alarmism"],
+      "escapeHatchDetail": "Settled his famous 90-day $1M Bitcoin hyperinflation bet cleanly (credit!), yet core fiat-exit timeline keeps receding while sovereign states retain hard power.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Paid Public Bet",
+        "note": "Settled his 2023 $1M BTC bet early in public—rare skin-in-the-game accountability despite a massive timing miss."
+      },
+      "brierMetrics": {
+        "brierScore": 0.51,
+        "naiveBaselineBrier": 0.21,
+        "brierSkillScore": -1.43,
+        "calibrationScore": 30,
+        "resolutionScore": 62
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Spot BTC + DXY + Fed Tightening Markets",
+        "liquidityNote": "Directly tested via BTC -47% drawdown, DXY 104.7, and sovereign state diplomatic ledger."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Rapid U.S. dollar hyperinflation will trigger mass capital flight out of sovereign fiat into Bitcoin.",
+          "section": "1st Ed. (2022), Ch. 3 & 2023 bet",
+          "deadline": "2023–2026",
+          "pubDayBaselineProb": 8,
+          "bookImpliedProb": 75,
+          "status": "REFUTED",
+          "liveMarketCheck": "DXY sits at 104.7, Fed is hiking (93%–97%), and BTC fell ~47% from its early-2026 peak to ~$51k."
+        },
+        {
+          "claim": "Cloud-first crypto polities will achieve sovereign diplomatic recognition from existing nation-states.",
+          "section": "1st Ed. (2022), Ch. 5",
+          "deadline": "2025–2030",
+          "pubDayBaselineProb": 5,
+          "bookImpliedProb": 60,
+          "status": "REFUTED",
+          "liveMarketCheck": "Zero UN/sovereign diplomatic recognitions by Dec 2026; nation-states reasserted hard borders, tariffs, and military force."
+        },
+        {
+          "claim": "Borderless digital tools and open software continue outpacing legacy state regulatory borders.",
+          "section": "1st Ed. (2022), Ch. 1",
+          "deadline": "Ongoing",
+          "pubDayBaselineProb": 60,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed by open-weight AI proliferation and 68% Metaculus frontier weight-leak odds."
+        }
+      ],
+      "signposts1y": [
+        "BTC price vs. $45k Polymarket dip odds & DXY dollar strength",
+        "Sovereign diplomatic recognition of any cloud-first polity (currently 0)",
+        "Crypto ETF dollar-weighted investor returns vs. T-bills (>5%)"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=The+Network+State+Balaji+Srinivasan",
+      "matchPatterns": ["bitcoin|btc|fed\\b|rate hike|dollar|model weights|ai\\b"],
+      "cruxMatcher": "bitcoin.*45,000|another fed rate hike"
+    },
+    {
+      "id": "book_end_times_turchin",
+      "pillar": "cycles",
+      "pillarLabel": "Cycles & Forecasting",
+      "kind": "book",
+      "shortName": "End Times (Cliodynamics)",
+      "bookTitle": "End Times: Elites, Counter-Elites, and the Path of Political Disintegration",
+      "title": "End Times",
+      "author": "Peter Turchin",
+      "work": "End Times (1st Ed.) / 2010 Nature Forecast",
+      "edition": "1st Edition",
+      "publishedDate": "Jun 2023",
+      "year": "2023",
+      "publisher": "Penguin Press",
+      "isbn13": "978-0593490501",
+      "tagline": "Quantified elite overproduction and popular immiseration (Political Stress Indicator) drive surging Western political instability across the 2020s.",
+      "counterThesis": "Institutional Self-Correction & Wage-Growth Stabilization",
+      "falsifiabilityGrade": "A",
+      "falsifiabilityScore": 91,
+      "falsifiabilityRationale": "Pre-registered a formal 2010 Nature forecast for 2010–2020 instability, then published a peer-reviewed 2020 PLoS ONE retrospective audit with open data and R scripts.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "Model parameters, Cross-National Time-Series data, and R code published openly for third-party falsification.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Open-Data Auditor",
+        "note": "Co-authored peer-reviewed 2020 PLoS ONE audit testing his own 2010 Nature forecast against empirical riot/protest datasets."
+      },
+      "brierMetrics": {
+        "brierScore": 0.15,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.4,
+        "calibrationScore": 83,
+        "resolutionScore": 79
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "CNTS Empirical Instability Data + Macro Real-Rate/Fiscal Stress",
+        "liquidityNote": "Verified against open Cross-National Time-Series datasets and 2026 political/fiscal stress feeds."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Formal 2010 Nature forecast: U.S. & Western European political instability will surge sharply during 2010–2020 via PSI.",
+          "section": "2010 Nature / 1st Ed. (2023) Ch. 1",
+          "deadline": "2010–2020",
+          "pubDayBaselineProb": 30,
+          "bookImpliedProb": 82,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed in peer-reviewed 2020 PLoS ONE audit against Cross-National Time-Series protest/riot records."
+        },
+        {
+          "claim": "Elite overproduction and fiscal-inflation squeeze sustain elevated Western polarization through the mid-2020s.",
+          "section": "1st Ed. (2023), Ch. 9",
+          "deadline": "2023–2028",
+          "pubDayBaselineProb": 55,
+          "bookImpliedProb": 85,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Confirmed by 5%+ yields, sticky 3.7%–3.8% inflation, and fractured domestic politics."
+        },
+        {
+          "claim": "Without elite wealth-pump reform, risk of acute constitutional/civil rupture remains elevated into the late 2020s.",
+          "section": "1st Ed. (2023), Ch. 10",
+          "deadline": "2026–2030",
+          "pubDayBaselineProb": 20,
+          "bookImpliedProb": 55,
+          "status": "PENDING",
+          "liveMarketCheck": "Elevated polarization persists, though no U.S. constitutional collapse has materialized."
+        }
+      ],
+      "signposts1y": [
+        "CNTS annual domestic protest & political-violence index updates",
+        "Real median wage vs. credentialed-graduate ratio (elite overproduction)",
+        "U.S. fiscal deficit & 10Y Treasury borrowing-cost pressure (>5.0%)"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=End+Times+Peter+Turchin",
+      "matchPatterns": ["fed\\b|recession|election|inflation|cpi|ceasefire|russia|eu"],
+      "cruxMatcher": "another fed rate hike|recession"
+    },
+    {
+      "id": "book_geoeconomic_decade",
+      "pillar": "macro",
+      "pillarLabel": "Macro & Investing",
+      "kind": "book",
+      "shortName": "The Geoeconomic Decade",
+      "bookTitle": "The Geoeconomic Decade: Geopolitics and Investing",
+      "title": "The Geoeconomic Decade",
+      "author": "Joachim Klement",
+      "work": "CFA Institute Research Foundation Brief (1st Ed.)",
+      "edition": "1st Edition Research Monograph",
+      "publishedDate": "Oct 2025",
+      "year": "2025",
+      "publisher": "CFA Institute Research Foundation",
+      "isbn13": "978-1952927515",
+      "tagline": "Geopolitical shocks spike short-term risk premia, but asset prices normalize unless shocks persistently alter real rates, inflation, or cash flows—requiring rules-based GPR betas and concrete signposts.",
+      "counterThesis": "Narrative-Driven Panic Hedging & Dramatic Geopolitical Market Timing",
+      "falsifiabilityGrade": "A",
+      "falsifiabilityScore": 94,
+      "falsifiabilityRationale": "Explicitly operationalizes discounted-cash-flow transmission, Caldara-Iacoviello GPR betas, and measurable 1-year signposts—zero narrative hand-waving.",
+      "escapeHatches": [],
+      "escapeHatchDetail": "Built specifically to eliminate the 'so what?' failure of narrative geopolitical bestsellers.",
+      "updatingCredit": {
+        "status": "HONEST_UPDATER",
+        "label": "Institutional Signpost Standard",
+        "note": "Defines the exact signpost decomposition & explainable risk-governance blueprint adopted by institutional asset allocators."
+      },
+      "brierMetrics": {
+        "brierScore": 0.1,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.6,
+        "calibrationScore": 91,
+        "resolutionScore": 85
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "SPY + 10Y UST + Brent Crude + Caldara-Iacoviello GPR",
+        "liquidityNote": "Directly verified across S&P 500 (+8.4% YTD), Brent mean-reversion ($138 → $92), and 10Y yields."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Geopolitical panic spikes quickly mean-revert in risk assets unless real rates or corporate cash flows persistently break.",
+          "section": "1st Ed. (Oct 2025), Ch. 2",
+          "deadline": "2025–2027",
+          "pubDayBaselineProb": 42,
+          "bookImpliedProb": 88,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Even during active U.S.–Israel–Iran war, SPY is +8.4% YTD and Brent retraced 32% from $138 peak to ~$92."
+        },
+        {
+          "claim": "Monetary policy and real-yield shifts dominate asset returns over dramatic geopolitical headlines.",
+          "section": "1st Ed. (Oct 2025), Ch. 3",
+          "deadline": "2025–2027",
+          "pubDayBaselineProb": 48,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Fed hikes (93%–97%) and >5% 10Y yields drove BTC (-47%) and Gold (-6.4% Nov) far more than Middle East war headlines."
+        },
+        {
+          "claim": "Translating long-horizon geopolitics into observable 1-year signposts prevents costly narrative whipsaws.",
+          "section": "1st Ed. (Oct 2025), Ch. 5",
+          "deadline": "Ongoing",
+          "pubDayBaselineProb": 50,
+          "bookImpliedProb": 90,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Morningstar 2026 confirms narrative-driven flow timing costs 1.2 pp/yr average and 14.3 pp/yr in crypto ETFs."
+        }
+      ],
+      "signposts1y": [
+        "S&P 500 resilience (+8.4% YTD) vs. GPR threat-index spikes",
+        "10Y real yields & Fed Funds trajectory driving cross-asset betas",
+        "Brent crude shock half-life ($138 Apr peak → $92 Dec)"
+      ],
+      "sourceBookLabel": "CFA Research Brief",
+      "sourceBookUrl": "https://rpc.cfainstitute.org/",
+      "matchPatterns": ["fed\\b|rate hike|brent|oil|hormuz|gold|bitcoin|recession|cpi"],
+      "cruxMatcher": "another fed rate hike|hormuz"
+    },
+    {
+      "id": "book_1984_orwell",
+      "pillar": "cycles",
+      "pillarLabel": "Cycles & Forecasting",
+      "kind": "classic",
+      "shortName": "Nineteen Eighty-Four",
+      "bookTitle": "Nineteen Eighty-Four",
+      "title": "Nineteen Eighty-Four",
+      "author": "George Orwell",
+      "work": "Nineteen Eighty-Four (1st Ed.)",
+      "edition": "1st Edition (Classic Benchmark)",
+      "publishedDate": "Jun 1949",
+      "year": "1949",
+      "publisher": "Secker & Warburg",
+      "isbn13": "978-0451524935",
+      "tagline": "Permanent tri-polar bloc friction, durable surveillance states, and state-controlled narratives supersede peaceful global integration.",
+      "counterThesis": "Open Borderless Information & Transparent Democratic Accountability",
+      "falsifiabilityGrade": "C-",
+      "falsifiabilityScore": 55,
+      "falsifiabilityRationale": "Speculative political warning rather than a quantitative forecast—included as a literary control benchmark illustrating how timeless archetypes score vs. dated nonfiction.",
+      "escapeHatches": ["Definitional Elasticity"],
+      "escapeHatchDetail": "Literary archetype; nearly any surveillance or propaganda headline gets retrofitted as 'literally 1984.'",
+      "updatingCredit": {
+        "status": "NONE",
+        "label": "Literary Benchmark",
+        "note": "Control benchmark contrasting timeless political insight with falsifiable forecasting."
+      },
+      "brierMetrics": {
+        "brierScore": 0.24,
+        "naiveBaselineBrier": 0.25,
+        "brierSkillScore": 0.04,
+        "calibrationScore": 60,
+        "resolutionScore": 55
+      },
+      "liquidityFloor": {
+        "passed": true,
+        "primaryVenue": "Polymarket (Regime Durability, Russia–EU) + Metaculus Weights",
+        "liquidityNote": "Benchmarked on authoritarian durability (Iran 1.8%) vs. open AI weight leakage (68%)."
+      },
+      "lockedFirstEditionClaims": [
+        {
+          "claim": "Entrenched security states prove highly durable against external pressure and internal revolt.",
+          "section": "1st Ed. (1949), Part III",
+          "deadline": "Structural Archetype",
+          "pubDayBaselineProb": 45,
+          "bookImpliedProb": 82,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Iranian regime-fall odds collapsed from 40.5% (Feb) → 1.8% (Dec 2026) despite active war."
+        },
+        {
+          "claim": "Superpower blocs settle into permanent low-grade peripheral friction rather than total peace or total victory.",
+          "section": "1st Ed. (1949), Part II",
+          "deadline": "Structural Archetype",
+          "pubDayBaselineProb": 40,
+          "bookImpliedProb": 80,
+          "status": "CONFIRMED",
+          "liveMarketCheck": "Russia–EU risk (~32%), Hormuz attrition, and low direct-invasion odds (3.3%) mirror perpetual gray-zone blocs."
+        },
+        {
+          "claim": "States achieve airtight monopoly control over information and technological proliferation.",
+          "section": "1st Ed. (1949), Part I",
+          "deadline": "Structural Archetype",
+          "pubDayBaselineProb": 35,
+          "bookImpliedProb": 85,
+          "status": "REFUTED",
+          "liveMarketCheck": "Open-weight AI diffusion, 68% weight-leak odds, and global prediction markets break airtight state monopolies."
+        }
+      ],
+      "signposts1y": [
+        "Polymarket authoritarian regime-fall contracts (<2%)",
+        "Metaculus frontier model-weight leak/open-proliferation odds (68%)",
+        "Cross-bloc gray-zone conflict persistence"
+      ],
+      "sourceBookLabel": "1st Edition Reference",
+      "sourceBookUrl": "https://bookshop.org/search?keywords=1984+George+Orwell",
+      "matchPatterns": ["iran|russia|china|regime|model weights|cyber|taiwan|sanction|war|military|ai\\b"],
+      "cruxMatcher": "iranian regime fall|russia.*eu|model weights"
     }
   ]
 }

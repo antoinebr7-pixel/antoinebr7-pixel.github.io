@@ -1,27 +1,27 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import BigPictureView from './components/BigPictureView.jsx';
-import TheoryRefereeView from './components/TheoryRefereeView.jsx';
-import CausalMapView from './components/CausalMapView.jsx';
-import MacroForecastView from './components/MacroForecastView.jsx';
-import OddsFeedView from './components/OddsFeedView.jsx';
+import BookScoreboardView from './components/BookScoreboardView.jsx';
+import LiveDivergenceView from './components/LiveDivergenceView.jsx';
+import AccountabilityLabView from './components/AccountabilityLabView.jsx';
+import GoodhartFeedsView from './components/GoodhartFeedsView.jsx';
+import BookDossierDrawer from './components/BookDossierDrawer.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 
 const TABS = [
-  { id: 'referee', label: 'Core Council (20 Books)' },
-  { id: 'briefing', label: 'Big Picture' },
-  { id: 'causal', label: 'Connect the Dots' },
-  { id: 'macro', label: '6M Macro & Forecasts' },
-  { id: 'odds', label: 'Live Odds Feed' },
+  { id: 'scoreboard', label: 'Book Scoreboard' },
+  { id: 'divergences', label: 'Live Divergences' },
+  { id: 'accountability', label: 'Accountability & Costs' },
+  { id: 'goodhart', label: 'Goodhart & Feeds' },
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('referee');
+  const [activeTab, setActiveTab] = useState('scoreboard');
   const [theme, setTheme] = useState(() => localStorage.getItem('meridian-theme') || 'light');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [selectedBook, setSelectedBook] = useState(null);
   const [apiKeys, setApiKeys] = useState({});
 
   useEffect(() => {
@@ -29,46 +29,52 @@ export default function App() {
     localStorage.setItem('meridian-theme', theme);
   }, [theme]);
 
-  const fetchOverview = useCallback(async (force = false, keys = apiKeys) => {
-    try {
-      if (force) setRefreshing(true);
-      else setLoading(true);
-      setError(null);
-      const headers = {};
-      if (keys?.metaculusToken) headers['x-metaculus-token'] = keys.metaculusToken;
-      const res = await fetch(`/api/overview${force ? '?refresh=1' : ''}`, { headers });
-      if (!res.ok) throw new Error(`API HTTP ${res.status}`);
-      const json = await res.json();
-      setData(json);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [apiKeys]);
+  const fetchOverview = useCallback(
+    async (force = false, keys = apiKeys) => {
+      try {
+        if (force) setRefreshing(true);
+        else setLoading(true);
+        setError(null);
+        const headers = {};
+        if (keys?.metaculusToken) headers['x-metaculus-token'] = keys.metaculusToken;
+        const res = await fetch(`/api/overview${force ? '?refresh=1' : ''}`, { headers });
+        if (!res.ok) throw new Error(`API HTTP ${res.status}`);
+        const json = await res.json();
+        setData(json);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [apiKeys]
+  );
 
   useEffect(() => {
     fetchOverview(false, apiKeys);
-  }, []); // initial fetch
+  }, []);
 
   const assets = data ? Object.fromEntries(data.macro.assets.map((a) => [a.id, a])) : null;
-  const anchors = data?.bigPicture?.anchorOdds;
 
   return (
     <div className="app-shell">
       <header className="masthead">
         <div className="masthead-inner">
           <div className="brand">
-            <span className="brand-title">Meridian</span>
-            <span className="brand-sub">Geopolitics · Macro · AI Signal Atlas</span>
+            <span className="brand-mark">
+              <span className="brand-rule" aria-hidden="true" />
+              <span className="brand-title">Meridian</span>
+            </span>
+            <span className="brand-sub">Live Book Scoreboard</span>
           </div>
 
-          <nav className="nav-tabs" aria-label="Primary views">
+          <nav className="nav-tabs" aria-label="Primary sections">
             {TABS.map((t) => (
               <button
                 key={t.id}
                 id={`tab-${t.id}`}
+                type="button"
                 className={`nav-tab ${activeTab === t.id ? 'active' : ''}`}
                 onClick={() => setActiveTab(t.id)}
               >
@@ -80,64 +86,66 @@ export default function App() {
           <div className="masthead-actions">
             <button
               id="btn-refresh"
+              type="button"
               className="btn"
               onClick={() => fetchOverview(true, apiKeys)}
               disabled={refreshing || loading}
             >
-              {refreshing ? 'Syncing…' : '↻ Refresh'}
+              {refreshing ? 'Syncing…' : '↻ Sync'}
             </button>
             <button
               id="btn-theme"
+              type="button"
               className="btn"
               onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
             >
               {theme === 'light' ? 'Dark' : 'Light'}
             </button>
-            <button id="btn-settings" className="btn" onClick={() => setSettingsOpen(true)}>
-              Keys &amp; Feeds
+            <button
+              id="btn-settings"
+              type="button"
+              className="btn"
+              onClick={() => setSettingsOpen(true)}
+            >
+              Feeds
             </button>
           </div>
         </div>
       </header>
 
-      {/* Live Pulse Ribbon */}
-      {data && assets && anchors && (
-        <div className="signal-ribbon">
-          <div className="signal-ribbon-inner">
-            <div className="ribbon-metrics">
-              <span className="ribbon-item">
-                <span className="ribbon-label">BTC</span>
-                <span className="ribbon-val">${Math.round(assets.btc.current).toLocaleString()}</span>
+      {/* Restrained Live Ground-Truth Pulse Strip */}
+      {data && assets && (
+        <div className="pulse-strip">
+          <div className="pulse-strip-inner">
+            <div className="pulse-items">
+              <span className="pulse-item">
+                <span className="pulse-label">BTC</span>
+                <span className="pulse-val">${Math.round(assets.btc.current).toLocaleString()}</span>
                 <span className={`mono ${assets.btc.change6mPct >= 0 ? 'delta-up' : 'delta-down'}`}>
                   {assets.btc.change6mPct}% 6M
                 </span>
               </span>
-              <span className="ribbon-item">
-                <span className="ribbon-label">GOLD</span>
-                <span className="ribbon-val">${Math.round(assets.gold.current).toLocaleString()}</span>
+              <span className="pulse-item">
+                <span className="pulse-label">GOLD</span>
+                <span className="pulse-val">${Math.round(assets.gold.current).toLocaleString()}</span>
                 <span className={`mono ${assets.gold.change6mPct >= 0 ? 'delta-up' : 'delta-down'}`}>
                   {assets.gold.change6mPct}% 6M
                 </span>
               </span>
-              <span className="ribbon-item">
-                <span className="ribbon-label">BRENT</span>
-                <span className="ribbon-val">${assets.brent.current}</span>
+              <span className="pulse-item">
+                <span className="pulse-label">BRENT</span>
+                <span className="pulse-val">${assets.brent.current}</span>
                 <span className="mono delta-up">+{assets.brent.change6mPct}% 6M</span>
               </span>
-              <span className="ribbon-item">
-                <span className="ribbon-label">HORMUZ NORM</span>
-                <span className="ribbon-val" style={{ color: 'var(--geo)' }}>
-                  {anchors.hormuzJan}% (Near) · {anchors.hormuzApr}% (Apr)
-                </span>
-              </span>
-              <span className="ribbon-item">
-                <span className="ribbon-label">AI CODER &apos;27</span>
-                <span className="ribbon-val" style={{ color: 'var(--ai)' }}>{anchors.superCoder2027}%</span>
+              <span className="pulse-item">
+                <span className="pulse-label">US 10Y</span>
+                <span className="pulse-val">{assets.us10y.current}%</span>
               </span>
             </div>
 
-            <span className="sports-audit-badge">
-              No Sports · {data.filterAudit.excludedCount.toLocaleString()} Filtered
+            <span className="pulse-audit">
+              Zero Sports · {data.filterAudit.excludedCount.toLocaleString()} filtered ·{' '}
+              {data.pipeline?.theoryReferee?.frameworks?.length || 26} First-Edition Books
             </span>
           </div>
         </div>
@@ -145,35 +153,51 @@ export default function App() {
 
       <main className="main-wrap">
         {loading && !data && (
-          <div className="panel" style={{ textAlign: 'center', padding: '56px 24px' }}>
-            <div className="serif" style={{ fontSize: 22, marginBottom: 8 }}>
-              Connecting Kalshi, Polymarket, Metaculus &amp; 6-Month Macro Feeds…
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div className="panel" style={{ padding: '32px 24px' }}>
+              <div className="skeleton" style={{ height: 14, width: 220, marginBottom: 14 }} />
+              <div className="skeleton" style={{ height: 34, width: '62%', marginBottom: 12 }} />
+              <div className="skeleton" style={{ height: 16, width: '80%' }} />
             </div>
-            <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>
-              Filtering out sports &amp; entertainment noise and mapping cross-market signals.
+            <div className="book-grid">
+              {[0, 1, 2, 3].map((n) => (
+                <div key={n} className="panel" style={{ height: 190 }}>
+                  <div className="skeleton" style={{ height: 22, width: '70%', marginBottom: 12 }} />
+                  <div className="skeleton" style={{ height: 14, width: '45%', marginBottom: 18 }} />
+                  <div className="skeleton" style={{ height: 48, width: '100%' }} />
+                </div>
+              ))}
             </div>
           </div>
         )}
 
         {error && !data && (
-          <div className="panel" style={{ borderColor: 'var(--down)' }}>
-            <strong style={{ color: 'var(--down)' }}>Unable to reach Meridian API:</strong> {error}
+          <div className="panel" style={{ borderColor: 'var(--challenged)' }}>
+            <strong style={{ color: 'var(--challenged)' }}>Unable to reach Meridian API:</strong> {error}
+            <div style={{ marginTop: 12 }}>
+              <button className="btn btn-primary" onClick={() => fetchOverview(false, apiKeys)}>
+                Retry Connection
+              </button>
+            </div>
           </div>
         )}
 
-        {data && activeTab === 'briefing' && (
-          <BigPictureView data={data} apiKeys={apiKeys} onNavigate={setActiveTab} />
+        {data && activeTab === 'scoreboard' && (
+          <BookScoreboardView data={data} apiKeys={apiKeys} onSelectBook={setSelectedBook} />
         )}
-        {data && activeTab === 'referee' && <TheoryRefereeView data={data} apiKeys={apiKeys} />}
-        {data && activeTab === 'causal' && <CausalMapView data={data} />}
-        {data && activeTab === 'macro' && <MacroForecastView data={data} />}
-        {data && activeTab === 'odds' && <OddsFeedView data={data} />}
+        {data && activeTab === 'divergences' && (
+          <LiveDivergenceView data={data} onSelectBook={setSelectedBook} />
+        )}
+        {data && activeTab === 'accountability' && (
+          <AccountabilityLabView data={data} onSelectBook={setSelectedBook} />
+        )}
+        {data && activeTab === 'goodhart' && <GoodhartFeedsView data={data} />}
       </main>
 
       <footer className="footer">
         <div className="footer-inner">
           <span>
-            Meridian Signal Atlas · Strictly Geopolitics, Macro &amp; AI (Zero Sports) · Not financial advice.
+            Meridian · Free Per-Book Predictive Accountability Scoreboard · Audited by 1st Edition · Not financial advice.
           </span>
           {data && (
             <span className="mono">
@@ -183,6 +207,14 @@ export default function App() {
           )}
         </div>
       </footer>
+
+      {selectedBook && (
+        <BookDossierDrawer
+          book={selectedBook}
+          apiKeys={apiKeys}
+          onClose={() => setSelectedBook(null)}
+        />
+      )}
 
       {settingsOpen && data && (
         <SettingsModal

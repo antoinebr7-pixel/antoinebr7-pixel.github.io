@@ -201,14 +201,90 @@ app.post('/api/canon/:framework_id/deep-trial', async (req, res) => {
   }
 });
 
+app.get('/api/books', async (req, res) => {
+  try {
+    const forceRefresh = req.query.refresh === '1' || req.query.refresh === 'true';
+    const overview = await loadOverview({
+      forceRefresh,
+      metaculusToken: req.headers['x-metaculus-token'] || undefined,
+    });
+    res.json({
+      asOf: overview.updatedAt,
+      gradingPolicy: overview.pipeline.theoryReferee.gradingPolicy,
+      count: overview.pipeline.theoryReferee.frameworks.length,
+      books: overview.pipeline.theoryReferee.frameworks,
+      liveDivergences: overview.pipeline.theoryReferee.liveDivergences,
+      goodhartBlueprint: overview.pipeline.theoryReferee.goodhartBlueprint,
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to load book scoreboard', detail: err.message });
+  }
+});
+
+app.get('/api/books/:book_id/audit.json', async (req, res) => {
+  try {
+    const bookId = req.params.book_id;
+    const overview = await loadOverview({
+      metaculusToken: req.headers['x-metaculus-token'] || undefined,
+    });
+    const book = overview.pipeline.theoryReferee.frameworks.find((f) => f.id === bookId);
+    if (!book) {
+      return res.status(404).json({ error: `Unknown book_id: ${bookId}` });
+    }
+    const evidenceEntry = overview._evidenceMap.find((e) => e.id === bookId);
+    const trial = await runDeepTrial({
+      framework: book,
+      boundContracts: evidenceEntry?.contracts || [],
+      allMarkets: overview.markets,
+      quantSummary: overview.pipeline.quantSummary,
+      asOf: overview.updatedAt,
+    });
+    res.setHeader('Content-Disposition', `attachment; filename="${book.id}-audit.json"`);
+    res.json({
+      schema: 'meridian-book-accountability-audit/v3',
+      standard: 'CFA-style Explainable Narrative Risk Governance',
+      auditedAt: overview.updatedAt,
+      book: {
+        id: book.id,
+        bookTitle: book.bookTitle || book.title,
+        author: book.author,
+        edition: book.edition,
+        publishedDate: book.publishedDate,
+        publisher: book.publisher,
+        isbn13: book.isbn13,
+        domain: book.pillarLabel,
+      },
+      pairedScoreboard: {
+        falsifiabilityGrade: book.falsifiabilityGrade,
+        falsifiabilityScore: book.falsifiabilityScore,
+        liveMarketScore: book.liveMarketScore ?? book.confidence_score,
+        verdict: book.verdict,
+        strictCapNote: book.strictCapNote,
+        brierMetrics: book.brierMetrics,
+        escapeHatches: book.escapeHatches,
+        updatingCredit: book.updatingCredit,
+        liquidityFloor: book.liquidityFloor,
+      },
+      lockedFirstEditionClaims: book.lockedFirstEditionClaims,
+      signposts1y: book.signposts1y,
+      deepTrial: trial.dossier,
+      boundLiveContracts: (evidenceEntry?.contracts || []).slice(0, 8),
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Book audit JSON export failed', detail: err.message });
+  }
+});
+
 app.post('/api/referee/custom', async (req, res) => {
   try {
-    const { title = '', thesis = '', apiKeys = {} } = req.body || {};
+    const { title = '', author = '', year = '', thesis = '', apiKeys = {} } = req.body || {};
     const overview = await loadOverview({
       metaculusToken: apiKeys.metaculusToken || req.headers['x-metaculus-token'],
     });
     const verdict = await evaluateCustomWork({
       title,
+      author,
+      year,
       thesis,
       markets: overview.markets,
       quantSummary: overview.pipeline.quantSummary,
@@ -216,7 +292,7 @@ app.post('/api/referee/custom', async (req, res) => {
     });
     res.json(verdict);
   } catch (err) {
-    res.status(500).json({ error: 'Custom work evaluation failed', detail: err.message });
+    res.status(500).json({ error: 'Custom book evaluation failed', detail: err.message });
   }
 });
 

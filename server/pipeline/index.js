@@ -82,9 +82,13 @@ export async function runSynthesisPipeline({ rawMarkets, macro, runtimeKeys = {}
     theoryReferee: {
       provider: step3.provider,
       mode: step3.mode,
+      gradingPolicy: step3.gradingPolicy,
       pillars: step3.pillars,
       overall_regime_ruling: step3.overall_regime_ruling,
       frameworks: step3.frameworks,
+      liveDivergences: step3.liveDivergences,
+      goodhartBlueprint: step3.goodhartBlueprint,
+      accountabilityBenchmarks: step3.accountabilityBenchmarks,
       historyLedger: step3.historyLedger,
       backtest4m: step3.backtest4m,
       deepTrialCache: step3.deepTrialCache,
