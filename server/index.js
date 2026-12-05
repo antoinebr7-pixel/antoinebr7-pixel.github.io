@@ -214,6 +214,8 @@ app.get('/api/books', async (req, res) => {
       count: overview.pipeline.theoryReferee.frameworks.length,
       books: overview.pipeline.theoryReferee.frameworks,
       falsifiabilityAnalysis: overview.pipeline.theoryReferee.falsifiabilityAnalysis,
+      yearSummaryTable: overview.pipeline.theoryReferee.yearSummaryTable,
+      ciaNicReview: overview.pipeline.theoryReferee.ciaNicReview,
       liveDivergences: overview.pipeline.theoryReferee.liveDivergences,
       goodhartBlueprint: overview.pipeline.theoryReferee.goodhartBlueprint,
     });
@@ -242,7 +244,7 @@ app.get('/api/books/:book_id/audit.json', async (req, res) => {
     });
     res.setHeader('Content-Disposition', `attachment; filename="${book.id}-audit.json"`);
     res.json({
-      schema: 'meridian-book-accountability-audit/v3',
+      schema: 'meridian-book-accountability-audit/v4',
       standard: 'CFA-style Explainable Narrative Risk Governance',
       auditedAt: overview.updatedAt,
       book: {
@@ -259,6 +261,9 @@ app.get('/api/books/:book_id/audit.json', async (req, res) => {
         falsifiabilityGrade: book.falsifiabilityGrade,
         falsifiabilityScore: book.falsifiabilityScore,
         liveMarketScore: book.liveMarketScore ?? book.confidence_score,
+        horizonAdjustedScore: book.horizonAdjustedScore,
+        horizonMetrics: book.horizonMetrics,
+        rankings: book.rankings,
         verdict: book.verdict,
         strictCapNote: book.strictCapNote,
         brierMetrics: book.brierMetrics,
@@ -266,6 +271,7 @@ app.get('/api/books/:book_id/audit.json', async (req, res) => {
         updatingCredit: book.updatingCredit,
         liquidityFloor: book.liquidityFloor,
       },
+      lifecycle: book.lifecycle,
       lockedFirstEditionClaims: book.lockedFirstEditionClaims,
       signposts1y: book.signposts1y,
       deepTrial: trial.dossier,

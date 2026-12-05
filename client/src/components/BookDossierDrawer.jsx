@@ -128,13 +128,23 @@ export default function BookDossierDrawer({ book, apiKeys, onClose }) {
 
         {/* Scrollable Dossier Body */}
         <div className="drawer-body">
-          {/* Paired Goodhart-Proof Metrics */}
+          {/* Paired Goodhart-Proof Metrics (incl. Horizon-Adjusted Age Difficulty) */}
           <section className="drawer-section">
-            <div className="drawer-kicker">Paired Goodhart-Proof Scorecard (Immutable 1st-Edition Audit)</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+              <div className="drawer-kicker" style={{ marginBottom: 0 }}>
+                Paired Goodhart-Proof Scorecard (Immutable 1st-Edition Audit)
+              </div>
+              {book.rankings && (
+                <div className="mono" style={{ fontSize: 11.5, color: 'var(--ink-secondary)' }}>
+                  Rank <strong>#{book.rankings.yearRank}/{book.rankings.yearCohortSize}</strong> in {book.year} ·{' '}
+                  <strong>#{book.rankings.overallRankHorizon}/{book.rankings.totalCatalog}</strong> All-Time (Horizon)
+                </div>
+              )}
+            </div>
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))',
                 gap: 10,
                 marginBottom: 14,
               }}
@@ -144,10 +154,20 @@ export default function BookDossierDrawer({ book, apiKeys, onClose }) {
                 <div className={`kpi-value ${gradeToneClass(book.falsifiabilityGrade)}`}>
                   {book.falsifiabilityGrade}
                 </div>
-                <div className="kpi-sub mono">{book.falsifiabilityScore}/100 Popper score</div>
+                <div className="kpi-sub mono">{book.falsifiabilityScore}/100 Popper</div>
               </div>
               <div className="kpi-cell">
-                <div className="kpi-label">1Y Live Market</div>
+                <div className="kpi-label">Horizon-Adj</div>
+                <div className="kpi-value" style={{ color: 'var(--accent)' }}>
+                  {book.horizonAdjustedScore ?? book.confidence_score}/100
+                </div>
+                <div className="kpi-sub mono">
+                  {book.horizonMetrics?.horizonTier} ({book.horizonMetrics?.ageAdjustmentPts >= 0 ? '+' : ''}
+                  {book.horizonMetrics?.ageAdjustmentPts ?? 0}pt)
+                </div>
+              </div>
+              <div className="kpi-cell">
+                <div className="kpi-label">1Y Live Raw</div>
                 <div className="kpi-value">{book.confidence_score}/100</div>
                 <div className="kpi-sub">{book.verdict}</div>
               </div>
@@ -158,17 +178,90 @@ export default function BookDossierDrawer({ book, apiKeys, onClose }) {
                   {bss.toFixed(2)}
                 </div>
                 <div className="kpi-sub mono">
-                  BS {brier.brierScore?.toFixed(2)} vs {brier.naiveBaselineBrier?.toFixed(2)} base
+                  BS {brier.brierScore?.toFixed(2)} vs {brier.naiveBaselineBrier?.toFixed(2)}
                 </div>
-              </div>
-              <div className="kpi-cell">
-                <div className="kpi-label">Updating Record</div>
-                <div style={{ fontSize: 13.5, fontWeight: 700, marginTop: 4 }}>
-                  {book.updatingCredit?.label || 'No Scorecard'}
-                </div>
-                <div className="kpi-sub">{book.updatingCredit?.status?.replace(/_/g, ' ')}</div>
               </div>
             </div>
+
+            {/* Publication-to-2026 Lifecycle & Decay Curve */}
+            {book.lifecycle && (
+              <div
+                style={{
+                  padding: '12px 14px',
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  marginBottom: 14,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
+                  <span className="mono" style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', color: 'var(--ink-muted)' }}>
+                    Prediction Shelf-Life &amp; Decay ({book.year} → 2026)
+                  </span>
+                  <div className="mono" style={{ fontSize: 11.5, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                    <span>Initial: <strong>{book.lifecycle.initialScore}</strong></span>
+                    <span>Peak: <strong>{book.lifecycle.peakScore}</strong> ({book.lifecycle.peakYear})</span>
+                    <span>
+                      {book.lifecycle.brokeYear ? (
+                        <strong className="delta-down">Broke {book.lifecycle.brokeYear} (+{book.lifecycle.yearsUntilBreak}y)</strong>
+                      ) : (
+                        <strong className="delta-up">Still Holding</strong>
+                      )}
+                    </span>
+                    <span>Held: <strong>{book.lifecycle.validDurationYears}y</strong> ({book.lifecycle.shelfLifePct}%)</span>
+                  </div>
+                </div>
+
+                {Array.isArray(book.lifecycle.timeline) && book.lifecycle.timeline.length >= 2 && (() => {
+                  const pts = book.lifecycle.timeline;
+                  const W = 720;
+                  const H = 126;
+                  const pL = 34;
+                  const pR = 24;
+                  const pT = 16;
+                  const pB = 26;
+                  const minY = pts[0].year;
+                  const maxY = Math.max(minY + 0.5, pts[pts.length - 1].year);
+                  const mx = (yr) => pL + ((yr - minY) / (maxY - minY)) * (W - pL - pR);
+                  const my = (sc) => pT + ((100 - Math.max(10, Math.min(100, sc))) / 90) * (H - pT - pB);
+                  const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${mx(p.year).toFixed(1)} ${my(p.score).toFixed(1)}`).join(' ');
+                  return (
+                    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: 'block', height: 'auto' }}>
+                      {[20, 50, 85].map((v) => (
+                        <g key={v}>
+                          <line x1={pL} y1={my(v)} x2={W - pR} y2={my(v)} stroke="var(--border)" strokeDasharray={v === 50 ? '3 3' : undefined} />
+                          <text x={pL - 6} y={my(v) + 3} textAnchor="end" fontSize="9.5" fill="var(--ink-muted)" className="mono">{v}</text>
+                        </g>
+                      ))}
+                      {book.lifecycle.brokeYear && (
+                        <line
+                          x1={mx(book.lifecycle.brokeYear)}
+                          y1={pT}
+                          x2={mx(book.lifecycle.brokeYear)}
+                          y2={H - pB}
+                          stroke="var(--challenged)"
+                          strokeDasharray="3 2"
+                          strokeWidth="1.4"
+                        />
+                      )}
+                      <path d={pathD} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinejoin="round" />
+                      {pts.map((p, idx) => (
+                        <g key={idx}>
+                          <circle cx={mx(p.year)} cy={my(p.score)} r="3.6" fill={book.lifecycle.brokeYear && Math.round(p.year) === book.lifecycle.brokeYear ? 'var(--challenged)' : 'var(--accent)'} stroke="var(--bg-surface)" strokeWidth="1.4" />
+                          <text x={mx(p.year)} y={H - 8} textAnchor="middle" fontSize="9.5" fill="var(--ink-muted)" className="mono">
+                            {Math.floor(p.year)}
+                          </text>
+                        </g>
+                      ))}
+                    </svg>
+                  );
+                })()}
+
+                <div style={{ fontSize: 12.2, color: 'var(--ink-secondary)', marginTop: 6 }}>
+                  {book.lifecycle.decayNote}
+                </div>
+              </div>
+            )}
 
             {/* Calibration vs Resolution Decomposition */}
             <div className="grid-2" style={{ gap: 14, marginBottom: 12 }}>

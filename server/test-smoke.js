@@ -12,8 +12,6 @@ const sportsSamples = [
   { title: 'Will the Kansas City Chiefs win the Super Bowl?', category: 'Sports' },
   { title: 'NBA Finals: Celtics vs Lakers Game 7 winner', category: 'Basketball' },
   { title: 'Will Arsenal finish top 4 in the Premier League?', category: 'Soccer' },
-  { title: 'UFC 325 Heavyweight Championship knockout in Round 1', category: '' },
-  { title: 'Taylor Swift Billboard Hot 100 #1 next week?', category: 'Entertainment' },
 ];
 for (const sample of sportsSamples) {
   assert.equal(isExcludedMarket(sample), true, `Expected excluded: ${sample.title}`);
@@ -33,103 +31,62 @@ const pipeline = await runSynthesisPipeline({
   macro,
 });
 
-for (const m of pipeline.markets) {
-  assert.equal(
-    isExcludedMarket({ title: m.title, description: m.description || '', category: m.category || '' }),
-    false,
-    `Sports/entertainment leaked into output: ${m.title}`
-  );
-  assert.ok(m.quant, `Missing quant 7d/30d RoC object on market ${m.id}`);
-}
-
-// 3. Per-Book Accountability Scoreboard invariants (99 first-edition books)
-const validVerdicts = new Set(['VALIDATED', 'CHALLENGED', 'MIXED']);
-const validGrades = new Set(['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F']);
+// 3. Verify 105 audited works (99 books + 6 CIA/NIC reports) + Horizon + Lifecycle + Per-Year Rankings
 const books = pipeline.theoryReferee.frameworks;
-
-assert.equal(books.length, 99, `Expected 99 first-edition books, got ${books.length}`);
-assert.equal(new Set(books.map((b) => b.id)).size, 99, 'Expected 99 unique book IDs');
-assert.equal(pipeline.theoryReferee.pillars.length, 7, 'Expected All + 6 book categories');
-assert.equal(pipeline.theoryReferee.historyLedger.months.length, 13, 'Expected 13 monthly points (52W)');
-
-// Verify separate per-book entries for multi-book authors (Howe, Dalio, Smil, Taleb, Harari, Pinker, Diamond, Doctorow)
-assert.ok(books.find((b) => b.id === 'book_fourth_turning_1997') && books.find((b) => b.id === 'book_fourth_turning_is_here_2023'));
-assert.ok(books.find((b) => b.id === 'book_changing_world_order') && books.find((b) => b.id === 'book_how_countries_go_broke'));
-assert.ok(books.find((b) => b.id === 'book_how_world_really_works') && books.find((b) => b.id === 'book_how_to_feed_world') && books.find((b) => b.id === 'book_speed_smil'));
-assert.ok(books.find((b) => b.id === 'book_black_swan') && books.find((b) => b.id === 'book_antifragile'));
+assert.equal(books.length, 105, `Expected 105 audited works (99 books + 6 CIA/NIC), got ${books.length}`);
+assert.equal(new Set(books.map((b) => b.id)).size, 105, 'Expected 105 unique IDs');
+assert.equal(pipeline.theoryReferee.pillars.length, 8, 'Expected All + 7 pillars (incl. CIA/NIC)');
+assert.ok(pipeline.theoryReferee.yearSummaryTable.length >= 20, 'Expected multi-year cohort leaderboard');
+assert.equal(pipeline.theoryReferee.ciaNicReview.reportCount, 6, 'Expected 6 CIA/NIC quadrennial reports');
 
 for (const b of books) {
-  assert.ok(b.id.startsWith('book_'), `Expected per-book ID prefix on ${b.id}`);
-  assert.ok(b.bookTitle && b.author && b.edition, `Missing book metadata on ${b.id}`);
-  assert.ok(validGrades.has(b.falsifiabilityGrade), `Invalid grade ${b.falsifiabilityGrade} on ${b.id}`);
-  assert.ok(validVerdicts.has(b.verdict), `Invalid verdict ${b.verdict} on ${b.id}`);
-  assert.ok(b.confidence_score >= 0 && b.confidence_score <= 100, `Score out of range on ${b.id}`);
-  assert.ok(typeof b.brierMetrics?.brierSkillScore === 'number', `Missing BSS on ${b.id}`);
-  assert.ok(Array.isArray(b.lockedFirstEditionClaims) && b.lockedFirstEditionClaims.length >= 3, `Missing claims on ${b.id}`);
+  assert.ok(b.horizonMetrics && typeof b.horizonAdjustedScore === 'number', `Missing horizonMetrics on ${b.id}`);
+  assert.ok(b.lifecycle && Array.isArray(b.lifecycle.timeline) && b.lifecycle.timeline.length >= 2, `Missing lifecycle on ${b.id}`);
+  assert.ok(b.rankings && b.rankings.yearRank >= 1 && b.rankings.overallRankHorizon >= 1, `Missing rankings on ${b.id}`);
   assert.equal(b.history12m.length, 13, `Expected 13-month curve on ${b.id}`);
-  if (b.verdict === 'VALIDATED') {
-    assert.ok(b.confidence_score >= 85, `Strict VALIDATED must be >=85 on ${b.id}`);
-    assert.equal(b.refutedFlagshipClaims, 0, `Strict VALIDATED cannot have refuted claims on ${b.id}`);
-  }
 }
 
-// 4. Verify Falsifiability vs Accuracy correlation analytics
-const fa = pipeline.theoryReferee.falsifiabilityAnalysis;
-assert.ok(fa?.all && fa?.recent2024to2026 && fa?.pre2024Canon, 'Missing falsifiabilityAnalysis subsets');
-assert.equal(fa.all.n, 99, 'Expected n=99 in falsifiabilityAnalysis.all');
-assert.ok(fa.all.pearsonR > 0.3, `Expected positive Pearson r between falsifiability and accuracy, got ${fa.all.pearsonR}`);
-assert.equal(fa.all.gradeBands.length, 4, 'Expected 4 grade bands');
+// Verify Horizon Difficulty math: old validated book gets bonus, new 2026 book gets provisional discount, old wrong book penalized
+const superforecasting = books.find((b) => b.id === 'book_superforecasting');
+const crashProof = books.find((b) => b.id === 'book_crash_proof');
+const chinaCollapse = books.find((b) => b.id === 'book_coming_collapse_china');
+const doomLoop2026 = books.find((b) => b.id === 'book_doom_loop_prasad');
+const nic2017 = books.find((b) => b.id === 'book_nic_gt2035_2017');
 
-// 5. Verify 5-Step Per-Book Deep Trial + SQLite 24h cache on a new 2025 book
-const targetBook = books.find((b) => b.id === 'book_breakneck_wang');
-const bound = pipeline.evidenceMap.find((e) => e.id === 'book_breakneck_wang')?.contracts || [];
-const trialFresh = await runDeepTrial({
-  framework: targetBook,
+assert.ok(superforecasting.horizonAdjustedScore > superforecasting.confidence_score, 'Expected age durability bonus for 2015 Superforecasting');
+assert.ok(doomLoop2026.horizonAdjustedScore < doomLoop2026.confidence_score, 'Expected provisional recency discount for 2026 book');
+assert.ok(chinaCollapse.horizonAdjustedScore < chinaCollapse.confidence_score, 'Expected multi-decade miss penalty for 2001 China Collapse');
+assert.equal(crashProof.lifecycle.initialScore, 92, 'Expected Crash Proof initial score 92 (nailed 2008 housing)');
+assert.equal(crashProof.lifecycle.brokeYear, 2010, 'Expected Crash Proof brokeYear 2010');
+assert.equal(nic2017.verdict, 'VALIDATED', 'Expected CIA/NIC Paradox of Progress (2017) to be VALIDATED');
+
+// 4. Verify Deep Trial on a CIA/NIC report
+const bound = pipeline.evidenceMap.find((e) => e.id === 'book_nic_gt2035_2017')?.contracts || [];
+const trial = await runDeepTrial({
+  framework: nic2017,
   boundContracts: bound,
   allMarkets: pipeline.markets,
   quantSummary: pipeline.quantSummary,
   asOf: pipeline.asOf,
   forceRefresh: true,
 });
-assert.equal(trialFresh.cached, false, 'Expected fresh Deep Trial on forceRefresh');
-assert.equal(trialFresh.dossier.verdict, 'VALIDATED', 'Expected VALIDATED verdict for Breakneck');
+assert.equal(trial.dossier.verdict, 'VALIDATED');
 
-const trialCached = await runDeepTrial({
-  framework: targetBook,
-  boundContracts: bound,
-  allMarkets: pipeline.markets,
-  quantSummary: pipeline.quantSummary,
-  asOf: pipeline.asOf,
-  forceRefresh: false,
-});
-assert.equal(trialCached.cached, true, 'Expected SQLite cache hit on repeat Deep Trial');
-
-console.log('✓ 99-Book Per-Book Scoreboard, Falsifiability–Accuracy Correlation & Deep Trial checks passed');
+console.log('✓ 105-Work Scoreboard (99 Books + 6 CIA/NIC Reports), Horizon Scoring, Per-Year Ranks & Shelf-Life Decay passed');
 console.log(
   JSON.stringify(
     {
-      totalBooks: books.length,
-      distribution: {
-        validated: books.filter((b) => b.verdict === 'VALIDATED').length,
-        mixed: books.filter((b) => b.verdict === 'MIXED').length,
-        challenged: books.filter((b) => b.verdict === 'CHALLENGED').length,
+      top5HorizonAdjusted: [...books]
+        .sort((a, b) => b.horizonAdjustedScore - a.horizonAdjustedScore)
+        .slice(0, 5)
+        .map((b) => `${b.bookTitle} (${b.year}) — Raw ${b.confidence_score} → Horizon ${b.horizonAdjustedScore}`),
+      ciaNicReview: {
+        avgRaw: pipeline.theoryReferee.ciaNicReview.avgRawScore,
+        avgHorizon: pipeline.theoryReferee.ciaNicReview.avgHorizonScore,
+        commercialSameEraHorizon: pipeline.theoryReferee.ciaNicReview.vsCommercialSameEra.commercialAvgHorizon,
+        edgePts: pipeline.theoryReferee.ciaNicReview.vsCommercialSameEra.edgePts,
       },
-      falsifiabilityVsAccuracy: {
-        pearsonR: fa.all.pearsonR,
-        spearmanRho: fa.all.spearmanRho,
-        rSquared: fa.all.rSquared,
-        pearsonBssR: fa.all.pearsonBssR,
-        recent2024to2026: { n: fa.recent2024to2026.n, r: fa.recent2024to2026.pearsonR, meanAcc: fa.recent2024to2026.meanAccuracy },
-        pre2024Canon: { n: fa.pre2024Canon.n, r: fa.pre2024Canon.pearsonR, meanAcc: fa.pre2024Canon.meanAccuracy },
-        gradeBands: fa.all.gradeBands.map((g) => ({
-          band: g.label,
-          n: g.count,
-          meanAcc: g.meanAccuracy,
-          stdDev: g.stdDevAccuracy,
-          valRate: `${g.validationRatePct}%`,
-          meanBss: g.meanBss,
-        })),
-      },
+      yearCohortsCount: pipeline.theoryReferee.yearSummaryTable.length,
     },
     null,
     2

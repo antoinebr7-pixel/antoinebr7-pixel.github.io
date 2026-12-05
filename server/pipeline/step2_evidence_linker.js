@@ -9,13 +9,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXPANDED_BOOKS_73 } from '../config/catalog_expanded_73.js';
+import { CIA_NIC_REPORTS } from '../config/cia_nic_reports.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_PATH = path.resolve(__dirname, '..', 'config', 'canon_config.json');
 
 export const CANON_CONFIG = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 
-// Normalize pillar assignments on the original 26 books to align with the 6-theme 99-book taxonomy
+// Normalize pillar assignments on the original 26 books to align with the 7-theme 105-work taxonomy
 const PILLAR_REMAP = {
   book_superforecasting: { pillar: 'psychology', pillarLabel: 'Psychology & Forecasting' },
   book_black_swan: { pillar: 'psychology', pillarLabel: 'Psychology & Forecasting' },
@@ -41,10 +42,11 @@ const CORE_26 = CANON_CONFIG.frameworks.map((b) => {
   };
 });
 
-export const THEORY_CANON = [...CORE_26, ...EXPANDED_BOOKS_73];
+export const THEORY_CANON = [...CORE_26, ...EXPANDED_BOOKS_73, ...CIA_NIC_REPORTS];
 
 export const CANON_PILLARS = [
-  { id: 'all', label: `All Books (${THEORY_CANON.length})` },
+  { id: 'all', label: `All Works (${THEORY_CANON.length})` },
+  { id: 'intelligence', label: 'CIA / NIC Reports' },
   { id: 'ai', label: 'AI & Technology' },
   { id: 'geopolitics', label: 'Geopolitics' },
   { id: 'macro', label: 'Economy & Investing' },

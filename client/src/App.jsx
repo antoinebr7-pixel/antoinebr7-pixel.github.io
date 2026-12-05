@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import BookScoreboardView from './components/BookScoreboardView.jsx';
+import TimelineCiaAuditView from './components/TimelineCiaAuditView.jsx';
 import LiveDivergenceView from './components/LiveDivergenceView.jsx';
 import AccountabilityLabView from './components/AccountabilityLabView.jsx';
 import GoodhartFeedsView from './components/GoodhartFeedsView.jsx';
@@ -8,6 +9,7 @@ import SettingsModal from './components/SettingsModal.jsx';
 
 const TABS = [
   { id: 'scoreboard', label: 'Book Scoreboard' },
+  { id: 'timeline', label: 'Years, Decay & CIA/NIC' },
   { id: 'accountability', label: 'Falsifiability vs. Accuracy' },
   { id: 'divergences', label: 'Live Divergences' },
   { id: 'goodhart', label: 'Goodhart & Feeds' },
@@ -145,7 +147,7 @@ export default function App() {
 
             <span className="pulse-audit">
               Zero Sports · {data.filterAudit.excludedCount.toLocaleString()} filtered ·{' '}
-              {data.pipeline?.theoryReferee?.frameworks?.length || 99} First-Edition Books
+              {data.pipeline?.theoryReferee?.frameworks?.length || 105} Audited Works (incl. 6 CIA/NIC)
             </span>
           </div>
         </div>
@@ -190,6 +192,9 @@ export default function App() {
             onNavigate={setActiveTab}
           />
         )}
+        {data && activeTab === 'timeline' && (
+          <TimelineCiaAuditView data={data} onSelectBook={setSelectedBook} />
+        )}
         {data && activeTab === 'divergences' && (
           <LiveDivergenceView data={data} onSelectBook={setSelectedBook} />
         )}
@@ -202,7 +207,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-inner">
           <span>
-            Meridian · Free Per-Book Predictive Accountability Scoreboard · Audited by 1st Edition · Not financial advice.
+            Meridian · Free Per-Book &amp; CIA/NIC Accountability Scoreboard · Horizon-Adjusted · Not financial advice.
           </span>
           {data && (
             <span className="mono">

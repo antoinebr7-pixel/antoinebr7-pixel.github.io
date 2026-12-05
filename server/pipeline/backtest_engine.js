@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXPANDED_BOOKS_73 } from '../config/catalog_expanded_73.js';
+import { CIA_NIC_REPORTS } from '../config/cia_nic_reports.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
@@ -347,8 +348,8 @@ function computeBacktestedFrameworkCurves(series) {
     curves.book_1984_orwell.push(clamp(62 + hormuzImpaired * 0.10 + (regime < 15 ? 6 : -4) + idx * 0.25));
   });
 
-  // Dynamically compute real 13-month trajectories for all 73 expanded books from the same keyless monthly data
-  for (const b of EXPANDED_BOOKS_73) {
+  // Dynamically compute real 13-month trajectories for all 73 expanded books + 6 CIA/NIC reports
+  for (const b of [...EXPANDED_BOOKS_73, ...CIA_NIC_REPORTS]) {
     const base = b._eval?.rawScore ?? 70;
     const isChallenged = (b._eval?.refutedFlagshipClaims ?? 0) >= 2 || base < 55;
     const isValidated = (b._eval?.refutedFlagshipClaims ?? 0) === 0 && base >= 85;
@@ -361,7 +362,7 @@ function computeBacktestedFrameworkCurves(series) {
 
       let delta = 0;
       if (b.pillar === 'ai') delta = (isChallenged ? -0.6 : 0.7) * (idx - 6) + (fedHike > 75 ? -2 : 1);
-      else if (b.pillar === 'geopolitics') delta = (isChallenged ? -0.14 : 0.14) * (hormuzImpaired - 45) + (invade > 40 ? 3 : 0);
+      else if (b.pillar === 'geopolitics' || b.pillar === 'intelligence') delta = (isChallenged ? -0.14 : 0.14) * (hormuzImpaired - 45) + (invade > 40 ? 3 : 0);
       else if (b.pillar === 'macro') delta = (isChallenged ? 0.35 : -0.12) * goldYtd + (isChallenged ? -0.09 : 0.08) * (fedHike - 50) + (b.id.includes('crypto') ? btcYtd * 0.2 : 0);
       else if (b.pillar === 'climate') delta = (isValidated ? 0.08 : -0.06) * hormuzImpaired + (idx - 6) * 0.35;
       else if (b.pillar === 'psychology') delta = (isValidated ? 0.45 : -0.2) * (idx - 6) - Math.max(0, invade - 40) * 0.12;
@@ -467,7 +468,7 @@ function build4MonthAuditAndForecast(series) {
   return { checkpoints, forward4mWorld };
 }
 
-const BACKTEST_SCHEMA_VERSION = 4;
+const BACKTEST_SCHEMA_VERSION = 5;
 
 function readCache() {
   try {

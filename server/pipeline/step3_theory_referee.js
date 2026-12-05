@@ -11,6 +11,7 @@
 
 import { CANON_PILLARS, THEORY_CANON } from './step2_evidence_linker.js';
 import { attachAndPersistHistory } from './history_store.js';
+import { enrichWithHorizonAndLifecycle } from './lifecycle_engine.js';
 import { DEEP_TRIAL_REFEREE_SYSTEM_PROMPT, getCacheStats } from '../services/deep_trial_service.js';
 
 export const THEORY_REFEREE_SYSTEM_PROMPT = DEEP_TRIAL_REFEREE_SYSTEM_PROMPT;
@@ -785,7 +786,7 @@ function scoreBooksDeterministic({ markets, quantSummary }) {
     };
   }
 
-  const frameworks = THEORY_CANON.map((cfg) => {
+  const rawFrameworks = THEORY_CANON.map((cfg) => {
     let ev = evalMap[cfg.id];
     if (!ev && cfg._eval) {
       // Build proving / disproving exhibits cleanly from the book's locked 1st-edition claims
@@ -839,6 +840,9 @@ function scoreBooksDeterministic({ markets, quantSummary }) {
     };
   });
 
+  // Enrich every book & CIA/NIC report with Age/Horizon-Adjusted Scores, Shelf-Life Decay Curves & Per-Year Rankings!
+  const { books: frameworks, yearSummaryTable, ciaNicReview } = enrichWithHorizonAndLifecycle(rawFrameworks);
+
   const validatedCount = frameworks.filter((f) => f.verdict === 'VALIDATED').length;
   const mixedCount = frameworks.filter((f) => f.verdict === 'MIXED').length;
   const challengedCount = frameworks.filter((f) => f.verdict === 'CHALLENGED').length;
@@ -854,19 +858,21 @@ function scoreBooksDeterministic({ markets, quantSummary }) {
     all: allStats,
     recent2024to2026: recentStats,
     pre2024Canon: classicStats,
-    headlineInsight: `Across all ${frameworks.length} books, Falsifiability correlates positively with Live Market Accuracy (Pearson r = ${allStats.pearsonR >= 0 ? '+' : ''}${allStats.pearsonR}, Spearman ρ = ${allStats.spearmanRho >= 0 ? '+' : ''}${allStats.spearmanRho}, R² = ${(allStats.rSquared * 100).toFixed(1)}%), and reveals a sharp Popperian asymmetry: Grade A/A- books average ${bandA.meanAccuracy}/100 with a ${bandA.validationRatePct}% strict validation rate (and wide ±${bandA.stdDevAccuracy} spread because bold falsifiable misses like The Great Crash Ahead get cleanly exposed), whereas Grade D/F rubber-band books average just ${bandDF.meanAccuracy}/100 with a ${bandDF.validationRatePct}% validation rate and negative mean BSS (${bandDF.meanBss}).`,
+    headlineInsight: `Across all ${frameworks.length} audited works (${frameworks.length - ciaNicReview.reportCount} books + ${ciaNicReview.reportCount} CIA/NIC Global Trends reports), Falsifiability correlates positively with Live Market Accuracy (Pearson r = ${allStats.pearsonR >= 0 ? '+' : ''}${allStats.pearsonR}, Spearman ρ = ${allStats.spearmanRho >= 0 ? '+' : ''}${allStats.spearmanRho}, R² = ${(allStats.rSquared * 100).toFixed(1)}%). Grade A/A- works average ${bandA.meanAccuracy}/100 (${bandA.validationRatePct}% validated), while Grade D/F rubber-band works average ${bandDF.meanAccuracy}/100 (${bandDF.validationRatePct}% validated, mean BSS ${bandDF.meanBss}).`,
   };
 
   const liveDivergences = buildLiveDivergences({ quantSummary, pFed, pTaiwan, pAgiW, pAgiF });
 
   return {
-    provider: `Meridian Per-Book Goodhart-Proof Scoreboard (${frameworks.length} First-Edition Books)`,
+    provider: `Meridian Per-Book & Intelligence Scoreboard (${frameworks.length} Works · Horizon-Adjusted)`,
     mode: 'deterministic',
     gradingPolicy:
-      'Per-Book Paired Standard: Upfront Falsifiability Grade (A–F) + 1-Year Live Market Score (0–100) + Brier Skill Score (BSS). VALIDATED requires ≥85 & 0 refuted 1st-edition claims; 1 refuted caps at MIXED (≤82); ≥2 refuted or <55 = CHALLENGED.',
-    overall_regime_ruling: `Across ${frameworks.length} individually audited first-edition books (${validatedCount} Validated · ${mixedCount} Mixed · ${challengedCount} Challenged), falsifiability shows a strong positive correlation with live market accuracy (r = +${allStats.pearsonR}, ρ = +${allStats.spearmanRho}). Grade D/F rubber-band books achieve a ${bandDF.validationRatePct}% validation rate, while Grade A/A- books achieve ${bandA.validationRatePct}% validation alongside high-variance exposed misses.`,
+      'Per-Book Paired Standard: Falsifiability Grade (A–F) + Raw 1Y Live Score + Horizon-Adjusted Score (accounting for book age) + Brier Skill Score (BSS) + Shelf-Life Decay Curve.',
+    overall_regime_ruling: `Across ${frameworks.length} individually audited works (${validatedCount} Validated · ${mixedCount} Mixed · ${challengedCount} Challenged), accounting for publication age separates multi-decade foresight winners (Superforecasting 98, Amusing Ourselves to Death 97, The Black Swan 94, CIA/NIC Paradox of Progress 92) from provisional 2025–2026 releases. Over the last 20+ years, CIA/NIC Global Trends reports averaged ${ciaNicReview.avgHorizonScore} horizon-adjusted vs. ${ciaNicReview.vsCommercialSameEra.commercialAvgHorizon} for same-era commercial books (+${ciaNicReview.vsCommercialSameEra.edgePts}pt edge).`,
     frameworks,
     falsifiabilityAnalysis,
+    yearSummaryTable,
+    ciaNicReview,
     liveDivergences,
     goodhartBlueprint: GOODHART_BLUEPRINT,
     accountabilityBenchmarks: ACCOUNTABILITY_BENCHMARKS,
@@ -892,6 +898,8 @@ export async function runStep3TheoryReferee({ markets, quantSummary, asOf }) {
     overall_regime_ruling: scored.overall_regime_ruling,
     frameworks: withHistory,
     falsifiabilityAnalysis: scored.falsifiabilityAnalysis,
+    yearSummaryTable: scored.yearSummaryTable,
+    ciaNicReview: scored.ciaNicReview,
     liveDivergences: scored.liveDivergences,
     goodhartBlueprint: scored.goodhartBlueprint,
     accountabilityBenchmarks: scored.accountabilityBenchmarks,
