@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXPANDED_BOOKS_73 } from '../config/catalog_expanded_73.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
@@ -346,6 +347,30 @@ function computeBacktestedFrameworkCurves(series) {
     curves.book_1984_orwell.push(clamp(62 + hormuzImpaired * 0.10 + (regime < 15 ? 6 : -4) + idx * 0.25));
   });
 
+  // Dynamically compute real 13-month trajectories for all 73 expanded books from the same keyless monthly data
+  for (const b of EXPANDED_BOOKS_73) {
+    const base = b._eval?.rawScore ?? 70;
+    const isChallenged = (b._eval?.refutedFlagshipClaims ?? 0) >= 2 || base < 55;
+    const isValidated = (b._eval?.refutedFlagshipClaims ?? 0) === 0 && base >= 85;
+    curves[b.id] = BACKTEST_MONTHS.map((m, idx) => {
+      const btcYtd = pctChange(series.btc['2025-12'], series.btc[m]) ?? 0;
+      const goldYtd = pctChange(series.gold['2025-12'], series.gold[m]) ?? 0;
+      const hormuzImpaired = 100 - (series.hormuzNorm[m] ?? 96);
+      const invade = series.usIranInvade[m] ?? 10;
+      const fedHike = series.fedHike2026[m] ?? (idx < 6 ? 18 : 55);
+
+      let delta = 0;
+      if (b.pillar === 'ai') delta = (isChallenged ? -0.6 : 0.7) * (idx - 6) + (fedHike > 75 ? -2 : 1);
+      else if (b.pillar === 'geopolitics') delta = (isChallenged ? -0.14 : 0.14) * (hormuzImpaired - 45) + (invade > 40 ? 3 : 0);
+      else if (b.pillar === 'macro') delta = (isChallenged ? 0.35 : -0.12) * goldYtd + (isChallenged ? -0.09 : 0.08) * (fedHike - 50) + (b.id.includes('crypto') ? btcYtd * 0.2 : 0);
+      else if (b.pillar === 'climate') delta = (isValidated ? 0.08 : -0.06) * hormuzImpaired + (idx - 6) * 0.35;
+      else if (b.pillar === 'psychology') delta = (isValidated ? 0.45 : -0.2) * (idx - 6) - Math.max(0, invade - 40) * 0.12;
+      else delta = (isChallenged ? -0.45 : 0.35) * (idx - 6) + (hormuzImpaired - 50) * 0.05;
+
+      return clamp(base + delta * 0.45);
+    });
+  }
+
   return curves;
 }
 
@@ -371,7 +396,7 @@ function build4MonthAuditAndForecast(series) {
       marketRuling: 'MARKET WRONG (OVERREACTED)',
       marketBiasType: 'Premature Debasement Euphoria',
       pricedBook: 'Principles for Dealing with the Changing World Order (2021) / Crash Proof (2007)',
-      actualWinner4m: 'Superforecasting (2015) & The Geoeconomic Decade (2025)',
+      actualWinner4m: 'Superforecasting (2015) & Our Dollar, Your Problem (2025)',
       errorMagnitude: `Gold ${pctChange(gold['2026-02'], gold['2026-06'])}% · Regime odds ${round(regime['2026-06'] - regime['2026-02'], 1)}pp`,
     },
     {
@@ -383,7 +408,7 @@ function build4MonthAuditAndForecast(series) {
       marketRuling: 'MARKET WRONG (DOUBLE MISS)',
       marketBiasType: 'Overreacted on Ground War · Complacent on Chokepoints',
       pricedBook: 'Direct Conquest + Fast Shipping Normalization',
-      actualWinner4m: 'How the World Really Works (2022) & Superforecasting (2015)',
+      actualWinner4m: 'Chokepoints (2025) & How the World Really Works (2022)',
       errorMagnitude: `Invasion ${round(invade['2026-07'] - invade['2026-03'], 1)}pp · Hormuz ${round(hormuz['2026-07'] - hormuz['2026-03'], 1)}pp`,
     },
     {
@@ -407,7 +432,7 @@ function build4MonthAuditAndForecast(series) {
       marketRuling: 'MARKET WRONG (COMPLACENT)',
       marketBiasType: 'Soft-Landing & Crypto Safe-Haven Complacency',
       pricedBook: 'The Bitcoin Standard (2018) & Soft-Landing Consensus',
-      actualWinner4m: 'The Black Swan (2007) & The Geoeconomic Decade (2025)',
+      actualWinner4m: 'Antifragile (2012) & The Geoeconomic Decade (2025)',
       errorMagnitude: `BTC ${pctChange(btc['2026-08'], btc['2026-12'])}% · Gold ${pctChange(gold['2026-08'], gold['2026-12'])}%`,
     },
   ];
@@ -416,20 +441,20 @@ function build4MonthAuditAndForecast(series) {
     targetDate: 'April 2027 (+4 Months Forward)',
     headline: 'For April 2027, Markets Price Material Friction, Tight Real Rates & Tail Risk — NOT Dollar Collapse or Soft Landing',
     summary:
-      `Looking 4 months ahead to April 2027, liquid markets price persistent Hormuz freight friction (7%–11% full normalization by Q1 '27), 58%–62% odds of a Jan 2027 Fed hike, >5.0% 10Y yields, and rapid AI diffusion—matching How the World Really Works (2022), The Geoeconomic Decade (2025), and The Coming Wave (2023), while actively falsifying Rich Dad's Prophecy (2002), The Bitcoin Standard (2018), and The End of History (1992).`,
+      `Looking 4 months ahead to April 2027, liquid markets price persistent Hormuz freight friction (7%–11% full normalization by Q1 '27), 58%–62% odds of a Jan 2027 Fed hike, >5.0% 10Y yields, and rapid AI diffusion—matching Our Dollar, Your Problem (2025), How the World Really Works (2022), Chokepoints (2025), and The Geoeconomic Decade (2025).`,
     historicalCaution:
-      `CRITICAL BACKTEST LESSON: Across all 4 rolling 2026 four-month windows, whenever consensus hit >75% one-sided conviction (77% Hormuz reopening in May, 67% Iran invasion in Mar, $5,289 Gold euphoria in Feb), markets mean-reverted sharply within 4 months. Today's 93%–97% Fed hike and extreme crypto drawdown set up high-convexity signpost tests for Q1 2027.`,
+      `CRITICAL BACKTEST LESSON: Across all 4 rolling 2026 four-month windows, whenever consensus hit >75% one-sided conviction (77% Hormuz reopening in May, 67% Iran invasion in Mar, $5,289 Gold euphoria in Feb), markets mean-reverted sharply within 4 months.`,
     booksPricedIn4m: [
-      { id: 'book_geoeconomic_decade', label: 'The Geoeconomic Decade (2025)', pricedScore4m: 91, status: 'PRICED IN', historicalMarketAccuracy: 'Monetary policy & GPR betas outperformed dramatic geopolitical panic selling across every 2026 shock.' },
-      { id: 'book_how_world_really_works', label: 'How the World Really Works (2022)', pricedScore4m: 90, status: 'PRICED IN', historicalMarketAccuracy: 'Energy physics drove inflation while physical robotics lagged software AI by 3 full years.' },
-      { id: 'book_black_swan', label: 'The Black Swan (2007)', pricedScore4m: 88, status: 'PRICED IN', historicalMarketAccuracy: 'Fat-tail BTC drawdowns and leveraged Q3 fund liquidations punished narrative certainty.' },
-      { id: 'book_coming_wave', label: 'The Coming Wave (2023)', pricedScore4m: 87, status: 'PRICED IN', historicalMarketAccuracy: 'Open-weight diffusion & 68% weight-leak odds outpaced state containment.' },
+      { id: 'book_geoeconomic_decade', label: 'The Geoeconomic Decade (2025)', pricedScore4m: 91, status: 'PRICED IN', historicalMarketAccuracy: 'Monetary policy & GPR betas outperformed dramatic geopolitical panic selling.' },
+      { id: 'book_our_dollar_your_problem', label: 'Our Dollar, Your Problem (2025)', pricedScore4m: 90, status: 'PRICED IN', historicalMarketAccuracy: 'Higher structural real rates + resilient USD dominated 2026.' },
+      { id: 'book_chokepoints_fishman', label: 'Chokepoints (2025)', pricedScore4m: 89, status: 'PRICED IN', historicalMarketAccuracy: 'Financial, silicon & maritime chokepoints plus adversary workarounds.' },
+      { id: 'book_breakneck_wang', label: 'Breakneck (2025)', pricedScore4m: 89, status: 'PRICED IN', historicalMarketAccuracy: 'Chinese engineering resilience vs. costly U.S. reshoring bottlenecks.' },
     ],
     booksRejected4m: [
       { id: 'book_coming_collapse_china', label: 'The Coming Collapse of China (2001)', pricedScore4m: 19, status: 'FALSIFIED', historicalMarketAccuracy: '25 years of rolling deadlines against an ~$18T industrial base.' },
       { id: 'book_great_crash_ahead', label: 'The Great Crash Ahead (2011)', pricedScore4m: 18, status: 'FALSIFIED', historicalMarketAccuracy: 'Missed Dow 16.5k (2013), 2021 highs, 2023 rally, and +8.4% YTD SPY.' },
       { id: 'book_rich_dads_prophecy', label: "Rich Dad's Prophecy (2002)", pricedScore4m: 22, status: 'FALSIFIED', historicalMarketAccuracy: 'Perpetual annual crash calls & -47% BTC drawdown amid Fed tightening.' },
-      { id: 'book_end_of_history', label: 'The End of History (1992)', pricedScore4m: 24, status: 'FALSIFIED', historicalMarketAccuracy: 'Chokepoint warfare, 32% Russia–EU risk, and durable authoritarian regimes.' },
+      { id: 'book_if_anyone_builds_it', label: 'If Anyone Builds It, Everyone Dies (2025)', pricedScore4m: 32, status: 'FALSIFIED', historicalMarketAccuracy: '3-yr physical robotics lag & <1% ARC-AGI-3 refute instant unipolar FOOM.' },
     ],
     stats: {
       windowsEvaluated: checkpoints.length,
@@ -442,7 +467,7 @@ function build4MonthAuditAndForecast(series) {
   return { checkpoints, forward4mWorld };
 }
 
-const BACKTEST_SCHEMA_VERSION = 3;
+const BACKTEST_SCHEMA_VERSION = 4;
 
 function readCache() {
   try {

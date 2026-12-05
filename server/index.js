@@ -213,6 +213,7 @@ app.get('/api/books', async (req, res) => {
       gradingPolicy: overview.pipeline.theoryReferee.gradingPolicy,
       count: overview.pipeline.theoryReferee.frameworks.length,
       books: overview.pipeline.theoryReferee.frameworks,
+      falsifiabilityAnalysis: overview.pipeline.theoryReferee.falsifiabilityAnalysis,
       liveDivergences: overview.pipeline.theoryReferee.liveDivergences,
       goodhartBlueprint: overview.pipeline.theoryReferee.goodhartBlueprint,
     });

@@ -86,6 +86,7 @@ export async function runSynthesisPipeline({ rawMarkets, macro, runtimeKeys = {}
       pillars: step3.pillars,
       overall_regime_ruling: step3.overall_regime_ruling,
       frameworks: step3.frameworks,
+      falsifiabilityAnalysis: step3.falsifiabilityAnalysis,
       liveDivergences: step3.liveDivergences,
       goodhartBlueprint: step3.goodhartBlueprint,
       accountabilityBenchmarks: step3.accountabilityBenchmarks,

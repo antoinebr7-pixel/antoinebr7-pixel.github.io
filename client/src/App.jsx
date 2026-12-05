@@ -8,8 +8,8 @@ import SettingsModal from './components/SettingsModal.jsx';
 
 const TABS = [
   { id: 'scoreboard', label: 'Book Scoreboard' },
+  { id: 'accountability', label: 'Falsifiability vs. Accuracy' },
   { id: 'divergences', label: 'Live Divergences' },
-  { id: 'accountability', label: 'Accountability & Costs' },
   { id: 'goodhart', label: 'Goodhart & Feeds' },
 ];
 
@@ -145,7 +145,7 @@ export default function App() {
 
             <span className="pulse-audit">
               Zero Sports · {data.filterAudit.excludedCount.toLocaleString()} filtered ·{' '}
-              {data.pipeline?.theoryReferee?.frameworks?.length || 26} First-Edition Books
+              {data.pipeline?.theoryReferee?.frameworks?.length || 99} First-Edition Books
             </span>
           </div>
         </div>
@@ -183,7 +183,12 @@ export default function App() {
         )}
 
         {data && activeTab === 'scoreboard' && (
-          <BookScoreboardView data={data} apiKeys={apiKeys} onSelectBook={setSelectedBook} />
+          <BookScoreboardView
+            data={data}
+            apiKeys={apiKeys}
+            onSelectBook={setSelectedBook}
+            onNavigate={setActiveTab}
+          />
         )}
         {data && activeTab === 'divergences' && (
           <LiveDivergenceView data={data} onSelectBook={setSelectedBook} />

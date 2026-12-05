@@ -140,32 +140,56 @@ export default function LiveDivergenceView({ data, onSelectBook }) {
           </span>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
-          {books.map((b) => {
-            const active = selectedIds.includes(b.id);
-            const col = colorMap[b.id];
-            const d1y = b.historyStats?.delta1yPts ?? 0;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                className="btn"
-                onClick={() => toggleBook(b.id)}
-                style={{
-                  padding: '4px 9px',
-                  fontSize: 11.5,
-                  borderColor: active ? col : 'var(--border)',
-                  opacity: active ? 1 : 0.5,
-                }}
-              >
-                <span style={{ width: 8, height: 8, borderRadius: 99, background: col, display: 'inline-block' }} />
-                <span>{b.shortName}</span>
-                <span className={`mono ${d1y >= 0 ? 'delta-up' : 'delta-down'}`} style={{ fontSize: 10.5 }}>
-                  {d1y >= 0 ? '+' : ''}{d1y}
-                </span>
-              </button>
-            );
-          })}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginBottom: 14 }}>
+          {books
+            .filter((b) => selectedIds.includes(b.id))
+            .map((b) => {
+              const col = colorMap[b.id];
+              const d1y = b.historyStats?.delta1yPts ?? 0;
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  className="btn"
+                  onClick={() => toggleBook(b.id)}
+                  title="Click to remove from chart"
+                  style={{
+                    padding: '4px 9px',
+                    fontSize: 11.5,
+                    borderColor: col,
+                  }}
+                >
+                  <span style={{ width: 8, height: 8, borderRadius: 99, background: col, display: 'inline-block' }} />
+                  <span>{b.shortName}</span>
+                  <span className={`mono ${d1y >= 0 ? 'delta-up' : 'delta-down'}`} style={{ fontSize: 10.5 }}>
+                    {d1y >= 0 ? '+' : ''}{d1y}
+                  </span>
+                  <span style={{ color: 'var(--ink-muted)', marginLeft: 2 }}>×</span>
+                </button>
+              );
+            })}
+
+          <select
+            className="select-field"
+            style={{ fontSize: 12, padding: '4px 10px', minHeight: 30 }}
+            value=""
+            onChange={(e) => {
+              if (e.target.value && !selectedIds.includes(e.target.value)) {
+                setSelectedIds((prev) => [...prev, e.target.value]);
+              }
+            }}
+            aria-label="Add a book to the 52-week chart"
+          >
+            <option value="">+ Compare any of the {books.length} books…</option>
+            {books
+              .filter((b) => !selectedIds.includes(b.id))
+              .sort((a, b) => (a.bookTitle || '').localeCompare(b.bookTitle || ''))
+              .map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.bookTitle} ({b.year}) — {b.falsifiabilityGrade} · {b.confidence_score}
+                </option>
+              ))}
+          </select>
         </div>
 
         <div style={{ overflowX: 'auto' }}>
