@@ -1,0 +1,18 @@
+# Render 1-Click Blueprint (supports private GitHub repo -> public HTTPS website)
+services:
+  - type: web
+    name: meridian-signal-atlas
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: METACULUS_API_TOKEN
+        sync: false

@@ -1,0 +1,9 @@
+node_modules/
+.env
+client/dist/
+server/data/*.sqlite
+server/data/*.sqlite-*
+server/data/backtest-cache.json
+server/data/referee-history.json
+.DS_Store
+*.log
