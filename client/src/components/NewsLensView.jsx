@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { hasSessionApiKeys, streamSseGet, streamSsePost } from '../utils/sseStream.js';
 import AgentTracePanel from './AgentTracePanel.jsx';
 import BookNewsLensPanel from './BookNewsLensPanel.jsx';
 
@@ -68,6 +67,14 @@ function formatDate(val) {
   return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+function formatTimeRemaining(iso) {
+  if (!iso) return 'scheduled';
+  const ms = Date.parse(iso) - Date.now();
+  if (Number.isNaN(ms) || ms <= 0) return 'soon';
+  const hrs = Math.max(1, Math.round(ms / (60 * 60 * 1000)));
+  return `in ~${hrs}h`;
+}
+
 export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook }) {
   const books = data?.pipeline?.theoryReferee?.frameworks || [];
   const pillars = data?.pipeline?.theoryReferee?.pillars || [];
@@ -86,6 +93,10 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
   const [error, setError] = useState(null);
   const [comparison, setComparison] = useState(null);
   const abortRef = useRef(null);
+
+  const editionMeta = comparison?.edition || data?.newsLensEdition || {};
+  const isReadOnly = editionMeta.publicReadOnly !== false;
+  const intervalHours = editionMeta.intervalHours || 12;
 
   const groupedBooks = useMemo(() => {
     const groups = new Map();
@@ -125,50 +136,46 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
     setSteps([]);
     setStoryFilter('ALL');
 
-    const baseUrl = '/api/news-lens/compare/stream';
-    const handlers = {
-      signal: controller.signal,
-      onStep: (step) => {
-        setSteps((prev) => {
-          const idx = prev.findIndex((s) => s.id === step.id);
-          if (idx >= 0) {
-            const copy = [...prev];
-            copy[idx] = { ...copy[idx], ...step };
-            return copy;
-          }
-          return [...prev, step];
-        });
-      },
-      onComplete: (completeData) => {
-        setComparison(completeData);
-      },
-    };
-
     try {
-      let payload;
-      if (hasSessionApiKeys(apiKeys)) {
-        payload = await streamSsePost(
-          baseUrl,
-          {
+      let res;
+      if (!isReadOnly && (forceRefresh || targetUrl.trim() || apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey)) {
+        res = await fetch('/api/news-lens/compare', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             bookAId: idA,
             bookBId: idB,
             topic: targetTopic,
             articleUrl: targetUrl.trim(),
             forceRefresh,
             apiKeys,
-          },
-          handlers
-        );
+          }),
+          signal: controller.signal,
+        });
       } else {
         const qs = new URLSearchParams();
         qs.set('bookAId', idA);
         qs.set('bookBId', idB);
         if (targetTopic) qs.set('topic', targetTopic);
-        if (targetUrl.trim()) qs.set('articleUrl', targetUrl.trim());
-        if (forceRefresh) qs.set('forceRefresh', '1');
-        payload = await streamSseGet(`${baseUrl}?${qs.toString()}`, handlers);
+        res = await fetch(`/api/news-lens/compare?${qs.toString()}`, {
+          signal: controller.signal,
+        });
       }
-      if (payload) setComparison(payload);
+
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error) msg = errJson.error;
+        } catch {
+          // keep HTTP status
+        }
+        throw new Error(msg);
+      }
+
+      const payload = await res.json();
+      setComparison(payload);
+      setSteps(payload.agentTrace || []);
     } catch (err) {
       if (err.name === 'AbortError') return;
       setError(err.message || 'Side-by-side comparison failed');
@@ -237,15 +244,16 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
       <section className="editorial-hero">
         <div>
           <div className="editorial-kicker">
-            Live Web-Connected Epistemic Filter · Native LLM Web Search + Google News RSS
+            Scheduled Twice-Daily News Filter · Read-Only Snapshot Edition
           </div>
           <h1 className="editorial-h1">
             Read today&apos;s news through any book—or clash two books on the same headlines.
           </h1>
           <p className="editorial-lead">
-            Every run connects to live web news, tests confirming and disconfirming evidence, and separates{' '}
-            <strong>what the book explains cleanly</strong> from <strong>what breaks its model</strong> and{' '}
-            <strong>shared blind spots</strong>—cross-checked against Kalshi, Polymarket, and Metaculus odds.
+            Every edition captures the day&apos;s top non-sports headlines on a scheduled {intervalHours}-hour cadence,
+            testing confirming and disconfirming evidence to separate{' '}
+            <strong>what each book explains cleanly</strong> from <strong>what breaks its model</strong> and{' '}
+            <strong>shared blind spots</strong>.
           </p>
         </div>
 
@@ -256,13 +264,14 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
             <div className="kpi-sub">99 First-Edition Books + 6 CIA/NIC</div>
           </div>
           <div className="kpi-cell">
-            <div className="kpi-label">Web Grounding</div>
+            <div className="kpi-label">Edition Schedule</div>
             <div className="kpi-value" style={{ fontSize: 16 }}>
-              {data?.llmConfigured || apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey
-                ? 'Native LLM + RSS'
-                : 'Google News RSS'}
+              Every {intervalHours}h
             </div>
-            <div className="kpi-sub">3-hour SQLite cache · Zero sports</div>
+            <div className="kpi-sub">
+              Next refresh {formatTimeRemaining(editionMeta.nextRefreshAt)} ·{' '}
+              {isReadOnly ? 'Read-Only Snapshot' : 'Live Enabled'}
+            </div>
           </div>
         </div>
       </section>
@@ -350,8 +359,14 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Clash Presets */}
           <section className="panel" style={{ padding: '18px 22px' }}>
-            <div className="drawer-kicker" style={{ marginBottom: 8 }}>
-              Iconic Worldview Clashes (1-Click Presets)
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
+              <div className="drawer-kicker" style={{ marginBottom: 0 }}>
+                Iconic Worldview Clashes (1-Click Presets)
+              </div>
+              <span className="tag tag-neutral mono" style={{ fontSize: 10.5 }}>
+                Refreshes every {intervalHours}h · Next {formatTimeRemaining(editionMeta.nextRefreshAt)} ·{' '}
+                {isReadOnly ? 'Read-Only Snapshot' : 'Live'}
+              </span>
             </div>
             <div className="preset-strip">
               {CLASH_PRESETS.map((p) => {
@@ -451,7 +466,7 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
               </div>
             </div>
 
-            {/* Topic & URL Runner */}
+            {/* Topic & Edition Runner */}
             <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
                 {COMPARE_TOPICS.map((t) => (
@@ -483,44 +498,48 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
                     type="text"
                     className="input-field"
                     style={{ flex: '1 1 260px' }}
-                    placeholder="Shared topic, event, or headline to test both books against…"
+                    placeholder="Filter shared snapshot by topic, keyword, or event…"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                   />
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => setShowUrlInput((prev) => !prev)}
-                  >
-                    {showUrlInput ? 'Hide URL' : '+ Article URL'}
-                  </button>
+                  {!isReadOnly && (
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => setShowUrlInput((prev) => !prev)}
+                    >
+                      {showUrlInput ? 'Hide URL' : '+ Article URL'}
+                    </button>
+                  )}
                   <button
                     id="btn-run-compare"
                     type="submit"
                     className="btn btn-primary"
                     disabled={running}
                   >
-                    {running ? 'Comparing Live News…' : 'Run Side-by-Side Web Agent'}
+                    {running ? 'Comparing Edition…' : 'Compare Edition'}
                   </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={running}
-                    onClick={() =>
-                      runComparison({
-                        idA: bookAId,
-                        idB: bookBId,
-                        targetTopic: topic,
-                        targetUrl: articleUrl,
-                        forceRefresh: true,
-                      })
-                    }
-                  >
-                    ↻ Refresh
-                  </button>
+                  {!isReadOnly && (
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={running}
+                      onClick={() =>
+                        runComparison({
+                          idA: bookAId,
+                          idB: bookBId,
+                          targetTopic: topic,
+                          targetUrl: articleUrl,
+                          forceRefresh: true,
+                        })
+                      }
+                    >
+                      ↻ Refresh
+                    </button>
+                  )}
                 </div>
 
-                {showUrlInput && (
+                {!isReadOnly && showUrlInput && (
                   <input
                     type="url"
                     className="input-field"
@@ -533,13 +552,15 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
             </div>
           </section>
 
-          {/* Live Agent Trace */}
+          {/* Edition Trace */}
           <AgentTracePanel
             steps={steps}
             running={running}
             provider={comparison?.provider}
             webSearchMethod={comparison?.webSearchMethod}
             cached={comparison?.cached}
+            fromDailyEdition={comparison?.fromDailyEdition}
+            intervalHours={comparison?.edition?.intervalHours}
             createdAt={comparison?.createdAt}
             webQueries={comparison?.webQueries || []}
             groundingSources={comparison?.groundingSources || []}

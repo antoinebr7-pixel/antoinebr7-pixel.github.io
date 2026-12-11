@@ -57,8 +57,20 @@ export default function SettingsModal({ data, apiKeys, onSave, onClose }) {
           </div>
           <div className="status-row">
             <strong>Live News Lens Web Agent</strong>
-            <span className="mono" style={{ color: (data.llmConfigured || draft.geminiApiKey || draft.openaiApiKey || draft.anthropicApiKey) ? 'var(--up)' : 'var(--ai)' }}>
-              {(data.llmConfigured || draft.geminiApiKey || draft.openaiApiKey || draft.anthropicApiKey)
+            <span
+              className="mono"
+              style={{
+                color:
+                  data.newsLensEdition?.publicReadOnly !== false
+                    ? 'var(--up)'
+                    : data.llmConfigured || draft.geminiApiKey || draft.openaiApiKey || draft.anthropicApiKey
+                    ? 'var(--up)'
+                    : 'var(--ai)',
+              }}
+            >
+              {data.newsLensEdition?.publicReadOnly !== false
+                ? 'SCHEDULED 2x/DAY EDITION (READ-ONLY)'
+                : data.llmConfigured || draft.geminiApiKey || draft.openaiApiKey || draft.anthropicApiKey
                 ? 'NATIVE LLM WEB SEARCH + RSS'
                 : 'FREE GOOGLE NEWS RSS'}
             </span>

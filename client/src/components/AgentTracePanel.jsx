@@ -15,6 +15,8 @@ export default function AgentTracePanel({
   provider = '',
   webSearchMethod = '',
   cached = false,
+  fromDailyEdition = false,
+  intervalHours = 12,
   createdAt = '',
   webQueries = [],
   groundingSources = [],
@@ -29,6 +31,11 @@ export default function AgentTracePanel({
 
   const totalMs = steps.reduce((sum, s) => sum + (Number(s.durationMs) || 0), 0);
   const methodLabel = METHOD_LABELS[webSearchMethod] || (running ? 'Connecting to Web…' : 'Live Wire');
+  const cacheBadgeLabel = fromDailyEdition
+    ? 'Twice-Daily Edition'
+    : cached
+    ? `${intervalHours}h SQLite Cache`
+    : 'Fresh Web Run';
 
   return (
     <div className="agent-trace" aria-live="polite">
@@ -36,15 +43,15 @@ export default function AgentTracePanel({
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <span className={`trace-dot ${running ? 'running' : 'done'}`} />
           <strong style={{ fontSize: 12.5 }}>
-            {running ? 'Live Web Agent Running…' : 'Web Agent Trace'}
+            {running ? 'Loading Edition Filter…' : 'Edition Agent Trace'}
           </strong>
           <span className="tag tag-info">{methodLabel}</span>
           {provider && !running && (
             <span className="tag tag-neutral">{provider}</span>
           )}
           {!running && (
-            <span className={`tag ${cached ? 'tag-neutral' : 'tag-valid'}`}>
-              {cached ? '3h SQLite Cache' : 'Fresh Web Run'}
+            <span className={`tag ${fromDailyEdition || cached ? 'tag-neutral' : 'tag-valid'}`}>
+              {cacheBadgeLabel}
             </span>
           )}
           {totalMs > 0 && !running && (

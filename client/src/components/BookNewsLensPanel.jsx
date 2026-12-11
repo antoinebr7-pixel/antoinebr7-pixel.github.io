@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { hasSessionApiKeys, streamSseGet, streamSsePost } from '../utils/sseStream.js';
 import AgentTracePanel from './AgentTracePanel.jsx';
 
 const QUICK_TOPICS = [
@@ -37,6 +36,14 @@ function formatStoryDate(val) {
   return new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+function formatTimeRemaining(iso) {
+  if (!iso) return 'scheduled';
+  const ms = Date.parse(iso) - Date.now();
+  if (Number.isNaN(ms) || ms <= 0) return 'soon';
+  const hrs = Math.max(1, Math.round(ms / (60 * 60 * 1000)));
+  return `in ~${hrs}h`;
+}
+
 export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook }) {
   const [topic, setTopic] = useState("Today's Top News");
   const [articleUrl, setArticleUrl] = useState('');
@@ -47,6 +54,8 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
   const abortRef = useRef(null);
+
+  const isReadOnly = result?.edition?.publicReadOnly !== false;
 
   async function runLens({ targetTopic = topic, targetUrl = articleUrl, forceRefresh = false } = {}) {
     if (!book?.id) return;
@@ -59,49 +68,46 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
     setSteps([]);
     setFitFilter('ALL');
 
-    const baseUrl = `/api/books/${encodeURIComponent(book.id)}/news-lens/stream`;
-    const handlers = {
-      signal: controller.signal,
-      onStep: (step) => {
-        setSteps((prev) => {
-          const idx = prev.findIndex((s) => s.id === step.id);
-          if (idx >= 0) {
-            const copy = [...prev];
-            copy[idx] = { ...copy[idx], ...step };
-            return copy;
-          }
-          return [...prev, step];
-        });
-      },
-      onComplete: (completeData) => {
-        setResult(completeData);
-      },
-    };
-
     try {
-      let payload;
-      if (hasSessionApiKeys(apiKeys)) {
-        payload = await streamSsePost(
-          baseUrl,
-          {
+      let res;
+      if (!isReadOnly && (forceRefresh || targetUrl.trim() || apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey)) {
+        res = await fetch(`/api/books/${encodeURIComponent(book.id)}/news-lens`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             topic: targetTopic,
             articleUrl: targetUrl.trim(),
             forceRefresh,
             apiKeys,
-          },
-          handlers
-        );
+          }),
+          signal: controller.signal,
+        });
       } else {
         const qs = new URLSearchParams();
         if (targetTopic) qs.set('topic', targetTopic);
-        if (targetUrl.trim()) qs.set('articleUrl', targetUrl.trim());
-        if (forceRefresh) qs.set('forceRefresh', '1');
-        payload = await streamSseGet(`${baseUrl}?${qs.toString()}`, handlers);
+        res = await fetch(
+          `/api/books/${encodeURIComponent(book.id)}/news-lens?${qs.toString()}`,
+          { signal: controller.signal }
+        );
       }
-      if (payload) setResult(payload);
+
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error) msg = errJson.error;
+        } catch {
+          // keep HTTP status
+        }
+        throw new Error(msg);
+      }
+
+      const payload = await res.json();
+      setResult(payload);
+      setSteps(payload.agentTrace || []);
     } catch (err) {
       if (err.name === 'AbortError') return;
-      setError(err.message || 'Failed to run News Lens agent');
+      setError(err.message || 'Failed to load News Lens edition');
     } finally {
       if (abortRef.current === controller) {
         setRunning(false);
@@ -147,7 +153,7 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
       <section className="drawer-section">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
           <div className="drawer-kicker" style={{ marginBottom: 0 }}>
-            Live Web News Filter · Reading Through &ldquo;{book.shortName || book.bookTitle}&rdquo;
+            Twice-Daily Edition Filter · Reading Through &ldquo;{book.shortName || book.bookTitle}&rdquo;
           </div>
           {onCompareBook && (
             <button
@@ -192,37 +198,41 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
               type="text"
               className="input-field"
               style={{ flex: '1 1 240px' }}
-              placeholder="Enter any topic, event, or headline to read through this book…"
+              placeholder="Filter today's snapshot by topic, keyword, or event…"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
             />
-            <button
-              type="button"
-              className="btn"
-              onClick={() => setShowUrlInput((prev) => !prev)}
-            >
-              {showUrlInput ? 'Hide URL' : '+ Article URL'}
-            </button>
+            {!isReadOnly && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setShowUrlInput((prev) => !prev)}
+              >
+                {showUrlInput ? 'Hide URL' : '+ Article URL'}
+              </button>
+            )}
             <button
               id="btn-run-news-lens"
               type="submit"
               className="btn btn-primary"
               disabled={running}
             >
-              {running ? 'Searching Web…' : 'Run Live Web Agent'}
+              {running ? 'Filtering Edition…' : 'Filter Edition'}
             </button>
-            <button
-              type="button"
-              className="btn"
-              disabled={running}
-              onClick={() => runLens({ targetTopic: topic, targetUrl: articleUrl, forceRefresh: true })}
-              title="Bypass 3-hour cache and re-run web agent"
-            >
-              ↻ Refresh
-            </button>
+            {!isReadOnly && (
+              <button
+                type="button"
+                className="btn"
+                disabled={running}
+                onClick={() => runLens({ targetTopic: topic, targetUrl: articleUrl, forceRefresh: true })}
+                title="Refresh edition"
+              >
+                ↻ Refresh
+              </button>
+            )}
           </div>
 
-          {showUrlInput && (
+          {!isReadOnly && showUrlInput && (
             <input
               id="news-lens-article-url"
               type="url"
@@ -235,8 +245,8 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
         </form>
       </section>
 
-      {/* Subtle RSS vs Native LLM Search Notice */}
-      {result && result.mode === 'deterministic' && !running && (
+      {/* Scheduled Twice-Daily Edition Banner */}
+      {result && !running && (
         <div
           style={{
             padding: '10px 14px',
@@ -247,19 +257,26 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
             color: 'var(--ink-secondary)',
           }}
         >
-          <strong>Live Google News RSS Mode:</strong> Filtering real-time headlines deterministically against locked
-          1st-edition claims. Add a <strong>Gemini, OpenAI, or Anthropic</strong> key in <em>Feeds</em> to enable
-          autonomous native web search &amp; deeper LLM synthesis.
+          <strong>Twice-Daily Edition:</strong>{' '}
+          {result.edition?.updatedAt
+            ? `Updated ${new Date(result.edition.updatedAt).toLocaleString()} · `
+            : ''}
+          Next scheduled refresh {formatTimeRemaining(result.edition?.nextRefreshAt)} ·{' '}
+          {result.edition?.publicReadOnly !== false
+            ? 'Public Read-Only (zero per-visitor live fetches).'
+            : 'Live agent enabled.'}
         </div>
       )}
 
-      {/* Live Streaming Agent Trace */}
+      {/* Agent Trace */}
       <AgentTracePanel
         steps={steps}
         running={running}
         provider={result?.provider}
         webSearchMethod={result?.webSearchMethod}
         cached={result?.cached}
+        fromDailyEdition={result?.fromDailyEdition}
+        intervalHours={result?.edition?.intervalHours}
         createdAt={result?.createdAt}
         webQueries={result?.webQueries || []}
         groundingSources={result?.groundingSources || []}

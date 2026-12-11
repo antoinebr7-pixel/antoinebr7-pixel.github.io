@@ -22,7 +22,40 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'news-lens.sqlite');
-const CACHE_TTL_MS = 3 * 60 * 60 * 1000; // 3 hours
+
+export const NEWS_REFRESH_INTERVAL_HOURS = Math.max(
+  1,
+  Number(process.env.NEWS_REFRESH_INTERVAL_HOURS || 12)
+);
+const CACHE_TTL_MS = NEWS_REFRESH_INTERVAL_HOURS * 60 * 60 * 1000;
+export const PUBLIC_READ_ONLY_MODE = process.env.ALLOW_PUBLIC_LIVE_REFRESH !== 'true';
+
+export const EDITION_TOPICS = [
+  { key: 'top-news', label: "Today's Top News", queries: [] },
+  { key: 'middle east & oil', label: 'Middle East & Oil', queries: ['Middle East oil Iran Hormuz OPEC energy'] },
+  { key: 'ai & semiconductors', label: 'AI & Semiconductors', queries: ['artificial intelligence semiconductors Nvidia TSMC chips'] },
+  { key: 'fed, inflation & markets', label: 'Fed, Inflation & Markets', queries: ['Federal Reserve inflation Treasury yields Bitcoin Gold'] },
+  { key: 'china & tariffs', label: 'China & Tariffs', queries: ['China economy tariffs trade Taiwan exports'] },
+];
+
+const ICONIC_CLASHES = [
+  { bookAId: 'book_end_of_world_beginning', bookBId: 'book_changing_world_order', topic: "Today's Top News" },
+  { bookAId: 'book_situational_awareness', bookBId: 'book_chip_war', topic: 'AI & Semiconductors' },
+  { bookAId: 'book_superforecasting', bookBId: 'book_black_swan', topic: "Today's Top News" },
+  { bookAId: 'book_nic_gt2040_2021', bookBId: 'book_coming_collapse_china', topic: 'China & Tariffs' },
+  { bookAId: 'book_end_of_history', bookBId: 'book_clash_of_civilizations', topic: 'Middle East & Oil' },
+];
+
+const FLAGSHIP_PREWARM_BOOKS = [
+  'book_end_of_world_beginning',
+  'book_changing_world_order',
+  'book_situational_awareness',
+  'book_chip_war',
+  'book_superforecasting',
+  'book_nic_gt2040_2021',
+];
+
+let activeEditionRefreshPromise = null;
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const db = new DatabaseSync(DB_PATH);
@@ -50,6 +83,18 @@ db.exec(`
     web_search_method TEXT NOT NULL,
     created_at INTEGER NOT NULL,
     expires_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS daily_news_wire (
+    topic_key TEXT PRIMARY KEY,
+    topic_label TEXT NOT NULL,
+    stories_json TEXT NOT NULL,
+    web_queries_json TEXT NOT NULL,
+    grounding_sources_json TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    web_search_method TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    next_refresh_at INTEGER NOT NULL
   );
 `);
 
@@ -83,7 +128,8 @@ function clamp(n, min, max) {
 }
 
 function normalizeTopicKey(topic = '', articleUrl = '') {
-  const t = String(topic || '').trim().toLowerCase().replace(/\s+/g, ' ') || 'top-news';
+  const raw = String(topic || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const t = !raw || /^today'?s?\s+top\s+news$/i.test(raw) ? 'top-news' : raw;
   const u = String(articleUrl || '').trim().toLowerCase();
   return u ? `${t}::url=${u}` : t;
 }
@@ -93,6 +139,52 @@ function resolveProviderTier(runtimeKeys = {}) {
   if (runtimeKeys.openaiApiKey || process.env.OPENAI_API_KEY) return 'llm:openai';
   if (runtimeKeys.anthropicApiKey || process.env.ANTHROPIC_API_KEY) return 'llm:anthropic';
   return 'rss:deterministic';
+}
+
+export function getEditionStatus() {
+  const rows = db
+    .prepare(
+      'SELECT topic_key, stories_json, provider, web_search_method, updated_at, next_refresh_at FROM daily_news_wire'
+    )
+    .all();
+
+  let latestUpdatedAt = 0;
+  let earliestNextRefresh = 0;
+  let provider = 'Scheduled Snapshot (Pending Warm-up)';
+  let webSearchMethod = 'google_news_rss';
+  const uniqueStories = new Set();
+
+  for (const r of rows) {
+    if (r.updated_at > latestUpdatedAt) {
+      latestUpdatedAt = r.updated_at;
+      provider = r.provider;
+      webSearchMethod = r.web_search_method;
+    }
+    if (!earliestNextRefresh || r.next_refresh_at < earliestNextRefresh) {
+      earliestNextRefresh = r.next_refresh_at;
+    }
+    try {
+      const arr = JSON.parse(r.stories_json);
+      for (const s of arr) {
+        if (s?.title) uniqueStories.add(s.title.toLowerCase());
+      }
+    } catch {
+      // ignore malformed row
+    }
+  }
+
+  return {
+    ready: rows.length > 0,
+    topicCount: rows.length,
+    storyCount: uniqueStories.size,
+    updatedAt: latestUpdatedAt ? new Date(latestUpdatedAt).toISOString() : null,
+    nextRefreshAt: earliestNextRefresh ? new Date(earliestNextRefresh).toISOString() : null,
+    intervalHours: NEWS_REFRESH_INTERVAL_HOURS,
+    publicReadOnly: PUBLIC_READ_ONLY_MODE,
+    isRefreshing: Boolean(activeEditionRefreshPromise),
+    provider,
+    webSearchMethod,
+  };
 }
 
 export function getNewsLensCacheStats() {
@@ -107,7 +199,8 @@ export function getNewsLensCacheStats() {
     sqlitePath: DB_PATH,
     activeSingleLens: single?.cnt || 0,
     activeComparisons: cmp?.cnt || 0,
-    ttlHours: 3,
+    ttlHours: NEWS_REFRESH_INTERVAL_HOURS,
+    edition: getEditionStatus(),
   };
 }
 
@@ -133,9 +226,36 @@ function getCachedSingleLens(cacheKey) {
   }
 }
 
-function saveCachedSingleLens(cacheKey, bookId, topicKey, payload, meta) {
+function findBestEditionSingleCache(bookId, topicKey) {
+  const rows = db
+    .prepare(
+      `SELECT cache_key, payload_json, provider, mode, web_search_method, created_at, expires_at
+       FROM news_lens_cache
+       WHERE book_id = ? AND topic_key = ? AND expires_at > ?
+       ORDER BY CASE WHEN mode = 'llm' THEN 0 ELSE 1 END, created_at DESC
+       LIMIT 1`
+    )
+    .all(bookId, topicKey, Date.now());
+  const row = rows[0];
+  if (!row) return null;
+  try {
+    return {
+      cached: true,
+      provider: row.provider,
+      mode: row.mode,
+      webSearchMethod: row.web_search_method,
+      createdAt: new Date(row.created_at).toISOString(),
+      expiresAt: new Date(row.expires_at).toISOString(),
+      ...JSON.parse(row.payload_json),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedSingleLens(cacheKey, bookId, topicKey, payload, meta, customExpiresAt = null) {
   const now = Date.now();
-  const expiresAt = now + CACHE_TTL_MS;
+  const expiresAt = customExpiresAt || now + CACHE_TTL_MS;
   db.prepare(
     `INSERT INTO news_lens_cache (cache_key, book_id, topic_key, payload_json, provider, mode, web_search_method, created_at, expires_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -185,9 +305,36 @@ function getCachedComparison(cacheKey) {
   }
 }
 
-function saveCachedComparison(cacheKey, bookAId, bookBId, topicKey, payload, meta) {
+function findBestEditionCompareCache(bookAId, bookBId, topicKey) {
+  const rows = db
+    .prepare(
+      `SELECT cache_key, payload_json, provider, mode, web_search_method, created_at, expires_at
+       FROM news_compare_cache
+       WHERE book_a_id = ? AND book_b_id = ? AND topic_key = ? AND expires_at > ?
+       ORDER BY CASE WHEN mode = 'llm' THEN 0 ELSE 1 END, created_at DESC
+       LIMIT 1`
+    )
+    .all(bookAId, bookBId, topicKey, Date.now());
+  const row = rows[0];
+  if (!row) return null;
+  try {
+    return {
+      cached: true,
+      provider: row.provider,
+      mode: row.mode,
+      webSearchMethod: row.web_search_method,
+      createdAt: new Date(row.created_at).toISOString(),
+      expiresAt: new Date(row.expires_at).toISOString(),
+      ...JSON.parse(row.payload_json),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedComparison(cacheKey, bookAId, bookBId, topicKey, payload, meta, customExpiresAt = null) {
   const now = Date.now();
-  const expiresAt = now + CACHE_TTL_MS;
+  const expiresAt = customExpiresAt || now + CACHE_TTL_MS;
   db.prepare(
     `INSERT INTO news_compare_cache (cache_key, book_a_id, book_b_id, topic_key, payload_json, provider, mode, web_search_method, created_at, expires_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -213,6 +360,87 @@ function saveCachedComparison(cacheKey, bookAId, bookBId, topicKey, payload, met
   return {
     createdAt: new Date(now).toISOString(),
     expiresAt: new Date(expiresAt).toISOString(),
+  };
+}
+
+function loadStoriesFromDailyWire(topicKey, rawTopic = '') {
+  const exactRow = db
+    .prepare(
+      'SELECT stories_json, web_queries_json, grounding_sources_json, provider, web_search_method, updated_at, next_refresh_at FROM daily_news_wire WHERE topic_key = ?'
+    )
+    .get(topicKey);
+
+  if (exactRow) {
+    try {
+      return {
+        stories: JSON.parse(exactRow.stories_json),
+        webQueries: JSON.parse(exactRow.web_queries_json),
+        groundingSources: JSON.parse(exactRow.grounding_sources_json),
+        provider: exactRow.provider,
+        webSearchMethod: exactRow.web_search_method,
+        updatedAt: exactRow.updated_at,
+        nextRefreshAt: exactRow.next_refresh_at,
+      };
+    } catch {
+      // fall through
+    }
+  }
+
+  const allRows = db
+    .prepare(
+      'SELECT topic_key, stories_json, web_queries_json, grounding_sources_json, provider, web_search_method, updated_at, next_refresh_at FROM daily_news_wire ORDER BY updated_at DESC'
+    )
+    .all();
+
+  if (allRows.length === 0) return null;
+
+  const keywords = String(rawTopic || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !STOPWORDS.has(w));
+
+  const seenUrls = new Set();
+  const pool = [];
+  let topNewsRow = allRows[0];
+
+  for (const r of allRows) {
+    if (r.topic_key === 'top-news') topNewsRow = r;
+    try {
+      const list = JSON.parse(r.stories_json);
+      for (const s of list) {
+        const key = (s.url || s.title || '').toLowerCase();
+        if (!key || seenUrls.has(key)) continue;
+        seenUrls.add(key);
+        let matchScore = 0;
+        if (keywords.length > 0) {
+          const hay = `${s.title || ''} ${s.snippet || ''} ${s.source || ''}`.toLowerCase();
+          for (const k of keywords) {
+            if (hay.includes(k)) matchScore += 1;
+          }
+        }
+        pool.push({ story: s, matchScore, isTop: r.topic_key === 'top-news' });
+      }
+    } catch {
+      // ignore malformed row
+    }
+  }
+
+  if (keywords.length > 0) {
+    pool.sort((a, b) => b.matchScore - a.matchScore || (b.isTop ? 1 : 0) - (a.isTop ? 1 : 0));
+  }
+
+  const chosen = pool.slice(0, 7).map((x) => x.story);
+  if (chosen.length === 0) return null;
+
+  return {
+    stories: chosen,
+    webQueries: keywords.length ? [`snapshot-filter: ${rawTopic}`] : JSON.parse(topNewsRow.web_queries_json || '[]'),
+    groundingSources: chosen.map((s) => ({ title: s.title, url: s.url })),
+    provider: topNewsRow.provider,
+    webSearchMethod: topNewsRow.web_search_method,
+    updatedAt: topNewsRow.updated_at,
+    nextRefreshAt: topNewsRow.next_refresh_at,
   };
 }
 
@@ -1424,7 +1652,140 @@ function normalizeComparison(parsed, fallbackCmp, bookA, bookB, fallbackSources 
 }
 
 /**
- * Runs the live web-connected News Lens agent for ONE book.
+ * Refreshes the Twice-Daily Shared News Wire Snapshot (and pre-warms flagship books & clashes when LLM keys are set).
+ * Single-flight locked so concurrent triggers share one refresh run.
+ */
+export async function refreshDailyNewsEdition({ overview = null, force = false } = {}) {
+  if (activeEditionRefreshPromise) {
+    return activeEditionRefreshPromise;
+  }
+
+  activeEditionRefreshPromise = (async () => {
+    const now = Date.now();
+    if (!force) {
+      const validRow = db
+        .prepare('SELECT COUNT(*) AS cnt FROM daily_news_wire WHERE next_refresh_at > ?')
+        .get(now);
+      if ((validRow?.cnt || 0) >= 3) {
+        return { refreshed: false, edition: getEditionStatus() };
+      }
+    }
+
+    const nextRefreshAt = now + CACHE_TTL_MS;
+    const allMarkets = overview?.markets || [];
+    const quantSummary = overview?.pipeline?.quantSummary || null;
+
+    await Promise.all(
+      EDITION_TOPICS.map(async (t) => {
+        const rssRes = await fetchGoogleNewsRss(t.queries, { maxPerQuery: 6, maxTotal: 8 });
+        let stories = rssRes.stories;
+        let usedMarketWire = false;
+        if (stories.length === 0) {
+          stories = buildMarketWireFallback(allMarkets, quantSummary, null);
+          usedMarketWire = true;
+        }
+        const provider = usedMarketWire
+          ? 'Meridian Twice-Daily Market Wire'
+          : 'Meridian Twice-Daily Google News RSS';
+        const webSearchMethod = usedMarketWire ? 'market_wire' : 'google_news_rss';
+        const webQueries = rssRes.queriesRun?.length ? rssRes.queriesRun : t.queries;
+        const groundingSources = stories.map((s) => ({ title: s.title, url: s.url }));
+
+        db.prepare(
+          `INSERT INTO daily_news_wire (topic_key, topic_label, stories_json, web_queries_json, grounding_sources_json, provider, web_search_method, updated_at, next_refresh_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(topic_key) DO UPDATE SET
+             topic_label = excluded.topic_label,
+             stories_json = excluded.stories_json,
+             web_queries_json = excluded.web_queries_json,
+             grounding_sources_json = excluded.grounding_sources_json,
+             provider = excluded.provider,
+             web_search_method = excluded.web_search_method,
+             updated_at = excluded.updated_at,
+             next_refresh_at = excluded.next_refresh_at`
+        ).run(
+          t.key,
+          t.label,
+          JSON.stringify(stories),
+          JSON.stringify(webQueries),
+          JSON.stringify(groundingSources),
+          provider,
+          webSearchMethod,
+          now,
+          nextRefreshAt
+        );
+      })
+    );
+
+    // Clear stale per-book / per-clash caches so visitors see the new edition
+    db.exec('DELETE FROM news_lens_cache; DELETE FROM news_compare_cache;');
+
+    const hasServerLlm = Boolean(
+      process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY
+    );
+    const frameworks = overview?.pipeline?.theoryReferee?.frameworks || [];
+    const evidenceMap = overview?._evidenceMap || overview?.pipeline?.evidenceMap || [];
+
+    if (hasServerLlm && frameworks.length > 0) {
+      for (const clash of ICONIC_CLASHES) {
+        const bookA = frameworks.find((f) => f.id === clash.bookAId);
+        const bookB = frameworks.find((f) => f.id === clash.bookBId);
+        if (!bookA || !bookB) continue;
+        const evA = evidenceMap.find((e) => e.id === bookA.id)?.contracts || [];
+        const evB = evidenceMap.find((e) => e.id === bookB.id)?.contracts || [];
+        try {
+          await runBookNewsComparison({
+            bookA,
+            bookB,
+            topic: clash.topic,
+            boundContractsA: evA,
+            boundContractsB: evB,
+            allMarkets,
+            quantSummary,
+            asOf: overview.updatedAt,
+            forceRefresh: true,
+            allowLiveFetch: true,
+          });
+        } catch {
+          // continue warming remaining clashes
+        }
+      }
+
+      for (const bookId of FLAGSHIP_PREWARM_BOOKS) {
+        const book = frameworks.find((f) => f.id === bookId);
+        if (!book) continue;
+        const ev = evidenceMap.find((e) => e.id === bookId)?.contracts || [];
+        try {
+          await runBookNewsLens({
+            book,
+            topic: "Today's Top News",
+            boundContracts: ev,
+            allMarkets,
+            quantSummary,
+            asOf: overview.updatedAt,
+            forceRefresh: true,
+            allowLiveFetch: true,
+          });
+        } catch {
+          // continue warming remaining flagship books
+        }
+      }
+    }
+
+    return { refreshed: true, edition: getEditionStatus() };
+  })();
+
+  try {
+    return await activeEditionRefreshPromise;
+  } finally {
+    activeEditionRefreshPromise = null;
+  }
+}
+
+/**
+ * Evaluates news through ONE book.
+ * In default read-only public mode (`allowLiveFetch: false`), strictly reads from the
+ * twice-daily SQLite edition snapshot without making external web or LLM calls per visitor.
  */
 export async function runBookNewsLens({
   book,
@@ -1436,12 +1797,16 @@ export async function runBookNewsLens({
   asOf,
   runtimeKeys = {},
   forceRefresh = false,
+  allowLiveFetch = !PUBLIC_READ_ONLY_MODE,
   onStep = null,
 }) {
   const cleanTopic = String(topic || '').trim();
   const topicLabel = cleanTopic || "Today's Top News";
-  const cleanArticleUrl = String(articleUrl || '').trim();
-  const providerTier = resolveProviderTier(runtimeKeys);
+  const effectiveForceRefresh = allowLiveFetch ? Boolean(forceRefresh) : false;
+  const cleanArticleUrl = allowLiveFetch ? String(articleUrl || '').trim() : '';
+  const effectiveKeys = allowLiveFetch ? runtimeKeys : {};
+
+  const providerTier = allowLiveFetch ? resolveProviderTier(effectiveKeys) : 'edition:snapshot';
   const topicKey = normalizeTopicKey(cleanTopic, cleanArticleUrl);
   const cacheKey = `single::${providerTier}::${book.id}::${topicKey}`;
 
@@ -1460,12 +1825,136 @@ export async function runBookNewsLens({
     }
   };
 
-  if (!forceRefresh) {
+  if (!allowLiveFetch) {
+    // 1. Check pre-warmed LLM or edition cache first
+    const prewarmed = findBestEditionSingleCache(book.id, topicKey);
+    if (prewarmed) {
+      emit({
+        id: 'cache_hit',
+        label: 'Loaded Twice-Daily Edition snapshot',
+        status: 'done',
+        detail: `${prewarmed.provider} · synced ${new Date(prewarmed.createdAt).toLocaleTimeString()}`,
+        durationMs: 2,
+      });
+      return {
+        bookId: book.id,
+        bookTitle: book.bookTitle || book.title,
+        author: book.author,
+        year: book.year,
+        topic: topicLabel,
+        articleUrl: null,
+        fromDailyEdition: true,
+        edition: getEditionStatus(),
+        ...prewarmed,
+        agentTrace: prewarmed.agentTrace?.length ? prewarmed.agentTrace : trace,
+      };
+    }
+
+    // 2. Load from local SQLite daily_news_wire (warm once only if completely empty)
+    let wire = loadStoriesFromDailyWire(topicKey, cleanTopic);
+    if (!wire) {
+      await refreshDailyNewsEdition({
+        overview: {
+          markets: allMarkets,
+          pipeline: { quantSummary, theoryReferee: { frameworks: [] } },
+          updatedAt: asOf,
+        },
+        force: false,
+      });
+      wire = loadStoriesFromDailyWire(topicKey, cleanTopic);
+    }
+
+    let liveStories = wire?.stories || [];
+    let usedMarketWire = wire?.webSearchMethod === 'market_wire';
+    if (liveStories.length === 0) {
+      liveStories = buildMarketWireFallback(allMarkets, quantSummary, book);
+      usedMarketWire = true;
+    }
+
+    const tFilter = Date.now();
+    emit({
+      id: 'load_edition',
+      label: `Loaded ${liveStories.length} headlines from Twice-Daily Edition`,
+      status: usedMarketWire ? 'warn' : 'done',
+      detail: 'Public read-only snapshot · zero live outbound requests',
+      queries: wire?.webQueries || [],
+      sources: liveStories.slice(0, 6).map((s) => ({ title: s.title, url: s.url })),
+      durationMs: 2,
+    });
+
+    const finalReport = buildDeterministicSingleReport({
+      book,
+      stories: liveStories,
+      topicLabel,
+      boundContracts,
+      allMarkets,
+      quantSummary,
+    });
+
+    emit({
+      id: 'filter_book',
+      label: `Filtered stories through "${book.shortName || book.bookTitle}"`,
+      status: 'done',
+      detail: `Overall fit ${finalReport.overallFitScore}/100 (${finalReport.overallVerdict.replace(/_/g, ' ')})`,
+      durationMs: Math.max(1, Date.now() - tFilter),
+    });
+
+    emit({
+      id: 'market_cross_check',
+      label: 'Cross-checked against Kalshi, Polymarket & Metaculus',
+      status: 'done',
+      detail: `Bound ${boundContracts.length} live contracts & 6M macro baselines`,
+      durationMs: 1,
+    });
+
+    const provider = usedMarketWire
+      ? 'Meridian Twice-Daily Market Wire (Read-Only)'
+      : 'Meridian Twice-Daily Edition Filter (Read-Only)';
+    const webSearchMethod = usedMarketWire ? 'market_wire' : 'google_news_rss';
+    const webQueries = wire?.webQueries || [];
+    const groundingSources = wire?.groundingSources || liveStories.map((s) => ({ title: s.title, url: s.url }));
+
+    const payloadToStore = {
+      ...finalReport,
+      webQueries,
+      groundingSources,
+      agentTrace: trace,
+    };
+
+    const timestamps = saveCachedSingleLens(
+      cacheKey,
+      book.id,
+      topicKey,
+      payloadToStore,
+      { provider, mode: 'deterministic', webSearchMethod },
+      wire?.nextRefreshAt || null
+    );
+
+    return {
+      bookId: book.id,
+      bookTitle: book.bookTitle || book.title,
+      author: book.author,
+      year: book.year,
+      topic: topicLabel,
+      articleUrl: null,
+      cached: false,
+      fromDailyEdition: true,
+      edition: getEditionStatus(),
+      provider,
+      mode: 'deterministic',
+      webSearchMethod,
+      ...timestamps,
+      ...payloadToStore,
+    };
+  }
+
+  // Live Fetch Path (`allowLiveFetch === true`: scheduled batch, admin refresh, or explicit unit test)
+  if (!effectiveForceRefresh) {
     const cached = getCachedSingleLens(cacheKey);
     if (cached) {
       emit({
         id: 'cache_hit',
-        label: 'Loaded 3-hour SQLite News Lens cache',
+        label: 'Loaded SQLite News Lens cache',
         status: 'done',
         detail: `${cached.provider} · cached at ${new Date(cached.createdAt).toLocaleTimeString()}`,
         durationMs: 2,
@@ -1477,13 +1966,14 @@ export async function runBookNewsLens({
         year: book.year,
         topic: topicLabel,
         articleUrl: cleanArticleUrl || null,
+        fromDailyEdition: false,
+        edition: getEditionStatus(),
         ...cached,
         agentTrace: cached.agentTrace?.length ? cached.agentTrace : trace,
       };
     }
   }
 
-  // Step 1: Optional target article fetch
   let articleContext = null;
   if (cleanArticleUrl) {
     const t0 = Date.now();
@@ -1505,7 +1995,6 @@ export async function runBookNewsLens({
     });
   }
 
-  // Step 2: Plan adversarial confirming + disconfirming queries
   const tPlan = Date.now();
   emit({
     id: 'plan_lens',
@@ -1523,7 +2012,6 @@ export async function runBookNewsLens({
     durationMs: Date.now() - tPlan,
   });
 
-  // Step 3: Live Google News RSS wire
   const tRss = Date.now();
   emit({
     id: 'gather_rss',
@@ -1564,7 +2052,6 @@ export async function runBookNewsLens({
     durationMs: Date.now() - tRss,
   });
 
-  // Step 4: Native LLM web search or deterministic worldview analysis
   const hasLlmKey = providerTier !== 'rss:deterministic';
   const tAgent = Date.now();
   emit({
@@ -1626,7 +2113,7 @@ export async function runBookNewsLens({
     const userPrompt = `Read today's news on "${topicLabel}" through the book "${book.bookTitle || book.title}" by ${book.author} (${book.year}). Use web search to find fresh confirming AND disconfirming stories, audit what works and what breaks, and return ONLY JSON.\n\nContext:\n${JSON.stringify(promptPayload, null, 2)}`;
     const systemPrompt = buildSingleLensSystemPrompt();
 
-    const nativeRes = await callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys });
+    const nativeRes = await callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys: effectiveKeys });
     if (nativeRes?.parsed) {
       mode = 'llm';
       provider = nativeRes.provider;
@@ -1637,7 +2124,7 @@ export async function runBookNewsLens({
       }
       finalReport = normalizeSingleReport(nativeRes.parsed, fallbackReport, groundingSources, allMarkets, quantSummary);
     } else {
-      const rssLlmRes = await callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys });
+      const rssLlmRes = await callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys: effectiveKeys });
       if (rssLlmRes?.parsed) {
         mode = 'llm';
         provider = rssLlmRes.provider;
@@ -1660,7 +2147,6 @@ export async function runBookNewsLens({
     durationMs: Date.now() - tAgent,
   });
 
-  // Step 5: Market cross-check summary
   const tMarket = Date.now();
   emit({
     id: 'market_cross_check',
@@ -1670,11 +2156,10 @@ export async function runBookNewsLens({
     durationMs: Math.max(1, Date.now() - tMarket),
   });
 
-  // Step 6: Persist 3h SQLite cache
   const tSave = Date.now();
   emit({
     id: 'finalize_cache',
-    label: 'Caching 3-hour News Lens dossier',
+    label: `Caching ${NEWS_REFRESH_INTERVAL_HOURS}-hour News Lens dossier`,
     status: 'done',
     detail: `Saved to SQLite (${webSearchMethod})`,
     durationMs: 2,
@@ -1702,6 +2187,8 @@ export async function runBookNewsLens({
     topic: topicLabel,
     articleUrl: cleanArticleUrl || null,
     cached: false,
+    fromDailyEdition: false,
+    edition: getEditionStatus(),
     provider,
     mode,
     webSearchMethod,
@@ -1711,7 +2198,9 @@ export async function runBookNewsLens({
 }
 
 /**
- * Runs the Side-by-Side 2-Book Comparison on the exact same live news set.
+ * Compares TWO books side-by-side on the exact same live news set.
+ * In default read-only public mode (`allowLiveFetch: false`), strictly uses the twice-daily
+ * SQLite snapshot without triggering external web or LLM API requests.
  */
 export async function runBookNewsComparison({
   bookA,
@@ -1725,12 +2214,16 @@ export async function runBookNewsComparison({
   asOf,
   runtimeKeys = {},
   forceRefresh = false,
+  allowLiveFetch = !PUBLIC_READ_ONLY_MODE,
   onStep = null,
 }) {
   const cleanTopic = String(topic || '').trim();
   const topicLabel = cleanTopic || "Today's Top News";
-  const cleanArticleUrl = String(articleUrl || '').trim();
-  const providerTier = resolveProviderTier(runtimeKeys);
+  const effectiveForceRefresh = allowLiveFetch ? Boolean(forceRefresh) : false;
+  const cleanArticleUrl = allowLiveFetch ? String(articleUrl || '').trim() : '';
+  const effectiveKeys = allowLiveFetch ? runtimeKeys : {};
+
+  const providerTier = allowLiveFetch ? resolveProviderTier(effectiveKeys) : 'edition:snapshot';
   const topicKey = normalizeTopicKey(cleanTopic, cleanArticleUrl);
   const cacheKey = `compare::${providerTier}::${bookA.id}::${bookB.id}::${topicKey}`;
 
@@ -1749,12 +2242,133 @@ export async function runBookNewsComparison({
     }
   };
 
-  if (!forceRefresh) {
+  if (!allowLiveFetch) {
+    const prewarmed = findBestEditionCompareCache(bookA.id, bookB.id, topicKey);
+    if (prewarmed) {
+      emit({
+        id: 'cache_hit',
+        label: 'Loaded Twice-Daily Edition 2-Book comparison',
+        status: 'done',
+        detail: `${prewarmed.provider} · ${bookA.shortName || bookA.bookTitle} vs. ${bookB.shortName || bookB.bookTitle}`,
+        durationMs: 2,
+      });
+      return {
+        bookAId: bookA.id,
+        bookBId: bookB.id,
+        topic: topicLabel,
+        articleUrl: null,
+        fromDailyEdition: true,
+        edition: getEditionStatus(),
+        ...prewarmed,
+        agentTrace: prewarmed.agentTrace?.length ? prewarmed.agentTrace : trace,
+      };
+    }
+
+    let wire = loadStoriesFromDailyWire(topicKey, cleanTopic);
+    if (!wire) {
+      await refreshDailyNewsEdition({
+        overview: {
+          markets: allMarkets,
+          pipeline: { quantSummary, theoryReferee: { frameworks: [] } },
+          updatedAt: asOf,
+        },
+        force: false,
+      });
+      wire = loadStoriesFromDailyWire(topicKey, cleanTopic);
+    }
+
+    let liveStories = wire?.stories || [];
+    let usedMarketWire = wire?.webSearchMethod === 'market_wire';
+    if (liveStories.length === 0) {
+      liveStories = buildMarketWireFallback(allMarkets, quantSummary, bookA);
+      usedMarketWire = true;
+    }
+
+    const tCmp = Date.now();
+    emit({
+      id: 'load_edition',
+      label: `Loaded ${liveStories.length} shared headlines from Twice-Daily Edition`,
+      status: usedMarketWire ? 'warn' : 'done',
+      detail: 'Public read-only snapshot · zero live outbound requests',
+      queries: wire?.webQueries || [],
+      sources: liveStories.slice(0, 6).map((s) => ({ title: s.title, url: s.url })),
+      durationMs: 2,
+    });
+
+    const finalCmp = buildDeterministicComparison({
+      bookA,
+      bookB,
+      stories: liveStories,
+      topicLabel,
+      boundContractsA,
+      boundContractsB,
+      allMarkets,
+      quantSummary,
+    });
+
+    emit({
+      id: 'compare_books',
+      label: `Compared ${bookA.shortName || bookA.bookTitle} vs. ${bookB.shortName || bookB.bookTitle}`,
+      status: 'done',
+      detail: `${finalCmp.headToHead.winnerLabel} across ${finalCmp.storyComparisons.length} stories`,
+      durationMs: Math.max(1, Date.now() - tCmp),
+    });
+
+    emit({
+      id: 'market_cross_check',
+      label: 'Cross-checked clashes against live prediction markets',
+      status: 'done',
+      detail: `Compared ${boundContractsA.length + boundContractsB.length} bound market contracts`,
+      durationMs: 1,
+    });
+
+    const provider = usedMarketWire
+      ? 'Meridian Dual-Lens Twice-Daily Market Wire (Read-Only)'
+      : 'Meridian Dual-Lens Twice-Daily Edition (Read-Only)';
+    const webSearchMethod = usedMarketWire ? 'market_wire' : 'google_news_rss';
+    const webQueries = wire?.webQueries || [];
+    const groundingSources = wire?.groundingSources || liveStories.map((s) => ({ title: s.title, url: s.url }));
+
+    const payloadToStore = {
+      ...finalCmp,
+      webQueries,
+      groundingSources,
+      agentTrace: trace,
+    };
+
+    const timestamps = saveCachedComparison(
+      cacheKey,
+      bookA.id,
+      bookB.id,
+      topicKey,
+      payloadToStore,
+      { provider, mode: 'deterministic', webSearchMethod },
+      wire?.nextRefreshAt || null
+    );
+
+    return {
+      bookAId: bookA.id,
+      bookBId: bookB.id,
+      topic: topicLabel,
+      articleUrl: null,
+      cached: false,
+      fromDailyEdition: true,
+      edition: getEditionStatus(),
+      provider,
+      mode: 'deterministic',
+      webSearchMethod,
+      ...timestamps,
+      ...payloadToStore,
+    };
+  }
+
+  // Live Fetch Path (`allowLiveFetch === true`)
+  if (!effectiveForceRefresh) {
     const cached = getCachedComparison(cacheKey);
     if (cached) {
       emit({
         id: 'cache_hit',
-        label: 'Loaded 3-hour SQLite 2-Book Comparison cache',
+        label: 'Loaded SQLite 2-Book Comparison cache',
         status: 'done',
         detail: `${cached.provider} · ${bookA.shortName || bookA.bookTitle} vs. ${bookB.shortName || bookB.bookTitle}`,
         durationMs: 2,
@@ -1764,6 +2378,8 @@ export async function runBookNewsComparison({
         bookBId: bookB.id,
         topic: topicLabel,
         articleUrl: cleanArticleUrl || null,
+        fromDailyEdition: false,
+        edition: getEditionStatus(),
         ...cached,
         agentTrace: cached.agentTrace?.length ? cached.agentTrace : trace,
       };
@@ -1902,7 +2518,7 @@ export async function runBookNewsComparison({
     const userPrompt = `Compare Book A ("${bookA.bookTitle}" by ${bookA.author}, ${bookA.year}) vs. Book B ("${bookB.bookTitle}" by ${bookB.author}, ${bookB.year}) side-by-side on the SAME live news stories about "${topicLabel}". Return ONLY JSON.\n\nContext:\n${JSON.stringify(promptPayload, null, 2)}`;
     const systemPrompt = buildCompareSystemPrompt();
 
-    const nativeRes = await callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys });
+    const nativeRes = await callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys: effectiveKeys });
     if (nativeRes?.parsed) {
       mode = 'llm';
       provider = nativeRes.provider;
@@ -1913,7 +2529,7 @@ export async function runBookNewsComparison({
       }
       finalCmp = normalizeComparison(nativeRes.parsed, fallbackCmp, bookA, bookB, groundingSources, allMarkets, quantSummary);
     } else {
-      const rssLlmRes = await callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys });
+      const rssLlmRes = await callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys: effectiveKeys });
       if (rssLlmRes?.parsed) {
         mode = 'llm';
         provider = rssLlmRes.provider;
@@ -1946,7 +2562,7 @@ export async function runBookNewsComparison({
 
   emit({
     id: 'finalize_cache',
-    label: 'Cached 3-hour head-to-head comparison',
+    label: `Cached ${NEWS_REFRESH_INTERVAL_HOURS}-hour head-to-head comparison`,
     status: 'done',
     detail: `Saved to SQLite (${webSearchMethod})`,
     durationMs: 2,
@@ -1971,6 +2587,8 @@ export async function runBookNewsComparison({
     topic: topicLabel,
     articleUrl: cleanArticleUrl || null,
     cached: false,
+    fromDailyEdition: false,
+    edition: getEditionStatus(),
     provider,
     mode,
     webSearchMethod,

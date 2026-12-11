@@ -5,6 +5,8 @@ import {
   extractJsonObject,
   runBookNewsLens,
   runBookNewsComparison,
+  refreshDailyNewsEdition,
+  getEditionStatus,
 } from './services/news_lens_agent.js';
 import { fetchMacroAssets } from './connectors/macro.js';
 import { runSynthesisPipeline } from './pipeline/index.js';
@@ -62,7 +64,7 @@ assert.equal(extracted.note, 'braces {inside} string');
 assert.equal(extractJsonObject('no json here'), null);
 console.log('✓ extractJsonObject tests passed');
 
-// 4. End-to-end single-book News Lens + 3h SQLite cache test
+// 4. End-to-end single-book News Lens (allowLiveFetch) + SQLite cache test
 const macro = await fetchMacroAssets();
 const pipeline = await runSynthesisPipeline({ rawMarkets: [], macro });
 const books = pipeline.theoryReferee.frameworks;
@@ -83,6 +85,7 @@ const lens1 = await runBookNewsLens({
   quantSummary: pipeline.quantSummary,
   asOf: pipeline.asOf,
   forceRefresh: true,
+  allowLiveFetch: true,
   onStep: (st) => capturedSteps.push(st),
 });
 
@@ -104,11 +107,12 @@ const lens2 = await runBookNewsLens({
   quantSummary: pipeline.quantSummary,
   asOf: pipeline.asOf,
   forceRefresh: false,
+  allowLiveFetch: true,
 });
 assert.equal(lens2.cached, true, 'Expected second identical News Lens call to hit SQLite cache');
 console.log('✓ runBookNewsLens + SQLite caching tests passed');
 
-// 5. End-to-end 2-book side-by-side comparison test
+// 5. End-to-end 2-book side-by-side comparison test (allowLiveFetch)
 const cmpTopic = `Dollar debt and supply chains ${Date.now()}`;
 const cmp = await runBookNewsComparison({
   bookA: zeihan,
@@ -120,6 +124,7 @@ const cmp = await runBookNewsComparison({
   quantSummary: pipeline.quantSummary,
   asOf: pipeline.asOf,
   forceRefresh: true,
+  allowLiveFetch: true,
 });
 assert.ok(['bookA', 'bookB', 'split'].includes(cmp.headToHead.winner));
 assert.ok(Array.isArray(cmp.headToHead.whereBothAgree) && cmp.headToHead.whereBothAgree.length >= 1);
@@ -131,10 +136,32 @@ for (const sc of cmp.storyComparisons) {
 }
 console.log('✓ runBookNewsComparison tests passed');
 
-// 6. Live HTTP + SSE Server endpoint verification
+// 6. Twice-Daily Edition Snapshot Refresh test
+const editionRefresh = await refreshDailyNewsEdition({
+  overview: {
+    updatedAt: pipeline.asOf,
+    markets: pipeline.markets,
+    pipeline: { ...pipeline, theoryReferee: { frameworks: [] } },
+  },
+  force: true,
+});
+assert.equal(editionRefresh.refreshed, true);
+assert.equal(editionRefresh.edition.ready, true);
+assert.equal(editionRefresh.edition.topicCount, 5);
+assert.equal(getEditionStatus().publicReadOnly, true);
+console.log('✓ refreshDailyNewsEdition (5-topic daily snapshot) tests passed');
+
+// 7. Live HTTP JSON + Read-Only Lockdown + Admin Refresh + SSE Server verification
 const TEST_PORT = 3199;
+const TEST_ADMIN_SECRET = 'test-secret-123';
 const serverProc = spawn(process.execPath, ['server/index.js'], {
-  env: { ...process.env, PORT: String(TEST_PORT), NODE_ENV: 'development' },
+  env: {
+    ...process.env,
+    PORT: String(TEST_PORT),
+    NODE_ENV: 'development',
+    DISABLE_NEWS_SCHEDULER: '1',
+    ADMIN_REFRESH_SECRET: TEST_ADMIN_SECRET,
+  },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 
@@ -173,76 +200,89 @@ async function readSseResponse(res) {
 try {
   await waitForServer(`http://127.0.0.1:${TEST_PORT}/api/health`);
 
-  const jsonRes = await fetch(`http://127.0.0.1:${TEST_PORT}/api/books/book_end_of_world_beginning/news-lens`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ topic: uniqueTopic, forceRefresh: false }),
-  });
-  assert.equal(jsonRes.status, 200);
-  const jsonPayload = await jsonRes.json();
-  assert.equal(jsonPayload.bookId, 'book_end_of_world_beginning');
-  assert.ok(jsonPayload.stories.length >= 3);
+  // Edition status endpoint
+  const edRes = await fetch(`http://127.0.0.1:${TEST_PORT}/api/news-lens/edition`);
+  assert.equal(edRes.status, 200);
+  const edJson = await edRes.json();
+  assert.equal(edJson.publicReadOnly, true);
+  assert.equal(edJson.ready, true);
 
-  const sseSingleRes = await fetch(
-    `http://127.0.0.1:${TEST_PORT}/api/books/book_end_of_world_beginning/news-lens/stream`,
+  // Plain GET JSON single book News Lens
+  const getSingleJsonRes = await fetch(
+    `http://127.0.0.1:${TEST_PORT}/api/books/book_end_of_world_beginning/news-lens?topic=${encodeURIComponent("Today's Top News")}`
+  );
+  assert.equal(getSingleJsonRes.status, 200);
+  assert.ok(getSingleJsonRes.headers.get('content-type')?.includes('application/json'));
+  const singleJson = await getSingleJsonRes.json();
+  assert.equal(singleJson.bookId, 'book_end_of_world_beginning');
+  assert.ok(singleJson.stories.length >= 3);
+  assert.ok(Array.isArray(singleJson.agentTrace) && singleJson.agentTrace.length >= 1);
+  assert.equal(singleJson.fromDailyEdition, true);
+  assert.equal(singleJson.edition.publicReadOnly, true);
+
+  // Plain GET JSON 2-book comparison
+  const getCompareJsonRes = await fetch(
+    `http://127.0.0.1:${TEST_PORT}/api/news-lens/compare?bookAId=book_end_of_world_beginning&bookBId=book_changing_world_order&topic=${encodeURIComponent("Today's Top News")}`
+  );
+  assert.equal(getCompareJsonRes.status, 200);
+  assert.ok(getCompareJsonRes.headers.get('content-type')?.includes('application/json'));
+  const cmpJson = await getCompareJsonRes.json();
+  assert.ok(cmpJson.storyComparisons.length >= 3);
+  assert.ok(Array.isArray(cmpJson.agentTrace) && cmpJson.agentTrace.length >= 1);
+  assert.equal(cmpJson.fromDailyEdition, true);
+  assert.equal(cmpJson.edition.publicReadOnly, true);
+
+  // Public POST cannot bypass read-only mode
+  const forcedPostRes = await fetch(
+    `http://127.0.0.1:${TEST_PORT}/api/books/book_end_of_world_beginning/news-lens`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-      body: JSON.stringify({ topic: `SSE live check ${Date.now()}`, forceRefresh: true }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        topic: 'China & Tariffs',
+        articleUrl: 'https://example.com/blocked-live-fetch',
+        forceRefresh: true,
+      }),
     }
   );
-  assert.equal(sseSingleRes.status, 200);
-  assert.ok(sseSingleRes.headers.get('content-type')?.includes('text/event-stream'));
-  const singleEvents = await readSseResponse(sseSingleRes);
-  assert.ok(singleEvents.some((e) => e.event === 'step'), 'Expected step SSE frames');
-  const singleComplete = singleEvents.find((e) => e.event === 'complete');
-  assert.ok(singleComplete && singleComplete.data.stories.length >= 3, 'Expected complete SSE frame with stories');
+  assert.equal(forcedPostRes.status, 200);
+  const forcedPostJson = await forcedPostRes.json();
+  assert.equal(forcedPostJson.fromDailyEdition, true, 'Public POST must remain read-only');
+  assert.equal(forcedPostJson.articleUrl, null, 'Public POST must ignore custom articleUrl in read-only mode');
 
-  const sseCmpRes = await fetch(`http://127.0.0.1:${TEST_PORT}/api/news-lens/compare/stream`, {
+  // Admin refresh endpoint enforces ADMIN_REFRESH_SECRET
+  const unauthAdminRes = await fetch(`http://127.0.0.1:${TEST_PORT}/api/admin/news-lens/refresh`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({
-      bookAId: 'book_end_of_world_beginning',
-      bookBId: 'book_changing_world_order',
-      topic: cmpTopic,
-      forceRefresh: false,
-    }),
   });
-  assert.equal(sseCmpRes.status, 200);
-  const cmpEvents = await readSseResponse(sseCmpRes);
-  const cmpComplete = cmpEvents.find((e) => e.event === 'complete');
-  assert.ok(
-    cmpComplete && Array.isArray(cmpComplete.data.storyComparisons) && cmpComplete.data.storyComparisons.length >= 3,
-    'Expected complete SSE frame with storyComparisons'
-  );
+  assert.equal(unauthAdminRes.status, 401);
 
-  // Also verify standard GET SSE endpoints (used for keyless queries)
+  const wrongAdminRes = await fetch(`http://127.0.0.1:${TEST_PORT}/api/admin/news-lens/refresh`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer wrong-secret' },
+  });
+  assert.equal(wrongAdminRes.status, 401);
+
+  const okAdminRes = await fetch(`http://127.0.0.1:${TEST_PORT}/api/admin/news-lens/refresh`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${TEST_ADMIN_SECRET}` },
+  });
+  assert.equal(okAdminRes.status, 200);
+  const okAdminJson = await okAdminRes.json();
+  assert.equal(okAdminJson.ok, true);
+  assert.equal(okAdminJson.refreshed, true);
+
+  // Verify SSE endpoints still function cleanly in read-only mode
   const getSingleSseRes = await fetch(
-    `http://127.0.0.1:${TEST_PORT}/api/books/book_end_of_world_beginning/news-lens/stream?topic=${encodeURIComponent(uniqueTopic)}`,
+    `http://127.0.0.1:${TEST_PORT}/api/books/book_end_of_world_beginning/news-lens/stream?topic=${encodeURIComponent("Today's Top News")}`,
     { headers: { Accept: 'text/event-stream' } }
   );
   assert.equal(getSingleSseRes.status, 200);
-  assert.ok(getSingleSseRes.headers.get('content-type')?.includes('text/event-stream'));
   const getSingleEvents = await readSseResponse(getSingleSseRes);
-  assert.ok(getSingleEvents.some((e) => e.event === 'step'), 'Expected step SSE frame on GET single');
+  assert.ok(getSingleEvents.some((e) => e.event === 'step'));
   const getSingleComplete = getSingleEvents.find((e) => e.event === 'complete');
-  assert.ok(getSingleComplete && getSingleComplete.data.stories.length >= 3, 'Expected complete SSE frame on GET single');
+  assert.ok(getSingleComplete && getSingleComplete.data.stories.length >= 3);
 
-  const getCmpSseRes = await fetch(
-    `http://127.0.0.1:${TEST_PORT}/api/news-lens/compare/stream?bookAId=book_end_of_world_beginning&bookBId=book_changing_world_order&topic=${encodeURIComponent(cmpTopic)}`,
-    { headers: { Accept: 'text/event-stream' } }
-  );
-  assert.equal(getCmpSseRes.status, 200);
-  assert.ok(getCmpSseRes.headers.get('content-type')?.includes('text/event-stream'));
-  const getCmpEvents = await readSseResponse(getCmpSseRes);
-  assert.ok(getCmpEvents.some((e) => e.event === 'step'), 'Expected step SSE frame on GET compare');
-  const getCmpComplete = getCmpEvents.find((e) => e.event === 'complete');
-  assert.ok(
-    getCmpComplete && Array.isArray(getCmpComplete.data.storyComparisons) && getCmpComplete.data.storyComparisons.length >= 3,
-    'Expected complete SSE frame on GET compare'
-  );
-
-  console.log('✓ Live HTTP + SSE endpoints (GET & POST /news-lens/stream, /compare/stream) passed');
+  console.log('✓ Live JSON endpoints, Read-Only lockdown, Admin refresh auth & SSE fallback passed');
 } finally {
   serverProc.kill('SIGTERM');
 }
