@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import BookNewsLensPanel from './BookNewsLensPanel.jsx';
 
 function gradeToneClass(grade = '') {
   if (grade.startsWith('A') || grade === 'B+') return 'grade-high';
@@ -18,7 +19,8 @@ function claimStatusTag(status) {
   return 'tag-mixed';
 }
 
-export default function BookDossierDrawer({ book, apiKeys, onClose }) {
+export default function BookDossierDrawer({ book, apiKeys, onCompareBook, initialTab = 'audit', onClose }) {
+  const [activeDrawerTab, setActiveDrawerTab] = useState(initialTab);
   const [trial, setTrial] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -44,6 +46,7 @@ export default function BookDossierDrawer({ book, apiKeys, onClose }) {
   }
 
   useEffect(() => {
+    setActiveDrawerTab(initialTab || 'audit');
     if (book?.id) fetchTrial(false);
   }, [book?.id]);
 
@@ -126,8 +129,53 @@ export default function BookDossierDrawer({ book, apiKeys, onClose }) {
           </div>
         </div>
 
+        {/* Drawer Mode Switcher */}
+        <div className="drawer-mode-bar">
+          <div className="segmented-tabs" role="tablist" aria-label="Book dossier mode">
+            <button
+              id="drawer-tab-audit"
+              type="button"
+              role="tab"
+              aria-selected={activeDrawerTab === 'audit'}
+              className={`segmented-tab ${activeDrawerTab === 'audit' ? 'active' : ''}`}
+              onClick={() => setActiveDrawerTab('audit')}
+            >
+              Accountability Audit
+            </button>
+            <button
+              id="drawer-tab-news-lens"
+              type="button"
+              role="tab"
+              aria-selected={activeDrawerTab === 'news'}
+              className={`segmented-tab ${activeDrawerTab === 'news' ? 'active' : ''}`}
+              onClick={() => setActiveDrawerTab('news')}
+            >
+              Read News Through This Book
+            </button>
+          </div>
+
+          {onCompareBook && (
+            <button
+              type="button"
+              className="btn"
+              style={{ fontSize: 11.5, padding: '5px 10px' }}
+              onClick={() => onCompareBook(book)}
+            >
+              Compare Side-by-Side →
+            </button>
+          )}
+        </div>
+
         {/* Scrollable Dossier Body */}
         <div className="drawer-body">
+          {activeDrawerTab === 'news' ? (
+            <BookNewsLensPanel
+              book={book}
+              apiKeys={apiKeys}
+              onCompareBook={onCompareBook}
+            />
+          ) : (
+            <>
           {/* Paired Goodhart-Proof Metrics (incl. Horizon-Adjusted Age Difficulty) */}
           <section className="drawer-section">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
@@ -537,6 +585,8 @@ export default function BookDossierDrawer({ book, apiKeys, onClose }) {
               </div>
             </div>
           </section>
+            </>
+          )}
         </div>
       </aside>
     </div>

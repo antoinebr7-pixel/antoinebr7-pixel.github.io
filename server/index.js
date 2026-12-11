@@ -12,15 +12,85 @@ import { generateBriefingAnswer } from './synthesis.js';
 import { runSynthesisPipeline } from './pipeline/index.js';
 import { runStep3TheoryReferee, evaluateCustomWork } from './pipeline/step3_theory_referee.js';
 import { runDeepTrial, getCacheStats } from './services/deep_trial_service.js';
+import {
+  runBookNewsLens,
+  runBookNewsComparison,
+  getNewsLensCacheStats,
+} from './services/news_lens_agent.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
 
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
 const cache = new TTLCache(5 * 60 * 1000);
+const newsLensRateBuckets = new Map();
+
+function hasServerLlmKey() {
+  return Boolean(
+    process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY
+  );
+}
+
+function checkNewsLensRateLimit(req, { hasUserKeys = false } = {}) {
+  const now = Date.now();
+  const windowMs = 60 * 60 * 1000;
+  const maxRequests = hasUserKeys || !hasServerLlmKey() ? 60 : 25;
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const bucket = (newsLensRateBuckets.get(ip) || []).filter((ts) => now - ts < windowMs);
+  if (bucket.length >= maxRequests) {
+    const retryAfterSec = Math.max(1, Math.ceil((bucket[0] + windowMs - now) / 1000));
+    newsLensRateBuckets.set(ip, bucket);
+    return { allowed: false, remaining: 0, retryAfterSec, ip };
+  }
+  bucket.push(now);
+  newsLensRateBuckets.set(ip, bucket);
+  return { allowed: true, remaining: maxRequests - bucket.length, retryAfterSec: 0, ip };
+}
+
+function refundNewsLensRateLimit(ip) {
+  const bucket = newsLensRateBuckets.get(ip);
+  if (Array.isArray(bucket) && bucket.length > 0) {
+    bucket.pop();
+    newsLensRateBuckets.set(ip, bucket);
+  }
+}
+
+function initSse(res) {
+  res.status(200);
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders?.();
+
+  const heartbeat = setInterval(() => {
+    if (!res.writableEnded) {
+      res.write(': keepalive\n\n');
+    }
+  }, 10000);
+
+  let closed = false;
+  res.on('close', () => {
+    closed = true;
+    clearInterval(heartbeat);
+  });
+
+  const sendEvent = (eventName, payload) => {
+    if (closed || res.writableEnded) return;
+    res.write(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`);
+  };
+
+  const close = () => {
+    clearInterval(heartbeat);
+    if (!res.writableEnded) res.end();
+  };
+
+  return { sendEvent, close, isClosed: () => closed };
+}
 
 async function loadOverview({ forceRefresh = false, metaculusToken, runtimeKeys = {} } = {}) {
   const hasLlmOverride = Boolean(
@@ -319,6 +389,301 @@ app.post('/api/briefing', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: 'Briefing synthesis failed', detail: err.message });
   }
+});
+
+app.get('/api/news-lens/cache-stats', (_req, res) => {
+  res.json(getNewsLensCacheStats());
+});
+
+app.post('/api/books/:book_id/news-lens', async (req, res) => {
+  try {
+    const bookId = req.params.book_id;
+    const { topic = '', articleUrl = '', forceRefresh = false, apiKeys = {} } = req.body || {};
+    const hasUserKeys = Boolean(
+      apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey
+    );
+    const rl = checkNewsLensRateLimit(req, { hasUserKeys });
+    if (!rl.allowed) {
+      res.setHeader('Retry-After', String(rl.retryAfterSec));
+      return res.status(429).json({
+        error: `Rate limit reached. Try again in ${rl.retryAfterSec}s or add your own API key in Feeds.`,
+      });
+    }
+
+    const overview = await loadOverview({
+      metaculusToken: apiKeys.metaculusToken || req.headers['x-metaculus-token'],
+    });
+    const book = overview.pipeline.theoryReferee.frameworks.find((f) => f.id === bookId);
+    if (!book) {
+      refundNewsLensRateLimit(rl.ip);
+      return res.status(404).json({ error: `Unknown book_id: ${bookId}` });
+    }
+    const evidenceEntry = overview._evidenceMap.find((e) => e.id === bookId);
+    const result = await runBookNewsLens({
+      book,
+      topic,
+      articleUrl,
+      boundContracts: evidenceEntry?.contracts || [],
+      allMarkets: overview.markets,
+      quantSummary: overview.pipeline.quantSummary,
+      asOf: overview.updatedAt,
+      runtimeKeys: apiKeys,
+      forceRefresh: Boolean(forceRefresh),
+    });
+    if (result.cached) refundNewsLensRateLimit(rl.ip);
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: 'News Lens execution failed', detail: err.message });
+  }
+});
+
+async function handleSingleNewsLensStream(
+  req,
+  res,
+  { bookId, topic = '', articleUrl = '', forceRefresh = false, apiKeys = {} }
+) {
+  const hasUserKeys = Boolean(
+    apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey
+  );
+  const rl = checkNewsLensRateLimit(req, { hasUserKeys });
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec));
+    return res.status(429).json({
+      error: `Rate limit reached. Try again in ${rl.retryAfterSec}s or add your own API key in Feeds.`,
+    });
+  }
+
+  let overview;
+  try {
+    overview = await loadOverview({
+      metaculusToken: apiKeys.metaculusToken || req.headers['x-metaculus-token'],
+    });
+  } catch (err) {
+    refundNewsLensRateLimit(rl.ip);
+    return res.status(500).json({ error: 'Failed to load live market baseline', detail: err.message });
+  }
+
+  const book = overview.pipeline.theoryReferee.frameworks.find((f) => f.id === bookId);
+  if (!book) {
+    refundNewsLensRateLimit(rl.ip);
+    return res.status(404).json({ error: `Unknown book_id: ${bookId}` });
+  }
+
+  const shouldForce = forceRefresh === true || forceRefresh === '1' || forceRefresh === 'true';
+  const sse = initSse(res);
+  try {
+    const evidenceEntry = overview._evidenceMap.find((e) => e.id === bookId);
+    const result = await runBookNewsLens({
+      book,
+      topic,
+      articleUrl,
+      boundContracts: evidenceEntry?.contracts || [],
+      allMarkets: overview.markets,
+      quantSummary: overview.pipeline.quantSummary,
+      asOf: overview.updatedAt,
+      runtimeKeys: apiKeys,
+      forceRefresh: shouldForce,
+      onStep: (step) => sse.sendEvent('step', step),
+    });
+    if (result.cached) refundNewsLensRateLimit(rl.ip);
+    if (!sse.isClosed()) {
+      sse.sendEvent('complete', result);
+    }
+  } catch (err) {
+    if (!sse.isClosed()) {
+      sse.sendEvent('error', { error: err.message || 'News Lens stream failed' });
+    }
+  } finally {
+    sse.close();
+  }
+}
+
+app.post('/api/books/:book_id/news-lens/stream', (req, res) => {
+  const { topic = '', articleUrl = '', forceRefresh = false, apiKeys = {} } = req.body || {};
+  return handleSingleNewsLensStream(req, res, {
+    bookId: req.params.book_id,
+    topic,
+    articleUrl,
+    forceRefresh,
+    apiKeys,
+  });
+});
+
+app.get('/api/books/:book_id/news-lens/stream', (req, res) => {
+  const { topic = '', articleUrl = '', forceRefresh = '' } = req.query || {};
+  return handleSingleNewsLensStream(req, res, {
+    bookId: req.params.book_id,
+    topic,
+    articleUrl,
+    forceRefresh,
+    apiKeys: {},
+  });
+});
+
+app.post('/api/news-lens/compare', async (req, res) => {
+  try {
+    const {
+      bookAId = '',
+      bookBId = '',
+      topic = '',
+      articleUrl = '',
+      forceRefresh = false,
+      apiKeys = {},
+    } = req.body || {};
+
+    if (!bookAId || !bookBId || bookAId === bookBId) {
+      return res.status(400).json({ error: 'Please select two distinct books to compare.' });
+    }
+
+    const hasUserKeys = Boolean(
+      apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey
+    );
+    const rl = checkNewsLensRateLimit(req, { hasUserKeys });
+    if (!rl.allowed) {
+      res.setHeader('Retry-After', String(rl.retryAfterSec));
+      return res.status(429).json({
+        error: `Rate limit reached. Try again in ${rl.retryAfterSec}s or add your own API key in Feeds.`,
+      });
+    }
+
+    const overview = await loadOverview({
+      metaculusToken: apiKeys.metaculusToken || req.headers['x-metaculus-token'],
+    });
+    const frameworks = overview.pipeline.theoryReferee.frameworks;
+    const bookA = frameworks.find((f) => f.id === bookAId);
+    const bookB = frameworks.find((f) => f.id === bookBId);
+    if (!bookA || !bookB) {
+      refundNewsLensRateLimit(rl.ip);
+      return res.status(404).json({ error: 'One or both selected book IDs were not found.' });
+    }
+
+    const evA = overview._evidenceMap.find((e) => e.id === bookAId);
+    const evB = overview._evidenceMap.find((e) => e.id === bookBId);
+    const result = await runBookNewsComparison({
+      bookA,
+      bookB,
+      topic,
+      articleUrl,
+      boundContractsA: evA?.contracts || [],
+      boundContractsB: evB?.contracts || [],
+      allMarkets: overview.markets,
+      quantSummary: overview.pipeline.quantSummary,
+      asOf: overview.updatedAt,
+      runtimeKeys: apiKeys,
+      forceRefresh: Boolean(forceRefresh),
+    });
+    if (result.cached) refundNewsLensRateLimit(rl.ip);
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: '2-Book News Comparison failed', detail: err.message });
+  }
+});
+
+async function handleCompareNewsLensStream(
+  req,
+  res,
+  { bookAId = '', bookBId = '', topic = '', articleUrl = '', forceRefresh = false, apiKeys = {} }
+) {
+  if (!bookAId || !bookBId || bookAId === bookBId) {
+    return res.status(400).json({ error: 'Please select two distinct books to compare.' });
+  }
+
+  const hasUserKeys = Boolean(
+    apiKeys?.geminiApiKey || apiKeys?.openaiApiKey || apiKeys?.anthropicApiKey
+  );
+  const rl = checkNewsLensRateLimit(req, { hasUserKeys });
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec));
+    return res.status(429).json({
+      error: `Rate limit reached. Try again in ${rl.retryAfterSec}s or add your own API key in Feeds.`,
+    });
+  }
+
+  let overview;
+  try {
+    overview = await loadOverview({
+      metaculusToken: apiKeys.metaculusToken || req.headers['x-metaculus-token'],
+    });
+  } catch (err) {
+    refundNewsLensRateLimit(rl.ip);
+    return res.status(500).json({ error: 'Failed to load live market baseline', detail: err.message });
+  }
+
+  const frameworks = overview.pipeline.theoryReferee.frameworks;
+  const bookA = frameworks.find((f) => f.id === bookAId);
+  const bookB = frameworks.find((f) => f.id === bookBId);
+  if (!bookA || !bookB) {
+    refundNewsLensRateLimit(rl.ip);
+    return res.status(404).json({ error: 'One or both selected book IDs were not found.' });
+  }
+
+  const shouldForce = forceRefresh === true || forceRefresh === '1' || forceRefresh === 'true';
+  const sse = initSse(res);
+  try {
+    const evA = overview._evidenceMap.find((e) => e.id === bookAId);
+    const evB = overview._evidenceMap.find((e) => e.id === bookBId);
+    const result = await runBookNewsComparison({
+      bookA,
+      bookB,
+      topic,
+      articleUrl,
+      boundContractsA: evA?.contracts || [],
+      boundContractsB: evB?.contracts || [],
+      allMarkets: overview.markets,
+      quantSummary: overview.pipeline.quantSummary,
+      asOf: overview.updatedAt,
+      runtimeKeys: apiKeys,
+      forceRefresh: shouldForce,
+      onStep: (step) => sse.sendEvent('step', step),
+    });
+    if (result.cached) refundNewsLensRateLimit(rl.ip);
+    if (!sse.isClosed()) {
+      sse.sendEvent('complete', result);
+    }
+  } catch (err) {
+    if (!sse.isClosed()) {
+      sse.sendEvent('error', { error: err.message || '2-Book Comparison stream failed' });
+    }
+  } finally {
+    sse.close();
+  }
+}
+
+app.post('/api/news-lens/compare/stream', (req, res) => {
+  const {
+    bookAId = '',
+    bookBId = '',
+    topic = '',
+    articleUrl = '',
+    forceRefresh = false,
+    apiKeys = {},
+  } = req.body || {};
+  return handleCompareNewsLensStream(req, res, {
+    bookAId,
+    bookBId,
+    topic,
+    articleUrl,
+    forceRefresh,
+    apiKeys,
+  });
+});
+
+app.get('/api/news-lens/compare/stream', (req, res) => {
+  const {
+    bookAId = '',
+    bookBId = '',
+    topic = '',
+    articleUrl = '',
+    forceRefresh = '',
+  } = req.query || {};
+  return handleCompareNewsLensStream(req, res, {
+    bookAId,
+    bookBId,
+    topic,
+    articleUrl,
+    forceRefresh,
+    apiKeys: {},
+  });
 });
 
 // Serve built React frontend in production

@@ -55,6 +55,14 @@ export default function SettingsModal({ data, apiKeys, onSave, onClose }) {
               {data.connectors.macro.liveFeeds.join(', ') || 'Baseline'}
             </span>
           </div>
+          <div className="status-row">
+            <strong>Live News Lens Web Agent</strong>
+            <span className="mono" style={{ color: (data.llmConfigured || draft.geminiApiKey || draft.openaiApiKey || draft.anthropicApiKey) ? 'var(--up)' : 'var(--ai)' }}>
+              {(data.llmConfigured || draft.geminiApiKey || draft.openaiApiKey || draft.anthropicApiKey)
+                ? 'NATIVE LLM WEB SEARCH + RSS'
+                : 'FREE GOOGLE NEWS RSS'}
+            </span>
+          </div>
         </div>
 
         <div className="field">
@@ -69,7 +77,7 @@ export default function SettingsModal({ data, apiKeys, onSave, onClose }) {
         </div>
 
         <div className="field">
-          <label htmlFor="key-gemini">Gemini API Key (Optional — enables LLM memos via Gemini 2.5 Flash)</label>
+          <label htmlFor="key-gemini">Gemini API Key (Optional — Native Google Search Grounding + Gemini 2.5 Flash)</label>
           <input
             id="key-gemini"
             type="password"
@@ -80,7 +88,7 @@ export default function SettingsModal({ data, apiKeys, onSave, onClose }) {
         </div>
 
         <div className="field">
-          <label htmlFor="key-openai">OpenAI API Key (Optional — GPT-4o-mini)</label>
+          <label htmlFor="key-openai">OpenAI API Key (Optional — Responses API Native Web Search + GPT-4.1/4o-mini)</label>
           <input
             id="key-openai"
             type="password"
@@ -91,7 +99,7 @@ export default function SettingsModal({ data, apiKeys, onSave, onClose }) {
         </div>
 
         <div className="field">
-          <label htmlFor="key-anthropic">Anthropic API Key (Optional — Claude 3.5 Sonnet)</label>
+          <label htmlFor="key-anthropic">Anthropic API Key (Optional — Claude Native Web Search + Sonnet)</label>
           <input
             id="key-anthropic"
             type="password"

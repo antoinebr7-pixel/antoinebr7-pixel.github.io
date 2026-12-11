@@ -10,7 +10,7 @@
     "dev:web": "vite --config client/vite.config.js",
     "build": "vite build --config client/vite.config.js",
     "start": "NODE_ENV=production node server/index.js",
-    "test": "node server/test-smoke.js"
+    "test": "node server/test-smoke.js && node server/test-news-lens.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

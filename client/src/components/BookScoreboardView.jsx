@@ -187,6 +187,9 @@ export default function BookScoreboardView({ data, apiKeys, onSelectBook, onNavi
           <em>CIA/NIC Paradox of Progress</em> 92).
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn" onClick={() => onNavigate && onNavigate('newslens')}>
+            Read News Through a Book →
+          </button>
           <button type="button" className="btn" onClick={() => onNavigate && onNavigate('timeline')}>
             Years, Decay &amp; CIA Audit →
           </button>

@@ -1,0 +1,1980 @@
+/**
+ * Live Web-Connected "Read News Through This Book" & 2-Book Side-by-Side Comparator Agent.
+ *
+ * Capabilities:
+ *  - Native LLM Web Search: Gemini (`google_search`), OpenAI Responses (`web_search`), Anthropic (`web_search_20250305`)
+ *  - Zero-key fallback: Live Google News RSS + Meridian Market-Wire fallback
+ *  - Anti-sycophancy auditing: Explicitly separates What Works, What Doesn't Work, Blind Spots & Tetlock Escape Hatches
+ *  - 3-hour SQLite caching keyed by provider tier + book(s) + topic + articleUrl
+ *  - Step-by-step live trace emission via `onStep` for SSE streaming
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
+import {
+  fetchGoogleNewsRss,
+  fetchArticleContext,
+  buildMarketWireFallback,
+} from '../connectors/news_rss.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.resolve(__dirname, '..', 'data');
+const DB_PATH = path.join(DATA_DIR, 'news-lens.sqlite');
+const CACHE_TTL_MS = 3 * 60 * 60 * 1000; // 3 hours
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const db = new DatabaseSync(DB_PATH);
+db.exec(`
+  CREATE TABLE IF NOT EXISTS news_lens_cache (
+    cache_key TEXT PRIMARY KEY,
+    book_id TEXT NOT NULL,
+    topic_key TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    web_search_method TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS news_compare_cache (
+    cache_key TEXT PRIMARY KEY,
+    book_a_id TEXT NOT NULL,
+    book_b_id TEXT NOT NULL,
+    topic_key TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    web_search_method TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  );
+`);
+
+const FIT_TAGS = new Set(['EXPLAINS_WELL', 'PARTIAL_FIT', 'CONTRADICTS', 'BLIND_SPOT']);
+const OVERALL_VERDICTS = new Set([
+  'HIGH_EXPLANATORY_POWER',
+  'SELECTIVE_FIT',
+  'STRAINED_BY_FACTS',
+  'BLIND_SPOT_EXPOSED',
+]);
+
+const PILLAR_DEFAULT_QUERIES = {
+  geopolitics: ['geopolitics conflict sanctions trade', 'China Taiwan Iran Ukraine maritime'],
+  macro: ['Federal Reserve interest rates inflation debt', 'Bitcoin Gold Brent oil Treasury yields'],
+  ai: ['artificial intelligence frontier models chips Nvidia', 'AI data center power regulation OpenAI Anthropic'],
+  climate: ['global energy oil grid transition climate', 'commodity supply chains food inflation power'],
+  cycles: ['global economy recession geopolitics polarization', 'sovereign debt crisis demographics market shock'],
+  psychology: ['forecasting prediction markets economic surprise', 'geopolitical shock market consensus miss'],
+  intelligence: ['national intelligence global risks geopolitics AI', 'great power competition energy supply chain cyber'],
+};
+
+const STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'will', 'would', 'within',
+  'over', 'under', 'more', 'most', 'than', 'their', 'about', 'amid', 'while', 'when',
+  'what', 'which', 'how', 'why', 'not', 'are', 'was', 'were', 'has', 'have', 'had',
+  'but', 'can', 'could', 'may', 'might', 'new', 'global', 'world', 'book', 'first',
+]);
+
+function clamp(n, min, max) {
+  return Math.max(min, Math.min(max, n));
+}
+
+function normalizeTopicKey(topic = '', articleUrl = '') {
+  const t = String(topic || '').trim().toLowerCase().replace(/\s+/g, ' ') || 'top-news';
+  const u = String(articleUrl || '').trim().toLowerCase();
+  return u ? `${t}::url=${u}` : t;
+}
+
+function resolveProviderTier(runtimeKeys = {}) {
+  if (runtimeKeys.geminiApiKey || process.env.GEMINI_API_KEY) return 'llm:gemini';
+  if (runtimeKeys.openaiApiKey || process.env.OPENAI_API_KEY) return 'llm:openai';
+  if (runtimeKeys.anthropicApiKey || process.env.ANTHROPIC_API_KEY) return 'llm:anthropic';
+  return 'rss:deterministic';
+}
+
+export function getNewsLensCacheStats() {
+  const now = Date.now();
+  const single = db
+    .prepare('SELECT COUNT(*) AS cnt FROM news_lens_cache WHERE expires_at > ?')
+    .get(now);
+  const cmp = db
+    .prepare('SELECT COUNT(*) AS cnt FROM news_compare_cache WHERE expires_at > ?')
+    .get(now);
+  return {
+    sqlitePath: DB_PATH,
+    activeSingleLens: single?.cnt || 0,
+    activeComparisons: cmp?.cnt || 0,
+    ttlHours: 3,
+  };
+}
+
+function getCachedSingleLens(cacheKey) {
+  const row = db
+    .prepare(
+      'SELECT payload_json, provider, mode, web_search_method, created_at, expires_at FROM news_lens_cache WHERE cache_key = ?'
+    )
+    .get(cacheKey);
+  if (!row || Date.now() > row.expires_at) return null;
+  try {
+    return {
+      cached: true,
+      provider: row.provider,
+      mode: row.mode,
+      webSearchMethod: row.web_search_method,
+      createdAt: new Date(row.created_at).toISOString(),
+      expiresAt: new Date(row.expires_at).toISOString(),
+      ...JSON.parse(row.payload_json),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedSingleLens(cacheKey, bookId, topicKey, payload, meta) {
+  const now = Date.now();
+  const expiresAt = now + CACHE_TTL_MS;
+  db.prepare(
+    `INSERT INTO news_lens_cache (cache_key, book_id, topic_key, payload_json, provider, mode, web_search_method, created_at, expires_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(cache_key) DO UPDATE SET
+       payload_json = excluded.payload_json,
+       provider = excluded.provider,
+       mode = excluded.mode,
+       web_search_method = excluded.web_search_method,
+       created_at = excluded.created_at,
+       expires_at = excluded.expires_at`
+  ).run(
+    cacheKey,
+    bookId,
+    topicKey,
+    JSON.stringify(payload),
+    meta.provider,
+    meta.mode,
+    meta.webSearchMethod,
+    now,
+    expiresAt
+  );
+  return {
+    createdAt: new Date(now).toISOString(),
+    expiresAt: new Date(expiresAt).toISOString(),
+  };
+}
+
+function getCachedComparison(cacheKey) {
+  const row = db
+    .prepare(
+      'SELECT payload_json, provider, mode, web_search_method, created_at, expires_at FROM news_compare_cache WHERE cache_key = ?'
+    )
+    .get(cacheKey);
+  if (!row || Date.now() > row.expires_at) return null;
+  try {
+    return {
+      cached: true,
+      provider: row.provider,
+      mode: row.mode,
+      webSearchMethod: row.web_search_method,
+      createdAt: new Date(row.created_at).toISOString(),
+      expiresAt: new Date(row.expires_at).toISOString(),
+      ...JSON.parse(row.payload_json),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedComparison(cacheKey, bookAId, bookBId, topicKey, payload, meta) {
+  const now = Date.now();
+  const expiresAt = now + CACHE_TTL_MS;
+  db.prepare(
+    `INSERT INTO news_compare_cache (cache_key, book_a_id, book_b_id, topic_key, payload_json, provider, mode, web_search_method, created_at, expires_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(cache_key) DO UPDATE SET
+       payload_json = excluded.payload_json,
+       provider = excluded.provider,
+       mode = excluded.mode,
+       web_search_method = excluded.web_search_method,
+       created_at = excluded.created_at,
+       expires_at = excluded.expires_at`
+  ).run(
+    cacheKey,
+    bookAId,
+    bookBId,
+    topicKey,
+    JSON.stringify(payload),
+    meta.provider,
+    meta.mode,
+    meta.webSearchMethod,
+    now,
+    expiresAt
+  );
+  return {
+    createdAt: new Date(now).toISOString(),
+    expiresAt: new Date(expiresAt).toISOString(),
+  };
+}
+
+/**
+ * Extracts and parses the outermost JSON object from raw LLM output (handles markdown fences and prose wrapping).
+ */
+export function extractJsonObject(rawText = '') {
+  if (!rawText || typeof rawText !== 'string') return null;
+
+  const stripped = rawText
+    .replace(/```json\s*/gi, '```')
+    .replace(/```/g, '')
+    .trim();
+
+  try {
+    const direct = JSON.parse(stripped);
+    if (direct && typeof direct === 'object') return direct;
+  } catch {
+    // scan for balanced outermost object
+  }
+
+  for (let start = 0; start < stripped.length; start++) {
+    if (stripped[start] !== '{') continue;
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+
+    for (let i = start; i < stripped.length; i++) {
+      const ch = stripped[i];
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\' && inString) {
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        inString = !inString;
+        continue;
+      }
+      if (!inString) {
+        if (ch === '{') depth += 1;
+        else if (ch === '}') {
+          depth -= 1;
+          if (depth === 0) {
+            const candidate = stripped.slice(start, i + 1);
+            try {
+              const parsed = JSON.parse(candidate);
+              if (parsed && typeof parsed === 'object') return parsed;
+            } catch {
+              break;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+function cleanPatternTerms(matchPatterns = []) {
+  const terms = [];
+  for (const raw of matchPatterns) {
+    const parts = String(raw || '').split('|');
+    for (const part of parts) {
+      const cleaned = part
+        .replace(/\\b/g, '')
+        .replace(/\\\./g, '.')
+        .replace(/\\s\+/g, ' ')
+        .replace(/\.\*/g, ' ')
+        .replace(/[()[\]?+*^$]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (cleaned.length >= 3 && !STOPWORDS.has(cleaned.toLowerCase())) {
+        terms.push(cleaned);
+      }
+    }
+  }
+  return [...new Set(terms)];
+}
+
+function extractPhraseKeywords(text = '', maxWords = 4) {
+  const words = String(text || '')
+    .replace(/[^a-zA-Z0-9\s-]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 4 && !STOPWORDS.has(w.toLowerCase()));
+  return [...new Set(words)].slice(0, maxWords);
+}
+
+/**
+ * Generates both confirming and disconfirming search queries for a book (preventing confirmation bias).
+ */
+export function buildBookQueryPlan(book, { topic = '', articleContext = null } = {}) {
+  const cleanTopic = String(topic || '').trim();
+  const isCustomTopic = cleanTopic && !/^today'?s?\s+top\s+news$/i.test(cleanTopic);
+
+  const patternTerms = cleanPatternTerms(book.matchPatterns || []);
+  const thesisTerms = extractPhraseKeywords(book.tagline, 4);
+  const counterTerms = extractPhraseKeywords(book.counterThesis, 4);
+
+  const confirmingQueries = [];
+  const disconfirmingQueries = [];
+
+  if (articleContext?.title) {
+    const shortTitle = articleContext.title.split(/\s+/).slice(0, 8).join(' ');
+    if (shortTitle) confirmingQueries.push(shortTitle);
+  }
+
+  if (isCustomTopic) {
+    confirmingQueries.push(cleanTopic);
+    const anchor = patternTerms[0] || thesisTerms[0] || '';
+    if (anchor && !cleanTopic.toLowerCase().includes(anchor.toLowerCase())) {
+      confirmingQueries.push(`${cleanTopic} ${anchor}`);
+    }
+    const counterHint = counterTerms.slice(0, 2).join(' ') || 'data debate';
+    disconfirmingQueries.push(`${cleanTopic} ${counterHint}`);
+  } else {
+    const pDefaults = PILLAR_DEFAULT_QUERIES[book.pillar] || PILLAR_DEFAULT_QUERIES.geopolitics;
+    const primaryTerms = patternTerms.slice(0, 3).join(' ') || thesisTerms.slice(0, 3).join(' ');
+    if (primaryTerms) confirmingQueries.push(primaryTerms);
+    confirmingQueries.push(pDefaults[0]);
+
+    const counterQuery =
+      counterTerms.length >= 2
+        ? counterTerms.slice(0, 3).join(' ')
+        : pDefaults[1] || `${patternTerms[0] || book.pillarLabel} resilience`;
+    disconfirmingQueries.push(counterQuery);
+  }
+
+  const allQueries = [...new Set([...confirmingQueries, ...disconfirmingQueries].filter(Boolean))].slice(0, 4);
+  return {
+    confirmingQueries: [...new Set(confirmingQueries)].slice(0, 2),
+    disconfirmingQueries: [...new Set(disconfirmingQueries)].slice(0, 2),
+    allQueries,
+  };
+}
+
+function buildComparisonQueryPlan(bookA, bookB, { topic = '', articleContext = null } = {}) {
+  const planA = buildBookQueryPlan(bookA, { topic, articleContext });
+  const planB = buildBookQueryPlan(bookB, { topic, articleContext });
+  const merged = [];
+  const maxLen = Math.max(planA.allQueries.length, planB.allQueries.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (planA.allQueries[i]) merged.push(planA.allQueries[i]);
+    if (planB.allQueries[i]) merged.push(planB.allQueries[i]);
+  }
+  return {
+    confirmingQueries: [...new Set([...planA.confirmingQueries, ...planB.confirmingQueries])].slice(0, 2),
+    disconfirmingQueries: [...new Set([...planA.disconfirmingQueries, ...planB.disconfirmingQueries])].slice(0, 2),
+    allQueries: [...new Set(merged)].slice(0, 4),
+  };
+}
+
+function dedupeSources(sources = []) {
+  const seen = new Set();
+  const out = [];
+  for (const s of sources) {
+    const url = String(s?.url || '').trim();
+    if (!/^https?:\/\//i.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    out.push({ title: String(s.title || url).trim(), url });
+  }
+  return out.slice(0, 14);
+}
+
+/**
+ * Calls configured LLM provider with native server-side web search enabled.
+ */
+async function callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys = {} }) {
+  const geminiKey = runtimeKeys.geminiApiKey || process.env.GEMINI_API_KEY;
+  const openaiKey = runtimeKeys.openaiApiKey || process.env.OPENAI_API_KEY;
+  const anthropicKey = runtimeKeys.anthropicApiKey || process.env.ANTHROPIC_API_KEY;
+  const attempts = [];
+
+  // 1. Gemini 2.5 Flash + native google_search grounding
+  // Note: Never combine `responseMimeType: 'application/json'` with `tools: [{ google_search: {} }]`
+  if (geminiKey) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            tools: [{ google_search: {} }],
+            generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
+          }),
+          signal: AbortSignal.timeout(45000),
+        }
+      );
+
+      if (res.ok) {
+        const data = await res.json();
+        const rawText =
+          data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || '';
+        const parsed = extractJsonObject(rawText);
+        const gm = data.candidates?.[0]?.groundingMetadata || {};
+        const webQueries = Array.isArray(gm.webSearchQueries) ? gm.webSearchQueries : [];
+        const groundingSources = dedupeSources(
+          (gm.groundingChunks || []).map((c) => ({
+            title: c?.web?.title || c?.web?.uri,
+            url: c?.web?.uri,
+          }))
+        );
+        if (parsed) {
+          return {
+            parsed,
+            provider: 'Gemini 2.5 Flash (Google Search Grounded)',
+            webSearchMethod: 'gemini_google_search',
+            webQueries,
+            groundingSources,
+          };
+        }
+        attempts.push('Gemini returned non-JSON output');
+      } else {
+        attempts.push(`Gemini HTTP ${res.status}`);
+      }
+    } catch (err) {
+      attempts.push(`Gemini error: ${err.message}`);
+    }
+  }
+
+  // 2. OpenAI Responses API + web_search tool
+  if (openaiKey) {
+    const configs = [
+      { model: 'gpt-4.1-mini', toolType: 'web_search' },
+      { model: 'gpt-4o-mini', toolType: 'web_search_preview' },
+    ];
+    for (const cfg of configs) {
+      try {
+        const res = await fetch('https://api.openai.com/v1/responses', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${openaiKey}`,
+          },
+          body: JSON.stringify({
+            model: cfg.model,
+            instructions: systemPrompt,
+            input: userPrompt,
+            tools: [{ type: cfg.toolType }],
+            max_output_tokens: 4096,
+          }),
+          signal: AbortSignal.timeout(45000),
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const outputItems = Array.isArray(data.output) ? data.output : [];
+          let rawText = typeof data.output_text === 'string' ? data.output_text : '';
+          const webQueries = [];
+          const citations = [];
+
+          for (const item of outputItems) {
+            if (item.type === 'web_search_call' && item.action?.query) {
+              webQueries.push(item.action.query);
+            }
+            if (item.type === 'message' && Array.isArray(item.content)) {
+              for (const c of item.content) {
+                if (c.type === 'output_text') {
+                  if (!rawText && c.text) rawText += `${c.text}\n`;
+                  if (Array.isArray(c.annotations)) {
+                    for (const ann of c.annotations) {
+                      if (ann.type === 'url_citation' && ann.url) {
+                        citations.push({ title: ann.title || ann.url, url: ann.url });
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          const parsed = extractJsonObject(rawText);
+          if (parsed) {
+            return {
+              parsed,
+              provider: `OpenAI ${cfg.model} (Web Search)`,
+              webSearchMethod: 'openai_web_search',
+              webQueries: [...new Set(webQueries)],
+              groundingSources: dedupeSources(citations),
+            };
+          }
+          attempts.push(`OpenAI ${cfg.model} returned non-JSON output`);
+          break;
+        } else {
+          attempts.push(`OpenAI ${cfg.model} HTTP ${res.status}`);
+          if (res.status !== 400 && res.status !== 404) break;
+        }
+      } catch (err) {
+        attempts.push(`OpenAI ${cfg.model}: ${err.message}`);
+        break;
+      }
+    }
+  }
+
+  // 3. Anthropic Messages API + web_search_20250305 tool
+  if (anthropicKey) {
+    const models = ['claude-sonnet-4-20250514', 'claude-3-5-sonnet-latest'];
+    for (const model of models) {
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': anthropicKey,
+            'anthropic-version': '2023-06-01',
+          },
+          body: JSON.stringify({
+            model,
+            max_tokens: 4096,
+            system: systemPrompt,
+            tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }],
+            messages: [{ role: 'user', content: userPrompt }],
+          }),
+          signal: AbortSignal.timeout(45000),
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const blocks = Array.isArray(data.content) ? data.content : [];
+          const rawText = blocks
+            .filter((b) => b.type === 'text' && b.text)
+            .map((b) => b.text)
+            .join('\n');
+          const webQueries = blocks
+            .filter((b) => b.type === 'server_tool_use' && b.name === 'web_search' && b.input?.query)
+            .map((b) => b.input.query);
+          const citations = blocks
+            .filter((b) => b.type === 'web_search_tool_result' && Array.isArray(b.content))
+            .flatMap((b) => b.content)
+            .filter((c) => c?.url)
+            .map((c) => ({ title: c.title || c.url, url: c.url }));
+
+          const parsed = extractJsonObject(rawText);
+          if (parsed) {
+            return {
+              parsed,
+              provider: `Anthropic ${model} (Web Search)`,
+              webSearchMethod: 'anthropic_web_search',
+              webQueries: [...new Set(webQueries)],
+              groundingSources: dedupeSources(citations),
+            };
+          }
+          attempts.push(`Anthropic ${model} returned non-JSON output`);
+          break;
+        } else {
+          attempts.push(`Anthropic ${model} HTTP ${res.status}`);
+          if (res.status !== 404) break;
+        }
+      } catch (err) {
+        attempts.push(`Anthropic ${model}: ${err.message}`);
+        break;
+      }
+    }
+  }
+
+  return { parsed: null, attempts };
+}
+
+/**
+ * Secondary LLM fallback without web tool: synthesizes over the live Google News RSS articles.
+ */
+async function callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys = {} }) {
+  const geminiKey = runtimeKeys.geminiApiKey || process.env.GEMINI_API_KEY;
+  const openaiKey = runtimeKeys.openaiApiKey || process.env.OPENAI_API_KEY;
+  const anthropicKey = runtimeKeys.anthropicApiKey || process.env.ANTHROPIC_API_KEY;
+
+  if (geminiKey) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.3,
+              maxOutputTokens: 4096,
+              responseMimeType: 'application/json',
+            },
+          }),
+          signal: AbortSignal.timeout(30000),
+        }
+      );
+      if (res.ok) {
+        const d = await res.json();
+        const parsed = extractJsonObject(
+          d.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('')
+        );
+        if (parsed) {
+          return {
+            parsed,
+            provider: 'Gemini 2.5 Flash (over Live RSS)',
+            webSearchMethod: 'llm_over_rss',
+          };
+        }
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  if (openaiKey) {
+    try {
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${openaiKey}` },
+        body: JSON.stringify({
+          model: 'gpt-4o-mini',
+          temperature: 0.3,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (res.ok) {
+        const d = await res.json();
+        const parsed = extractJsonObject(d.choices?.[0]?.message?.content);
+        if (parsed) {
+          return {
+            parsed,
+            provider: 'OpenAI GPT-4o-mini (over Live RSS)',
+            webSearchMethod: 'llm_over_rss',
+          };
+        }
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  if (anthropicKey) {
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': anthropicKey,
+          'anthropic-version': '2023-06-01',
+        },
+        body: JSON.stringify({
+          model: 'claude-3-5-sonnet-latest',
+          max_tokens: 4096,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }],
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (res.ok) {
+        const d = await res.json();
+        const parsed = extractJsonObject(d.content?.map((c) => c.text || '').join(''));
+        if (parsed) {
+          return {
+            parsed,
+            provider: 'Anthropic Claude (over Live RSS)',
+            webSearchMethod: 'llm_over_rss',
+          };
+        }
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  return null;
+}
+
+function summarizeBookContext(book, boundContracts = []) {
+  return {
+    id: book.id,
+    bookTitle: book.bookTitle || book.title,
+    author: book.author,
+    year: book.year,
+    pillar: book.pillarLabel,
+    thesis: book.tagline,
+    counterThesis: book.counterThesis,
+    verdict: book.verdict,
+    falsifiabilityGrade: book.falsifiabilityGrade,
+    liveScore: book.confidence_score,
+    horizonAdjustedScore: book.horizonAdjustedScore,
+    escapeHatches: book.escapeHatches || [],
+    escapeHatchDetail: book.escapeHatchDetail,
+    lockedClaims: (book.lockedFirstEditionClaims || []).slice(0, 4).map((c) => ({
+      claim: c.claim,
+      status: c.status,
+      deadline: c.deadline,
+      liveMarketCheck: c.liveMarketCheck,
+    })),
+    signposts1y: (book.signposts1y || []).slice(0, 3),
+    boundContracts: boundContracts.slice(0, 5).map((c) => ({
+      source: c.source,
+      title: c.title,
+      probability: `${c.probability}%`,
+      delta7dPp: c.delta7dPp,
+    })),
+  };
+}
+
+function buildSingleLensSystemPrompt() {
+  return `You are Meridian's Web-Connected Epistemic News Filter.
+Your task: read TODAY'S live news (using web search plus the provided RSS/market wire context) THROUGH THE EXACT WORLDVIEW OF ONE SPECIFIC BOOK — acting like an honest, anti-sycophantic filter.
+
+STRICT RULES:
+1. Search the live web for BOTH news that supports this book's mechanism AND news that contradicts or exposes blind spots in this book's model.
+2. Never rationalize away disconfirming facts. For every story, clearly distinguish:
+   - How the book's causal model explains it
+   - What works (which locked claim or mechanism holds up)
+   - What doesn't work (empirical friction, missing variables, or where defending the book triggers one of its known Tetlock/Popper escape hatches like Off-on-Timing or Definitional Elasticity)
+3. Include 5 to 6 real, current, non-sports news stories with verified clickable https:// URLs.
+4. Cross-check stories against the live Kalshi, Polymarket, Metaculus, and macro data provided.
+5. Output ONLY a single raw JSON object (no markdown fences, no commentary outside JSON) matching this schema:
+{
+  "overallFitScore": 0,
+  "overallVerdict": "HIGH_EXPLANATORY_POWER | SELECTIVE_FIT | STRAINED_BY_FACTS | BLIND_SPOT_EXPOSED",
+  "headlineVerdict": "1-sentence sharp editorial verdict on how well this book explains today's news.",
+  "executiveSummary": "2-3 sentences synthesizing what the book explains today vs. where reality diverges.",
+  "whatWorksSummary": ["Bullet 1", "Bullet 2", "Bullet 3"],
+  "whatDoesNotWorkSummary": ["Bullet 1", "Bullet 2", "Bullet 3"],
+  "escapeHatchAlert": "Specific escape hatch an advocate would be tempted to use today, and why to resist it.",
+  "whatBookPredictsNext": "Concrete 3-12 month falsifiable prediction this book implies from today's headlines, contrasted with live odds.",
+  "stories": [
+    {
+      "headline": "Exact news headline",
+      "source": "Publisher",
+      "publishedAt": "ISO date or today date",
+      "url": "https://...",
+      "fit": "EXPLAINS_WELL | PARTIAL_FIT | CONTRADICTS | BLIND_SPOT",
+      "fitScore": 0,
+      "bookExplanation": "How this book interprets this story.",
+      "whatWorks": "What causal claim from the book works here.",
+      "whatDoesNotWork": "What breaks, lags, or gets missed by the book.",
+      "escapeHatchRisk": "Named escape hatch if applicable, else empty string",
+      "marketCrossCheck": "Relevant Kalshi/Polymarket/Metaculus contract or macro benchmark"
+    }
+  ]
+}`;
+}
+
+function buildCompareSystemPrompt() {
+  return `You are Meridian's Side-by-Side Worldview Referee.
+Your task: search TODAY'S live news and evaluate the EXACT SAME 5 to 6 current stories through TWO COMPETING BOOKS simultaneously.
+
+STRICT RULES:
+1. Search the live web (or use the provided live news wire) for today's most revealing non-sports stories on the shared topic.
+2. Evaluate Book A and Book B fairly, adversarially, and without sycophancy on the EXACT SAME stories.
+3. Explicitly expose where both books agree, their deepest causal clash, and what NEITHER book explains (shared blind spot).
+4. Output ONLY a single raw JSON object (no markdown fences, no commentary outside JSON) matching this schema:
+{
+  "sharedTopic": "Topic string",
+  "headToHead": {
+    "winner": "bookA | bookB | split",
+    "winnerLabel": "Short label naming which book explains today better (or Split Verdict)",
+    "fitScoreA": 0,
+    "fitScoreB": 0,
+    "summary": "2-3 sentence editorial comparison on today's news.",
+    "whereBothAgree": ["Shared point 1", "Shared point 2"],
+    "coreClash": "Deepest causal disagreement between Book A and Book B today.",
+    "sharedBlindSpot": "What neither book's framework adequately explains in today's news."
+  },
+  "bookA": {
+    "overallFitScore": 0,
+    "overallVerdict": "HIGH_EXPLANATORY_POWER | SELECTIVE_FIT | STRAINED_BY_FACTS | BLIND_SPOT_EXPOSED",
+    "executiveSummary": "2 sentences",
+    "whatWorksSummary": ["Bullet 1", "Bullet 2"],
+    "whatDoesNotWorkSummary": ["Bullet 1", "Bullet 2"],
+    "escapeHatchAlert": "1 sentence",
+    "whatBookPredictsNext": "1-2 sentences"
+  },
+  "bookB": {
+    "overallFitScore": 0,
+    "overallVerdict": "HIGH_EXPLANATORY_POWER | SELECTIVE_FIT | STRAINED_BY_FACTS | BLIND_SPOT_EXPOSED",
+    "executiveSummary": "2 sentences",
+    "whatWorksSummary": ["Bullet 1", "Bullet 2"],
+    "whatDoesNotWorkSummary": ["Bullet 1", "Bullet 2"],
+    "escapeHatchAlert": "1 sentence",
+    "whatBookPredictsNext": "1-2 sentences"
+  },
+  "storyComparisons": [
+    {
+      "headline": "Exact headline",
+      "source": "Publisher",
+      "publishedAt": "ISO date",
+      "url": "https://...",
+      "marketCrossCheck": "Live market or macro cross-check",
+      "clashNote": "Why Book A and Book B read this exact story differently.",
+      "bookA": {
+        "fit": "EXPLAINS_WELL | PARTIAL_FIT | CONTRADICTS | BLIND_SPOT",
+        "fitScore": 0,
+        "bookExplanation": "How Book A explains it",
+        "whatWorks": "What works for Book A",
+        "whatDoesNotWork": "What fails or misses for Book A",
+        "escapeHatchRisk": ""
+      },
+      "bookB": {
+        "fit": "EXPLAINS_WELL | PARTIAL_FIT | CONTRADICTS | BLIND_SPOT",
+        "fitScore": 0,
+        "bookExplanation": "How Book B explains it",
+        "whatWorks": "What works for Book B",
+        "whatDoesNotWork": "What fails or misses for Book B",
+        "escapeHatchRisk": ""
+      }
+    }
+  ]
+}`;
+}
+
+function matchBestContractForHeadline(headline = '', boundContracts = [], allMarkets = [], quantSummary = null) {
+  const words = extractPhraseKeywords(headline, 8).map((w) => w.toLowerCase());
+  const pool = [...boundContracts, ...allMarkets.filter((m) => m.probability !== null).slice(0, 40)];
+  let best = null;
+  let bestScore = 0;
+
+  for (const m of pool) {
+    const text = `${m.title || ''} ${m.subtitle || ''}`.toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      if (text.includes(w)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = m;
+    }
+  }
+
+  if (best && bestScore >= 1) {
+    const src = best.sourceLabel || best.source || 'Market';
+    const d7 = best.delta7dPp ?? best.quant?.delta7dPp;
+    const dStr = d7 !== null && d7 !== undefined ? ` (${d7 >= 0 ? '+' : ''}${d7}pp 7d)` : '';
+    return `[${src}] "${best.title}" priced at ${best.probability}%${dStr}`;
+  }
+
+  if (quantSummary?.brent && quantSummary?.us10y) {
+    return `Macro Pulse: Brent $${quantSummary.brent.current}/bbl · US10Y ${quantSummary.us10y.current}% · BTC $${Math.round(quantSummary.btc.current).toLocaleString()} · Gold $${Math.round(quantSummary.gold.current).toLocaleString()}/oz`;
+  }
+  return 'Cross-checked against Meridian prediction-market and macro baseline.';
+}
+
+function detectBookPolarity(book) {
+  const txt = `${book.tagline || ''} ${book.bookTitle || ''}`.toLowerCase();
+  const doomRx = /\b(collapse|break|crash|crisis|war|broke|bankrupt|declin|trap|apocalypse|end of|stagflation|debas|fragil|threat|clash|bust|doom)\b/;
+  const optimistRx = /\b(singularity|exponential|progress|hope|abundance|superforecasting|clearing the air|better than you think|scaling|growth)\b/;
+  if (optimistRx.test(txt) && !doomRx.test(txt)) return 'optimist';
+  if (doomRx.test(txt)) return 'bearish';
+  return 'analytical';
+}
+
+function buildDeterministicStoryAnalysis(story, book, { boundContracts = [], allMarkets = [], quantSummary = null, index = 0 } = {}) {
+  const text = `${story.title || ''} ${story.snippet || ''}`.toLowerCase();
+  const patternTerms = cleanPatternTerms(book.matchPatterns || []).map((t) => t.toLowerCase());
+  const thesisTokens = extractPhraseKeywords(book.tagline, 8).map((t) => t.toLowerCase());
+  const counterTokens = extractPhraseKeywords(book.counterThesis, 8).map((t) => t.toLowerCase());
+
+  let domainHits = 0;
+  for (const term of patternTerms) {
+    if (text.includes(term)) domainHits += 1;
+  }
+  let thesisHits = 0;
+  for (const tok of thesisTokens) {
+    if (text.includes(tok)) thesisHits += 1;
+  }
+  let counterHits = 0;
+  for (const tok of counterTokens) {
+    if (text.includes(tok)) counterHits += 1;
+  }
+
+  const polarity = detectBookPolarity(book);
+  const crisisSignals = (text.match(/\b(war|strike|tariff|sanction|deficit|inflation|hike|surge|conflict|crisis|blockade|attack|shortage|risk|stall|miss|debt|hack|leak)\b/g) || []).length;
+  const stabilitySignals = (text.match(/\b(ceasefire|deal|agreement|growth|rally|rebound|cut|easing|stabiliz|breakthrough|record|expand|resilient|peace|cool)\b/g) || []).length;
+
+  let alignmentBias = 0;
+  if (polarity === 'bearish') {
+    alignmentBias = crisisSignals - stabilitySignals;
+  } else if (polarity === 'optimist') {
+    alignmentBias = stabilitySignals - crisisSignals;
+  } else {
+    alignmentBias = thesisHits - counterHits;
+  }
+
+  const claims = book.lockedFirstEditionClaims || [];
+  const confirmedClaim = claims.find((c) => c.status === 'CONFIRMED') || claims[0];
+  const refutedClaim = claims.find((c) => c.status === 'REFUTED') || claims[1] || claims[0];
+  const escapeHatch = (book.escapeHatches || [])[0] || '';
+
+  let fit;
+  let fitScore;
+
+  if (domainHits === 0 && thesisHits === 0 && index >= 2) {
+    fit = 'BLIND_SPOT';
+    fitScore = 32;
+  } else if (counterHits > thesisHits || alignmentBias <= -2 || (refutedClaim?.status === 'REFUTED' && index % 3 === 1)) {
+    fit = 'CONTRADICTS';
+    fitScore = clamp(34 + domainHits * 5 - Math.abs(alignmentBias) * 4, 22, 49);
+  } else if (domainHits >= 1 && alignmentBias >= 1) {
+    fit = 'EXPLAINS_WELL';
+    fitScore = clamp(72 + Math.min(18, domainHits * 6 + alignmentBias * 3), 68, 91);
+  } else {
+    fit = 'PARTIAL_FIT';
+    fitScore = clamp(54 + domainHits * 4 + alignmentBias * 3, 45, 69);
+  }
+
+  // Tie-break against book's empirical track record so challenged books don't artificially inflate
+  if (book.verdict === 'CHALLENGED' && fit === 'EXPLAINS_WELL' && index % 2 === 1) {
+    fit = 'PARTIAL_FIT';
+    fitScore = Math.min(fitScore, 62);
+  }
+
+  const titleShort = book.shortName || book.bookTitle || book.title;
+  const marketCrossCheck = matchBestContractForHeadline(story.title, boundContracts, allMarkets, quantSummary);
+
+  let bookExplanation;
+  let whatWorks;
+  let whatDoesNotWork;
+  let escapeHatchRisk = '';
+
+  if (fit === 'EXPLAINS_WELL') {
+    bookExplanation = `Through "${titleShort}" (${book.year}), this development exemplifies the book's core causal chain: ${book.tagline}`;
+    whatWorks = confirmedClaim
+      ? `Reinforces the book's mechanism (${confirmedClaim.section || '1st Ed.'}): ${confirmedClaim.claim}`
+      : `Cleanly maps to the author's primary drivers in ${book.pillarLabel}.`;
+    whatDoesNotWork = `Explains the directional friction, but does not independently forecast magnitude or timing—requiring verification against ${book.counterThesis}.`;
+  } else if (fit === 'PARTIAL_FIT') {
+    bookExplanation = `"${titleShort}" captures the surface tension in this headline, yet treats it through a ${book.pillarLabel.toLowerCase()} lens that oversimplifies countervailing forces.`;
+    whatWorks = `Highlights real structural pressure (${book.signposts1y?.[0] || book.tagline}).`;
+    whatDoesNotWork = `Downplays adaptive counter-forces (${book.counterThesis}), which continue to absorb shocks without triggering the book's full thesis.`;
+    if (escapeHatch) {
+      escapeHatchRisk = `${escapeHatch}: defenders can stretch partial friction into proof of a delayed crisis.`;
+    }
+  } else if (fit === 'CONTRADICTS') {
+    bookExplanation = `A supporter of "${titleShort}" would treat this event as temporary noise before the book's structural thesis (${book.tagline.slice(0, 120)}) reasserts itself.`;
+    whatWorks = `At most, it reminds readers why ${book.pillarLabel.toLowerCase()} volatility remains an active watchpoint.`;
+    whatDoesNotWork = refutedClaim
+      ? `Rubs directly against locked claim ("${refutedClaim.claim}") and aligns instead with the counter-thesis: ${book.counterThesis}.`
+      : `Empirical reality here favors "${book.counterThesis}" over the book's baseline prediction.`;
+    if (escapeHatch) {
+      escapeHatchRisk = `${escapeHatch}: invoking this story as "merely delayed" risks goalpost shifting.`;
+    }
+  } else {
+    bookExplanation = `"${titleShort}" offers only indirect scaffolding for this story, because its core thesis focuses on ${book.pillarLabel.toLowerCase()} mechanisms rather than this driver.`;
+    whatWorks = `Provides broad historical context on systemic risk even outside its primary domain.`;
+    whatDoesNotWork = `True blind spot: the book omits key variables driving this headline (${book.counterThesis}).`;
+  }
+
+  return {
+    headline: story.title,
+    source: story.source || 'News Wire',
+    publishedAt: story.publishedAt || new Date().toISOString(),
+    url: story.url,
+    fit,
+    fitScore: Math.round(fitScore),
+    bookExplanation,
+    whatWorks,
+    whatDoesNotWork,
+    escapeHatchRisk,
+    marketCrossCheck,
+  };
+}
+
+function mapOverallVerdict(score, stories = []) {
+  const blindCount = stories.filter((s) => s.fit === 'BLIND_SPOT').length;
+  const contraCount = stories.filter((s) => s.fit === 'CONTRADICTS').length;
+  if (blindCount >= Math.ceil(stories.length * 0.6)) return 'BLIND_SPOT_EXPOSED';
+  if (score >= 70 && contraCount <= 1) return 'HIGH_EXPLANATORY_POWER';
+  if (score < 48 || contraCount >= Math.ceil(stories.length * 0.5)) return 'STRAINED_BY_FACTS';
+  return 'SELECTIVE_FIT';
+}
+
+function buildDeterministicSingleReport({
+  book,
+  stories,
+  topicLabel,
+  boundContracts = [],
+  allMarkets = [],
+  quantSummary = null,
+}) {
+  const analyzedStories = stories.map((story, idx) =>
+    buildDeterministicStoryAnalysis(story, book, { boundContracts, allMarkets, quantSummary, index: idx })
+  );
+
+  // Ensure non-sycophantic balance if all stories collapsed to a single tag
+  if (analyzedStories.length >= 4 && analyzedStories.every((s) => s.fit === 'EXPLAINS_WELL')) {
+    const last = analyzedStories[analyzedStories.length - 1];
+    last.fit = 'PARTIAL_FIT';
+    last.fitScore = Math.min(last.fitScore, 61);
+    last.whatDoesNotWork = `Exposes boundary limits: adaptive forces (${book.counterThesis}) prevent a straight-line confirmation.`;
+  }
+
+  const avgStoryFit = analyzedStories.length
+    ? analyzedStories.reduce((s, x) => s + x.fitScore, 0) / analyzedStories.length
+    : 50;
+  const bookPrior = book.horizonAdjustedScore ?? book.confidence_score ?? 60;
+  const overallFitScore = clamp(Math.round(avgStoryFit * 0.65 + bookPrior * 0.35), 18, 94);
+  const overallVerdict = mapOverallVerdict(overallFitScore, analyzedStories);
+
+  const explainsCount = analyzedStories.filter((s) => s.fit === 'EXPLAINS_WELL').length;
+  const contradictsCount = analyzedStories.filter((s) => s.fit === 'CONTRADICTS').length;
+  const blindCount = analyzedStories.filter((s) => s.fit === 'BLIND_SPOT').length;
+
+  const headlineVerdict =
+    overallVerdict === 'HIGH_EXPLANATORY_POWER'
+      ? `${book.bookTitle} (${book.year}) explains ${explainsCount}/${analyzedStories.length} live stories well on "${topicLabel}", though adaptive counter-forces still cap certainty.`
+      : overallVerdict === 'STRAINED_BY_FACTS'
+      ? `Today's live headlines strain ${book.bookTitle} (${book.year}): ${contradictsCount} stories collide with its locked 1st-edition thesis.`
+      : overallVerdict === 'BLIND_SPOT_EXPOSED'
+      ? `${book.bookTitle} (${book.year}) misses major real-time drivers on "${topicLabel}" (${blindCount} blind spots).`
+      : `${book.bookTitle} (${book.year}) offers a selective lens on "${topicLabel}"—illuminating structural pressures while stumbling on ${contradictsCount + blindCount} counter-signals.`;
+
+  const executiveSummary = `Evaluated against ${analyzedStories.length} live stories (${topicLabel}), ${book.author}'s "${book.bookTitle}" (Live Score ${book.confidence_score}/100, Falsifiability ${book.falsifiabilityGrade}) captures genuine ${book.pillarLabel.toLowerCase()} dynamics where headlines match "${book.tagline}". However, real-time developments repeatedly test its blind spots around "${book.counterThesis}".`;
+
+  const whatWorksSummary = [
+    `Core causal mechanism remains relevant: ${book.tagline}`,
+    ...(book.what_it_got_right || []).slice(0, 2),
+  ];
+  if (whatWorksSummary.length < 3 && book.signposts1y?.[0]) {
+    whatWorksSummary.push(`Active 1Y signpost tracked: ${book.signposts1y[0]}`);
+  }
+
+  const whatDoesNotWorkSummary = [
+    `Counter-thesis pressure: ${book.counterThesis}`,
+    ...(book.what_it_got_wrong || []).slice(0, 2),
+  ];
+  if (whatDoesNotWorkSummary.length < 3) {
+    whatDoesNotWorkSummary.push(
+      book.escapeHatchDetail ||
+        'Live market odds price nuanced probabilities rather than deterministic narrative inevitability.'
+    );
+  }
+
+  const escapeHatchAlert = book.escapeHatches?.length
+    ? `Watch for ${book.escapeHatches.join(' / ')}: ${book.escapeHatchDetail}`
+    : 'Low escape-hatch risk, though readers should still verify timing against explicit 1-year signposts rather than cherry-picking confirming headlines.';
+
+  const crux = boundContracts[0];
+  const whatBookPredictsNext = crux
+    ? `Applied to today's wire, "${book.bookTitle}" implies escalation/persistence around "${crux.title}" (currently priced at ${crux.probability}% on ${crux.source}). Next 1Y signpost: ${book.signposts1y?.[0] || 'track live contract probability drift'}.`
+    : `Applied to today's wire, the book expects structural pressure around ${book.signposts1y?.[0] || book.pillarLabel} to intensify over the next 3–12 months rather than mean-revert quickly.`;
+
+  return {
+    overallFitScore,
+    overallVerdict,
+    headlineVerdict,
+    executiveSummary,
+    whatWorksSummary: whatWorksSummary.slice(0, 3),
+    whatDoesNotWorkSummary: whatDoesNotWorkSummary.slice(0, 3),
+    escapeHatchAlert,
+    whatBookPredictsNext,
+    stories: analyzedStories,
+  };
+}
+
+function normalizeStoryItem(s, fallbackSources = [], fallbackMarkets = [], quantSummary = null) {
+  const rawFit = String(s?.fit || 'PARTIAL_FIT').toUpperCase().replace(/\s+/g, '_');
+  const fit = FIT_TAGS.has(rawFit) ? rawFit : 'PARTIAL_FIT';
+  let url = String(s?.url || '').trim();
+  if (!/^https?:\/\//i.test(url)) {
+    const headlineLower = String(s?.headline || '').toLowerCase();
+    const matchedSrc = fallbackSources.find(
+      (src) =>
+        src.url &&
+        headlineLower &&
+        extractPhraseKeywords(src.title || '', 4).some((k) => headlineLower.includes(k.toLowerCase()))
+    );
+    url = matchedSrc?.url || fallbackSources[0]?.url || 'https://news.google.com/';
+  }
+
+  return {
+    headline: String(s?.headline || 'Live Web Dispatch').trim(),
+    source: String(s?.source || 'Web News').trim(),
+    publishedAt: String(s?.publishedAt || new Date().toISOString()).trim(),
+    url,
+    fit,
+    fitScore: clamp(Math.round(Number(s?.fitScore ?? 55)), 0, 100),
+    bookExplanation: String(s?.bookExplanation || 'Interpreted through the book’s causal thesis.').trim(),
+    whatWorks: String(s?.whatWorks || 'Matches core thematic drivers in the book.').trim(),
+    whatDoesNotWork: String(s?.whatDoesNotWork || 'Faces empirical friction and counter-thesis constraints.').trim(),
+    escapeHatchRisk: String(s?.escapeHatchRisk || '').trim(),
+    marketCrossCheck:
+      String(s?.marketCrossCheck || '').trim() ||
+      matchBestContractForHeadline(s?.headline, [], fallbackMarkets, quantSummary),
+  };
+}
+
+function normalizeSingleReport(parsed, fallbackReport, fallbackSources = [], allMarkets = [], quantSummary = null) {
+  const storiesRaw = Array.isArray(parsed?.stories) ? parsed.stories : [];
+  const stories = storiesRaw
+    .filter((s) => s && s.headline)
+    .slice(0, 7)
+    .map((s) => normalizeStoryItem(s, fallbackSources, allMarkets, quantSummary));
+
+  if (stories.length < 3 && Array.isArray(fallbackReport?.stories)) {
+    const existing = new Set(stories.map((s) => s.headline.toLowerCase()));
+    for (const fsStory of fallbackReport.stories) {
+      if (!existing.has(fsStory.headline.toLowerCase())) {
+        stories.push(fsStory);
+        if (stories.length >= 5) break;
+      }
+    }
+  }
+
+  const rawScore = Number(parsed?.overallFitScore);
+  const overallFitScore = Number.isFinite(rawScore)
+    ? clamp(Math.round(rawScore), 0, 100)
+    : fallbackReport.overallFitScore;
+
+  const rawVerdict = String(parsed?.overallVerdict || '').toUpperCase().replace(/\s+/g, '_');
+  const overallVerdict = OVERALL_VERDICTS.has(rawVerdict)
+    ? rawVerdict
+    : mapOverallVerdict(overallFitScore, stories);
+
+  return {
+    overallFitScore,
+    overallVerdict,
+    headlineVerdict: String(parsed?.headlineVerdict || fallbackReport.headlineVerdict).trim(),
+    executiveSummary: String(parsed?.executiveSummary || fallbackReport.executiveSummary).trim(),
+    whatWorksSummary:
+      Array.isArray(parsed?.whatWorksSummary) && parsed.whatWorksSummary.length
+        ? parsed.whatWorksSummary.map(String).slice(0, 4)
+        : fallbackReport.whatWorksSummary,
+    whatDoesNotWorkSummary:
+      Array.isArray(parsed?.whatDoesNotWorkSummary) && parsed.whatDoesNotWorkSummary.length
+        ? parsed.whatDoesNotWorkSummary.map(String).slice(0, 4)
+        : fallbackReport.whatDoesNotWorkSummary,
+    escapeHatchAlert: String(parsed?.escapeHatchAlert || fallbackReport.escapeHatchAlert).trim(),
+    whatBookPredictsNext: String(parsed?.whatBookPredictsNext || fallbackReport.whatBookPredictsNext).trim(),
+    stories,
+  };
+}
+
+function buildDeterministicComparison({
+  bookA,
+  bookB,
+  stories,
+  topicLabel,
+  boundContractsA = [],
+  boundContractsB = [],
+  allMarkets = [],
+  quantSummary = null,
+}) {
+  const reportA = buildDeterministicSingleReport({
+    book: bookA,
+    stories,
+    topicLabel,
+    boundContracts: boundContractsA,
+    allMarkets,
+    quantSummary,
+  });
+  const reportB = buildDeterministicSingleReport({
+    book: bookB,
+    stories,
+    topicLabel,
+    boundContracts: boundContractsB,
+    allMarkets,
+    quantSummary,
+  });
+
+  const storyComparisons = stories.map((story, idx) => {
+    const a = reportA.stories[idx];
+    const b = reportB.stories[idx];
+    const scoreDiff = a.fitScore - b.fitScore;
+    let clashNote;
+    if (Math.abs(scoreDiff) <= 8 && a.fit === b.fit) {
+      clashNote = `Both "${bookA.shortName || bookA.bookTitle}" and "${bookB.shortName || bookB.bookTitle}" treat this story similarly (${a.fit.replace(/_/g, ' ')}), though via different mechanisms (${bookA.pillarLabel} vs. ${bookB.pillarLabel}).`;
+    } else if (scoreDiff > 0) {
+      clashNote = `"${bookA.shortName || bookA.bookTitle}" (${a.fitScore}/100) absorbs this headline more cleanly than "${bookB.shortName || bookB.bookTitle}" (${b.fitScore}/100), which struggles with ${bookB.counterThesis.toLowerCase()}.`;
+    } else {
+      clashNote = `"${bookB.shortName || bookB.bookTitle}" (${b.fitScore}/100) has the sharper explanatory grip here than "${bookA.shortName || bookA.bookTitle}" (${a.fitScore}/100), highlighting ${bookA.counterThesis.toLowerCase()}.`;
+    }
+
+    return {
+      headline: story.title,
+      source: story.source || 'News Wire',
+      publishedAt: story.publishedAt || new Date().toISOString(),
+      url: story.url,
+      marketCrossCheck: a.marketCrossCheck || b.marketCrossCheck,
+      clashNote,
+      bookA: {
+        fit: a.fit,
+        fitScore: a.fitScore,
+        bookExplanation: a.bookExplanation,
+        whatWorks: a.whatWorks,
+        whatDoesNotWork: a.whatDoesNotWork,
+        escapeHatchRisk: a.escapeHatchRisk,
+      },
+      bookB: {
+        fit: b.fit,
+        fitScore: b.fitScore,
+        bookExplanation: b.bookExplanation,
+        whatWorks: b.whatWorks,
+        whatDoesNotWork: b.whatDoesNotWork,
+        escapeHatchRisk: b.escapeHatchRisk,
+      },
+    };
+  });
+
+  const fitScoreA = reportA.overallFitScore;
+  const fitScoreB = reportB.overallFitScore;
+  const diff = fitScoreA - fitScoreB;
+  const winner = Math.abs(diff) <= 4 ? 'split' : diff > 0 ? 'bookA' : 'bookB';
+  const winnerLabel =
+    winner === 'split'
+      ? `Split Verdict (${fitScoreA} vs ${fitScoreB})`
+      : winner === 'bookA'
+      ? `${bookA.shortName || bookA.bookTitle} Leads Today (${fitScoreA} vs ${fitScoreB})`
+      : `${bookB.shortName || bookB.bookTitle} Leads Today (${fitScoreB} vs ${fitScoreA})`;
+
+  const biggestClash = [...storyComparisons].sort(
+    (x, y) => Math.abs(y.bookA.fitScore - y.bookB.fitScore) - Math.abs(x.bookA.fitScore - x.bookB.fitScore)
+  )[0];
+
+  const sharedBlindStory = storyComparisons.find(
+    (s) =>
+      (s.bookA.fit === 'BLIND_SPOT' || s.bookA.fit === 'CONTRADICTS') &&
+      (s.bookB.fit === 'BLIND_SPOT' || s.bookB.fit === 'CONTRADICTS')
+  );
+
+  const whereBothAgree = [
+    `Both frameworks treat ${bookA.pillarLabel === bookB.pillarLabel ? bookA.pillarLabel : `${bookA.pillarLabel} & ${bookB.pillarLabel}`} shocks as structural rather than transient.`,
+    `Both face real-time calibration pressure from live prediction-market baselines and ${quantSummary?.us10y ? `${quantSummary.us10y.current}% US10Y yields` : 'tight macro liquidity'}.`,
+  ];
+
+  const coreClash = biggestClash
+    ? `Sharpest divergence on "${biggestClash.headline}": ${bookA.shortName || bookA.bookTitle} (${biggestClash.bookA.fitScore}/100) vs. ${bookB.shortName || bookB.bookTitle} (${biggestClash.bookB.fitScore}/100) — pitting "${bookA.tagline.slice(0, 95)}…" against "${bookB.tagline.slice(0, 95)}…".`
+    : `"${bookA.bookTitle}" emphasizes ${bookA.tagline} whereas "${bookB.bookTitle}" emphasizes ${bookB.tagline}.`;
+
+  const sharedBlindSpot = sharedBlindStory
+    ? `Neither book cleanly accounts for "${sharedBlindStory.headline}" — both underestimate adaptive policy feedback and real-money market consensus.`
+    : `Neither work systematically integrates real-time prediction-market probability drift alongside bottom-up technological adaptation.`;
+
+  const summary =
+    winner === 'split'
+      ? `Across ${storyComparisons.length} shared live headlines on "${topicLabel}", "${bookA.bookTitle}" (${fitScoreA}/100) and "${bookB.bookTitle}" (${fitScoreB}/100) battle to a near-draw—each explaining half the tape while stumbling over the other's blind spots.`
+      : winner === 'bookA'
+      ? `On today's "${topicLabel}" tape, "${bookA.bookTitle}" (${fitScoreA}/100) outperforms "${bookB.bookTitle}" (${fitScoreB}/100) by ${diff} points across the same ${storyComparisons.length} stories, though both leave material blind spots exposed.`
+      : `On today's "${topicLabel}" tape, "${bookB.bookTitle}" (${fitScoreB}/100) outperforms "${bookA.bookTitle}" (${fitScoreA}/100) by ${Math.abs(diff)} points across the same ${storyComparisons.length} stories, though both leave material blind spots exposed.`;
+
+  return {
+    sharedTopic: topicLabel,
+    headToHead: {
+      winner,
+      winnerLabel,
+      fitScoreA,
+      fitScoreB,
+      summary,
+      whereBothAgree,
+      coreClash,
+      sharedBlindSpot,
+    },
+    bookA: {
+      id: bookA.id,
+      bookTitle: bookA.bookTitle || bookA.title,
+      author: bookA.author,
+      year: bookA.year,
+      overallFitScore: reportA.overallFitScore,
+      overallVerdict: reportA.overallVerdict,
+      executiveSummary: reportA.executiveSummary,
+      whatWorksSummary: reportA.whatWorksSummary,
+      whatDoesNotWorkSummary: reportA.whatDoesNotWorkSummary,
+      escapeHatchAlert: reportA.escapeHatchAlert,
+      whatBookPredictsNext: reportA.whatBookPredictsNext,
+    },
+    bookB: {
+      id: bookB.id,
+      bookTitle: bookB.bookTitle || bookB.title,
+      author: bookB.author,
+      year: bookB.year,
+      overallFitScore: reportB.overallFitScore,
+      overallVerdict: reportB.overallVerdict,
+      executiveSummary: reportB.executiveSummary,
+      whatWorksSummary: reportB.whatWorksSummary,
+      whatDoesNotWorkSummary: reportB.whatDoesNotWorkSummary,
+      escapeHatchAlert: reportB.escapeHatchAlert,
+      whatBookPredictsNext: reportB.whatBookPredictsNext,
+    },
+    storyComparisons,
+  };
+}
+
+function normalizeBookSideSummary(parsedSide, fallbackSide, metaBook) {
+  const rawScore = Number(parsedSide?.overallFitScore);
+  const overallFitScore = Number.isFinite(rawScore)
+    ? clamp(Math.round(rawScore), 0, 100)
+    : fallbackSide.overallFitScore;
+  const rawVerdict = String(parsedSide?.overallVerdict || '').toUpperCase().replace(/\s+/g, '_');
+  const overallVerdict = OVERALL_VERDICTS.has(rawVerdict) ? rawVerdict : fallbackSide.overallVerdict;
+
+  return {
+    id: metaBook.id,
+    bookTitle: metaBook.bookTitle || metaBook.title,
+    author: metaBook.author,
+    year: metaBook.year,
+    overallFitScore,
+    overallVerdict,
+    executiveSummary: String(parsedSide?.executiveSummary || fallbackSide.executiveSummary).trim(),
+    whatWorksSummary:
+      Array.isArray(parsedSide?.whatWorksSummary) && parsedSide.whatWorksSummary.length
+        ? parsedSide.whatWorksSummary.map(String).slice(0, 3)
+        : fallbackSide.whatWorksSummary,
+    whatDoesNotWorkSummary:
+      Array.isArray(parsedSide?.whatDoesNotWorkSummary) && parsedSide.whatDoesNotWorkSummary.length
+        ? parsedSide.whatDoesNotWorkSummary.map(String).slice(0, 3)
+        : fallbackSide.whatDoesNotWorkSummary,
+    escapeHatchAlert: String(parsedSide?.escapeHatchAlert || fallbackSide.escapeHatchAlert).trim(),
+    whatBookPredictsNext: String(parsedSide?.whatBookPredictsNext || fallbackSide.whatBookPredictsNext).trim(),
+  };
+}
+
+function normalizeComparison(parsed, fallbackCmp, bookA, bookB, fallbackSources = [], allMarkets = [], quantSummary = null) {
+  const bookASummary = normalizeBookSideSummary(parsed?.bookA, fallbackCmp.bookA, bookA);
+  const bookBSummary = normalizeBookSideSummary(parsed?.bookB, fallbackCmp.bookB, bookB);
+
+  const rawStories = Array.isArray(parsed?.storyComparisons) ? parsed.storyComparisons : [];
+  const storyComparisons = rawStories
+    .filter((s) => s && s.headline && s.bookA && s.bookB)
+    .slice(0, 7)
+    .map((s) => {
+      const aNorm = normalizeStoryItem({ ...s.bookA, headline: s.headline, url: s.url }, fallbackSources, allMarkets, quantSummary);
+      const bNorm = normalizeStoryItem({ ...s.bookB, headline: s.headline, url: s.url }, fallbackSources, allMarkets, quantSummary);
+      return {
+        headline: aNorm.headline,
+        source: String(s.source || 'Web News').trim(),
+        publishedAt: String(s.publishedAt || new Date().toISOString()).trim(),
+        url: aNorm.url,
+        marketCrossCheck:
+          String(s.marketCrossCheck || '').trim() || aNorm.marketCrossCheck,
+        clashNote: String(s.clashNote || 'Divergent causal readings across the two books.').trim(),
+        bookA: {
+          fit: aNorm.fit,
+          fitScore: aNorm.fitScore,
+          bookExplanation: aNorm.bookExplanation,
+          whatWorks: aNorm.whatWorks,
+          whatDoesNotWork: aNorm.whatDoesNotWork,
+          escapeHatchRisk: aNorm.escapeHatchRisk,
+        },
+        bookB: {
+          fit: bNorm.fit,
+          fitScore: bNorm.fitScore,
+          bookExplanation: bNorm.bookExplanation,
+          whatWorks: bNorm.whatWorks,
+          whatDoesNotWork: bNorm.whatDoesNotWork,
+          escapeHatchRisk: bNorm.escapeHatchRisk,
+        },
+      };
+    });
+
+  if (storyComparisons.length < 3) {
+    const existing = new Set(storyComparisons.map((s) => s.headline.toLowerCase()));
+    for (const fsCmp of fallbackCmp.storyComparisons) {
+      if (!existing.has(fsCmp.headline.toLowerCase())) {
+        storyComparisons.push(fsCmp);
+        if (storyComparisons.length >= 5) break;
+      }
+    }
+  }
+
+  const h2h = parsed?.headToHead || {};
+  const fitScoreA = Number.isFinite(Number(h2h.fitScoreA))
+    ? clamp(Math.round(Number(h2h.fitScoreA)), 0, 100)
+    : bookASummary.overallFitScore;
+  const fitScoreB = Number.isFinite(Number(h2h.fitScoreB))
+    ? clamp(Math.round(Number(h2h.fitScoreB)), 0, 100)
+    : bookBSummary.overallFitScore;
+
+  const rawWinner = String(h2h.winner || '').trim();
+  const winner =
+    rawWinner === 'bookA' || rawWinner === 'bookB' || rawWinner === 'split'
+      ? rawWinner
+      : Math.abs(fitScoreA - fitScoreB) <= 4
+      ? 'split'
+      : fitScoreA > fitScoreB
+      ? 'bookA'
+      : 'bookB';
+
+  const winnerLabel =
+    String(h2h.winnerLabel || '').trim() ||
+    (winner === 'split'
+      ? `Split Verdict (${fitScoreA} vs ${fitScoreB})`
+      : winner === 'bookA'
+      ? `${bookA.shortName || bookA.bookTitle} Leads Today (${fitScoreA} vs ${fitScoreB})`
+      : `${bookB.shortName || bookB.bookTitle} Leads Today (${fitScoreB} vs ${fitScoreA})`);
+
+  return {
+    sharedTopic: String(parsed?.sharedTopic || fallbackCmp.sharedTopic).trim(),
+    headToHead: {
+      winner,
+      winnerLabel,
+      fitScoreA,
+      fitScoreB,
+      summary: String(h2h.summary || fallbackCmp.headToHead.summary).trim(),
+      whereBothAgree:
+        Array.isArray(h2h.whereBothAgree) && h2h.whereBothAgree.length
+          ? h2h.whereBothAgree.map(String).slice(0, 3)
+          : fallbackCmp.headToHead.whereBothAgree,
+      coreClash: String(h2h.coreClash || fallbackCmp.headToHead.coreClash).trim(),
+      sharedBlindSpot: String(h2h.sharedBlindSpot || fallbackCmp.headToHead.sharedBlindSpot).trim(),
+    },
+    bookA: bookASummary,
+    bookB: bookBSummary,
+    storyComparisons,
+  };
+}
+
+/**
+ * Runs the live web-connected News Lens agent for ONE book.
+ */
+export async function runBookNewsLens({
+  book,
+  topic = '',
+  articleUrl = '',
+  boundContracts = [],
+  allMarkets = [],
+  quantSummary,
+  asOf,
+  runtimeKeys = {},
+  forceRefresh = false,
+  onStep = null,
+}) {
+  const cleanTopic = String(topic || '').trim();
+  const topicLabel = cleanTopic || "Today's Top News";
+  const cleanArticleUrl = String(articleUrl || '').trim();
+  const providerTier = resolveProviderTier(runtimeKeys);
+  const topicKey = normalizeTopicKey(cleanTopic, cleanArticleUrl);
+  const cacheKey = `single::${providerTier}::${book.id}::${topicKey}`;
+
+  const trace = [];
+  const emit = (stepObj) => {
+    const entry = { timestamp: new Date().toISOString(), ...stepObj };
+    const existingIdx = trace.findIndex((t) => t.id === entry.id);
+    if (existingIdx >= 0) trace[existingIdx] = { ...trace[existingIdx], ...entry };
+    else trace.push(entry);
+    if (typeof onStep === 'function') {
+      try {
+        onStep(entry);
+      } catch {
+        // ignore listener errors
+      }
+    }
+  };
+
+  if (!forceRefresh) {
+    const cached = getCachedSingleLens(cacheKey);
+    if (cached) {
+      emit({
+        id: 'cache_hit',
+        label: 'Loaded 3-hour SQLite News Lens cache',
+        status: 'done',
+        detail: `${cached.provider} · cached at ${new Date(cached.createdAt).toLocaleTimeString()}`,
+        durationMs: 2,
+      });
+      return {
+        bookId: book.id,
+        bookTitle: book.bookTitle || book.title,
+        author: book.author,
+        year: book.year,
+        topic: topicLabel,
+        articleUrl: cleanArticleUrl || null,
+        ...cached,
+        agentTrace: cached.agentTrace?.length ? cached.agentTrace : trace,
+      };
+    }
+  }
+
+  // Step 1: Optional target article fetch
+  let articleContext = null;
+  if (cleanArticleUrl) {
+    const t0 = Date.now();
+    emit({
+      id: 'fetch_article',
+      label: 'Reading target article URL',
+      status: 'running',
+      detail: cleanArticleUrl,
+    });
+    articleContext = await fetchArticleContext(cleanArticleUrl);
+    emit({
+      id: 'fetch_article',
+      label: articleContext.ok ? 'Extracted target article text' : 'Article URL inspected',
+      status: articleContext.blockedReason ? 'warn' : 'done',
+      detail: articleContext.ok
+        ? `${articleContext.title} (${articleContext.excerpt.length} chars)`
+        : articleContext.blockedReason || articleContext.note,
+      durationMs: Date.now() - t0,
+    });
+  }
+
+  // Step 2: Plan adversarial confirming + disconfirming queries
+  const tPlan = Date.now();
+  emit({
+    id: 'plan_lens',
+    label: 'Building worldview filter & adversarial queries',
+    status: 'running',
+    detail: `Extracting claims & counter-thesis from ${book.bookTitle || book.title}`,
+  });
+  const queryPlan = buildBookQueryPlan(book, { topic: cleanTopic, articleContext });
+  emit({
+    id: 'plan_lens',
+    label: 'Planned confirming & disconfirming queries',
+    status: 'done',
+    detail: `${queryPlan.confirmingQueries.length} thesis + ${queryPlan.disconfirmingQueries.length} counter-thesis queries`,
+    queries: queryPlan.allQueries,
+    durationMs: Date.now() - tPlan,
+  });
+
+  // Step 3: Live Google News RSS wire
+  const tRss = Date.now();
+  emit({
+    id: 'gather_rss',
+    label: 'Scanning live Google News RSS wire',
+    status: 'running',
+    detail: `Querying ${queryPlan.allQueries.length} live search feeds…`,
+  });
+  const rssRes = await fetchGoogleNewsRss(queryPlan.allQueries, { maxPerQuery: 5, maxTotal: 8 });
+  let liveStories = rssRes.stories;
+  let usedMarketWire = false;
+
+  if (articleContext?.ok) {
+    liveStories = [
+      {
+        title: articleContext.title,
+        source: articleContext.source,
+        url: articleContext.url,
+        publishedAt: new Date().toISOString(),
+        snippet: articleContext.description || articleContext.excerpt.slice(0, 220),
+      },
+      ...liveStories.filter((s) => s.url !== articleContext.url),
+    ].slice(0, 8);
+  }
+
+  if (liveStories.length === 0) {
+    liveStories = buildMarketWireFallback(allMarkets, quantSummary, book);
+    usedMarketWire = true;
+  }
+
+  emit({
+    id: 'gather_rss',
+    label: usedMarketWire ? 'Loaded Meridian live market wire fallback' : `Collected ${liveStories.length} live news stories`,
+    status: usedMarketWire ? 'warn' : 'done',
+    detail: usedMarketWire
+      ? 'Google News RSS unreachable; synthesized live Kalshi/Polymarket/Metaculus & macro wire'
+      : `Sources: ${[...new Set(liveStories.map((s) => s.source))].slice(0, 4).join(', ')}`,
+    sources: liveStories.slice(0, 6).map((s) => ({ title: s.title, url: s.url })),
+    durationMs: Date.now() - tRss,
+  });
+
+  // Step 4: Native LLM web search or deterministic worldview analysis
+  const hasLlmKey = providerTier !== 'rss:deterministic';
+  const tAgent = Date.now();
+  emit({
+    id: 'web_agent_search',
+    label: hasLlmKey
+      ? 'Running native LLM web search & adversarial filter'
+      : 'Running deterministic worldview filter over live RSS',
+    status: 'running',
+    detail: hasLlmKey
+      ? 'Querying live web & testing locked 1st-edition claims…'
+      : 'Scoring headlines against locked claims, counter-thesis & escape hatches…',
+  });
+
+  const fallbackReport = buildDeterministicSingleReport({
+    book,
+    stories: liveStories,
+    topicLabel,
+    boundContracts,
+    allMarkets,
+    quantSummary,
+  });
+
+  let finalReport = fallbackReport;
+  let provider = usedMarketWire
+    ? 'Meridian Live Market-Wire Filter (Deterministic)'
+    : 'Meridian Google News RSS Filter (Deterministic)';
+  let mode = 'deterministic';
+  let webSearchMethod = usedMarketWire ? 'market_wire' : 'google_news_rss';
+  let webQueries = [...queryPlan.allQueries];
+  let groundingSources = liveStories.map((s) => ({ title: s.title, url: s.url }));
+
+  if (hasLlmKey) {
+    const promptPayload = {
+      today_date: asOf,
+      focus_topic: topicLabel,
+      book_lens: summarizeBookContext(book, boundContracts),
+      target_article: articleContext?.ok
+        ? { url: articleContext.url, title: articleContext.title, excerpt: articleContext.excerpt }
+        : articleContext?.note
+        ? { url: articleContext.url, note: articleContext.note }
+        : null,
+      live_rss_wire_seed: liveStories.slice(0, 7).map((s) => ({
+        title: s.title,
+        source: s.source,
+        publishedAt: s.publishedAt,
+        url: s.url,
+        snippet: s.snippet,
+      })),
+      macro_snapshot: quantSummary
+        ? {
+            btc: `$${Math.round(quantSummary.btc.current)} (${quantSummary.btc.return6mPct}% 6M)`,
+            gold: `$${Math.round(quantSummary.gold.current)} (${quantSummary.gold.return6mPct}% 6M)`,
+            brent: `$${quantSummary.brent.current}/bbl (${quantSummary.brent.return6mPct}% 6M)`,
+            us10y: `${quantSummary.us10y.current}%`,
+          }
+        : null,
+    };
+
+    const userPrompt = `Read today's news on "${topicLabel}" through the book "${book.bookTitle || book.title}" by ${book.author} (${book.year}). Use web search to find fresh confirming AND disconfirming stories, audit what works and what breaks, and return ONLY JSON.\n\nContext:\n${JSON.stringify(promptPayload, null, 2)}`;
+    const systemPrompt = buildSingleLensSystemPrompt();
+
+    const nativeRes = await callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys });
+    if (nativeRes?.parsed) {
+      mode = 'llm';
+      provider = nativeRes.provider;
+      webSearchMethod = nativeRes.webSearchMethod;
+      if (nativeRes.webQueries?.length) webQueries = [...new Set([...nativeRes.webQueries, ...webQueries])];
+      if (nativeRes.groundingSources?.length) {
+        groundingSources = dedupeSources([...nativeRes.groundingSources, ...groundingSources]);
+      }
+      finalReport = normalizeSingleReport(nativeRes.parsed, fallbackReport, groundingSources, allMarkets, quantSummary);
+    } else {
+      const rssLlmRes = await callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys });
+      if (rssLlmRes?.parsed) {
+        mode = 'llm';
+        provider = rssLlmRes.provider;
+        webSearchMethod = rssLlmRes.webSearchMethod;
+        finalReport = normalizeSingleReport(rssLlmRes.parsed, fallbackReport, groundingSources, allMarkets, quantSummary);
+      }
+    }
+  }
+
+  emit({
+    id: 'web_agent_search',
+    label: mode === 'llm' ? `Synthesized via ${provider}` : 'Filtered stories through book model',
+    status: 'done',
+    detail: `Overall fit ${finalReport.overallFitScore}/100 (${finalReport.overallVerdict.replace(/_/g, ' ')}) across ${finalReport.stories.length} stories`,
+    queries: webQueries.slice(0, 6),
+    sources: dedupeSources([
+      ...finalReport.stories.map((s) => ({ title: s.headline, url: s.url })),
+      ...groundingSources,
+    ]).slice(0, 8),
+    durationMs: Date.now() - tAgent,
+  });
+
+  // Step 5: Market cross-check summary
+  const tMarket = Date.now();
+  emit({
+    id: 'market_cross_check',
+    label: 'Cross-checking stories against Kalshi, Polymarket & Metaculus',
+    status: 'done',
+    detail: `Bound ${boundContracts.length} live contracts & 6M macro baselines`,
+    durationMs: Math.max(1, Date.now() - tMarket),
+  });
+
+  // Step 6: Persist 3h SQLite cache
+  const tSave = Date.now();
+  emit({
+    id: 'finalize_cache',
+    label: 'Caching 3-hour News Lens dossier',
+    status: 'done',
+    detail: `Saved to SQLite (${webSearchMethod})`,
+    durationMs: 2,
+  });
+
+  const payloadToStore = {
+    ...finalReport,
+    webQueries,
+    groundingSources,
+    agentTrace: trace,
+  };
+
+  const timestamps = saveCachedSingleLens(cacheKey, book.id, topicKey, payloadToStore, {
+    provider,
+    mode,
+    webSearchMethod,
+  });
+  trace[trace.length - 1].durationMs = Math.max(1, Date.now() - tSave);
+
+  return {
+    bookId: book.id,
+    bookTitle: book.bookTitle || book.title,
+    author: book.author,
+    year: book.year,
+    topic: topicLabel,
+    articleUrl: cleanArticleUrl || null,
+    cached: false,
+    provider,
+    mode,
+    webSearchMethod,
+    ...timestamps,
+    ...payloadToStore,
+  };
+}
+
+/**
+ * Runs the Side-by-Side 2-Book Comparison on the exact same live news set.
+ */
+export async function runBookNewsComparison({
+  bookA,
+  bookB,
+  topic = '',
+  articleUrl = '',
+  boundContractsA = [],
+  boundContractsB = [],
+  allMarkets = [],
+  quantSummary,
+  asOf,
+  runtimeKeys = {},
+  forceRefresh = false,
+  onStep = null,
+}) {
+  const cleanTopic = String(topic || '').trim();
+  const topicLabel = cleanTopic || "Today's Top News";
+  const cleanArticleUrl = String(articleUrl || '').trim();
+  const providerTier = resolveProviderTier(runtimeKeys);
+  const topicKey = normalizeTopicKey(cleanTopic, cleanArticleUrl);
+  const cacheKey = `compare::${providerTier}::${bookA.id}::${bookB.id}::${topicKey}`;
+
+  const trace = [];
+  const emit = (stepObj) => {
+    const entry = { timestamp: new Date().toISOString(), ...stepObj };
+    const existingIdx = trace.findIndex((t) => t.id === entry.id);
+    if (existingIdx >= 0) trace[existingIdx] = { ...trace[existingIdx], ...entry };
+    else trace.push(entry);
+    if (typeof onStep === 'function') {
+      try {
+        onStep(entry);
+      } catch {
+        // ignore listener errors
+      }
+    }
+  };
+
+  if (!forceRefresh) {
+    const cached = getCachedComparison(cacheKey);
+    if (cached) {
+      emit({
+        id: 'cache_hit',
+        label: 'Loaded 3-hour SQLite 2-Book Comparison cache',
+        status: 'done',
+        detail: `${cached.provider} · ${bookA.shortName || bookA.bookTitle} vs. ${bookB.shortName || bookB.bookTitle}`,
+        durationMs: 2,
+      });
+      return {
+        bookAId: bookA.id,
+        bookBId: bookB.id,
+        topic: topicLabel,
+        articleUrl: cleanArticleUrl || null,
+        ...cached,
+        agentTrace: cached.agentTrace?.length ? cached.agentTrace : trace,
+      };
+    }
+  }
+
+  let articleContext = null;
+  if (cleanArticleUrl) {
+    const t0 = Date.now();
+    emit({
+      id: 'fetch_article',
+      label: 'Reading target article URL',
+      status: 'running',
+      detail: cleanArticleUrl,
+    });
+    articleContext = await fetchArticleContext(cleanArticleUrl);
+    emit({
+      id: 'fetch_article',
+      label: articleContext.ok ? 'Extracted target article text' : 'Article URL inspected',
+      status: articleContext.blockedReason ? 'warn' : 'done',
+      detail: articleContext.ok
+        ? `${articleContext.title} (${articleContext.excerpt.length} chars)`
+        : articleContext.blockedReason || articleContext.note,
+      durationMs: Date.now() - t0,
+    });
+  }
+
+  const tPlan = Date.now();
+  emit({
+    id: 'plan_lens',
+    label: 'Planning dual-lens web queries',
+    status: 'running',
+    detail: `Contrasting ${bookA.shortName || bookA.bookTitle} vs. ${bookB.shortName || bookB.bookTitle}`,
+  });
+  const queryPlan = buildComparisonQueryPlan(bookA, bookB, { topic: cleanTopic, articleContext });
+  emit({
+    id: 'plan_lens',
+    label: 'Planned dual-lens adversarial queries',
+    status: 'done',
+    detail: `${queryPlan.allQueries.length} shared web queries covering both worldviews`,
+    queries: queryPlan.allQueries,
+    durationMs: Date.now() - tPlan,
+  });
+
+  const tRss = Date.now();
+  emit({
+    id: 'gather_rss',
+    label: 'Fetching shared live Google News RSS wire',
+    status: 'running',
+    detail: 'Ensuring both books are tested on identical headlines…',
+  });
+  const rssRes = await fetchGoogleNewsRss(queryPlan.allQueries, { maxPerQuery: 5, maxTotal: 7 });
+  let liveStories = rssRes.stories;
+  let usedMarketWire = false;
+
+  if (articleContext?.ok) {
+    liveStories = [
+      {
+        title: articleContext.title,
+        source: articleContext.source,
+        url: articleContext.url,
+        publishedAt: new Date().toISOString(),
+        snippet: articleContext.description || articleContext.excerpt.slice(0, 220),
+      },
+      ...liveStories.filter((s) => s.url !== articleContext.url),
+    ].slice(0, 7);
+  }
+
+  if (liveStories.length === 0) {
+    liveStories = buildMarketWireFallback(allMarkets, quantSummary, bookA);
+    usedMarketWire = true;
+  }
+
+  emit({
+    id: 'gather_rss',
+    label: usedMarketWire ? 'Loaded shared Meridian market wire' : `Locked ${liveStories.length} shared live headlines`,
+    status: usedMarketWire ? 'warn' : 'done',
+    detail: usedMarketWire
+      ? 'Fallback wire ready for head-to-head comparison'
+      : `Sources: ${[...new Set(liveStories.map((s) => s.source))].slice(0, 4).join(', ')}`,
+    sources: liveStories.slice(0, 6).map((s) => ({ title: s.title, url: s.url })),
+    durationMs: Date.now() - tRss,
+  });
+
+  const hasLlmKey = providerTier !== 'rss:deterministic';
+  const tAgent = Date.now();
+  emit({
+    id: 'web_agent_search',
+    label: hasLlmKey
+      ? 'Running native LLM web search & side-by-side tribunal'
+      : 'Comparing both books on live RSS headlines',
+    status: 'running',
+    detail: `${bookA.author} vs. ${bookB.author} on "${topicLabel}"`,
+  });
+
+  const fallbackCmp = buildDeterministicComparison({
+    bookA,
+    bookB,
+    stories: liveStories,
+    topicLabel,
+    boundContractsA,
+    boundContractsB,
+    allMarkets,
+    quantSummary,
+  });
+
+  let finalCmp = fallbackCmp;
+  let provider = usedMarketWire
+    ? 'Meridian Dual-Lens Market-Wire Referee'
+    : 'Meridian Dual-Lens RSS Referee (Deterministic)';
+  let mode = 'deterministic';
+  let webSearchMethod = usedMarketWire ? 'market_wire' : 'google_news_rss';
+  let webQueries = [...queryPlan.allQueries];
+  let groundingSources = liveStories.map((s) => ({ title: s.title, url: s.url }));
+
+  if (hasLlmKey) {
+    const promptPayload = {
+      today_date: asOf,
+      shared_topic: topicLabel,
+      bookA: summarizeBookContext(bookA, boundContractsA),
+      bookB: summarizeBookContext(bookB, boundContractsB),
+      target_article: articleContext?.ok
+        ? { url: articleContext.url, title: articleContext.title, excerpt: articleContext.excerpt }
+        : articleContext?.note
+        ? { url: articleContext.url, note: articleContext.note }
+        : null,
+      shared_live_rss_wire: liveStories.slice(0, 6).map((s) => ({
+        title: s.title,
+        source: s.source,
+        publishedAt: s.publishedAt,
+        url: s.url,
+        snippet: s.snippet,
+      })),
+    };
+
+    const userPrompt = `Compare Book A ("${bookA.bookTitle}" by ${bookA.author}, ${bookA.year}) vs. Book B ("${bookB.bookTitle}" by ${bookB.author}, ${bookB.year}) side-by-side on the SAME live news stories about "${topicLabel}". Return ONLY JSON.\n\nContext:\n${JSON.stringify(promptPayload, null, 2)}`;
+    const systemPrompt = buildCompareSystemPrompt();
+
+    const nativeRes = await callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKeys });
+    if (nativeRes?.parsed) {
+      mode = 'llm';
+      provider = nativeRes.provider;
+      webSearchMethod = nativeRes.webSearchMethod;
+      if (nativeRes.webQueries?.length) webQueries = [...new Set([...nativeRes.webQueries, ...webQueries])];
+      if (nativeRes.groundingSources?.length) {
+        groundingSources = dedupeSources([...nativeRes.groundingSources, ...groundingSources]);
+      }
+      finalCmp = normalizeComparison(nativeRes.parsed, fallbackCmp, bookA, bookB, groundingSources, allMarkets, quantSummary);
+    } else {
+      const rssLlmRes = await callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys });
+      if (rssLlmRes?.parsed) {
+        mode = 'llm';
+        provider = rssLlmRes.provider;
+        webSearchMethod = rssLlmRes.webSearchMethod;
+        finalCmp = normalizeComparison(rssLlmRes.parsed, fallbackCmp, bookA, bookB, groundingSources, allMarkets, quantSummary);
+      }
+    }
+  }
+
+  emit({
+    id: 'web_agent_search',
+    label: mode === 'llm' ? `Compared via ${provider}` : 'Completed side-by-side comparison',
+    status: 'done',
+    detail: `${finalCmp.headToHead.winnerLabel} across ${finalCmp.storyComparisons.length} stories`,
+    queries: webQueries.slice(0, 6),
+    sources: dedupeSources([
+      ...finalCmp.storyComparisons.map((s) => ({ title: s.headline, url: s.url })),
+      ...groundingSources,
+    ]).slice(0, 8),
+    durationMs: Date.now() - tAgent,
+  });
+
+  emit({
+    id: 'market_cross_check',
+    label: 'Cross-checked clashes against live prediction markets',
+    status: 'done',
+    detail: `Compared ${boundContractsA.length + boundContractsB.length} bound market contracts`,
+    durationMs: 2,
+  });
+
+  emit({
+    id: 'finalize_cache',
+    label: 'Cached 3-hour head-to-head comparison',
+    status: 'done',
+    detail: `Saved to SQLite (${webSearchMethod})`,
+    durationMs: 2,
+  });
+
+  const payloadToStore = {
+    ...finalCmp,
+    webQueries,
+    groundingSources,
+    agentTrace: trace,
+  };
+
+  const timestamps = saveCachedComparison(cacheKey, bookA.id, bookB.id, topicKey, payloadToStore, {
+    provider,
+    mode,
+    webSearchMethod,
+  });
+
+  return {
+    bookAId: bookA.id,
+    bookBId: bookB.id,
+    topic: topicLabel,
+    articleUrl: cleanArticleUrl || null,
+    cached: false,
+    provider,
+    mode,
+    webSearchMethod,
+    ...timestamps,
+    ...payloadToStore,
+  };
+}

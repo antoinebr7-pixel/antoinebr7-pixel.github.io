@@ -4,11 +4,13 @@ import TimelineCiaAuditView from './components/TimelineCiaAuditView.jsx';
 import LiveDivergenceView from './components/LiveDivergenceView.jsx';
 import AccountabilityLabView from './components/AccountabilityLabView.jsx';
 import GoodhartFeedsView from './components/GoodhartFeedsView.jsx';
+import NewsLensView from './components/NewsLensView.jsx';
 import BookDossierDrawer from './components/BookDossierDrawer.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 
 const TABS = [
   { id: 'scoreboard', label: 'Book Scoreboard' },
+  { id: 'newslens', label: 'News Lens' },
   { id: 'timeline', label: 'Years, Decay & CIA/NIC' },
   { id: 'accountability', label: 'Falsifiability vs. Accuracy' },
   { id: 'divergences', label: 'Live Divergences' },
@@ -25,6 +27,13 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [selectedBook, setSelectedBook] = useState(null);
   const [apiKeys, setApiKeys] = useState({});
+  const [newsLensSeed, setNewsLensSeed] = useState({
+    mode: 'compare',
+    bookAId: 'book_end_of_world_beginning',
+    bookBId: 'book_changing_world_order',
+    topic: "Today's Top News",
+    key: 0,
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -192,6 +201,14 @@ export default function App() {
             onNavigate={setActiveTab}
           />
         )}
+        {data && activeTab === 'newslens' && (
+          <NewsLensView
+            data={data}
+            apiKeys={apiKeys}
+            seed={newsLensSeed}
+            onSelectBook={setSelectedBook}
+          />
+        )}
         {data && activeTab === 'timeline' && (
           <TimelineCiaAuditView data={data} onSelectBook={setSelectedBook} />
         )}
@@ -222,6 +239,22 @@ export default function App() {
         <BookDossierDrawer
           book={selectedBook}
           apiKeys={apiKeys}
+          onCompareBook={(book) => {
+            const list = data?.pipeline?.theoryReferee?.frameworks || [];
+            const opponent =
+              list.find((f) => f.id !== book.id && f.pillar === book.pillar && f.verdict !== book.verdict) ||
+              list.find((f) => f.id !== book.id && f.pillar === book.pillar) ||
+              list.find((f) => f.id !== book.id);
+            setNewsLensSeed({
+              mode: 'compare',
+              bookAId: book.id,
+              bookBId: opponent?.id || 'book_changing_world_order',
+              topic: "Today's Top News",
+              key: Date.now(),
+            });
+            setSelectedBook(null);
+            setActiveTab('newslens');
+          }}
           onClose={() => setSelectedBook(null)}
         />
       )}
