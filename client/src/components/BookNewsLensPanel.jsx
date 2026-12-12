@@ -265,6 +265,11 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
           {result.edition?.publicReadOnly !== false
             ? 'Public Read-Only (zero per-visitor live fetches).'
             : 'Live agent enabled.'}
+          {result.mode === 'deterministic' && (
+            <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', color: 'var(--ink-muted)' }}>
+              <strong>Deterministic Rubric Preview:</strong> Headlines and market odds are live from the twice-daily edition; deep headline-specific reasoning activates automatically once <code className="mono">GEMINI_API_KEY</code> is configured on the server.
+            </div>
+          )}
         </div>
       )}
 
@@ -333,6 +338,27 @@ export default function BookNewsLensPanel({ book, apiKeys = {}, onCompareBook })
                 </div>
               </div>
             </div>
+
+            {result.uniqueLensInsight && (
+              <div
+                style={{
+                  marginBottom: 12,
+                  padding: '10px 13px',
+                  background: 'var(--info-soft)',
+                  border: '1px solid var(--border)',
+                  borderLeft: '3px solid var(--accent)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontSize: 12.6,
+                  color: 'var(--ink-primary)',
+                  lineHeight: 1.5,
+                }}
+              >
+                <div className="mono" style={{ fontSize: 10, fontWeight: 700, color: 'var(--accent)', marginBottom: 3 }}>
+                  UNIQUE LENS TAKEAWAY
+                </div>
+                <div>{result.uniqueLensInsight}</div>
+              </div>
+            )}
 
             {/* What Works vs What Doesn't Work Summary */}
             <div className="lens-summary-grid">

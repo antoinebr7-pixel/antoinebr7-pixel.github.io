@@ -53,6 +53,11 @@ const FLAGSHIP_PREWARM_BOOKS = [
   'book_chip_war',
   'book_superforecasting',
   'book_nic_gt2040_2021',
+  'book_coming_collapse_china',
+];
+
+const GEMINI_MODELS = [
+  ...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash', 'gemini-3.5-flash-lite']),
 ];
 
 let activeEditionRefreshPromise = null;
@@ -617,20 +622,24 @@ async function callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKey
   const anthropicKey = runtimeKeys.anthropicApiKey || process.env.ANTHROPIC_API_KEY;
   const attempts = [];
 
-  // 1. Gemini 2.5 Flash + native google_search grounding
+  // 1. Gemini + native google_search grounding (active when using direct API key)
   // Note: Never combine `responseMimeType: 'application/json'` with `tools: [{ google_search: {} }]`
   if (geminiKey) {
+    const model = GEMINI_MODELS[0];
     try {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': geminiKey,
+          },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
             tools: [{ google_search: {} }],
-            generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
+            generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
           }),
           signal: AbortSignal.timeout(45000),
         }
@@ -652,7 +661,7 @@ async function callLlmWithNativeWebSearch({ systemPrompt, userPrompt, runtimeKey
         if (parsed) {
           return {
             parsed,
-            provider: 'Gemini 2.5 Flash (Google Search Grounded)',
+            provider: `Gemini ${model.replace(/^gemini-/, '')} (Google Search Grounded)`,
             webSearchMethod: 'gemini_google_search',
             webQueries,
             groundingSources,
@@ -814,39 +823,48 @@ async function callLlmWithoutWebTool({ systemPrompt, userPrompt, runtimeKeys = {
   const anthropicKey = runtimeKeys.anthropicApiKey || process.env.ANTHROPIC_API_KEY;
 
   if (geminiKey) {
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            generationConfig: {
-              temperature: 0.3,
-              maxOutputTokens: 4096,
-              responseMimeType: 'application/json',
+    for (const model of GEMINI_MODELS) {
+      try {
+        const res = await fetch(
+          'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${geminiKey}`,
             },
-          }),
-          signal: AbortSignal.timeout(30000),
-        }
-      );
-      if (res.ok) {
-        const d = await res.json();
-        const parsed = extractJsonObject(
-          d.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('')
+            body: JSON.stringify({
+              model,
+              reasoning_effort: 'low',
+              temperature: 0.3,
+              max_tokens: 8192,
+              response_format: { type: 'json_object' },
+              messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: userPrompt },
+              ],
+            }),
+            signal: AbortSignal.timeout(45000),
+          }
         );
-        if (parsed) {
-          return {
-            parsed,
-            provider: 'Gemini 2.5 Flash (over Live RSS)',
-            webSearchMethod: 'llm_over_rss',
-          };
+        if (res.ok) {
+          const d = await res.json();
+          const parsed = extractJsonObject(d.choices?.[0]?.message?.content || '');
+          if (parsed) {
+            return {
+              parsed,
+              provider: `Gemini (${model}, Live RSS + Market Wire)`,
+              webSearchMethod: 'llm_over_rss',
+            };
+          }
+          console.warn(`[news-lens] Gemini ${model} returned non-JSON content`);
+        } else {
+          const errText = await res.text().catch(() => '');
+          console.warn(`[news-lens] Gemini ${model} HTTP ${res.status}: ${errText.slice(0, 200)}`);
         }
+      } catch (err) {
+        console.warn(`[news-lens] Gemini ${model} error:`, err?.message || err);
       }
-    } catch {
-      // fall through
     }
   }
 
@@ -951,24 +969,26 @@ function summarizeBookContext(book, boundContracts = []) {
 
 function buildSingleLensSystemPrompt() {
   return `You are Meridian's Web-Connected Epistemic News Filter.
-Your task: read TODAY'S live news (using web search plus the provided RSS/market wire context) THROUGH THE EXACT WORLDVIEW OF ONE SPECIFIC BOOK — acting like an honest, anti-sycophantic filter.
+Your task: read TODAY'S live news (using web search plus the provided RSS/market wire context) THROUGH THE EXACT WORLDVIEW OF ONE SPECIFIC BOOK — acting like a sharp, anti-sycophantic analyst.
 
 STRICT RULES:
 1. Search the live web for BOTH news that supports this book's mechanism AND news that contradicts or exposes blind spots in this book's model.
-2. Never rationalize away disconfirming facts. For every story, clearly distinguish:
-   - How the book's causal model explains it
-   - What works (which locked claim or mechanism holds up)
-   - What doesn't work (empirical friction, missing variables, or where defending the book triggers one of its known Tetlock/Popper escape hatches like Off-on-Timing or Definitional Elasticity)
-3. Include 5 to 6 real, current, non-sports news stories with verified clickable https:// URLs.
-4. Cross-check stories against the live Kalshi, Polymarket, Metaculus, and macro data provided.
-5. Output ONLY a single raw JSON object (no markdown fences, no commentary outside JSON) matching this schema:
+2. Never use generic textbook filler (e.g., do NOT write vague phrases like "captures the surface tension", "treats it through a lens that oversimplifies", or "serves as temporary noise"). In every story, explicitly name concrete actors, policies, companies, institutions, or figures from THAT SPECIFIC HEADLINE and trace how they confirm or collide with a named mechanism or claim from the book.
+3. For every story, clearly distinguish:
+   - How the book's specific causal mechanism explains (or misreads) the exact headline actors & policy move
+   - What works (concrete named mechanism/claim validated by today's facts)
+   - What doesn't work (empirical friction, counter-evidence, or triggered Tetlock/Popper escape hatch)
+4. Include 5 to 6 real, current, non-sports news stories with verified clickable https:// URLs.
+5. Cross-check stories ONLY against genuinely relevant Kalshi, Polymarket, Metaculus, or macro data provided; if no prediction market contract directly fits a headline, cite the Macro Pulse benchmark instead of forcing a tenuous market link.
+6. Output ONLY a single raw JSON object (no markdown fences, no commentary outside JSON) matching this schema:
 {
   "overallFitScore": 0,
   "overallVerdict": "HIGH_EXPLANATORY_POWER | SELECTIVE_FIT | STRAINED_BY_FACTS | BLIND_SPOT_EXPOSED",
   "headlineVerdict": "1-sentence sharp editorial verdict on how well this book explains today's news.",
-  "executiveSummary": "2-3 sentences synthesizing what the book explains today vs. where reality diverges.",
-  "whatWorksSummary": ["Bullet 1", "Bullet 2", "Bullet 3"],
-  "whatDoesNotWorkSummary": ["Bullet 1", "Bullet 2", "Bullet 3"],
+  "executiveSummary": "2-3 sentences synthesizing what specific headlines this book explains today vs. where reality diverges.",
+  "uniqueLensInsight": "1-2 punchy sentences explaining the single most non-obvious or contrarian insight about TODAY'S news that ONLY this book's worldview surfaces compared to standard consensus commentary.",
+  "whatWorksSummary": ["Specific headline-anchored bullet 1", "Bullet 2", "Bullet 3"],
+  "whatDoesNotWorkSummary": ["Specific headline-anchored bullet 1", "Bullet 2", "Bullet 3"],
   "escapeHatchAlert": "Specific escape hatch an advocate would be tempted to use today, and why to resist it.",
   "whatBookPredictsNext": "Concrete 3-12 month falsifiable prediction this book implies from today's headlines, contrasted with live odds.",
   "stories": [
@@ -979,11 +999,11 @@ STRICT RULES:
       "url": "https://...",
       "fit": "EXPLAINS_WELL | PARTIAL_FIT | CONTRADICTS | BLIND_SPOT",
       "fitScore": 0,
-      "bookExplanation": "How this book interprets this story.",
-      "whatWorks": "What causal claim from the book works here.",
-      "whatDoesNotWork": "What breaks, lags, or gets missed by the book.",
+      "bookExplanation": "Concrete explanation naming the headline's specific actors/policy and mapping them to the book's mechanism.",
+      "whatWorks": "Specific causal claim from the book validated by facts in this story.",
+      "whatDoesNotWork": "Specific empirical pushback, missing variable, or adaptive actor breaking the book's forecast.",
       "escapeHatchRisk": "Named escape hatch if applicable, else empty string",
-      "marketCrossCheck": "Relevant Kalshi/Polymarket/Metaculus contract or macro benchmark"
+      "marketCrossCheck": "Directly relevant prediction market contract or Macro Pulse benchmark"
     }
   ]
 }`;
@@ -995,9 +1015,10 @@ Your task: search TODAY'S live news and evaluate the EXACT SAME 5 to 6 current s
 
 STRICT RULES:
 1. Search the live web (or use the provided live news wire) for today's most revealing non-sports stories on the shared topic.
-2. Evaluate Book A and Book B fairly, adversarially, and without sycophancy on the EXACT SAME stories.
-3. Explicitly expose where both books agree, their deepest causal clash, and what NEITHER book explains (shared blind spot).
-4. Output ONLY a single raw JSON object (no markdown fences, no commentary outside JSON) matching this schema:
+2. Ban generic boilerplate (never write phrases like "captures the surface tension", "oversimplifies countervailing forces", or "both books treat this similarly"). Reference specific headline actors, policies, data points, and each book's distinct causal chain.
+3. Evaluate Book A and Book B fairly, adversarially, and without sycophancy on the EXACT SAME stories.
+4. Explicitly expose where both books agree, their deepest causal clash, what NEITHER book explains (shared blind spot), and the unique non-obvious takeaway uncovered by putting these two books side by side on today's wire.
+5. Output ONLY a single raw JSON object (no markdown fences, no commentary outside JSON) matching this schema:
 {
   "sharedTopic": "Topic string",
   "headToHead": {
@@ -1005,15 +1026,16 @@ STRICT RULES:
     "winnerLabel": "Short label naming which book explains today better (or Split Verdict)",
     "fitScoreA": 0,
     "fitScoreB": 0,
-    "summary": "2-3 sentence editorial comparison on today's news.",
+    "summary": "2-3 sentence editorial comparison anchored in today's specific headlines.",
+    "uniqueLensInsight": "1-2 punchy sentences revealing the unique synthesis or clash about today's news that only comparing these two books surfaces.",
     "whereBothAgree": ["Shared point 1", "Shared point 2"],
-    "coreClash": "Deepest causal disagreement between Book A and Book B today.",
+    "coreClash": "Deepest causal disagreement between Book A and Book B today, naming specific events.",
     "sharedBlindSpot": "What neither book's framework adequately explains in today's news."
   },
   "bookA": {
     "overallFitScore": 0,
     "overallVerdict": "HIGH_EXPLANATORY_POWER | SELECTIVE_FIT | STRAINED_BY_FACTS | BLIND_SPOT_EXPOSED",
-    "executiveSummary": "2 sentences",
+    "executiveSummary": "2 concrete sentences",
     "whatWorksSummary": ["Bullet 1", "Bullet 2"],
     "whatDoesNotWorkSummary": ["Bullet 1", "Bullet 2"],
     "escapeHatchAlert": "1 sentence",
@@ -1022,7 +1044,7 @@ STRICT RULES:
   "bookB": {
     "overallFitScore": 0,
     "overallVerdict": "HIGH_EXPLANATORY_POWER | SELECTIVE_FIT | STRAINED_BY_FACTS | BLIND_SPOT_EXPOSED",
-    "executiveSummary": "2 sentences",
+    "executiveSummary": "2 concrete sentences",
     "whatWorksSummary": ["Bullet 1", "Bullet 2"],
     "whatDoesNotWorkSummary": ["Bullet 1", "Bullet 2"],
     "escapeHatchAlert": "1 sentence",
@@ -1034,22 +1056,22 @@ STRICT RULES:
       "source": "Publisher",
       "publishedAt": "ISO date",
       "url": "https://...",
-      "marketCrossCheck": "Live market or macro cross-check",
-      "clashNote": "Why Book A and Book B read this exact story differently.",
+      "marketCrossCheck": "Directly relevant live market contract or Macro Pulse cross-check",
+      "clashNote": "Concrete reason Book A and Book B read this headline's specific actors and trajectory differently.",
       "bookA": {
         "fit": "EXPLAINS_WELL | PARTIAL_FIT | CONTRADICTS | BLIND_SPOT",
         "fitScore": 0,
-        "bookExplanation": "How Book A explains it",
-        "whatWorks": "What works for Book A",
-        "whatDoesNotWork": "What fails or misses for Book A",
+        "bookExplanation": "How Book A explains this headline's specific events",
+        "whatWorks": "What works for Book A here",
+        "whatDoesNotWork": "What fails or misses for Book A here",
         "escapeHatchRisk": ""
       },
       "bookB": {
         "fit": "EXPLAINS_WELL | PARTIAL_FIT | CONTRADICTS | BLIND_SPOT",
         "fitScore": 0,
-        "bookExplanation": "How Book B explains it",
-        "whatWorks": "What works for Book B",
-        "whatDoesNotWork": "What fails or misses for Book B",
+        "bookExplanation": "How Book B explains this headline's specific events",
+        "whatWorks": "What works for Book B here",
+        "whatDoesNotWork": "What fails or misses for Book B here",
         "escapeHatchRisk": ""
       }
     }
@@ -1057,25 +1079,118 @@ STRICT RULES:
 }`;
 }
 
-function matchBestContractForHeadline(headline = '', boundContracts = [], allMarkets = [], quantSummary = null) {
-  const words = extractPhraseKeywords(headline, 8).map((w) => w.toLowerCase());
-  const pool = [...boundContracts, ...allMarkets.filter((m) => m.probability !== null).slice(0, 40)];
+const GENERIC_MARKET_WORDS = new Set([
+  'the', 'and', 'for', 'are', 'with', 'that', 'this', 'from', 'will', 'would', 'could', 'should',
+  'have', 'has', 'had', 'been', 'being', 'into', 'over', 'after', 'before', 'amid', 'about',
+  'against', 'than', 'then', 'when', 'where', 'what', 'which', 'while', 'more', 'most', 'less',
+  'many', 'much', 'very', 'just', 'only', 'also', 'even', 'still', 'back', 'down', 'out', 'off',
+  'all', 'new', 'next', 'now', 'today', 'year', 'years', 'month', 'months', 'week', 'weeks',
+  'says', 'said', 'say', 'warn', 'warns', 'warned', 'report', 'reports', 'show', 'shows',
+  'loom', 'looms', 'meet', 'meeting', 'play', 'nice', 'tune', 'hurt', 'hurting', 'save',
+  'grow', 'growing', 'hit', 'hard', 'harder', 'extend', 'aim', 'plan', 'plans', 'call', 'calls',
+  'make', 'makes', 'made', 'take', 'takes', 'took', 'keep', 'keeps', 'give', 'gives',
+  'trump', 'biden', 'harris', 'xi', 'china', 'chinese', 'us', 'usa', 'american', 'america',
+  'washington', 'beijing', 'president', 'regime', 'world', 'global', 'market', 'markets',
+  'economy', 'economic', 'trade', 'policy', 'growth', 'rate', 'rates', 'debt', 'risk',
+  'crisis', 'power', 'order', 'war', 'conflict', 'state', 'states', 'govt', 'government',
+  'official', 'officials', 'deal', 'talks', 'talk', 'truce', 'balanced', 'growing', 'toolkit',
+  'retaliatory', 'capacity', 'excess', 'another', 'card', '2025', '2026', '2027', '2028', 'percent',
+]);
+
+const HIGH_SPECIFICITY_MARKET_TOKENS = new Set([
+  'hormuz', 'taiwan', 'tsmc', 'nvidia', 'fomc', 'bitcoin', 'btc', 'brent', 'deepseek',
+  'openai', 'anthropic', 'nato', 'ukraine', 'iran', 'iranian', 'israel', 'gaza', 'ceasefire',
+  'recession', 'inflation', 'cpi', 'semiconductor', 'semiconductors', 'tariff', 'tariffs',
+  'lithium', 'copper', 'nuclear', 'glp-1', 'ozempic', 'spacex', 'starship', 'fed',
+]);
+
+function escapeMarketRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function truncateAtWord(str = '', maxLen = 120) {
+  const text = String(str || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const clean = lastSpace > Math.floor(maxLen * 0.55) ? sliced.slice(0, lastSpace) : sliced;
+  return `${clean.replace(/[,:;—–\-\s]+$/, '')}…`;
+}
+
+function naturalPillarPhrase(book = {}) {
+  const raw = String(book.pillarLabel || 'structural').trim();
+  const mapped = {
+    'CIA / NIC Reports': 'intelligence-assessment',
+    Geopolitics: 'geopolitical fragility',
+    'Macro & Markets': 'macro-financial cycle',
+    'AI & Compute': 'exponential compute',
+    'Tech & Innovation': 'technological diffusion',
+    'History & Institutions': 'institutional cycle',
+    'Climate & Energy': 'energy-transition',
+    Demographics: 'demographic structure',
+  };
+  if (mapped[raw]) return mapped[raw];
+  return raw.toLowerCase().replace(/\s*\/\s*/g, '-');
+}
+
+export function matchBestContractForHeadline(headline = '', boundContracts = [], allMarkets = [], quantSummary = null) {
+  const headlineLower = String(headline || '').toLowerCase();
+  const rawWords = headlineLower
+    .replace(/[^a-z0-9.\-]+/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.replace(/^[.\-]+|[.\-]+$/g, ''))
+    .filter((w) => w.length >= 3 && !GENERIC_MARKET_WORDS.has(w));
+  const substantiveTokens = [...new Set(rawWords)];
+
+  const headlineDiscussesRemoval = /\b(impeach|resign|removed from office|removal|oust|step down|leave office|25th amendment)\b/i.test(
+    headlineLower
+  );
+
+  const seenIds = new Set();
+  const pool = [];
+  for (const m of boundContracts) {
+    if (!m || m.probability === null || m.probability === undefined) continue;
+    const key = m.id || m.title;
+    if (seenIds.has(key)) continue;
+    seenIds.add(key);
+    pool.push({ contract: m, isBound: true });
+  }
+  for (const m of allMarkets.filter((x) => x && x.probability !== null && x.probability !== undefined).slice(0, 40)) {
+    const key = m.id || m.title;
+    if (seenIds.has(key)) continue;
+    seenIds.add(key);
+    pool.push({ contract: m, isBound: false });
+  }
+
   let best = null;
   let bestScore = 0;
 
-  for (const m of pool) {
+  for (const { contract: m, isBound } of pool) {
     const text = `${m.title || ''} ${m.subtitle || ''}`.toLowerCase();
-    let score = 0;
-    for (const w of words) {
-      if (text.includes(w)) score += 1;
+
+    if (/\b(out as president|impeach|resign|removed from office|step down)\b/i.test(text) && !headlineDiscussesRemoval) {
+      continue;
     }
-    if (score > bestScore) {
-      bestScore = score;
+
+    const matchedTokens = [];
+    for (const tok of substantiveTokens) {
+      const rx = new RegExp(`\\b${escapeMarketRegex(tok)}\\b`, 'i');
+      if (rx.test(text)) matchedTokens.push(tok);
+    }
+
+    const hasHighSpec = matchedTokens.some((tok) => HIGH_SPECIFICITY_MARKET_TOKENS.has(tok));
+    if (matchedTokens.length < 2 && !hasHighSpec) {
+      continue;
+    }
+
+    const rankScore = matchedTokens.length * 2 + (hasHighSpec ? 1.5 : 0) + (isBound ? 0.5 : 0);
+    if (rankScore > bestScore) {
+      bestScore = rankScore;
       best = m;
     }
   }
 
-  if (best && bestScore >= 1) {
+  if (best && bestScore > 0) {
     const src = best.sourceLabel || best.source || 'Market';
     const d7 = best.delta7dPp ?? best.quant?.delta7dPp;
     const dStr = d7 !== null && d7 !== undefined ? ` (${d7 >= 0 ? '+' : ''}${d7}pp 7d)` : '';
@@ -1165,22 +1280,24 @@ function buildDeterministicStoryAnalysis(story, book, { boundContracts = [], all
   let whatDoesNotWork;
   let escapeHatchRisk = '';
 
+  const pillarPhrase = naturalPillarPhrase(book);
+
   if (fit === 'EXPLAINS_WELL') {
-    bookExplanation = `Through "${titleShort}" (${book.year}), this development exemplifies the book's core causal chain: ${book.tagline}`;
+    bookExplanation = `Through "${titleShort}" (${book.year}), this development exemplifies the book's core causal chain: ${truncateAtWord(book.tagline, 130)}`;
     whatWorks = confirmedClaim
       ? `Reinforces the book's mechanism (${confirmedClaim.section || '1st Ed.'}): ${confirmedClaim.claim}`
       : `Cleanly maps to the author's primary drivers in ${book.pillarLabel}.`;
     whatDoesNotWork = `Explains the directional friction, but does not independently forecast magnitude or timing—requiring verification against ${book.counterThesis}.`;
   } else if (fit === 'PARTIAL_FIT') {
-    bookExplanation = `"${titleShort}" captures the surface tension in this headline, yet treats it through a ${book.pillarLabel.toLowerCase()} lens that oversimplifies countervailing forces.`;
-    whatWorks = `Highlights real structural pressure (${book.signposts1y?.[0] || book.tagline}).`;
+    bookExplanation = `"${titleShort}" spots real ${pillarPhrase} friction inside "${truncateAtWord(story.title, 72)}", yet underweights adaptive responses keeping the shock contained.`;
+    whatWorks = `Highlights real structural pressure (${book.signposts1y?.[0] || truncateAtWord(book.tagline, 115)}).`;
     whatDoesNotWork = `Downplays adaptive counter-forces (${book.counterThesis}), which continue to absorb shocks without triggering the book's full thesis.`;
     if (escapeHatch) {
       escapeHatchRisk = `${escapeHatch}: defenders can stretch partial friction into proof of a delayed crisis.`;
     }
   } else if (fit === 'CONTRADICTS') {
-    bookExplanation = `A supporter of "${titleShort}" would treat this event as temporary noise before the book's structural thesis (${book.tagline.slice(0, 120)}) reasserts itself.`;
-    whatWorks = `At most, it reminds readers why ${book.pillarLabel.toLowerCase()} volatility remains an active watchpoint.`;
+    bookExplanation = `Defending "${titleShort}" requires treating this headline as a short-term detour before its structural thesis (${truncateAtWord(book.tagline, 115)}) reasserts itself.`;
+    whatWorks = `At most, it reminds readers why ${pillarPhrase} volatility remains an active watchpoint.`;
     whatDoesNotWork = refutedClaim
       ? `Rubs directly against locked claim ("${refutedClaim.claim}") and aligns instead with the counter-thesis: ${book.counterThesis}.`
       : `Empirical reality here favors "${book.counterThesis}" over the book's baseline prediction.`;
@@ -1188,7 +1305,7 @@ function buildDeterministicStoryAnalysis(story, book, { boundContracts = [], all
       escapeHatchRisk = `${escapeHatch}: invoking this story as "merely delayed" risks goalpost shifting.`;
     }
   } else {
-    bookExplanation = `"${titleShort}" offers only indirect scaffolding for this story, because its core thesis focuses on ${book.pillarLabel.toLowerCase()} mechanisms rather than this driver.`;
+    bookExplanation = `"${titleShort}" offers only indirect scaffolding for "${truncateAtWord(story.title, 72)}", because its core thesis focuses on ${pillarPhrase} mechanisms rather than this catalyst.`;
     whatWorks = `Provides broad historical context on systemic risk even outside its primary domain.`;
     whatDoesNotWork = `True blind spot: the book omits key variables driving this headline (${book.counterThesis}).`;
   }
@@ -1257,7 +1374,12 @@ function buildDeterministicSingleReport({
       ? `${book.bookTitle} (${book.year}) misses major real-time drivers on "${topicLabel}" (${blindCount} blind spots).`
       : `${book.bookTitle} (${book.year}) offers a selective lens on "${topicLabel}"—illuminating structural pressures while stumbling on ${contradictsCount + blindCount} counter-signals.`;
 
-  const executiveSummary = `Evaluated against ${analyzedStories.length} live stories (${topicLabel}), ${book.author}'s "${book.bookTitle}" (Live Score ${book.confidence_score}/100, Falsifiability ${book.falsifiabilityGrade}) captures genuine ${book.pillarLabel.toLowerCase()} dynamics where headlines match "${book.tagline}". However, real-time developments repeatedly test its blind spots around "${book.counterThesis}".`;
+  const pillarPhrase = naturalPillarPhrase(book);
+  const executiveSummary = `Evaluated against ${analyzedStories.length} live stories (${topicLabel}), ${book.author}'s "${book.bookTitle}" (Live Score ${book.confidence_score}/100, Falsifiability ${book.falsifiabilityGrade}) tracks structural ${pillarPhrase} dynamics where headlines align with "${truncateAtWord(book.tagline, 130)}". However, real-time developments repeatedly test its blind spots around "${book.counterThesis}".`;
+  const uniqueLensInsight =
+    book.verdict === 'CHALLENGED'
+      ? `Contrarian Filter: Unlike consensus coverage centering on ${book.counterThesis.toLowerCase()}, "${book.bookTitle}" reads today's "${topicLabel}" headlines as temporary relief masking deeper ${pillarPhrase} strain.`
+      : `Distinctive Signal: Where consensus coverage focuses on short-term "${topicLabel}" moves, "${book.bookTitle}" reframes today's tape around slower ${pillarPhrase} pressure audited via ${book.signposts1y?.[0] || truncateAtWord(book.tagline, 95)}.`;
 
   const whatWorksSummary = [
     `Core causal mechanism remains relevant: ${book.tagline}`,
@@ -1292,6 +1414,7 @@ function buildDeterministicSingleReport({
     overallVerdict,
     headlineVerdict,
     executiveSummary,
+    uniqueLensInsight,
     whatWorksSummary: whatWorksSummary.slice(0, 3),
     whatDoesNotWorkSummary: whatDoesNotWorkSummary.slice(0, 3),
     escapeHatchAlert,
@@ -1364,6 +1487,7 @@ function normalizeSingleReport(parsed, fallbackReport, fallbackSources = [], all
     overallVerdict,
     headlineVerdict: String(parsed?.headlineVerdict || fallbackReport.headlineVerdict).trim(),
     executiveSummary: String(parsed?.executiveSummary || fallbackReport.executiveSummary).trim(),
+    uniqueLensInsight: String(parsed?.uniqueLensInsight || fallbackReport.uniqueLensInsight || '').trim(),
     whatWorksSummary:
       Array.isArray(parsed?.whatWorksSummary) && parsed.whatWorksSummary.length
         ? parsed.whatWorksSummary.map(String).slice(0, 4)
@@ -1411,7 +1535,7 @@ function buildDeterministicComparison({
     const scoreDiff = a.fitScore - b.fitScore;
     let clashNote;
     if (Math.abs(scoreDiff) <= 8 && a.fit === b.fit) {
-      clashNote = `Both "${bookA.shortName || bookA.bookTitle}" and "${bookB.shortName || bookB.bookTitle}" treat this story similarly (${a.fit.replace(/_/g, ' ')}), though via different mechanisms (${bookA.pillarLabel} vs. ${bookB.pillarLabel}).`;
+      clashNote = `Both "${bookA.shortName || bookA.bookTitle}" (${a.fitScore}/100) and "${bookB.shortName || bookB.bookTitle}" (${b.fitScore}/100) land in ${a.fit.replace(/_/g, ' ').toLowerCase()}, yet isolate different drivers: ${naturalPillarPhrase(bookA)} vs. ${naturalPillarPhrase(bookB)}.`;
     } else if (scoreDiff > 0) {
       clashNote = `"${bookA.shortName || bookA.bookTitle}" (${a.fitScore}/100) absorbs this headline more cleanly than "${bookB.shortName || bookB.bookTitle}" (${b.fitScore}/100), which struggles with ${bookB.counterThesis.toLowerCase()}.`;
     } else {
@@ -1465,14 +1589,16 @@ function buildDeterministicComparison({
       (s.bookB.fit === 'BLIND_SPOT' || s.bookB.fit === 'CONTRADICTS')
   );
 
+  const pillarA = naturalPillarPhrase(bookA);
+  const pillarB = naturalPillarPhrase(bookB);
   const whereBothAgree = [
-    `Both frameworks treat ${bookA.pillarLabel === bookB.pillarLabel ? bookA.pillarLabel : `${bookA.pillarLabel} & ${bookB.pillarLabel}`} shocks as structural rather than transient.`,
+    `Both frameworks treat ${pillarA === pillarB ? pillarA : `${pillarA} & ${pillarB}`} shocks as structural rather than transient.`,
     `Both face real-time calibration pressure from live prediction-market baselines and ${quantSummary?.us10y ? `${quantSummary.us10y.current}% US10Y yields` : 'tight macro liquidity'}.`,
   ];
 
   const coreClash = biggestClash
-    ? `Sharpest divergence on "${biggestClash.headline}": ${bookA.shortName || bookA.bookTitle} (${biggestClash.bookA.fitScore}/100) vs. ${bookB.shortName || bookB.bookTitle} (${biggestClash.bookB.fitScore}/100) — pitting "${bookA.tagline.slice(0, 95)}…" against "${bookB.tagline.slice(0, 95)}…".`
-    : `"${bookA.bookTitle}" emphasizes ${bookA.tagline} whereas "${bookB.bookTitle}" emphasizes ${bookB.tagline}.`;
+    ? `Sharpest divergence on "${biggestClash.headline}": ${bookA.shortName || bookA.bookTitle} (${biggestClash.bookA.fitScore}/100) vs. ${bookB.shortName || bookB.bookTitle} (${biggestClash.bookB.fitScore}/100) — pitting "${truncateAtWord(bookA.tagline, 95)}" against "${truncateAtWord(bookB.tagline, 95)}".`
+    : `"${bookA.bookTitle}" emphasizes ${truncateAtWord(bookA.tagline, 95)} whereas "${bookB.bookTitle}" emphasizes ${truncateAtWord(bookB.tagline, 95)}.`;
 
   const sharedBlindSpot = sharedBlindStory
     ? `Neither book cleanly accounts for "${sharedBlindStory.headline}" — both underestimate adaptive policy feedback and real-money market consensus.`
@@ -1485,6 +1611,10 @@ function buildDeterministicComparison({
       ? `On today's "${topicLabel}" tape, "${bookA.bookTitle}" (${fitScoreA}/100) outperforms "${bookB.bookTitle}" (${fitScoreB}/100) by ${diff} points across the same ${storyComparisons.length} stories, though both leave material blind spots exposed.`
       : `On today's "${topicLabel}" tape, "${bookB.bookTitle}" (${fitScoreB}/100) outperforms "${bookA.bookTitle}" (${fitScoreA}/100) by ${Math.abs(diff)} points across the same ${storyComparisons.length} stories, though both leave material blind spots exposed.`;
 
+  const uniqueLensInsight = biggestClash
+    ? `Side-by-Side Contrarian Edge: Putting "${bookA.shortName || bookA.bookTitle}" (${biggestClash.bookA.fitScore}/100) next to "${bookB.shortName || bookB.bookTitle}" (${biggestClash.bookB.fitScore}/100) on "${truncateAtWord(biggestClash.headline, 72)}" exposes the hidden swing variable mainstream headlines blur: ${pillarA} inertia vs. ${pillarB} strain.`
+    : `Side-by-Side Contrarian Edge: Reading "${topicLabel}" simultaneously through ${pillarA} (${bookA.shortName || bookA.bookTitle}) and ${pillarB} (${bookB.shortName || bookB.bookTitle}) replaces one-sided consensus with testable 1-year divergence signposts.`;
+
   return {
     sharedTopic: topicLabel,
     headToHead: {
@@ -1493,6 +1623,7 @@ function buildDeterministicComparison({
       fitScoreA,
       fitScoreB,
       summary,
+      uniqueLensInsight,
       whereBothAgree,
       coreClash,
       sharedBlindSpot,
@@ -1638,6 +1769,7 @@ function normalizeComparison(parsed, fallbackCmp, bookA, bookB, fallbackSources 
       fitScoreA,
       fitScoreB,
       summary: String(h2h.summary || fallbackCmp.headToHead.summary).trim(),
+      uniqueLensInsight: String(h2h.uniqueLensInsight || fallbackCmp.headToHead.uniqueLensInsight || '').trim(),
       whereBothAgree:
         Array.isArray(h2h.whereBothAgree) && h2h.whereBothAgree.length
           ? h2h.whereBothAgree.map(String).slice(0, 3)
@@ -1662,11 +1794,23 @@ export async function refreshDailyNewsEdition({ overview = null, force = false }
 
   activeEditionRefreshPromise = (async () => {
     const now = Date.now();
+    const hasServerLlm = Boolean(
+      process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY
+    );
+    const frameworks = overview?.pipeline?.theoryReferee?.frameworks || [];
     if (!force) {
       const validRow = db
         .prepare('SELECT COUNT(*) AS cnt FROM daily_news_wire WHERE next_refresh_at > ?')
         .get(now);
-      if ((validRow?.cnt || 0) >= 3) {
+      const llmCompareCnt =
+        hasServerLlm && frameworks.length > 0
+          ? db
+              .prepare(
+                "SELECT COUNT(*) AS cnt FROM news_compare_cache WHERE mode = 'llm' AND expires_at > ?"
+              )
+              .get(now)?.cnt || 0
+          : 1;
+      if ((validRow?.cnt || 0) >= 3 && llmCompareCnt > 0) {
         return { refreshed: false, edition: getEditionStatus() };
       }
     }
@@ -1720,21 +1864,18 @@ export async function refreshDailyNewsEdition({ overview = null, force = false }
     // Clear stale per-book / per-clash caches so visitors see the new edition
     db.exec('DELETE FROM news_lens_cache; DELETE FROM news_compare_cache;');
 
-    const hasServerLlm = Boolean(
-      process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY
-    );
-    const frameworks = overview?.pipeline?.theoryReferee?.frameworks || [];
     const evidenceMap = overview?._evidenceMap || overview?.pipeline?.evidenceMap || [];
 
     if (hasServerLlm && frameworks.length > 0) {
-      for (const clash of ICONIC_CLASHES) {
+      const BATCH_SIZE = 3;
+      const clashTasks = ICONIC_CLASHES.map((clash) => async () => {
         const bookA = frameworks.find((f) => f.id === clash.bookAId);
         const bookB = frameworks.find((f) => f.id === clash.bookBId);
-        if (!bookA || !bookB) continue;
+        if (!bookA || !bookB) return;
         const evA = evidenceMap.find((e) => e.id === bookA.id)?.contracts || [];
         const evB = evidenceMap.find((e) => e.id === bookB.id)?.contracts || [];
         try {
-          await runBookNewsComparison({
+          const res = await runBookNewsComparison({
             bookA,
             bookB,
             topic: clash.topic,
@@ -1746,17 +1887,22 @@ export async function refreshDailyNewsEdition({ overview = null, force = false }
             forceRefresh: true,
             allowLiveFetch: true,
           });
-        } catch {
-          // continue warming remaining clashes
+          console.log(`[news-lens-prewarm] clash ${bookA.id} vs ${bookB.id} (${clash.topic}): ${res.mode} via ${res.provider}`);
+        } catch (err) {
+          console.warn(`[news-lens-prewarm] clash ${bookA.id} vs ${bookB.id} failed:`, err?.message || err);
         }
+      });
+
+      for (let i = 0; i < clashTasks.length; i += BATCH_SIZE) {
+        await Promise.all(clashTasks.slice(i, i + BATCH_SIZE).map((run) => run()));
       }
 
-      for (const bookId of FLAGSHIP_PREWARM_BOOKS) {
+      const bookTasks = FLAGSHIP_PREWARM_BOOKS.map((bookId) => async () => {
         const book = frameworks.find((f) => f.id === bookId);
-        if (!book) continue;
+        if (!book) return;
         const ev = evidenceMap.find((e) => e.id === bookId)?.contracts || [];
         try {
-          await runBookNewsLens({
+          const res = await runBookNewsLens({
             book,
             topic: "Today's Top News",
             boundContracts: ev,
@@ -1766,9 +1912,14 @@ export async function refreshDailyNewsEdition({ overview = null, force = false }
             forceRefresh: true,
             allowLiveFetch: true,
           });
-        } catch {
-          // continue warming remaining flagship books
+          console.log(`[news-lens-prewarm] book ${bookId}: ${res.mode} via ${res.provider}`);
+        } catch (err) {
+          console.warn(`[news-lens-prewarm] book ${bookId} failed:`, err?.message || err);
         }
+      });
+
+      for (let i = 0; i < bookTasks.length; i += BATCH_SIZE) {
+        await Promise.all(bookTasks.slice(i, i + BATCH_SIZE).map((run) => run()));
       }
     }
 
@@ -2513,6 +2664,14 @@ export async function runBookNewsComparison({
         url: s.url,
         snippet: s.snippet,
       })),
+      macro_snapshot: quantSummary
+        ? {
+            btc: `$${Math.round(quantSummary.btc.current)} (${quantSummary.btc.return6mPct}% 6M)`,
+            gold: `$${Math.round(quantSummary.gold.current)} (${quantSummary.gold.return6mPct}% 6M)`,
+            brent: `$${quantSummary.brent.current}/bbl (${quantSummary.brent.return6mPct}% 6M)`,
+            us10y: `${quantSummary.us10y.current}%`,
+          }
+        : null,
     };
 
     const userPrompt = `Compare Book A ("${bookA.bookTitle}" by ${bookA.author}, ${bookA.year}) vs. Book B ("${bookB.bookTitle}" by ${bookB.author}, ${bookB.year}) side-by-side on the SAME live news stories about "${topicLabel}". Return ONLY JSON.\n\nContext:\n${JSON.stringify(promptPayload, null, 2)}`;

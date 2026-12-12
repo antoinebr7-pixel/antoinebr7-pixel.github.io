@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { parseRssXml, validatePublicHttpUrl } from './connectors/news_rss.js';
 import {
   extractJsonObject,
+  matchBestContractForHeadline,
   runBookNewsLens,
   runBookNewsComparison,
   refreshDailyNewsEdition,
@@ -97,6 +98,7 @@ for (const s of lens1.stories) {
   assert.ok(['EXPLAINS_WELL', 'PARTIAL_FIT', 'CONTRADICTS', 'BLIND_SPOT'].includes(s.fit));
   assert.ok(s.bookExplanation && s.whatWorks && s.whatDoesNotWork);
 }
+assert.ok(lens1.uniqueLensInsight && lens1.uniqueLensInsight.length > 20, 'Expected uniqueLensInsight on single report');
 assert.equal(lens1.cached, false);
 
 const lens2 = await runBookNewsLens({
@@ -129,12 +131,64 @@ const cmp = await runBookNewsComparison({
 assert.ok(['bookA', 'bookB', 'split'].includes(cmp.headToHead.winner));
 assert.ok(Array.isArray(cmp.headToHead.whereBothAgree) && cmp.headToHead.whereBothAgree.length >= 1);
 assert.ok(cmp.headToHead.coreClash && cmp.headToHead.sharedBlindSpot);
+assert.ok(cmp.headToHead.uniqueLensInsight && cmp.headToHead.uniqueLensInsight.length > 20, 'Expected uniqueLensInsight on comparison headToHead');
 assert.ok(cmp.bookA.id === zeihan.id && cmp.bookB.id === dalio.id);
 assert.ok(Array.isArray(cmp.storyComparisons) && cmp.storyComparisons.length >= 3);
 for (const sc of cmp.storyComparisons) {
   assert.ok(sc.headline && sc.bookA?.bookExplanation && sc.bookB?.bookExplanation);
 }
 console.log('✓ runBookNewsComparison tests passed');
+
+// 5b. Regression tests for contract matching & China canon bindings
+const chang = books.find((b) => b.id === 'book_coming_collapse_china');
+assert.ok(chang, 'Expected book_coming_collapse_china in catalog');
+const evChang = pipeline.evidenceMap.find((e) => e.id === chang.id)?.contracts || [];
+assert.ok(
+  !evChang.some((c) => /iran/i.test(c.title || '')),
+  'Coming Collapse of China must not bind Iran regime contracts'
+);
+
+const trumpTradeCross = matchBestContractForHeadline(
+  'Trump Says US Will Extend Its Trade Truce With China',
+  [],
+  [{ id: 'pm_trump_out', title: 'Trump out as President before 2027?', probability: 0.5, source: 'Polymarket' }, ...pipeline.markets],
+  pipeline.quantSummary
+);
+assert.ok(
+  !trumpTradeCross.includes('Trump out as President'),
+  `Trade truce headline must not bind presidential removal market: ${trumpTradeCross}`
+);
+
+const xiMeetCross = matchBestContractForHeadline(
+  'China says it will aim for more balanced trade, as another Trump-Xi meet looms',
+  [],
+  [{ id: 'pm_fed_jan', title: 'Will the Fed increase interest rates by 25 bps after the January 2027 meeting?', probability: 73.5, source: 'Polymarket' }],
+  pipeline.quantSummary
+);
+assert.ok(
+  !xiMeetCross.includes('January 2027 meeting'),
+  `Subword meet/meeting must not match Fed contract: ${xiMeetCross}`
+);
+
+const taiwanCross = matchBestContractForHeadline(
+  "Can hurting China’s economy save Taiwan?",
+  evChang,
+  [{ id: 'pm_iran_regime', title: 'Will the Iranian regime fall before 2027?', probability: 1.1, source: 'Polymarket' }],
+  pipeline.quantSummary
+);
+assert.ok(
+  !taiwanCross.includes('Iranian regime'),
+  `Taiwan/China headline must not cross-check Iranian regime market: ${taiwanCross}`
+);
+
+const hormuzCross = matchBestContractForHeadline(
+  'Strait of Hormuz shipping disruption deepens energy shock',
+  [],
+  [{ id: 'pm_hormuz', title: 'Will Strait of Hormuz traffic return to normal by December 31?', probability: 3, source: 'Polymarket' }],
+  pipeline.quantSummary
+);
+assert.ok(hormuzCross.includes('Hormuz'), `Relevant Hormuz contract should match: ${hormuzCross}`);
+console.log('✓ Contract matcher & China canon regression tests passed');
 
 // 6. Twice-Daily Edition Snapshot Refresh test
 const editionRefresh = await refreshDailyNewsEdition({

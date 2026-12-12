@@ -85,8 +85,8 @@
       ],
       "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=The+Coming+Collapse+of+China+Gordon+Chang",
-      "matchPatterns": ["china|beijing|xi jinping|taiwan|tariff|export control|regime"],
-      "cruxMatcher": "taiwan|china|regime"
+      "matchPatterns": ["china|beijing|xi jinping|taiwan|tariff|export control|ccp|prc"],
+      "cruxMatcher": "taiwan|china|ccp"
     },
     {
       "id": "book_end_of_world_beginning",
@@ -397,7 +397,7 @@
       ],
       "sourceBookLabel": "1st Edition Reference",
       "sourceBookUrl": "https://bookshop.org/search?keywords=The+End+of+History+and+the+Last+Man+Fukuyama",
-      "matchPatterns": ["hormuz|russia.*eu|taiwan|iran|tariff|ceasefire|nato|regime"],
+      "matchPatterns": ["hormuz|russia.*eu|taiwan|iran|tariff|ceasefire|nato|iran regime"],
       "cruxMatcher": "hormuz|russia.*eu"
     },
     {

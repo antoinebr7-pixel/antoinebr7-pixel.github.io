@@ -315,31 +315,51 @@ export async function runDeepTrial({
   let mode = 'deterministic';
 
   if (geminiKey) {
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: DEEP_TRIAL_REFEREE_SYSTEM_PROMPT }] },
-            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: 0.25, maxOutputTokens: 2800, responseMimeType: 'application/json' },
-          }),
-          signal: AbortSignal.timeout(25000),
+    const geminiModels = [
+      ...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash', 'gemini-3.5-flash-lite']),
+    ];
+    for (const model of geminiModels) {
+      try {
+        const res = await fetch(
+          'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${geminiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              reasoning_effort: 'low',
+              temperature: 0.25,
+              max_tokens: 4096,
+              response_format: { type: 'json_object' },
+              messages: [
+                { role: 'system', content: DEEP_TRIAL_REFEREE_SYSTEM_PROMPT },
+                { role: 'user', content: userPrompt },
+              ],
+            }),
+            signal: AbortSignal.timeout(35000),
+          }
+        );
+        if (res.ok) {
+          const d = await res.json();
+          const raw = String(d.choices?.[0]?.message?.content || '').trim();
+          const firstBrace = raw.indexOf('{');
+          const lastBrace = raw.lastIndexOf('}');
+          const cleaned =
+            firstBrace >= 0 && lastBrace > firstBrace ? raw.slice(firstBrace, lastBrace + 1) : raw;
+          const parsed = validateDeepTrial(JSON.parse(cleaned));
+          if (parsed) {
+            dossier = parsed;
+            provider = `Gemini (${model}, deep_trial_referee)`;
+            mode = 'llm';
+            break;
+          }
         }
-      );
-      if (res.ok) {
-        const d = await res.json();
-        const parsed = validateDeepTrial(JSON.parse(d.candidates?.[0]?.content?.parts?.map((p) => p.text).join('')));
-        if (parsed) {
-          dossier = parsed;
-          provider = 'Gemini 2.5 Flash (deep_trial_referee)';
-          mode = 'llm';
-        }
+      } catch {
+        // try next model or fall through
       }
-    } catch {
-      // fall through
     }
   }
 

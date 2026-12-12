@@ -473,27 +473,40 @@ export async function generateBriefingAnswer({
 
   // 1. Try Gemini if configured
   if (geminiKey) {
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: 0.35, maxOutputTokens: 900 },
-          }),
-          signal: AbortSignal.timeout(18000),
+    const geminiModels = [
+      ...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash', 'gemini-3.5-flash-lite']),
+    ];
+    for (const model of geminiModels) {
+      try {
+        const res = await fetch(
+          'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${geminiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              reasoning_effort: 'low',
+              temperature: 0.35,
+              max_tokens: 1200,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: userPrompt },
+              ],
+            }),
+            signal: AbortSignal.timeout(25000),
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const text = data.choices?.[0]?.message?.content?.trim();
+          if (text) return { provider: `Gemini (${model})`, mode: 'llm', answer: text };
         }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join('\n');
-        if (text) return { provider: 'Gemini 2.5 Flash', mode: 'llm', answer: text };
+      } catch {
+        // try fallback model or provider
       }
-    } catch {
-      // fall through
     }
   }
 

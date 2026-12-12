@@ -566,6 +566,33 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
             groundingSources={comparison?.groundingSources || []}
           />
 
+          {comparison && !running && (
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: 'var(--radius-sm)',
+                background: 'var(--info-soft)',
+                border: '1px solid var(--border)',
+                fontSize: 12.2,
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              <strong>Twice-Daily Edition:</strong>{' '}
+              {comparison.edition?.updatedAt
+                ? `Updated ${new Date(comparison.edition.updatedAt).toLocaleString()} · `
+                : ''}
+              Next scheduled refresh {formatTimeRemaining(comparison.edition?.nextRefreshAt)} ·{' '}
+              {comparison.edition?.publicReadOnly !== false
+                ? 'Public Read-Only (zero per-visitor live fetches).'
+                : 'Live agent enabled.'}
+              {comparison.mode === 'deterministic' && (
+                <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', color: 'var(--ink-muted)' }}>
+                  <strong>Deterministic Rubric Preview:</strong> Headlines and market odds are live from the twice-daily edition; deep headline-specific reasoning activates automatically once <code className="mono">GEMINI_API_KEY</code> is configured on the server.
+                </div>
+              )}
+            </div>
+          )}
+
           {error && (
             <div className="panel" style={{ borderColor: 'var(--challenged)' }}>
               <strong style={{ color: 'var(--challenged)' }}>Comparison Error:</strong> {error}
@@ -628,6 +655,27 @@ export default function NewsLensView({ data, apiKeys = {}, seed, onSelectBook })
                     </div>
                   </div>
                 </div>
+
+                {comparison.headToHead?.uniqueLensInsight && (
+                  <div
+                    style={{
+                      marginBottom: 14,
+                      padding: '10px 14px',
+                      background: 'var(--info-soft)',
+                      border: '1px solid var(--border)',
+                      borderLeft: '3px solid var(--accent)',
+                      borderRadius: 'var(--radius-sm)',
+                      fontSize: 12.8,
+                      color: 'var(--ink-primary)',
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <div className="mono" style={{ fontSize: 10, fontWeight: 700, color: 'var(--accent)', marginBottom: 3 }}>
+                      UNIQUE LENS TAKEAWAY
+                    </div>
+                    <div>{comparison.headToHead.uniqueLensInsight}</div>
+                  </div>
+                )}
 
                 {/* Agreement / Core Clash / Shared Blind Spot */}
                 <div className="grid-3" style={{ gap: 14 }}>
