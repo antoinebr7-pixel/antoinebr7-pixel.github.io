@@ -15,6 +15,7 @@ export default function ThinkerReadingPane({
   onOpenDirectory,
   onRetryReading,
   onAskQuestion,
+  isStaticEdition = false,
 }) {
   const [question, setQuestion] = useState('');
   const [asking, setAsking] = useState(false);
@@ -250,40 +251,42 @@ export default function ThinkerReadingPane({
               </div>
             )}
 
-            <div className="ask-section">
-              <p className="micro-label">Ask {activeThinker?.name} About This Story</p>
-              <form className="ask-form" onSubmit={handleAsk}>
-                <input
-                  id="input-ask-thinker"
-                  type="text"
-                  className="custom-news-input"
-                  placeholder={`Ask ${activeThinker?.name} a follow-up question...`}
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  disabled={asking}
-                />
-                <button
-                  id="btn-ask-thinker"
-                  type="submit"
-                  className="solid-btn"
-                  disabled={!question.trim() || asking}
-                >
-                  {asking ? 'Thinking…' : 'Ask'}
-                </button>
-              </form>
-              {askError && <p className="custom-error" style={{ marginTop: 8 }}>{askError}</p>}
+            {!isStaticEdition && (
+              <div className="ask-section">
+                <p className="micro-label">Ask {activeThinker?.name} About This Story</p>
+                <form className="ask-form" onSubmit={handleAsk}>
+                  <input
+                    id="input-ask-thinker"
+                    type="text"
+                    className="custom-news-input"
+                    placeholder={`Ask ${activeThinker?.name} a follow-up question...`}
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    disabled={asking}
+                  />
+                  <button
+                    id="btn-ask-thinker"
+                    type="submit"
+                    className="solid-btn"
+                    disabled={!question.trim() || asking}
+                  >
+                    {asking ? 'Thinking…' : 'Ask'}
+                  </button>
+                </form>
+                {askError && <p className="custom-error" style={{ marginTop: 8 }}>{askError}</p>}
 
-              {qaThread.length > 0 && (
-                <div className="ask-thread">
-                  {qaThread.map((item, idx) => (
-                    <div key={idx} className="ask-entry">
-                      <p className="ask-q">{item.question}</p>
-                      <p className="ask-a">{item.answer}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                {qaThread.length > 0 && (
+                  <div className="ask-thread">
+                    {qaThread.map((item, idx) => (
+                      <div key={idx} className="ask-entry">
+                        <p className="ask-q">{item.question}</p>
+                        <p className="ask-a">{item.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </article>
         )}
       </div>

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  base: process.env.VITE_STATIC_EDITION === '1' ? './' : '/',
   root: __dirname,
   plugins: [react()],
   server: {

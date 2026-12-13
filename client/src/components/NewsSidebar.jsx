@@ -36,6 +36,7 @@ export default function NewsSidebar({
   customError,
   newsUpdatedAt,
   refreshIntervalMinutes = 15,
+  isStaticEdition = false,
 }) {
   const [customInput, setCustomInput] = useState('');
 
@@ -54,27 +55,31 @@ export default function NewsSidebar({
   return (
     <aside className="news-pane" aria-label="World News">
       <div className="news-controls">
-        <form className="custom-news-form" onSubmit={handleSubmit}>
-          <input
-            id="input-custom-news"
-            type="text"
-            className="custom-news-input"
-            placeholder="Enter any headline, event, or URL..."
-            value={customInput}
-            onChange={(e) => setCustomInput(e.target.value)}
-            disabled={submittingCustom}
-          />
-          <button
-            id="btn-submit-custom"
-            type="submit"
-            className="solid-btn"
-            disabled={!customInput.trim() || submittingCustom}
-          >
-            {submittingCustom ? 'Reading…' : 'Go'}
-          </button>
-        </form>
+        {!isStaticEdition && (
+          <>
+            <form className="custom-news-form" onSubmit={handleSubmit}>
+              <input
+                id="input-custom-news"
+                type="text"
+                className="custom-news-input"
+                placeholder="Enter any headline, event, or URL..."
+                value={customInput}
+                onChange={(e) => setCustomInput(e.target.value)}
+                disabled={submittingCustom}
+              />
+              <button
+                id="btn-submit-custom"
+                type="submit"
+                className="solid-btn"
+                disabled={!customInput.trim() || submittingCustom}
+              >
+                {submittingCustom ? 'Reading…' : 'Go'}
+              </button>
+            </form>
 
-        {customError && <p className="custom-error">{customError}</p>}
+            {customError && <p className="custom-error">{customError}</p>}
+          </>
+        )}
 
         <div className="category-tabs" role="tablist" aria-label="News categories">
           {categories.map((cat) => (

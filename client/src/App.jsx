@@ -5,6 +5,7 @@ import ThinkerReadingPane from './components/ThinkerReadingPane.jsx';
 import ThinkersView from './components/ThinkersView.jsx';
 
 const DEFAULT_CATEGORIES = ['All', 'World', 'Economy', 'Society', 'Tech'];
+const IS_STATIC_EDITION = import.meta.env.VITE_STATIC_EDITION === '1';
 
 async function parseJsonResponse(res) {
   const text = await res.text();
@@ -118,12 +119,38 @@ export default function App() {
 
   const [submittingCustom, setSubmittingCustom] = useState(false);
   const [customError, setCustomError] = useState('');
+  const [staticEdition, setStaticEdition] = useState(null);
 
+  const staticEditionRef = useRef(null);
   const selectAbortRef = useRef(null);
   const readAbortRef = useRef(null);
 
   const runSelectionAgent = useCallback(async (story, { forceRefresh = false } = {}) => {
     if (!story) return;
+
+    if (IS_STATIC_EDITION) {
+      selectAbortRef.current?.abort();
+      setSelectionError('');
+      const precomputed = staticEditionRef.current?.selections?.[story.id] || null;
+      if (precomputed) {
+        setSelection(precomputed);
+        if (precomputed.enrichedSnippet) {
+          setSelectedStory((prev) =>
+            prev &&
+            prev.id === story.id &&
+            (!prev.snippet || precomputed.enrichedSnippet.length > prev.snippet.length)
+              ? { ...prev, snippet: precomputed.enrichedSnippet }
+              : prev
+          );
+        }
+      } else {
+        setSelection(null);
+        setSelectionError('This story does not have a pre-generated council selection yet.');
+      }
+      setLoadingSelection(false);
+      return;
+    }
+
     selectAbortRef.current?.abort();
     const controller = new AbortController();
     selectAbortRef.current = controller;
@@ -181,6 +208,39 @@ export default function App() {
           else setLoadingNews(true);
         }
 
+        if (IS_STATIC_EDITION) {
+          const cacheBust = refresh ? `?t=${Date.now()}` : '';
+          const [thinkersRes, editionRes] = await Promise.all([
+            thinkers.length > 0 ? Promise.resolve(null) : fetch('./thinkers.json'),
+            fetch(`./edition.json${cacheBust}`),
+          ]);
+
+          if (thinkersRes && thinkersRes.ok) {
+            const tData = await thinkersRes.json();
+            setDisciplines(tData.disciplines || []);
+            setSchools(tData.schools || []);
+            setCountries(tData.countries || []);
+            setThinkers(tData.thinkers || []);
+          }
+
+          if (editionRes.ok) {
+            const eData = await editionRes.json();
+            staticEditionRef.current = eData;
+            setStaticEdition(eData);
+            const fetchedStories = eData.stories || [];
+            setCategories(eData.categories || DEFAULT_CATEGORIES);
+            setStories(fetchedStories);
+            if (eData.generatedAt) setNewsUpdatedAt(eData.generatedAt);
+
+            if (autoSelectFirst && fetchedStories.length > 0) {
+              openStory(fetchedStories[0]);
+            }
+          } else {
+            setSelectionError('Could not load static edition data.');
+          }
+          return;
+        }
+
         const [thinkersRes, newsRes] = await Promise.all([
           thinkers.length > 0 ? Promise.resolve(null) : fetch('/api/thinkers'),
           fetch(`/api/news${refresh ? '?refresh=1' : ''}`),
@@ -229,6 +289,7 @@ export default function App() {
 
   // Silent periodic background news refresh + tab-focus refresh when stale
   useEffect(() => {
+    if (IS_STATIC_EDITION) return undefined;
     const intervalMs = Math.max(5, refreshIntervalMinutes) * 60 * 1000;
     const timer = setInterval(() => {
       loadThinkersAndNews({ refresh: true, silent: true });
@@ -250,14 +311,31 @@ export default function App() {
   }, [refreshIntervalMinutes, newsUpdatedAt, loadThinkersAndNews]);
 
   const openThinkerReading = useCallback(
-    async ({ thinkerId, role = 'recommended', selectionReason = '', forceRefresh = false }) => {
-      if (!selectedStory || !thinkerId) return;
+    async ({
+      thinkerId,
+      role = 'recommended',
+      selectionReason = '',
+      forceRefresh = false,
+      storyOverride = null,
+    }) => {
+      const targetStory = storyOverride || selectedStory;
+      if (!targetStory || !thinkerId) return;
 
       readAbortRef.current?.abort();
       const controller = new AbortController();
       readAbortRef.current = controller;
 
       setActiveView('news');
+      if (storyOverride && storyOverride.id !== selectedStory?.id) {
+        setSelectedStory(storyOverride);
+        const preSel = staticEditionRef.current?.selections?.[storyOverride.id];
+        if (preSel) {
+          setSelection(preSel);
+        }
+        setActiveCategory((prev) =>
+          prev !== 'All' && storyOverride.category !== prev ? 'All' : prev
+        );
+      }
       setActiveThinkerId(thinkerId);
       setActiveRole(role);
       setActiveSelectionReason(selectionReason);
@@ -266,8 +344,20 @@ export default function App() {
       setReadingError('');
       setLoadingReading(true);
 
+      if (IS_STATIC_EDITION) {
+        const edition = staticEditionRef.current;
+        const precomputed = edition?.readings?.[`${targetStory.id}:${thinkerId}`] || null;
+        if (precomputed) {
+          setReading(precomputed);
+        } else {
+          setReadingError('This thinker reading is not included in the current static edition.');
+        }
+        setLoadingReading(false);
+        return;
+      }
+
       const body = {
-        news: selectedStory,
+        news: targetStory,
         thinkerId,
         role,
         selectionReason,
@@ -417,8 +507,31 @@ export default function App() {
           countries={countries}
           thinkers={thinkers}
           selectedStory={selectedStory}
+          isStaticEdition={IS_STATIC_EDITION}
+          editionReadings={staticEdition?.readings || null}
           onBackToNews={() => setActiveView('news')}
           onChooseThinker={(thinkerId) => {
+            if (IS_STATIC_EDITION) {
+              const edition = staticEditionRef.current;
+              const currentHasReading =
+                selectedStory && edition?.readings?.[`${selectedStory.id}:${thinkerId}`];
+              const targetStory = currentHasReading
+                ? selectedStory
+                : (edition?.stories || []).find((s) => edition?.readings?.[`${s.id}:${thinkerId}`]);
+              if (targetStory) {
+                const targetSel = edition?.selections?.[targetStory.id] || selection;
+                const isRec = targetSel?.recommended?.find((r) => r.thinkerId === thinkerId);
+                const isBlind =
+                  targetSel?.blindsided?.thinkerId === thinkerId ? targetSel.blindsided : null;
+                openThinkerReading({
+                  thinkerId,
+                  role: isBlind ? 'blindsided' : isRec ? 'recommended' : 'directory',
+                  selectionReason: isBlind?.whyBlindsided || isRec?.whySelected || '',
+                  storyOverride: targetStory,
+                });
+                return;
+              }
+            }
             const isRec = selection?.recommended?.find((r) => r.thinkerId === thinkerId);
             const isBlind =
               selection?.blindsided?.thinkerId === thinkerId ? selection.blindsided : null;
@@ -444,6 +557,7 @@ export default function App() {
             customError={customError}
             newsUpdatedAt={newsUpdatedAt}
             refreshIntervalMinutes={refreshIntervalMinutes}
+            isStaticEdition={IS_STATIC_EDITION}
           />
 
           {activeThinkerId ? (
@@ -457,6 +571,7 @@ export default function App() {
               loadingReading={loadingReading}
               readingSteps={readingSteps}
               readingError={readingError}
+              isStaticEdition={IS_STATIC_EDITION}
               onBack={() => {
                 readAbortRef.current?.abort();
                 setActiveThinkerId(null);

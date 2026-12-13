@@ -8,13 +8,25 @@ export default function ThinkersView({
   selectedStory = null,
   onBackToNews,
   onChooseThinker,
+  isStaticEdition = false,
+  editionReadings = null,
 }) {
   const [mode, setMode] = useState('all'); // 'all' | 'giants' | 'tradition' | 'country' | 'polymaths'
   const [selectedSchool, setSelectedSchool] = useState('all');
   const [selectedCountry, setSelectedCountry] = useState('all');
+  const [expandedIds, setExpandedIds] = useState({});
 
   const giants = useMemo(() => thinkers.filter((t) => t.isGiant), [thinkers]);
   const polymaths = useMemo(() => thinkers.filter((t) => t.isPolymath), [thinkers]);
+  const featuredThinkerIds = useMemo(() => {
+    const ids = new Set();
+    if (!editionReadings) return ids;
+    for (const [key, val] of Object.entries(editionReadings)) {
+      const tid = val?.thinker?.id || val?.thinkerId || key.slice(key.lastIndexOf(':') + 1);
+      if (tid) ids.add(tid);
+    }
+    return ids;
+  }, [editionReadings]);
 
   const modeTabs = [
     { id: 'all', label: `All (${thinkers.length})` },
@@ -24,57 +36,88 @@ export default function ThinkersView({
     { id: 'polymaths', label: `Polymaths (${polymaths.length})` },
   ];
 
-  const renderCard = (t, { showGiantNote = false, showPolymathNote = false } = {}) => (
-    <button
-      key={t.id}
-      type="button"
-      className="thinker-explorer-card"
-      onClick={() => onChooseThinker(t.id)}
-    >
-      <img
-        src={t.portrait}
-        alt={t.name}
-        width={64}
-        height={78}
-        loading="lazy"
-        decoding="async"
-        className="portrait-frame portrait-card"
-      />
-      <div className="thinker-explorer-body">
-        <div className="directory-name-row">
-          <span className="directory-name">{t.name}</span>
-          {t.isPolymath && <span className="polymath-tag">Polymath</span>}
+  const handleCardClick = (thinkerId, isFeaturedInEdition) => {
+    if (isStaticEdition && !isFeaturedInEdition) {
+      setExpandedIds((prev) => ({ ...prev, [thinkerId]: !prev[thinkerId] }));
+      return;
+    }
+    onChooseThinker(thinkerId);
+  };
+
+  const renderCard = (t, { showGiantNote = false, showPolymathNote = false } = {}) => {
+    const isFeaturedInEdition = isStaticEdition && featuredThinkerIds.has(t.id);
+    const isExpanded = isStaticEdition && !isFeaturedInEdition && Boolean(expandedIds[t.id]);
+
+    return (
+      <button
+        key={t.id}
+        type="button"
+        className="thinker-explorer-card"
+        onClick={() => handleCardClick(t.id, isFeaturedInEdition)}
+        aria-expanded={isStaticEdition && !isFeaturedInEdition ? isExpanded : undefined}
+      >
+        <img
+          src={t.portrait}
+          alt={t.name}
+          width={64}
+          height={78}
+          loading="lazy"
+          decoding="async"
+          className="portrait-frame portrait-card"
+        />
+        <div className="thinker-explorer-body">
+          <div className="directory-name-row">
+            <span className="directory-name">{t.name}</span>
+            {t.isPolymath && <span className="polymath-tag">Polymath</span>}
+            {isFeaturedInEdition && <span className="polymath-tag">In today’s edition</span>}
+          </div>
+          <p className="directory-dates">
+            {t.lifespan} ·{' '}
+            {t.originDetail && t.originDetail !== t.country
+              ? `${t.originDetail} (${t.country})`
+              : t.country}{' '}
+            · {t.school}
+          </p>
+          <p className="directory-summary">{t.summary}</p>
+
+          {showGiantNote && t.giantNote && (
+            <p className="directory-polymath-note">
+              <strong>Why a Giant:</strong> {t.giantNote}
+            </p>
+          )}
+
+          {showPolymathNote && t.polymathNote && (
+            <p className="directory-polymath-note">
+              {t.polymathNote.philosophicalEpistemological} {t.polymathNote.politicalAnthropological}
+            </p>
+          )}
+
+          {isExpanded && (
+            <div className="directory-polymath-note">
+              {Array.isArray(t.majorWorks) && t.majorWorks.length > 0 && (
+                <p style={{ margin: '0 0 6px' }}>
+                  <strong>Major Works:</strong> {t.majorWorks.join(' · ')}
+                </p>
+              )}
+              {Array.isArray(t.textualMechanisms) &&
+                t.textualMechanisms.slice(0, 2).map((tm, idx) => (
+                  <p key={idx} style={{ margin: idx === 0 ? '0 0 4px' : '0' }}>
+                    <strong>{tm.text}:</strong> {tm.mechanism}
+                  </p>
+                ))}
+            </div>
+          )}
+
+          {t.quote?.text && (
+            <blockquote className="card-quote">
+              “{t.quote.text}”
+              <cite> — {t.quote.source}</cite>
+            </blockquote>
+          )}
         </div>
-        <p className="directory-dates">
-          {t.lifespan} ·{' '}
-          {t.originDetail && t.originDetail !== t.country
-            ? `${t.originDetail} (${t.country})`
-            : t.country}{' '}
-          · {t.school}
-        </p>
-        <p className="directory-summary">{t.summary}</p>
-
-        {showGiantNote && t.giantNote && (
-          <p className="directory-polymath-note">
-            <strong>Why a Giant:</strong> {t.giantNote}
-          </p>
-        )}
-
-        {showPolymathNote && t.polymathNote && (
-          <p className="directory-polymath-note">
-            {t.polymathNote.philosophicalEpistemological} {t.polymathNote.politicalAnthropological}
-          </p>
-        )}
-
-        {t.quote?.text && (
-          <blockquote className="card-quote">
-            “{t.quote.text}”
-            <cite> — {t.quote.source}</cite>
-          </blockquote>
-        )}
-      </div>
-    </button>
-  );
+      </button>
+    );
+  };
 
   return (
     <main className="thinkers-page" aria-label="All Thinkers Explorer">
@@ -99,12 +142,21 @@ export default function ThinkersView({
           </button>
         </div>
 
-        {selectedStory && (
+        {(selectedStory || isStaticEdition) && (
           <div className="thinkers-context-bar">
-            <span>
-              Active story: <strong>{selectedStory.title}</strong> — click any thinker to read
-              their analysis.
-            </span>
+            {isStaticEdition ? (
+              <span>
+                Today’s scheduled edition features{' '}
+                <strong>{featuredThinkerIds.size} thinkers</strong> across the headlines — click any{' '}
+                <strong>In today’s edition</strong> thinker to read their essay, or click any
+                other thinker to preview their core texts &amp; mechanisms.
+              </span>
+            ) : (
+              <span>
+                Active story: <strong>{selectedStory.title}</strong> — click any thinker to read
+                their analysis.
+              </span>
+            )}
           </div>
         )}
 
