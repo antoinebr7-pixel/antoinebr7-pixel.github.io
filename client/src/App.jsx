@@ -2,9 +2,29 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import NewsSidebar from './components/NewsSidebar.jsx';
 import ThinkerSelectionPane from './components/ThinkerSelectionPane.jsx';
 import ThinkerReadingPane from './components/ThinkerReadingPane.jsx';
-import ThinkerDirectoryModal from './components/ThinkerDirectoryModal.jsx';
+import ThinkersView from './components/ThinkersView.jsx';
 
 const DEFAULT_CATEGORIES = ['All', 'World', 'Economy', 'Society', 'Tech'];
+
+async function parseJsonResponse(res) {
+  const text = await res.text();
+  let json = null;
+  if (text) {
+    try {
+      json = JSON.parse(text);
+    } catch {
+      json = null;
+    }
+  }
+  if (!res.ok) {
+    const snippet = text ? text.trim().slice(0, 180) : '';
+    throw new Error(json?.error || snippet || `HTTP ${res.status}`);
+  }
+  if (!json) {
+    throw new Error('Invalid JSON response from server.');
+  }
+  return json;
+}
 
 async function streamAgentReading({ body, signal, onStep }) {
   const res = await fetch('/api/agent/read/stream', {
@@ -69,12 +89,17 @@ async function streamAgentReading({ body, signal, onStep }) {
 }
 
 export default function App() {
+  const [activeView, setActiveView] = useState('news'); // 'news' | 'thinkers'
   const [disciplines, setDisciplines] = useState([]);
+  const [schools, setSchools] = useState([]);
+  const [countries, setCountries] = useState([]);
   const [thinkers, setThinkers] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [activeCategory, setActiveCategory] = useState('All');
   const [stories, setStories] = useState([]);
   const [customStories, setCustomStories] = useState([]);
+  const [newsUpdatedAt, setNewsUpdatedAt] = useState('');
+  const [refreshIntervalMinutes, setRefreshIntervalMinutes] = useState(15);
   const [loadingNews, setLoadingNews] = useState(true);
   const [refreshingNews, setRefreshingNews] = useState(false);
 
@@ -93,7 +118,6 @@ export default function App() {
 
   const [submittingCustom, setSubmittingCustom] = useState(false);
   const [customError, setCustomError] = useState('');
-  const [directoryOpen, setDirectoryOpen] = useState(false);
 
   const selectAbortRef = useRef(null);
   const readAbortRef = useRef(null);
@@ -115,8 +139,7 @@ export default function App() {
         body: JSON.stringify({ news: story, forceRefresh }),
         signal: controller.signal,
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      const json = await parseJsonResponse(res);
       if (controller.signal.aborted) return;
       setSelection(json);
     } catch (err) {
@@ -132,6 +155,7 @@ export default function App() {
   const openStory = useCallback(
     (story) => {
       readAbortRef.current?.abort();
+      setActiveView('news');
       setSelectedStory(story);
       setActiveThinkerId(null);
       setReading(null);
@@ -143,10 +167,12 @@ export default function App() {
   );
 
   const loadThinkersAndNews = useCallback(
-    async ({ refresh = false, autoSelectFirst = false } = {}) => {
+    async ({ refresh = false, silent = false, autoSelectFirst = false } = {}) => {
       try {
-        if (refresh) setRefreshingNews(true);
-        else setLoadingNews(true);
+        if (!silent) {
+          if (refresh) setRefreshingNews(true);
+          else setLoadingNews(true);
+        }
 
         const [thinkersRes, newsRes] = await Promise.all([
           thinkers.length > 0 ? Promise.resolve(null) : fetch('/api/thinkers'),
@@ -156,6 +182,8 @@ export default function App() {
         if (thinkersRes && thinkersRes.ok) {
           const tData = await thinkersRes.json();
           setDisciplines(tData.disciplines || []);
+          setSchools(tData.schools || []);
+          setCountries(tData.countries || []);
           setThinkers(tData.thinkers || []);
         }
 
@@ -164,14 +192,20 @@ export default function App() {
           const fetchedStories = nData.stories || [];
           setCategories(nData.categories || DEFAULT_CATEGORIES);
           setStories(fetchedStories);
+          if (nData.updatedAt) setNewsUpdatedAt(nData.updatedAt);
+          if (nData.refreshIntervalMinutes) {
+            setRefreshIntervalMinutes(nData.refreshIntervalMinutes);
+          }
 
           if (autoSelectFirst && fetchedStories.length > 0) {
             openStory(fetchedStories[0]);
           }
         }
       } finally {
-        setLoadingNews(false);
-        setRefreshingNews(false);
+        if (!silent) {
+          setLoadingNews(false);
+          setRefreshingNews(false);
+        }
       }
     },
     [thinkers.length, openStory]
@@ -186,6 +220,28 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Silent periodic background news refresh + tab-focus refresh when stale
+  useEffect(() => {
+    const intervalMs = Math.max(5, refreshIntervalMinutes) * 60 * 1000;
+    const timer = setInterval(() => {
+      loadThinkersAndNews({ refresh: true, silent: true });
+    }, intervalMs);
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'visible' || !newsUpdatedAt) return;
+      const lastMs = Date.parse(newsUpdatedAt);
+      if (!Number.isNaN(lastMs) && Date.now() - lastMs >= intervalMs) {
+        loadThinkersAndNews({ refresh: true, silent: true });
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [refreshIntervalMinutes, newsUpdatedAt, loadThinkersAndNews]);
+
   const openThinkerReading = useCallback(
     async ({ thinkerId, role = 'recommended', selectionReason = '', forceRefresh = false }) => {
       if (!selectedStory || !thinkerId) return;
@@ -194,6 +250,7 @@ export default function App() {
       const controller = new AbortController();
       readAbortRef.current = controller;
 
+      setActiveView('news');
       setActiveThinkerId(thinkerId);
       setActiveRole(role);
       setActiveSelectionReason(selectionReason);
@@ -225,7 +282,6 @@ export default function App() {
         }
       } catch (err) {
         if (err.name === 'AbortError') return;
-        // Fallback to plain JSON endpoint if SSE fails
         try {
           const res = await fetch('/api/agent/read', {
             method: 'POST',
@@ -233,8 +289,7 @@ export default function App() {
             body: JSON.stringify(body),
             signal: controller.signal,
           });
-          const json = await res.json();
-          if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+          const json = await parseJsonResponse(res);
           if (!controller.signal.aborted) {
             setReading(json);
           }
@@ -260,8 +315,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ input }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      const json = await parseJsonResponse(res);
       const story = json.story;
       setCustomStories((prev) => [story, ...prev.filter((s) => s.id !== story.id)]);
       setActiveCategory('All');
@@ -286,8 +340,7 @@ export default function App() {
         priorReading,
       }),
     });
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+    const json = await parseJsonResponse(res);
     return json;
   };
 
@@ -310,24 +363,33 @@ export default function App() {
             type="button"
             className="topbar-wordmark"
             onClick={() => {
+              setActiveView('news');
               if (activeThinkerId) setActiveThinkerId(null);
             }}
           >
             Atlas
           </button>
           <span className="topbar-subtitle">
-            Reading the world through {thinkers.length || 31} philosophers, theorists &amp; anthropologists
+            Reading the world through {thinkers.length || 34} philosophers, theorists &amp; anthropologists
           </span>
         </div>
 
-        <div className="topbar-actions">
+        <nav className="topbar-actions" aria-label="Primary navigation">
           <button
-            id="btn-all-thinkers"
+            id="nav-news"
             type="button"
-            className="text-btn"
-            onClick={() => setDirectoryOpen(true)}
+            className={`topbar-nav-btn ${activeView === 'news' ? 'active' : ''}`}
+            onClick={() => setActiveView('news')}
           >
-            All Thinkers ({thinkers.length || 31})
+            News
+          </button>
+          <button
+            id="nav-thinkers"
+            type="button"
+            className={`topbar-nav-btn ${activeView === 'thinkers' ? 'active' : ''}`}
+            onClick={() => setActiveView('thinkers')}
+          >
+            Thinkers ({thinkers.length || 34})
           </button>
           <button
             id="btn-refresh-news"
@@ -338,81 +400,87 @@ export default function App() {
           >
             {refreshingNews ? 'Refreshing…' : 'Refresh'}
           </button>
-        </div>
+        </nav>
       </header>
 
-      <main className="workspace">
-        <NewsSidebar
-          stories={visibleStories}
-          categories={categories}
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
-          selectedStoryId={selectedStory?.id}
-          onSelectStory={openStory}
-          onSubmitCustom={handleSubmitCustom}
-          loadingNews={loadingNews}
-          submittingCustom={submittingCustom}
-          customError={customError}
+      {activeView === 'thinkers' ? (
+        <ThinkersView
+          disciplines={disciplines}
+          schools={schools}
+          countries={countries}
+          thinkers={thinkers}
+          selectedStory={selectedStory}
+          onBackToNews={() => setActiveView('news')}
+          onChooseThinker={(thinkerId) => {
+            const isRec = selection?.recommended?.find((r) => r.thinkerId === thinkerId);
+            const isBlind =
+              selection?.blindsided?.thinkerId === thinkerId ? selection.blindsided : null;
+            openThinkerReading({
+              thinkerId,
+              role: isBlind ? 'blindsided' : isRec ? 'recommended' : 'directory',
+              selectionReason: isBlind?.whyBlindsided || isRec?.whySelected || '',
+            });
+          }}
         />
-
-        {activeThinkerId ? (
-          <ThinkerReadingPane
-            story={selectedStory}
-            selection={selection}
-            activeThinker={activeThinker}
-            activeRole={activeRole}
-            thinkerCount={thinkers.length}
-            reading={reading}
-            loadingReading={loadingReading}
-            readingSteps={readingSteps}
-            readingError={readingError}
-            onBack={() => {
-              readAbortRef.current?.abort();
-              setActiveThinkerId(null);
-              setReading(null);
-            }}
-            onSwitchThinker={(opts) => openThinkerReading(opts)}
-            onOpenDirectory={() => setDirectoryOpen(true)}
-            onRetryReading={() =>
-              openThinkerReading({
-                thinkerId: activeThinkerId,
-                role: activeRole,
-                selectionReason: activeSelectionReason,
-                forceRefresh: true,
-              })
-            }
-            onAskQuestion={handleAskQuestion}
+      ) : (
+        <main className="workspace">
+          <NewsSidebar
+            stories={visibleStories}
+            categories={categories}
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
+            selectedStoryId={selectedStory?.id}
+            onSelectStory={openStory}
+            onSubmitCustom={handleSubmitCustom}
+            loadingNews={loadingNews}
+            submittingCustom={submittingCustom}
+            customError={customError}
+            newsUpdatedAt={newsUpdatedAt}
+            refreshIntervalMinutes={refreshIntervalMinutes}
           />
-        ) : (
-          <ThinkerSelectionPane
-            story={selectedStory}
-            selection={selection}
-            thinkerCount={thinkers.length}
-            loadingSelection={loadingSelection}
-            selectionError={selectionError}
-            onSelectThinker={(opts) => openThinkerReading(opts)}
-            onOpenDirectory={() => setDirectoryOpen(true)}
-            onRetrySelection={() => runSelectionAgent(selectedStory, { forceRefresh: true })}
-          />
-        )}
-      </main>
 
-      <ThinkerDirectoryModal
-        open={directoryOpen}
-        disciplines={disciplines}
-        thinkers={thinkers}
-        onClose={() => setDirectoryOpen(false)}
-        onChooseThinker={(thinkerId) => {
-          const isRec = selection?.recommended?.find((r) => r.thinkerId === thinkerId);
-          const isBlind =
-            selection?.blindsided?.thinkerId === thinkerId ? selection.blindsided : null;
-          openThinkerReading({
-            thinkerId,
-            role: isBlind ? 'blindsided' : isRec ? 'recommended' : 'directory',
-            selectionReason: isBlind?.whyBlindsided || isRec?.whySelected || '',
-          });
-        }}
-      />
+          {activeThinkerId ? (
+            <ThinkerReadingPane
+              story={selectedStory}
+              selection={selection}
+              activeThinker={activeThinker}
+              activeRole={activeRole}
+              thinkerCount={thinkers.length}
+              reading={reading}
+              loadingReading={loadingReading}
+              readingSteps={readingSteps}
+              readingError={readingError}
+              onBack={() => {
+                readAbortRef.current?.abort();
+                setActiveThinkerId(null);
+                setReading(null);
+              }}
+              onSwitchThinker={(opts) => openThinkerReading(opts)}
+              onOpenDirectory={() => setActiveView('thinkers')}
+              onRetryReading={() =>
+                openThinkerReading({
+                  thinkerId: activeThinkerId,
+                  role: activeRole,
+                  selectionReason: activeSelectionReason,
+                  forceRefresh: true,
+                })
+              }
+              onAskQuestion={handleAskQuestion}
+            />
+          ) : (
+            <ThinkerSelectionPane
+              story={selectedStory}
+              selection={selection}
+              thinkerCount={thinkers.length}
+              loadingSelection={loadingSelection}
+              selectionError={selectionError}
+              onSelectThinker={(opts) => openThinkerReading(opts)}
+              onOpenDirectory={() => setActiveView('thinkers')}
+              onRetrySelection={() => runSelectionAgent(selectedStory, { forceRefresh: true })}
+            />
+          )}
+        </main>
+      )}
     </div>
   );
 }

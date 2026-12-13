@@ -2,7 +2,7 @@
  * Two-Stage Philosophical Agent Service + SQLite 24h Cache.
  *
  * Stage 1 (Selection Agent): Reads a news story and chooses:
- *   - 3–4 most relevant thinkers from the 31-thinker roster
+ *   - 2 most relevant thinkers from the 34-thinker roster
  *   - 1 thinker who would be blindsided / challenged by the story
  *
  * Stage 2 (Reading Agent): Writes a bespoke philosophical reading through a
@@ -24,7 +24,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'atlas-agent.sqlite');
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const PROMPT_VERSION = 'v3';
+const PROMPT_VERSION = 'v7';
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const db = new DatabaseSync(DB_PATH);
@@ -93,9 +93,12 @@ function buildCompactDirectoryForPrompt() {
     id: t.id,
     name: t.name,
     discipline: t.discipline,
+    country: t.country,
+    school: t.school,
     isPolymath: t.isPolymath,
     keyConcepts: t.keyConcepts,
     textualMechanisms: (t.textualMechanisms || []).map((m) => `${m.text}: ${m.mechanism}`),
+    quotes: t.quotes,
     worldviewLens: t.worldviewLens,
     blindSpotTriggers: t.blindSpotTriggers,
   }));
@@ -119,9 +122,32 @@ function enrichPick(thinker, extra) {
     name: thinker.name,
     lifespan: thinker.lifespan,
     discipline: thinker.discipline,
+    country: thinker.country,
+    school: thinker.school,
     isPolymath: thinker.isPolymath,
+    isGiant: thinker.isGiant,
     portrait: thinker.portrait,
+    quote: thinker.quote,
     ...extra,
+  };
+}
+
+function resolveArticleQuote(recommended = [], requestedQuotePick = null) {
+  const requestedThinker =
+    requestedQuotePick?.thinkerId &&
+    recommended.find((r) => r.thinkerId === requestedQuotePick.thinkerId)
+      ? getThinkerById(requestedQuotePick.thinkerId)
+      : null;
+  const targetThinker = requestedThinker || getThinkerById(recommended[0]?.thinkerId) || THINKERS[0];
+  const quotes = targetThinker?.quotes || [];
+  const rawIdx = Number(requestedQuotePick?.quoteIndex);
+  const idx = Number.isInteger(rawIdx) && rawIdx >= 0 && rawIdx < quotes.length ? rawIdx : 0;
+  const chosen = quotes[idx] || targetThinker.quote;
+  return {
+    text: chosen.text,
+    source: chosen.source,
+    thinkerId: targetThinker.id,
+    thinkerName: targetThinker.name,
   };
 }
 
@@ -140,7 +166,7 @@ function buildFallbackSelection(news) {
   const recommended = [];
   const usedIds = new Set();
   for (const item of scored) {
-    if (recommended.length >= 3) break;
+    if (recommended.length >= 2) break;
     if (!usedIds.has(item.thinker.id)) {
       usedIds.add(item.thinker.id);
       recommended.push(
@@ -161,6 +187,7 @@ function buildFallbackSelection(news) {
     newsSummary:
       news.snippet ||
       `This story raises competing questions of power, social order, and how people interpret shifting events.`,
+    articleQuote: resolveArticleQuote(recommended, null),
     recommended,
     blindsided: enrichPick(blindCandidate, {
       conceptChallenged: blindCandidate.keyConcepts[0],
@@ -170,7 +197,7 @@ function buildFallbackSelection(news) {
 }
 
 /**
- * Stage 1: Selection Agent chooses 3–4 relevant thinkers + 1 blindsided thinker for a news item.
+ * Stage 1: Selection Agent chooses 2 relevant thinkers + 1 blindsided thinker for a news item.
  */
 export async function selectThinkersForNews({ news, forceRefresh = false, runtimeKeys = {} }) {
   if (!news || !news.title) {
@@ -194,15 +221,21 @@ export async function selectThinkersForNews({ news, forceRefresh = false, runtim
 Your job is to inspect a real-world news item and select thinkers from a fixed ${THINKERS.length}-person roster.
 
 RULES:
-1. Do NOT force bad fits. Pick 3 or 4 thinkers whose exact concepts genuinely illuminate this specific event.
+1. Pick strictly the 2 sharpest, highest-signal thinkers (exact length 2) whose specific concepts genuinely illuminate this event—do not pad with weaker third or fourth picks.
 2. Pick exactly 1 distinct thinker (NOT in the recommended list) who would be BLINDSIDED, surprised, or whose core assumptions are contradicted by this event.
 3. Use ONLY exact thinkerId values from the provided roster.
-4. Write crisp, concrete, non-generic explanations referencing the actual story.
-5. NEVER include numeric scores, percentages, probabilities, rankings, or metrics anywhere in your output.
+4. Pick the single most resonant verified quote for this story from one of your recommended thinkers by returning its exact thinkerId and quoteIndex (0 or 1 from their "quotes" array). Never invent quotes.
+5. ANTI-HYPE SUMMARY: Interrogate the headline skeptically instead of repeating PR, clickbait, or viral hype. Distinguish surface spectacle or viral spikes from durable economic, institutional, or cultural tension (e.g., fleeting viral windfall vs. sustainable value, policy rhetoric vs. real enforcement, breakthrough hype vs. unresolved uncertainty).
+6. Write crisp, concrete, non-generic explanations referencing the actual story.
+7. NEVER include numeric scores, percentages, probabilities, rankings, or metrics anywhere in your output.
 
 Return valid JSON with this exact schema:
 {
-  "newsSummary": "1-2 sharp sentences summarizing what is fundamentally at stake in this news story.",
+  "newsSummary": "1-2 sharp, unsentimental sentences summarizing what is fundamentally at stake—distinguishing hype or surface spectacle from durable structural tension.",
+  "articleQuote": {
+    "thinkerId": "exact_id_from_recommended",
+    "quoteIndex": 0
+  },
   "recommended": [
     {
       "thinkerId": "exact_id_from_roster",
@@ -253,14 +286,14 @@ Return valid JSON with this exact schema:
         whySelected: String(item.whySelected || '').trim() || thinker.worldviewLens,
       })
     );
-    if (recommended.length >= 4) break;
+    if (recommended.length >= 2) break;
   }
 
-  // Ensure at least 3 distinct recommended thinkers if LLM returned fewer valid IDs
-  if (recommended.length < 3) {
+  // Ensure strictly 2 distinct recommended thinkers if LLM returned fewer valid IDs
+  if (recommended.length < 2) {
     const fb = buildFallbackSelection(news);
     for (const item of fb.recommended) {
-      if (recommended.length >= 3) break;
+      if (recommended.length >= 2) break;
       if (!usedIds.has(item.thinkerId)) {
         usedIds.add(item.thinkerId);
         recommended.push(item);
@@ -286,6 +319,7 @@ Return valid JSON with this exact schema:
       String(raw.newsSummary || '').trim() ||
       news.snippet ||
       'This story brings competing ideas of power, culture, and knowledge into sharp focus.',
+    articleQuote: resolveArticleQuote(recommended, raw.articleQuote),
     recommended,
     blindsided,
   };
@@ -299,6 +333,25 @@ Return valid JSON with this exact schema:
   };
 }
 
+function formatThinkerPublicMeta(thinker) {
+  return {
+    id: thinker.id,
+    name: thinker.name,
+    lifespan: thinker.lifespan,
+    discipline: thinker.discipline,
+    country: thinker.country,
+    originDetail: thinker.originDetail,
+    school: thinker.school,
+    isPolymath: thinker.isPolymath,
+    isGiant: thinker.isGiant,
+    giantNote: thinker.giantNote,
+    portrait: thinker.portrait,
+    majorWorks: thinker.majorWorks,
+    polymathNote: thinker.polymathNote || null,
+    quote: thinker.quote,
+  };
+}
+
 function buildFallbackReading({ news, thinker, role }) {
   const isBlindsided = role === 'blindsided';
   const mechA = thinker.textualMechanisms?.[0];
@@ -309,6 +362,7 @@ function buildFallbackReading({ news, thinker, role }) {
     headline: `${thinker.name} on ${news.title.slice(0, 68)}`,
     keyConcepts: thinker.keyConcepts.slice(0, 3),
     textsReferenced: [mechA?.text, mechB?.text].filter(Boolean),
+    quote: thinker.quotes?.[0] || thinker.quote,
     reading: [
       `Examining "${news.title}" alongside ${thinker.name}'s account in ${mechA?.text || thinker.majorWorks[0]} clarifies the structural forces beneath the immediate headline. ${mechA?.mechanism || thinker.worldviewLens}`,
       `A complementary line of analysis from ${mechB?.text || thinker.majorWorks[0]} explains why ordinary institutional responses often misfire here: ${mechB?.mechanism || thinker.worldviewLens}`,
@@ -332,6 +386,26 @@ function formatTextualMechanisms(thinker) {
   return (thinker.textualMechanisms || [])
     .map((m) => `- [${m.text}]: ${m.mechanism}`)
     .join('\n');
+}
+
+function formatVerifiedQuotes(thinker) {
+  return (thinker.quotes || [])
+    .map((q, idx) => `[${idx}] "${q.text}" — ${q.source}`)
+    .join('\n');
+}
+
+function resolveThinkerQuote(thinker, requestedIndex = 0) {
+  const quotes =
+    Array.isArray(thinker?.quotes) && thinker.quotes.length > 0
+      ? thinker.quotes
+      : thinker?.quote
+        ? [thinker.quote]
+        : [];
+  const idx = Number(requestedIndex);
+  if (Number.isInteger(idx) && idx >= 0 && idx < quotes.length) {
+    return quotes[idx];
+  }
+  return quotes[0] || null;
 }
 
 /**
@@ -374,18 +448,17 @@ export async function generateThinkerReading({
         step: 'Loaded cached essay',
         detail: `${thinker.name} (${cached.model})`,
       });
+      const cachedQuoteIdx =
+        cached.payload.quoteIndex !== undefined
+          ? cached.payload.quoteIndex
+          : Math.max(
+              0,
+              (thinker.quotes || []).findIndex((q) => q.text === cached.payload.quote?.text)
+            );
       return {
         ...cached.payload,
-        thinker: {
-          id: thinker.id,
-          name: thinker.name,
-          lifespan: thinker.lifespan,
-          discipline: thinker.discipline,
-          isPolymath: thinker.isPolymath,
-          portrait: thinker.portrait,
-          majorWorks: thinker.majorWorks,
-          polymathNote: thinker.polymathNote || null,
-        },
+        quote: resolveThinkerQuote(thinker, cachedQuoteIdx),
+        thinker: formatThinkerPublicMeta(thinker),
         provider: cached.provider,
         model: cached.model,
         cached: true,
@@ -398,10 +471,11 @@ export async function generateThinkerReading({
     detail:
       normalizedRole === 'blindsided'
         ? 'Testing which textual premise breaks against this event'
-        : 'Grounding story facts in textual mechanisms and evaluating advice',
+        : 'Grounding story facts in textual mechanisms and selecting a quote',
   });
 
   const mechanismsBlock = formatTextualMechanisms(thinker);
+  const quotesBlock = formatVerifiedQuotes(thinker);
   const bannedList = (thinker.bannedCliches || []).map((c) => `"${c}"`).join(', ');
 
   const systemPrompt = `You are the senior analytical essayist for Atlas. Write a sharp, unsentimental, third-person analytical essay interpreting a real news story through the specific textual mechanisms of ${thinker.name} (${thinker.lifespan}).
@@ -411,11 +485,12 @@ ANTI-CARICATURE & VOICE RULES (STRICTLY ENFORCED):
 2. MECHANISM GROUNDING (MANDATORY): Anchor your diagnosis explicitly in AT LEAST TWO of the specific textual mechanisms listed below for ${thinker.name}, citing the actual text/chapter naturally and applying its causal logic to concrete actors, institutions, or tensions in this news story.
 3. BAN CATCHPHRASES & CARICATURES: Do NOT reduce ${thinker.name} to cartoon slogans. Explicitly avoid these banned clichés/tropes: ${bannedList || 'generic textbook slogans'}.
 4. VARY YOUR OPENINGS: Begin directly with the analytical tension in the story—do not open mechanically with generic biography or filler.
-5. ZERO METRICS: Never include numeric scores, confidence percentages, probabilities, or market tickers.
-6. HONEST BLIND SPOT ("blindsidedNote"):
+5. VERIFIED QUOTE LOCK ("quoteIndex"): Never write, paraphrase, or reconstruct quote text or book citations from memory. Choose ONLY the numeric index (0 or 1) from the VERIFIED QUOTES list below that sharpens this reading most effectively.
+6. ZERO METRICS: Never include numeric scores, confidence percentages, probabilities, or market tickers.
+7. HONEST BLIND SPOT ("blindsidedNote"):
    - If role is "blindsided": detail precisely which textual premise or historical assumption of ${thinker.name} this real event contradicts or catches unprepared.
    - Otherwise: explain honestly where ${thinker.name}'s framework reaches its analytical limit or misreads part of this story.
-7. PROBANT ADVICE RULE ("advice"):
+8. PROBANT ADVICE RULE ("advice"):
    - Set "isProbant": true ONLY if ${thinker.name}'s textual mechanisms yield genuinely illuminating, non-trivial, concrete guidance for citizens, policymakers, or observers navigating this specific situation (2 to 3 crisp points written in third-person analytical framing, e.g., "Audit...", "Distinguish...", never costume roleplay).
    - If giving advice would feel forced, anachronistic, or preachy for this thinker/story, set "isProbant": false, "title": "", and "points": [].
 
@@ -424,6 +499,7 @@ Return valid JSON with this exact schema:
   "headline": "6-11 word crisp editorial title capturing ${thinker.name}'s analytical angle on this story",
   "keyConcepts": ["2 to 4 exact mechanisms/concepts from ${thinker.name} applied here"],
   "textsReferenced": ["1 to 3 specific texts/chapters invoked in the essay"],
+  "quoteIndex": 0,
   "reading": [
     "Paragraph 1: Direct diagnosis of the news story anchored in ${thinker.name}'s first specific textual mechanism and work.",
     "Paragraph 2: Deeper structural dynamic—applying a second textual mechanism from ${thinker.name} to reveal what conventional coverage misses.",
@@ -442,11 +518,14 @@ Return valid JSON with this exact schema:
 
   const userPrompt = `THINKER PROFILE:
 Name: ${thinker.name} (${thinker.lifespan})
-Discipline: ${thinker.discipline}${thinker.isPolymath ? ' (Cross-Disciplinary Polymath)' : ''}
+Discipline: ${thinker.discipline}${thinker.isPolymath ? ' (Cross-Disciplinary Polymath)' : ''} · Tradition: ${thinker.school} · Origin: ${thinker.originDetail}
 Major Works: ${thinker.majorWorks.join(', ')}
 
 TEXTUAL MECHANISMS TO ANCHOR TO:
 ${mechanismsBlock}
+
+VERIFIED QUOTES FOR ${thinker.name.toUpperCase()}:
+${quotesBlock}
 
 Worldview Lens: ${thinker.worldviewLens}
 Blind Spots: ${thinker.blindSpotTriggers}
@@ -469,16 +548,7 @@ ${formatNewsContext(news)}`;
     const fb = buildFallbackReading({ news, thinker, role: normalizedRole });
     return {
       ...fb,
-      thinker: {
-        id: thinker.id,
-        name: thinker.name,
-        lifespan: thinker.lifespan,
-        discipline: thinker.discipline,
-        isPolymath: thinker.isPolymath,
-        portrait: thinker.portrait,
-        majorWorks: thinker.majorWorks,
-        polymathNote: thinker.polymathNote || null,
-      },
+      thinker: formatThinkerPublicMeta(thinker),
       provider: 'fallback',
       model: 'deterministic-offline',
       cached: false,
@@ -500,6 +570,12 @@ ${formatNewsContext(news)}`;
     ? raw.textsReferenced.map((t) => String(t || '').trim()).filter(Boolean).slice(0, 3)
     : (thinker.textualMechanisms || []).slice(0, 2).map((m) => m.text);
 
+  const chosenQuote = resolveThinkerQuote(thinker, raw?.quoteIndex);
+  const chosenQuoteIndex = Math.max(
+    0,
+    (thinker.quotes || []).findIndex((q) => q.text === chosenQuote?.text)
+  );
+
   const payload = {
     thinkerId: thinker.id,
     role: normalizedRole,
@@ -509,6 +585,8 @@ ${formatNewsContext(news)}`;
         ? raw.keyConcepts.map((c) => String(c || '').trim()).filter(Boolean).slice(0, 4)
         : thinker.keyConcepts.slice(0, 3),
     textsReferenced,
+    quoteIndex: chosenQuoteIndex,
+    quote: chosenQuote,
     reading:
       readingParagraphs.length > 0
         ? readingParagraphs
@@ -542,16 +620,7 @@ ${formatNewsContext(news)}`;
 
   return {
     ...payload,
-    thinker: {
-      id: thinker.id,
-      name: thinker.name,
-      lifespan: thinker.lifespan,
-      discipline: thinker.discipline,
-      isPolymath: thinker.isPolymath,
-      portrait: thinker.portrait,
-      majorWorks: thinker.majorWorks,
-      polymathNote: thinker.polymathNote || null,
-    },
+    thinker: formatThinkerPublicMeta(thinker),
     provider: llmRes.provider,
     model: llmRes.model,
     cached: false,

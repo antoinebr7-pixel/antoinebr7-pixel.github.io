@@ -5,11 +5,22 @@ function formatRelativeTime(iso) {
   const ts = Date.parse(iso);
   if (Number.isNaN(ts)) return '';
   const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+  if (diffMin < 1) return 'just now';
   if (diffMin < 60) return `${diffMin}m ago`;
   const diffHr = Math.floor(diffMin / 60);
   if (diffHr < 24) return `${diffHr}h ago`;
   const diffDays = Math.floor(diffHr / 24);
   return `${diffDays}d ago`;
+}
+
+function formatEditionDate(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  const safeDate = Number.isNaN(d.getTime()) ? new Date() : d;
+  return safeDate.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }
 
 export default function NewsSidebar({
@@ -23,6 +34,8 @@ export default function NewsSidebar({
   loadingNews,
   submittingCustom,
   customError,
+  newsUpdatedAt,
+  refreshIntervalMinutes = 15,
 }) {
   const [customInput, setCustomInput] = useState('');
 
@@ -35,6 +48,8 @@ export default function NewsSidebar({
       setCustomInput('');
     }
   };
+
+  const editionLabel = formatEditionDate(newsUpdatedAt);
 
   return (
     <aside className="news-pane" aria-label="World News">
@@ -76,6 +91,10 @@ export default function NewsSidebar({
             </button>
           ))}
         </div>
+      </div>
+
+      <div id="news-edition-bar" className="news-sync-status">
+        Edition · {editionLabel}
       </div>
 
       <div className="news-list">

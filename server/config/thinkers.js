@@ -1,7 +1,7 @@
 /**
- * Curated Roster of 31 Thinkers across 4 Primary Disciplines,
- * with `isPolymath: true` as a cross-category tag for Aristotle,
- * Ibn Khaldun, and Michel Foucault.
+ * Curated Roster of 34 Thinkers across 4 Primary Disciplines,
+ * 8 Philosophical Traditions/Schools, 12 Countries, Top 10 Giants,
+ * and 3 Cross-Disciplinary Polymaths (Aristotle, Ibn Khaldun, Michel Foucault).
  *
  * Strictly zero metrics, scores, or market indices.
  */
@@ -29,7 +29,50 @@ export const DISCIPLINES = [
   },
 ];
 
-export const THINKERS = [
+export const SCHOOLS = [
+  {
+    id: 'classical_ancient',
+    label: 'Classical & Ancient Ethics',
+    subtitle: 'Civic virtue, Stoic composure, Daoist restraint & classical order',
+  },
+  {
+    id: 'empiricism_analytic',
+    label: 'Rationalism, Empiricism & Analytic Epistemology',
+    subtitle: 'Methodological doubt, induction, falsifiability & language games',
+  },
+  {
+    id: 'realism_contract',
+    label: 'Political Realism & Social Contract',
+    subtitle: 'Statecraft, sovereignty, general will & historical cohesion cycles',
+  },
+  {
+    id: 'enlightenment_justice',
+    label: 'Enlightenment, Liberalism & Justice',
+    subtitle: 'Public reason, utilitarian trade-offs & constitutional fairness',
+  },
+  {
+    id: 'critical_sociology',
+    label: 'Critical Theory, Sociology & Post-Colonialism',
+    subtitle: 'Material power, bureaucracy, organized lying & decolonial critique',
+  },
+  {
+    id: 'existential_modernity',
+    label: 'Existentialism & Critique of Modernity',
+    subtitle: 'Ressentiment, situated freedom & modern uprootedness',
+  },
+  {
+    id: 'contemporary_systems',
+    label: 'Post-Structuralism, Complexity & Contemporary Thought',
+    subtitle: 'Biopower, control societies, polycrisis complexity & cynical foams',
+  },
+  {
+    id: 'anthropology_mimetic',
+    label: 'Anthropology & Mimetic Theory',
+    subtitle: 'Cultural fieldwork, structural binaries, thick description & scapegoating',
+  },
+];
+
+const RAW_THINKERS = [
   // ── Philosophy (Metaphysics, Ethics & Systems of Thought) — 5 ─────────────
   {
     id: 'aristotle',
@@ -619,8 +662,128 @@ export const THINKERS = [
       'overreach', 'china', 'central bank', 'complex', 'fragile', 'reversal',
     ],
   },
+  {
+    id: 'gilles_deleuze',
+    name: 'Gilles Deleuze',
+    lifespan: '1925–1995',
+    discipline: 'Philosophy',
+    disciplineId: 'philosophy',
+    isPolymath: false,
+    wikiSlug: 'Gilles_Deleuze',
+    portrait: '/portraits/gilles_deleuze.webp',
+    summary:
+      'Mapped the shift from enclosed disciplinary institutions to algorithmic "societies of control," analyzing rhizomatic networks, desire, and deterritorializing capital flows.',
+    majorWorks: [
+      'A Thousand Plateaus',
+      'Difference and Repetition',
+      'Postscript on the Societies of Control',
+    ],
+    keyConcepts: [
+      'Societies of Control (Modulation & Debt)',
+      'Rhizomatic vs. Arborescent Order',
+      'Deterritorialization & Reterritorialization',
+      'Dividuals & Continuous Access Codes',
+      'Repetition Suppressing Difference',
+    ],
+    textualMechanisms: [
+      {
+        text: 'Postscript on the Societies of Control (1990)',
+        mechanism:
+          'Closed disciplinary sites (factories, schools, borders) give way to open-air "control societies" that modulate behavior continuously via scores, passwords, credit lines, and "dividual" data profiles.',
+      },
+      {
+        text: 'A Thousand Plateaus Ch. 1',
+        mechanism:
+          'Decentralized, non-hierarchical "rhizomatic" networks route around vertical state and corporate hierarchies ("arborescent" trees), forcing institutions into brittle over-reactions.',
+      },
+      {
+        text: 'A Thousand Plateaus & Anti-Oedipus',
+        mechanism:
+          'Capital and technical networks continuously strip away inherited local boundaries (deterritorialization), which simultaneously provokes fierce neo-traditional and nationalist reterritorialization.',
+      },
+      {
+        text: 'Difference and Repetition',
+        mechanism:
+          'Bureaucratic and conceptual habits erase genuine historical novelty by forcing unfamiliar events back into pre-existing categories of representation.',
+      },
+    ],
+    bannedCliches: [
+      'everything is a rhizome',
+      'just be creative',
+      'nomad lifestyle',
+      'break the rules',
+    ],
+    worldviewLens:
+      'Traces how algorithmic scoring, platform access, perpetual debt, and decentralized networks clash with legacy institutions and trigger neo-traditionalist backlashes.',
+    blindSpotTriggers:
+      'Durable constitutional legality, shared civic duties rooted in slow local trust, or straightforward fiscal/material bottlenecks unaffected by network topology.',
+    advisoryStyle:
+      'Probant when analyzing platform modulation, credit/access gatekeeping, decentralized viral movements, or global flows triggering nationalist backlash.',
+    fallbackKeywords: [
+      'algorithm', 'platform', 'network', 'debt', 'credit', 'digital',
+      'decentralized', 'border', 'ai', 'modulation', 'control', 'viral',
+    ],
+  },
+  {
+    id: 'peter_sloterdijk',
+    name: 'Peter Sloterdijk',
+    lifespan: 'born 1947',
+    discipline: 'Philosophy',
+    disciplineId: 'philosophy',
+    isPolymath: false,
+    wikiSlug: 'Peter_Sloterdijk',
+    portrait: '/portraits/peter_sloterdijk.jpg',
+    summary:
+      'Diagnosed modern "cynical reason," fragmented social "foams," and how uncollected civic pride and rage (thymotic banking) erupt into populist politics.',
+    majorWorks: ['Critique of Cynical Reason', 'Spheres III: Foams', 'Rage and Time', 'You Must Change Your Life'],
+    keyConcepts: [
+      'Enlightened False Consciousness (Cynical Reason)',
+      'Social Foams (Co-Isolated Micro-Bubbles)',
+      'Thymotic Banking (Pride & Rage)',
+      'Anthropotechnics (Habit Regimes)',
+      'Immunological Architecture',
+    ],
+    textualMechanisms: [
+      {
+        text: 'Critique of Cynical Reason (1983)',
+        mechanism:
+          'Modern "enlightened false consciousness" leaves citizens fully aware that official slogans or institutional metrics are hollow, yet continuing to play along in ironic self-preservation.',
+      },
+      {
+        text: 'Spheres III: Foams (2004)',
+        mechanism:
+          'Modern society ceases to share one protective metaphysical dome and breaks into "foams"—millions of adjacent, co-isolated media and lifestyle bubbles sharing thin, fragile walls.',
+      },
+      {
+        text: 'Rage and Time (2006)',
+        mechanism:
+          'Politics runs on pride and indignation (thymos) as much as greed; when traditional parties fail to bank and sublimate public dignity, free-floating rage explodes unpredictably.',
+      },
+      {
+        text: 'You Must Change Your Life (2009)',
+        mechanism:
+          'Civilizations are sustained by "anthropotechnics"—shared disciplines, rituals, and training regimes that cultivate resilience and symbolic immunity.',
+      },
+    ],
+    bannedCliches: [
+      'everyone is cynical today',
+      'live in a bubble',
+      'people are angry',
+      'modern life is fake',
+    ],
+    worldviewLens:
+      'Reads institutional disillusionment, algorithmic echo chambers, and sudden populist surges through enlightened cynicism, fragmented foam spheres, and unbanked thymotic rage.',
+    blindSpotTriggers:
+      'Dry technical macroeconomic transmission, quantitative balance-sheet mechanics, or quiet bureaucratic compromises outside cultural immunology.',
+    advisoryStyle:
+      'Probant when diagnosing voter cynicism, fragmented media ecosystems, wounded national/status pride, or crises of civic immunity.',
+    fallbackKeywords: [
+      'cynicism', 'bubble', 'rage', 'pride', 'populism', 'media',
+      'europe', 'germany', 'france', 'anger', 'dignity', 'culture',
+    ],
+  },
 
-  // ── Epistemology (The Theory of Knowledge) — 6 ────────────────────────────
+  // ── Epistemology (The Theory of Knowledge) — 7 ────────────────────────────
   {
     id: 'rene_descartes',
     name: 'René Descartes',
@@ -975,8 +1138,66 @@ export const THINKERS = [
       'privacy', 'control', 'algorithm', 'prison', 'border', 'norm', 'power',
     ],
   },
+  {
+    id: 'edgar_morin',
+    name: 'Edgar Morin',
+    lifespan: '1921–2026',
+    discipline: 'Epistemology',
+    disciplineId: 'epistemology',
+    isPolymath: false,
+    wikiSlug: 'Edgar_Morin',
+    portrait: '/portraits/edgar_morin.jpg',
+    summary:
+      'Pioneered transdisciplinary "complex thought" (La Méthode), exposing how siloed specialization creates blind intelligence amid interlocking planetary polycrises.',
+    majorWorks: ['Introduction to Complex Thought', 'Method (La Méthode)', 'Homeland Earth'],
+    keyConcepts: [
+      'Complex Thought & Recursive Causality',
+      'Blind Intelligence (Siloed Specialization)',
+      'Dialogic Principle (Order & Disorder)',
+      'Planetary Polycrisis',
+      'Hologrammatic Whole-in-Part',
+    ],
+    textualMechanisms: [
+      {
+        text: 'Introduction to Complex Thought (1990)',
+        mechanism:
+          'Under the dialogic and recursive principles, antagonistic tendencies (such as competition and solidarity, or order and turbulence) simultaneously feed and destabilize one another in feedback loops.',
+      },
+      {
+        text: 'Method (La Méthode) & On Complexity',
+        mechanism:
+          'Hyper-specialized expertise produces "blind intelligence"—isolating economic, biological, or technical variables from their living context and missing systemic cascading shocks.',
+      },
+      {
+        text: 'Homeland Earth (1993)',
+        mechanism:
+          'Ecological, monetary, technological, and geopolitical emergencies fuse into a single planetary "polycrisis" that resists fragmented national or single-ministry fixes.',
+      },
+      {
+        text: 'The Nature of Nature',
+        mechanism:
+          'Via the hologrammatic principle, global systemic crises are inscribed directly inside everyday local habits, supply chains, and household decisions.',
+      },
+    ],
+    bannedCliches: [
+      'everything is connected',
+      'it is complicated',
+      'think outside the box',
+      'holistic vibes',
+    ],
+    worldviewLens:
+      'Audits expert policies for siloed "blind intelligence," tracing recursive feedback loops across finance, energy, climate, technology, and social cohesion.',
+    blindSpotTriggers:
+      'Sharp partisan conflicts requiring decisive binary moral lines or concentrated coercive enforcement where synthesis arrives too late.',
+    advisoryStyle:
+      'Probant when technical specialists treat interconnected economic, geopolitical, and social shocks as isolated problems.',
+    fallbackKeywords: [
+      'crisis', 'system', 'complex', 'climate', 'supply chain', 'expert',
+      'interdependent', 'global', 'feedback', 'policy', 'uncertainty', 'science',
+    ],
+  },
 
-  // ── Political Theory (Power, State & Society) — 6 ─────────────────────────
+  // ── Political Theory (Power, State & Society) — 9 ─────────────────────────
   {
     id: 'niccolo_machiavelli',
     name: 'Niccolò Machiavelli',
@@ -1857,10 +2078,618 @@ export const THINKERS = [
   },
 ];
 
+const SCHOOL_MAP = Object.fromEntries(SCHOOLS.map((s) => [s.id, s]));
+
+/**
+ * Canonical metadata for all 34 thinkers:
+ * - country / originDetail
+ * - schoolId (maps to SCHOOLS)
+ * - isGiant / giantNote (curated Top 10 Giants)
+ * - quotes (2 authentic work-attributed quotes per thinker)
+ */
+const THINKER_METADATA = {
+  aristotle: {
+    country: 'Ancient Greece',
+    originDetail: 'Stagira / Athens',
+    schoolId: 'classical_ancient',
+    isGiant: true,
+    giantNote:
+      'Built formal logic, empirical classification, and constitutional political science—remaining a foundational benchmark across ethics, science, and statecraft.',
+    quotes: [
+      {
+        text: 'Man is by nature a political animal.',
+        source: 'Politics I.2',
+      },
+      {
+        text: 'It is the mark of an educated man to look for precision in each class of things just so far as the nature of the subject admits.',
+        source: 'Nicomachean Ethics I.3',
+      },
+    ],
+  },
+  plato: {
+    country: 'Ancient Greece',
+    originDetail: 'Athens',
+    schoolId: 'classical_ancient',
+    isGiant: true,
+    giantNote:
+      'Set the foundational agenda of Western metaphysics, epistemology, and constitutional critique—diagnosing how demagogic flattery corrodes democracy.',
+    quotes: [
+      {
+        text: 'Excess of liberty, whether it lies in state or individuals, seems only to pass into excess of slavery.',
+        source: 'The Republic VIII',
+      },
+      {
+        text: 'But the chief penalty is to be governed by someone worse if a man will not himself hold office and rule.',
+        source: 'The Republic I (347c)',
+      },
+    ],
+  },
+  confucius: {
+    country: 'China',
+    originDetail: 'State of Lu',
+    schoolId: 'classical_ancient',
+    isGiant: true,
+    giantNote:
+      'Shaped over two millennia of East Asian moral philosophy, civil bureaucracy, and statecraft grounded in institutional trust and relational duty.',
+    quotes: [
+      {
+        text: 'If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success.',
+        source: 'Analects 13.3',
+      },
+      {
+        text: 'From of old, death has been the lot of all men; but if the people have no faith in their rulers, there is no standing for the state.',
+        source: 'Analects 12.7',
+      },
+    ],
+  },
+  immanuel_kant: {
+    country: 'Germany',
+    originDetail: 'Königsberg (Prussia)',
+    schoolId: 'enlightenment_justice',
+    isGiant: true,
+    giantNote:
+      'Rebuilt epistemology, moral autonomy, and international legal philosophy—anchoring modern human dignity and constitutional peace.',
+    quotes: [
+      {
+        text: 'Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.',
+        source: 'Groundwork of the Metaphysics of Morals (1785)',
+      },
+      {
+        text: 'Out of the crooked timber of humanity, no straight thing was ever made.',
+        source: 'Idea for a Universal History with a Cosmopolitan Purpose (1784)',
+      },
+    ],
+  },
+  friedrich_nietzsche: {
+    country: 'Germany',
+    originDetail: 'Prussia / Sils Maria',
+    schoolId: 'existential_modernity',
+    isGiant: true,
+    giantNote:
+      'Transformed modern psychology, cultural criticism, and value theory by exposing ressentiment and nihilism beneath moralized consensus.',
+    quotes: [
+      {
+        text: 'Whoever fights monsters should see to it that in the process he does not become a monster.',
+        source: 'Beyond Good and Evil §146 (1886)',
+      },
+      {
+        text: 'He who has a why to live for can bear almost any how.',
+        source: 'Twilight of the Idols, "Maxims and Arrows" §12 (1889)',
+      },
+    ],
+  },
+  john_stuart_mill: {
+    country: 'United Kingdom',
+    originDetail: 'England',
+    schoolId: 'enlightenment_justice',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.',
+        source: 'On Liberty Ch. 1 (1859)',
+      },
+      {
+        text: 'He who knows only his own side of the case knows little of that.',
+        source: 'On Liberty Ch. 2 (1859)',
+      },
+    ],
+  },
+  simone_de_beauvoir: {
+    country: 'France',
+    originDetail: 'Paris',
+    schoolId: 'existential_modernity',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'To be free is not to have the power to do anything you like; it is to be able to surpass the given toward an open future.',
+        source: 'The Ethics of Ambiguity (1947)',
+      },
+      {
+        text: 'Representation of the world, like the world itself, is the work of men; they describe it from their own point of view, which they confuse with absolute truth.',
+        source: 'The Second Sex (1949)',
+      },
+    ],
+  },
+  simone_weil: {
+    country: 'France',
+    originDetail: 'Paris',
+    schoolId: 'existential_modernity',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'To be rooted is perhaps the most important and least recognized need of the human soul.',
+        source: 'The Need for Roots (1949)',
+      },
+      {
+        text: 'Force is as pitiless to the man who possesses it, or thinks he does, as to its victims; the second it crushes, the first it intoxicates.',
+        source: 'The Iliad, or the Poem of Force (1940)',
+      },
+    ],
+  },
+  marcus_aurelius: {
+    country: 'Italy',
+    originDetail: 'Roman Empire',
+    schoolId: 'classical_ancient',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'What is not good for the swarm is not good for the bee.',
+        source: 'Meditations VI.54',
+      },
+      {
+        text: 'Always make a sketch or plan of whatever presents itself to your mind, so as to see what sort of thing it is when stripped down to its essence.',
+        source: 'Meditations III.11',
+      },
+    ],
+  },
+  laozi: {
+    country: 'China',
+    originDetail: 'Spring & Autumn Period',
+    schoolId: 'classical_ancient',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Governing a large country is like frying a small fish.',
+        source: 'Dao De Jing Ch. 60',
+      },
+      {
+        text: 'When the great Way falls into disuse, there are benevolence and rectitude; when cleverness emerges, there is great hypocrisy.',
+        source: 'Dao De Jing Ch. 18',
+      },
+    ],
+  },
+  gilles_deleuze: {
+    country: 'France',
+    originDetail: 'Paris',
+    schoolId: 'contemporary_systems',
+    isGiant: false,
+    quotes: [
+      {
+        text: "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+        source: 'Negotiations ("Control and Becoming", 1990)',
+      },
+      {
+        text: 'Man is no longer man enclosed, but man in debt.',
+        source: 'Postscript on the Societies of Control (1990)',
+      },
+    ],
+  },
+  peter_sloterdijk: {
+    country: 'Germany',
+    originDetail: 'Karlsruhe',
+    schoolId: 'contemporary_systems',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.',
+        source: 'Critique of Cynical Reason (1983)',
+      },
+      {
+        text: 'Every point in the foam offers glimpses of the bordering ones, but comprehensive views are not available.',
+        source: 'Spheres III: Foams (2004)',
+      },
+    ],
+  },
+  rene_descartes: {
+    country: 'France',
+    originDetail: 'La Haye / Dutch Republic',
+    schoolId: 'empiricism_analytic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'It is never prudent to trust completely those who have deceived us even once.',
+        source: 'Meditations on First Philosophy I (1641)',
+      },
+      {
+        text: 'Divide each of the difficulties under examination into as many parts as possible, and as might be necessary for its adequate solution.',
+        source: 'Discourse on the Method II (1637)',
+      },
+    ],
+  },
+  david_hume: {
+    country: 'United Kingdom',
+    originDetail: 'Scotland',
+    schoolId: 'empiricism_analytic',
+    isGiant: true,
+    giantNote:
+      'Pushed empiricism to its sharpest limit—exposing the problem of induction, the Is–Ought gap, and why habit and opinion govern politics.',
+    quotes: [
+      {
+        text: 'It is on opinion only that government is founded; and this maxim extends to the most despotic and most military governments, as well as to the most free and most popular.',
+        source: 'Essays ("Of the First Principles of Government", 1741)',
+      },
+      {
+        text: 'Reason is, and ought only to be the slave of the passions, and can never pretend to any other office than to serve and obey them.',
+        source: 'A Treatise of Human Nature II.3.3 (1739)',
+      },
+    ],
+  },
+  john_locke: {
+    country: 'United Kingdom',
+    originDetail: 'England',
+    schoolId: 'empiricism_analytic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'The end of law is not to abolish or restrain, but to preserve and enlarge freedom.',
+        source: 'Second Treatise of Government §57 (1689)',
+      },
+      {
+        text: 'We should have a great many fewer disputes in the world if words were taken for what they are, the signs of our ideas only, and not for things themselves.',
+        source: 'An Essay Concerning Human Understanding III.10.15 (1689)',
+      },
+    ],
+  },
+  karl_popper: {
+    country: 'Austria',
+    originDetail: 'Vienna / London',
+    schoolId: 'empiricism_analytic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'It must be possible for an empirical scientific system to be refuted by experience.',
+        source: 'The Logic of Scientific Discovery §6 (1934)',
+      },
+      {
+        text: 'We must plan for freedom, and not only for security, if for no other reason than that only freedom can make security secure.',
+        source: 'The Open Society and Its Enemies II (1945)',
+      },
+    ],
+  },
+  ludwig_wittgenstein: {
+    country: 'Austria',
+    originDetail: 'Vienna / Cambridge',
+    schoolId: 'empiricism_analytic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.',
+        source: 'Philosophical Investigations §115 (1953)',
+      },
+      {
+        text: 'The meaning of a word is its use in the language.',
+        source: 'Philosophical Investigations §43 (1953)',
+      },
+    ],
+  },
+  michel_foucault: {
+    country: 'France',
+    originDetail: 'Paris',
+    schoolId: 'contemporary_systems',
+    isGiant: true,
+    giantNote:
+      'Redefined how power, statistical norms, and historical epistemes produce credible truth and govern modern populations.',
+    quotes: [
+      {
+        text: 'Each society has its regime of truth, its "general politics" of truth: that is, the types of discourse which it accepts and makes function as true.',
+        source: 'Power/Knowledge ("Truth and Power", 1977)',
+      },
+      {
+        text: 'Visibility is a trap.',
+        source: 'Discipline and Punish (1975)',
+      },
+    ],
+  },
+  edgar_morin: {
+    country: 'France',
+    originDetail: 'Paris',
+    schoolId: 'contemporary_systems',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'We should learn to navigate on a sea of uncertainties, sailing in and around islands of certainty.',
+        source: 'Seven Complex Lessons in Education for the Future (1999)',
+      },
+      {
+        text: 'History has not reached a stagnant end, nor is it triumphantly marching towards the radiant Future. It is being catapulted into an unknown adventure.',
+        source: 'Homeland Earth: A Manifesto for the New Millennium (1999)',
+      },
+    ],
+  },
+  niccolo_machiavelli: {
+    country: 'Italy',
+    originDetail: 'Florence',
+    schoolId: 'realism_contract',
+    isGiant: true,
+    giantNote:
+      'Founded modern political realism by separating operational statecraft ("effectual truth") from pious political illusions.',
+    quotes: [
+      {
+        text: 'It has appeared to me more fitting to go directly to the effectual truth of the thing than to the imagination of it.',
+        source: 'The Prince Ch. XV (1532)',
+      },
+      {
+        text: 'He who is successful adapts his mode of proceeding to the quality of the times.',
+        source: 'The Prince Ch. XXV (1532)',
+      },
+    ],
+  },
+  thomas_hobbes: {
+    country: 'United Kingdom',
+    originDetail: 'England',
+    schoolId: 'realism_contract',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Covenants, without the sword, are but words, and of no strength to secure a man at all.',
+        source: 'Leviathan Ch. XVII (1651)',
+      },
+      {
+        text: 'In the nature of man, we find three principal causes of quarrel. First, competition; secondly, diffidence; thirdly, glory.',
+        source: 'Leviathan Ch. XIII (1651)',
+      },
+    ],
+  },
+  karl_marx: {
+    country: 'Germany',
+    originDetail: 'Trier / London',
+    schoolId: 'critical_sociology',
+    isGiant: true,
+    giantNote:
+      'Transformed political economy, sociology, and historical analysis by tracing how capital accumulation and class coalitions reshape institutions.',
+    quotes: [
+      {
+        text: 'Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.',
+        source: 'The Eighteenth Brumaire of Louis Bonaparte (1852)',
+      },
+      {
+        text: 'Accumulation of wealth at one pole is, therefore, at the same time accumulation of misery, agony of toil, slavery, ignorance, brutality, mental degradation, at the opposite pole.',
+        source: 'Capital Vol. I, Ch. 25 (1867)',
+      },
+    ],
+  },
+  jean_jacques_rousseau: {
+    country: 'Switzerland',
+    originDetail: 'Geneva / France',
+    schoolId: 'realism_contract',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'There is often a great deal of difference between the will of all and the general will; the latter considers only the common interest, while the former takes private interest into account.',
+        source: 'The Social Contract II.3 (1762)',
+      },
+      {
+        text: 'The people of England regards itself as free; but it is grossly mistaken; it is free only during the election of members of parliament.',
+        source: 'The Social Contract III.15 (1762)',
+      },
+    ],
+  },
+  hannah_arendt: {
+    country: 'Germany',
+    originDetail: 'Germany / United States',
+    schoolId: 'critical_sociology',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'The ideal subject of totalitarian rule is not the convinced Nazi or the convinced Communist, but people for whom the distinction between fact and fiction and the distinction between true and false no longer exist.',
+        source: 'The Origins of Totalitarianism (1951)',
+      },
+      {
+        text: 'Power and violence are opposites; where the one rules absolutely, the other is absent.',
+        source: 'On Violence (1970)',
+      },
+    ],
+  },
+  ibn_khaldun: {
+    country: 'Tunisia',
+    originDetail: 'Tunis / North Africa',
+    schoolId: 'realism_contract',
+    isGiant: true,
+    giantNote:
+      'Pioneered historical sociology, fiscal-cycle economics, and social cohesion theory (Asabiyyah) four centuries before European sociology.',
+    quotes: [
+      {
+        text: 'At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.',
+        source: 'The Muqaddimah III.38 (1377)',
+      },
+      {
+        text: 'History is the record of human society, or world civilization; of the changes that take place in the nature of that society.',
+        source: 'The Muqaddimah Book I (1377)',
+      },
+    ],
+  },
+  john_rawls: {
+    country: 'United States',
+    originDetail: 'Baltimore / Harvard',
+    schoolId: 'enlightenment_justice',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Justice is the first virtue of social institutions, as truth is of systems of thought.',
+        source: 'A Theory of Justice Ch. 1 (1971)',
+      },
+      {
+        text: 'Social and economic inequalities are to be arranged so that they are to the greatest benefit of the least advantaged.',
+        source: 'A Theory of Justice Ch. 2 (1971)',
+      },
+    ],
+  },
+  frantz_fanon: {
+    country: 'Martinique',
+    originDetail: 'Martinique / Algeria',
+    schoolId: 'critical_sociology',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Each generation must, out of relative obscurity, discover its mission, fulfill it, or betray it.',
+        source: 'The Wretched of the Earth Ch. 4 (1961)',
+      },
+      {
+        text: 'The national middle class discovers its historic mission: that of intermediary.',
+        source: 'The Wretched of the Earth Ch. 3 (1961)',
+      },
+    ],
+  },
+  max_weber: {
+    country: 'Germany',
+    originDetail: 'Erfurt / Heidelberg',
+    schoolId: 'critical_sociology',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Politics is a strong and slow boring of hard boards. It takes both passion and perspective.',
+        source: 'Politics as a Vocation (1919)',
+      },
+      {
+        text: 'A state is a human community that successfully claims the monopoly of the legitimate use of physical force within a given territory.',
+        source: 'Politics as a Vocation (1919)',
+      },
+    ],
+  },
+  franz_boas: {
+    country: 'United States',
+    originDetail: 'German-American',
+    schoolId: 'anthropology_mimetic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Civilization is not something absolute, but is relative, and our ideas and conceptions are true only so far as our civilization goes.',
+        source: 'Museums of Ethnology and Their Classification (1887)',
+      },
+      {
+        text: 'If we were to select the most intelligent, imaginative, energetic, and emotionally stable third of mankind, all races would be represented.',
+        source: 'Anthropology and Modern Life (1928)',
+      },
+    ],
+  },
+  bronislaw_malinowski: {
+    country: 'Poland',
+    originDetail: 'Polish-British',
+    schoolId: 'anthropology_mimetic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.',
+        source: 'Argonauts of the Western Pacific (1922)',
+      },
+      {
+        text: 'Magic is to be expected and generally to be found whenever man comes to an unbridgeable gap, a hiatus in his knowledge or in his powers of practical control.',
+        source: 'Magic, Science and Religion (1948)',
+      },
+    ],
+  },
+  claude_levi_strauss: {
+    country: 'France',
+    originDetail: 'Paris',
+    schoolId: 'anthropology_mimetic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'The purpose of myth is to provide a logical model capable of overcoming a contradiction.',
+        source: 'Structural Anthropology (1958)',
+      },
+      {
+        text: 'The scientific mind does not so much provide the right answers as ask the right questions.',
+        source: 'The Raw and the Cooked (1964)',
+      },
+    ],
+  },
+  clifford_geertz: {
+    country: 'United States',
+    originDetail: 'San Francisco / Princeton',
+    schoolId: 'anthropology_mimetic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Man is an animal suspended in webs of significance he himself has spun; I take culture to be those webs.',
+        source: 'The Interpretation of Cultures Ch. 1 (1973)',
+      },
+      {
+        text: 'Power served pomp, not pomp power.',
+        source: 'Negara: The Theatre State in Nineteenth-Century Bali (1980)',
+      },
+    ],
+  },
+  margaret_mead: {
+    country: 'United States',
+    originDetail: 'Philadelphia / New York',
+    schoolId: 'anthropology_mimetic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'We must create new models for adults who can teach their children not what to learn but how to learn and not what they should be committed to, but the value of commitment.',
+        source: 'Culture and Commitment (1970)',
+      },
+      {
+        text: 'Human nature is almost unbelievably malleable, responding accurately and contrastingly to contrasting cultural conditions.',
+        source: 'Sex and Temperament in Three Primitive Societies (1935)',
+      },
+    ],
+  },
+  rene_girard: {
+    country: 'France',
+    originDetail: 'Avignon / Stanford',
+    schoolId: 'anthropology_mimetic',
+    isGiant: false,
+    quotes: [
+      {
+        text: 'Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.',
+        source: 'Generative Scapegoating (in Violent Origins, 1987)',
+      },
+      {
+        text: 'Violence is not to be denied, but it can be diverted to another object, something it can sink its teeth into.',
+        source: 'Violence and the Sacred (1972)',
+      },
+    ],
+  },
+};
+
+export const THINKERS = RAW_THINKERS.map((t) => {
+  const meta = THINKER_METADATA[t.id];
+  if (!meta) {
+    throw new Error(`Missing THINKER_METADATA for ${t.id}`);
+  }
+  const schoolObj = SCHOOL_MAP[meta.schoolId];
+  if (!schoolObj) {
+    throw new Error(`Unknown schoolId ${meta.schoolId} for ${t.id}`);
+  }
+  return {
+    ...t,
+    country: meta.country,
+    originDetail: meta.originDetail || meta.country,
+    schoolId: meta.schoolId,
+    school: schoolObj.label,
+    isGiant: Boolean(meta.isGiant),
+    giantNote: meta.giantNote || null,
+    quotes: meta.quotes,
+    quote: meta.quotes[0],
+  };
+});
+
 export const THINKER_MAP = Object.fromEntries(THINKERS.map((t) => [t.id, t]));
 
 export function getThinkerById(id) {
   return THINKER_MAP[id] || null;
+}
+
+export function getCountryList() {
+  const counts = {};
+  for (const t of THINKERS) {
+    counts[t.country] = (counts[t.country] || 0) + 1;
+  }
+  return Object.entries(counts)
+    .map(([country, count]) => ({ id: country, label: country, count }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }
 
 export function getPublicThinkerRoster() {
@@ -1870,12 +2699,20 @@ export function getPublicThinkerRoster() {
     lifespan: t.lifespan,
     discipline: t.discipline,
     disciplineId: t.disciplineId,
+    country: t.country,
+    originDetail: t.originDetail,
+    schoolId: t.schoolId,
+    school: t.school,
     isPolymath: t.isPolymath,
+    isGiant: t.isGiant,
+    giantNote: t.giantNote,
     portrait: t.portrait,
     summary: t.summary,
     polymathNote: t.polymathNote || null,
     majorWorks: t.majorWorks,
     keyConcepts: t.keyConcepts,
     textualMechanisms: t.textualMechanisms,
+    quotes: t.quotes,
+    quote: t.quote,
   }));
 }

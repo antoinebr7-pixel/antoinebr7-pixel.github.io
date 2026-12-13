@@ -5,7 +5,7 @@ export default function ThinkerReadingPane({
   selection,
   activeThinker,
   activeRole,
-  thinkerCount = 31,
+  thinkerCount = 34,
   reading,
   loadingReading,
   readingSteps,
@@ -72,6 +72,7 @@ export default function ThinkerReadingPane({
 
   const isBlindsided = activeRole === 'blindsided';
   const latestStep = readingSteps[readingSteps.length - 1];
+  const displayQuote = reading?.quote || activeThinker?.quote || null;
 
   return (
     <section className="detail-pane" aria-label="Philosophical Reading">
@@ -116,7 +117,7 @@ export default function ThinkerReadingPane({
                 style={{ fontSize: 12, marginLeft: 4 }}
                 onClick={onOpenDirectory}
               >
-                All {thinkerCount || 31} →
+                All {thinkerCount || 34} →
               </button>
             </div>
           )}
@@ -138,13 +139,18 @@ export default function ThinkerReadingPane({
                 {isBlindsided
                   ? 'Blindsided by this event'
                   : activeRole === 'directory'
-                  ? 'Selected from directory'
+                  ? 'Selected from explorer'
                   : 'Selected by agent'}
               </p>
-              <h1 className="thinker-hero-name">{activeThinker.name}</h1>
+              <div className="directory-name-row" style={{ marginBottom: 4 }}>
+                <h1 className="thinker-hero-name" style={{ margin: 0 }}>{activeThinker.name}</h1>
+                {activeThinker.isPolymath && <span className="polymath-tag">Polymath</span>}
+              </div>
               <p className="thinker-hero-meta">
-                {activeThinker.lifespan} · {activeThinker.discipline}
-                {activeThinker.isPolymath ? ' · Cross-Disciplinary Polymath' : ''}
+                {activeThinker.lifespan}
+                {activeThinker.country ? ` · ${activeThinker.country}` : ''} ·{' '}
+                {activeThinker.discipline}
+                {activeThinker.school ? ` · ${activeThinker.school}` : ''}
                 {activeThinker.majorWorks?.length
                   ? ` · ${activeThinker.majorWorks.slice(0, 2).join(', ')}`
                   : ''}
@@ -208,6 +214,15 @@ export default function ThinkerReadingPane({
               <p className="texts-referenced-line">
                 Texts invoked: {reading.textsReferenced.join(' · ')}
               </p>
+            )}
+
+            {displayQuote?.text && (
+              <blockquote id="essay-quote" className="editorial-quote">
+                <p className="editorial-quote-text">“{displayQuote.text}”</p>
+                <footer className="editorial-quote-source">
+                  — {activeThinker?.name}, <cite>{displayQuote.source}</cite>
+                </footer>
+              </blockquote>
             )}
 
             <div className="essay-body">

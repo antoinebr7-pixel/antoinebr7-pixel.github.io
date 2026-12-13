@@ -14,29 +14,57 @@ const USER_AGENT =
 
 export const NEWS_CATEGORIES = ['All', 'World', 'Economy', 'Society', 'Tech'];
 
-const NEWS_CACHE = new TTLCache(15 * 60 * 1000);
+export const NEWS_REFRESH_MINUTES = Math.max(
+  5,
+  Number(process.env.NEWS_REFRESH_MINUTES || 15)
+);
+const NEWS_REFRESH_INTERVAL_MS = NEWS_REFRESH_MINUTES * 60 * 1000;
+const NEWS_CACHE = new TTLCache(NEWS_REFRESH_INTERVAL_MS);
+let inFlightRefreshPromise = null;
+let schedulerStarted = false;
 
 const FEED_BUCKETS = [
   {
     category: 'World',
-    url: 'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en',
+    defaultSource: 'BBC News',
+    url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+  },
+  {
+    category: 'World',
+    defaultSource: 'New York Times',
+    url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml',
+  },
+  {
+    category: 'Economy',
+    defaultSource: 'New York Times',
+    url: 'https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml',
   },
   {
     category: 'Economy',
     url: `https://news.google.com/rss/search?q=${encodeURIComponent(
-      'central bank OR inflation OR interest rates OR tariffs OR economy OR labor'
+      '(inflation OR "interest rates" OR tariffs OR "central bank" OR labor OR "artificial intelligence" OR productivity OR antitrust) (site:wsj.com OR site:ft.com OR site:economist.com OR site:reuters.com OR site:bloomberg.com) when:7d'
     )}&hl=en-US&gl=US&ceid=US:en`,
   },
   {
     category: 'Society',
+    defaultSource: 'New York Times',
+    url: 'https://rss.nytimes.com/services/xml/rss/nyt/Education.xml',
+  },
+  {
+    category: 'Society',
     url: `https://news.google.com/rss/search?q=${encodeURIComponent(
-      'election OR culture OR democracy OR protest OR religion OR heritage OR Europe OR France'
+      '(education OR university OR democracy OR culture OR tradition OR generation OR identity OR ethics OR Europe) (site:newyorker.com OR site:theatlantic.com OR site:economist.com OR site:npr.org OR site:wsj.com) when:7d'
     )}&hl=en-US&gl=US&ceid=US:en`,
   },
   {
     category: 'Tech',
+    defaultSource: 'Quanta Magazine',
+    url: 'https://api.quantamagazine.org/feed/',
+  },
+  {
+    category: 'Tech',
     url: `https://news.google.com/rss/search?q=${encodeURIComponent(
-      'artificial intelligence OR surveillance OR social media OR science OR censorship'
+      '("artificial intelligence" OR AI OR math OR science OR research OR university OR surveillance OR uncertainty) (site:wsj.com OR site:reuters.com OR site:nature.com OR site:theatlantic.com OR site:npr.org) when:7d'
     )}&hl=en-US&gl=US&ceid=US:en`,
   },
 ];
@@ -45,6 +73,10 @@ const EXCLUDED_NEWS_PATTERNS = [
   /\b(nba|nfl|mlb|nhl|wnba|ncaa|ufc|pga|nascar|f1|formula 1|premier league|champions league|la liga|serie a|bundesliga|fifa|uefa)\b/i,
   /\b(touchdown|quarterback|playoffs|super bowl|world series|stanley cup|grand slam|hat trick|box score|batting average|free agency|draft pick|injury report)\b/i,
   /\b(kardashian|red carpet|box office|grammys|oscars|emmys|bachelor|love island|billboard hot 100)\b/i,
+  /\b(internship|job opening|hiring now|apply now|paid .* opportunity|webinar|press release|sponsored|podcast episode)\b/i,
+  /\b(side hustle|passive income|millionaire by|how to make \$|price outlook|price prediction|stocks to buy|best stocks)\b/i,
+  /\b(team up for .* coverage|parish voters|tax renewal|school board runoff|climbs national rankings|social media channels rank|watch live:|live updates?:)\b/i,
+  /\b(facebook|instagram|tiktok|reddit|youtube)\b/i,
 ];
 
 const STOP_WORDS = new Set([
@@ -80,6 +112,15 @@ const OFFLINE_FALLBACK_STORIES = [
     publishedAt: '',
     snippet: 'Negotiators clash over deterrence, sovereignty, and whether bilateral power realities outweigh international treaty commitments.',
     category: 'World',
+  },
+  {
+    id: 'fallback_ai_math_education',
+    title: 'Universities redesign math and humanities exams as AI forces oral assessments and deep uncertainty over human learning',
+    source: 'Editorial Wire',
+    url: '',
+    publishedAt: '',
+    snippet: 'With take-home proofs rendered untenable, faculty adopt chalkboard oral exams while questioning what rigorous study means when machines solve hardest problems.',
+    category: 'Tech',
   },
   {
     id: 'fallback_ai_moderation',
@@ -145,10 +186,10 @@ function extractTagValue(block, tagName) {
   return match ? match[1].trim() : '';
 }
 
-function splitTitleAndPublisher(rawTitle, explicitSource) {
+function splitTitleAndPublisher(rawTitle, explicitSource, defaultSource = 'News Wire') {
   const title = stripTagsAndNormalize(rawTitle);
   const sourceClean = stripTagsAndNormalize(explicitSource);
-  if (!title) return { title: '', source: sourceClean || 'News Wire' };
+  if (!title) return { title: '', source: sourceClean || defaultSource };
 
   const lastDashIdx = title.lastIndexOf(' - ');
   if (lastDashIdx > 12) {
@@ -166,7 +207,7 @@ function splitTitleAndPublisher(rawTitle, explicitSource) {
 
   return {
     title,
-    source: sourceClean || 'News Wire',
+    source: sourceClean || defaultSource,
   };
 }
 
@@ -178,12 +219,17 @@ function makeStoryId(title, url = '', category = '') {
     .slice(0, 12)}`;
 }
 
-export function isNonSubstantiveNews(title = '', snippet = '') {
-  const hay = `${title} ${snippet}`;
+const SOCIAL_AGGREGATOR_SOURCE_RX = /^(facebook|instagram|tiktok|reddit|youtube|x|twitter)$/i;
+
+export function isNonSubstantiveNews(title = '', snippet = '', source = '') {
+  if (SOCIAL_AGGREGATOR_SOURCE_RX.test(String(source || '').trim())) {
+    return true;
+  }
+  const hay = `${title} ${snippet} ${source}`;
   return EXCLUDED_NEWS_PATTERNS.some((rx) => rx.test(hay));
 }
 
-export function parseRssXml(xml, category = 'World') {
+export function parseRssXml(xml, category = 'World', defaultSource = 'News Wire') {
   if (!xml || typeof xml !== 'string') return [];
   const items = [];
   const itemRx = /<item\b[^>]*>([\s\S]*?)<\/item>/gi;
@@ -200,7 +246,7 @@ export function parseRssXml(xml, category = 'World') {
     const rawDescription = extractTagValue(block, 'description');
     const rawSource = extractTagValue(block, 'source');
 
-    const { title, source } = splitTitleAndPublisher(rawTitle, rawSource);
+    const { title, source } = splitTitleAndPublisher(rawTitle, rawSource, defaultSource);
     const url = decodeHtmlEntities(rawLink).trim();
     if (!title || !/^https?:\/\//i.test(url)) continue;
 
@@ -223,7 +269,7 @@ export function parseRssXml(xml, category = 'World') {
       snippet = `${snippet.slice(0, 217).trimEnd()}…`;
     }
 
-    if (isNonSubstantiveNews(title, snippet)) continue;
+    if (isNonSubstantiveNews(title, snippet, source)) continue;
 
     items.push({
       id: makeStoryId(title, url, category),
@@ -279,6 +325,48 @@ function dedupeStories(stories) {
   return kept;
 }
 
+const EDITORIAL_SOURCE_PATTERN =
+  /\b(wsj|wall street journal|new york times|new yorker|financial times|the economist|the atlantic|quanta magazine|reuters|ap news|associated press|bbc|npr|pbs|the guardian|washington post|bloomberg|politico|al jazeera|le monde|nature|science|aeon|rand|mit technology review|wired|boston globe|cbs news|abc news|cnn|knowledge at wharton|chalkbeat|the 74)\b/i;
+
+const EDITORIAL_THEME_PATTERNS = [
+  /\b(education|university|universities|harvard|school|schools|classroom|students|teachers|math|literacy|learning|campus|academic)\b/i,
+  /\b(artificial intelligence|\bai\b|algorithm|algorithms|automation|surveillance|social media|smartphone|smartphones)\b/i,
+  /\b(society|social change|generation|work|labor|democracy|culture|heritage|trust|institution|loneliness|human|children|youth)\b/i,
+  /(\?|\b(future|uncertain|uncertainty|existential|crisis|dilemma|problem|question|debate|reshapes?|upend(?:s|ed)?|ban(?:s|ning)?|ethics|truth|meaning|can't solve|isn't ready)\b)/i,
+];
+
+function scoreEditorialDepth(story) {
+  let weight = 0;
+
+  const pubMs = Date.parse(story.publishedAt || '');
+  if (!Number.isNaN(pubMs)) {
+    const ageHours = Math.max(0, (Date.now() - pubMs) / (1000 * 60 * 60));
+    if (ageHours <= 12) weight += 3;
+    else if (ageHours <= 36) weight += 2;
+    else if (ageHours <= 72) weight += 1;
+    else if (ageHours > 168) weight -= 2;
+  }
+
+  if (EDITORIAL_SOURCE_PATTERN.test(story.source || '')) {
+    weight += 3;
+  }
+
+  const hay = `${story.title || ''} ${story.snippet || ''}`;
+  let themeHits = 0;
+  for (const rx of EDITORIAL_THEME_PATTERNS) {
+    if (rx.test(hay)) themeHits += 1;
+  }
+  weight += Math.min(5, themeHits);
+
+  return weight;
+}
+
+function compareStoriesByDepthThenDate(a, b) {
+  const diff = scoreEditorialDepth(b) - scoreEditorialDepth(a);
+  if (diff !== 0) return diff;
+  return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0);
+}
+
 async function fetchBucket(bucket, timeoutMs = 8000) {
   const res = await fetch(bucket.url, {
     headers: {
@@ -291,9 +379,9 @@ async function fetchBucket(bucket, timeoutMs = 8000) {
     throw new Error(`RSS HTTP ${res.status} for ${bucket.category}`);
   }
   const xml = await res.text();
-  const parsed = parseRssXml(xml, bucket.category);
-  parsed.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0));
-  return parsed.slice(0, 9);
+  const parsed = parseRssXml(xml, bucket.category, bucket.defaultSource);
+  parsed.sort(compareStoriesByDepthThenDate);
+  return parsed.slice(0, 16);
 }
 
 function interleaveBuckets(bucketArrays) {
@@ -305,6 +393,65 @@ function interleaveBuckets(bucketArrays) {
     }
   }
   return out;
+}
+
+async function fetchAndCacheAllNews() {
+  if (inFlightRefreshPromise) {
+    return inFlightRefreshPromise;
+  }
+
+  inFlightRefreshPromise = (async () => {
+    const settled = await Promise.allSettled(FEED_BUCKETS.map((b) => fetchBucket(b)));
+    const byCategory = new Map([
+      ['World', []],
+      ['Tech', []],
+      ['Society', []],
+      ['Economy', []],
+    ]);
+    const errors = [];
+
+    for (let i = 0; i < settled.length; i++) {
+      const cat = FEED_BUCKETS[i].category;
+      if (settled[i].status === 'fulfilled') {
+        const list = byCategory.get(cat) || [];
+        list.push(...settled[i].value);
+        byCategory.set(cat, list);
+      } else {
+        errors.push(settled[i].reason?.message || `${cat} failed`);
+      }
+    }
+
+    const orderedCategories = ['World', 'Tech', 'Society', 'Economy'];
+    const balancedBuckets = orderedCategories.map((cat) => {
+      const merged = byCategory.get(cat) || [];
+      merged.sort(compareStoriesByDepthThenDate);
+      return dedupeStories(merged).slice(0, 8);
+    });
+
+    const interleaved = interleaveBuckets(balancedBuckets);
+    const deduped = dedupeStories(interleaved).slice(0, 28);
+
+    const status = deduped.length > 0 ? 'live' : 'fallback';
+    const stories = deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;
+    const nowMs = Date.now();
+
+    const payload = {
+      updatedAt: new Date(nowMs).toISOString(),
+      nextRefreshAt: new Date(nowMs + NEWS_REFRESH_INTERVAL_MS).toISOString(),
+      refreshIntervalMinutes: NEWS_REFRESH_MINUTES,
+      status,
+      errors,
+      stories,
+    };
+    NEWS_CACHE.set('live_news_all', payload);
+    return payload;
+  })();
+
+  try {
+    return await inFlightRefreshPromise;
+  } finally {
+    inFlightRefreshPromise = null;
+  }
 }
 
 /**
@@ -322,32 +469,7 @@ export async function getLiveNews({ category = 'All', forceRefresh = false } = {
   }
 
   if (!payload) {
-    const settled = await Promise.allSettled(FEED_BUCKETS.map((b) => fetchBucket(b)));
-    const bucketStories = [];
-    const errors = [];
-
-    for (let i = 0; i < settled.length; i++) {
-      if (settled[i].status === 'fulfilled') {
-        bucketStories.push(settled[i].value);
-      } else {
-        bucketStories.push([]);
-        errors.push(settled[i].reason?.message || `${FEED_BUCKETS[i].category} failed`);
-      }
-    }
-
-    const interleaved = interleaveBuckets(bucketStories);
-    const deduped = dedupeStories(interleaved).slice(0, 28);
-
-    const status = deduped.length > 0 ? 'live' : 'fallback';
-    const stories = deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;
-
-    payload = {
-      updatedAt: new Date().toISOString(),
-      status,
-      errors,
-      stories,
-    };
-    NEWS_CACHE.set('live_news_all', payload);
+    payload = await fetchAndCacheAllNews();
   }
 
   const filteredStories =
@@ -357,11 +479,33 @@ export async function getLiveNews({ category = 'All', forceRefresh = false } = {
 
   return {
     updatedAt: payload.updatedAt,
+    nextRefreshAt: payload.nextRefreshAt,
+    refreshIntervalMinutes: payload.refreshIntervalMinutes,
     status: payload.status,
     categories: NEWS_CATEGORIES,
     activeCategory: normalizedCategory,
     stories: filteredStories,
   };
+}
+
+/**
+ * Starts a non-blocking background RSS refresh loop (unref'd so tests/CLI scripts exit cleanly).
+ */
+export function startNewsRefreshScheduler() {
+  if (schedulerStarted) return;
+  schedulerStarted = true;
+
+  getLiveNews({ forceRefresh: false }).catch((err) => {
+    console.warn('[news_service] Initial background warm-up failed:', err.message);
+  });
+
+  const timer = setInterval(() => {
+    getLiveNews({ forceRefresh: true }).catch((err) => {
+      console.warn('[news_service] Scheduled news refresh failed:', err.message);
+    });
+  }, NEWS_REFRESH_INTERVAL_MS);
+
+  timer.unref?.();
 }
 
 /**
@@ -592,6 +736,71 @@ export async function fetchArticleContext(rawUrl, { timeoutMs = 8000, maxBytes =
   };
 }
 
+function extractReadableSlugFromUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    if (segments.length === 0) return '';
+    let last = decodeURIComponent(segments[segments.length - 1]);
+    last = last.replace(/\.(html?|php|aspx?)$/i, '');
+    last = last.replace(/-[a-f0-9]{6,}$/i, '').replace(/-\d{5,}$/i, '');
+    return last.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  } catch {
+    return '';
+  }
+}
+
+function isGenericBlockedTitle(title = '', host = '') {
+  const trimmed = String(title || '').trim();
+  if (!trimmed) return true;
+  if (host && trimmed.toLowerCase() === host.toLowerCase()) return true;
+  return /^(access denied|just a moment|attention required|403|401|subscribe|wsj\.com|nytimes\.com|ft\.com|robot or human|please verify)/i.test(
+    trimmed
+  );
+}
+
+const UPPERCASE_SLUG_TOKENS = new Set(['ai', 'us', 'uk', 'eu', 'un']);
+
+function formatReadableSlugTitle(slug = '') {
+  return String(slug || '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (UPPERCASE_SLUG_TOKENS.has(lower)) return lower.toUpperCase();
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(' ');
+}
+
+async function lookupPublicHeadlineViaRss(host, slugQuery, timeoutMs = 6000) {
+  const fetchQuery = async (q) => {
+    const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
+    const res = await fetch(rssUrl, {
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return parseRssXml(xml, 'Custom');
+  };
+
+  if (host && slugQuery) {
+    const siteItems = await fetchQuery(`site:${host} ${slugQuery}`);
+    if (siteItems.length > 0) return siteItems[0];
+  }
+
+  if (slugQuery && slugQuery.split(/\s+/).length >= 3) {
+    const broadItems = await fetchQuery(slugQuery);
+    if (broadItems.length > 0) return broadItems[0];
+  }
+
+  return null;
+}
+
 /**
  * Turns either a user-submitted headline/event description OR a public URL into a clean story object.
  */
@@ -608,18 +817,40 @@ export async function buildCustomNewsItem(rawInput) {
       throw new Error(`Invalid or restricted URL: ${check.reason}`);
     }
     const extracted = await fetchArticleContext(check.url);
-    const host = extracted.source || check.hostname.replace(/^www\./i, '');
-    const title = extracted.title || `Article from ${host}`;
-    const snippet =
+    let host = extracted.source || check.hostname.replace(/^www\./i, '');
+    let title = extracted.title || '';
+    let snippet =
       extracted.description ||
-      (extracted.excerpt ? `${extracted.excerpt.slice(0, 210)}…` : `Submitted link from ${host}`);
+      (extracted.excerpt ? `${extracted.excerpt.slice(0, 210)}…` : '');
+    let publishedAt = new Date().toISOString();
+
+    if (!extracted.ok || isGenericBlockedTitle(title, host)) {
+      const slugQuery = extractReadableSlugFromUrl(check.url);
+      if (slugQuery) {
+        const rssMatch = await lookupPublicHeadlineViaRss(host, slugQuery).catch(() => null);
+        if (rssMatch?.title) {
+          title = rssMatch.title;
+          if (rssMatch.source) host = rssMatch.source;
+          if (rssMatch.snippet) snippet = rssMatch.snippet;
+          if (rssMatch.publishedAt) publishedAt = rssMatch.publishedAt;
+        } else if (isGenericBlockedTitle(title, host)) {
+          title = formatReadableSlugTitle(slugQuery);
+        }
+        if (!snippet) {
+          snippet = `Referenced article from ${host} (${formatReadableSlugTitle(slugQuery)}).`;
+        }
+      }
+    }
+
+    if (!title) title = `Article from ${host}`;
+    if (!snippet) snippet = `Submitted link from ${host}`;
 
     return {
       id: makeStoryId(title, check.url, 'Custom'),
       title,
       source: host,
       url: check.url,
-      publishedAt: new Date().toISOString(),
+      publishedAt,
       snippet,
       articleExcerpt: extracted.excerpt || '',
       category: 'Custom',

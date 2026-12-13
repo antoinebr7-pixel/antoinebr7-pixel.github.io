@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DISCIPLINES, THINKERS, THINKER_MAP } from './config/thinkers.js';
+import {
+  DISCIPLINES,
+  SCHOOLS,
+  THINKERS,
+  THINKER_MAP,
+  getCountryList,
+} from './config/thinkers.js';
 import { getLiveNews, buildCustomNewsItem } from './services/news_service.js';
 import { hasLlmConfigured } from './services/llm_client.js';
 import {
@@ -16,24 +22,23 @@ const PORTRAITS_DIR = path.resolve(__dirname, '..', 'client', 'public', 'portrai
 
 function hasImageSignature(buf) {
   if (!buf || buf.byteLength < 12) return false;
-  // JPEG: FF D8 FF
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return true;
-  // PNG: 89 50 4E 47
   if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return true;
-  // WEBP: RIFF....WEBP
   if (buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') return true;
   return false;
 }
 
 async function runTests() {
-  console.log('1. Checking 31-thinker catalog, 4 disciplines, textual mechanisms & portraits...');
-  assert.equal(THINKERS.length, 31, 'Expected exactly 31 thinkers');
+  console.log('1. Checking 34-thinker catalog, 4 disciplines, 8 schools, 12 countries, 10 Giants, quotes & portraits...');
+  assert.equal(THINKERS.length, 34, 'Expected exactly 34 thinkers');
   assert.equal(DISCIPLINES.length, 4, 'Expected 4 non-overlapping primary disciplines');
+  assert.equal(SCHOOLS.length, 8, 'Expected 8 philosophical traditions/schools');
 
   const expectedRequired = [
     'aristotle', 'plato', 'confucius', 'immanuel_kant', 'friedrich_nietzsche',
     'john_stuart_mill', 'simone_de_beauvoir', 'simone_weil', 'marcus_aurelius', 'laozi',
-    'rene_descartes', 'david_hume', 'john_locke', 'karl_popper', 'ludwig_wittgenstein', 'michel_foucault',
+    'gilles_deleuze', 'peter_sloterdijk',
+    'rene_descartes', 'david_hume', 'john_locke', 'karl_popper', 'ludwig_wittgenstein', 'michel_foucault', 'edgar_morin',
     'niccolo_machiavelli', 'thomas_hobbes', 'karl_marx', 'jean_jacques_rousseau', 'hannah_arendt',
     'ibn_khaldun', 'john_rawls', 'frantz_fanon', 'max_weber',
     'franz_boas', 'bronislaw_malinowski', 'claude_levi_strauss', 'clifford_geertz', 'margaret_mead', 'rene_girard',
@@ -43,10 +48,17 @@ async function runTests() {
   }
 
   const disciplineIds = new Set(DISCIPLINES.map((d) => d.id));
+  const schoolIds = new Set(SCHOOLS.map((s) => s.id));
   const countsByDisc = {};
+  const countsBySchool = {};
+
   for (const t of THINKERS) {
     assert.ok(disciplineIds.has(t.disciplineId), `Thinker ${t.id} has unknown disciplineId ${t.disciplineId}`);
+    assert.ok(schoolIds.has(t.schoolId), `Thinker ${t.id} has unknown schoolId ${t.schoolId}`);
+    assert.ok(t.country && t.school, `Thinker ${t.id} missing country or school`);
     countsByDisc[t.disciplineId] = (countsByDisc[t.disciplineId] || 0) + 1;
+    countsBySchool[t.schoolId] = (countsBySchool[t.schoolId] || 0) + 1;
+
     assert.ok(
       Array.isArray(t.textualMechanisms) && t.textualMechanisms.length >= 3,
       `Thinker ${t.id} must have >= 3 textualMechanisms`
@@ -58,11 +70,33 @@ async function runTests() {
       Array.isArray(t.bannedCliches) && t.bannedCliches.length >= 2,
       `Thinker ${t.id} must have >= 2 bannedCliches`
     );
+    assert.ok(Array.isArray(t.quotes) && t.quotes.length >= 2, `Thinker ${t.id} must have >= 2 quotes`);
+    for (const q of t.quotes) {
+      assert.ok(q.text && q.source, `Thinker ${t.id} quote missing text or source`);
+      assert.ok(
+        !/young have become immigrants in time/i.test(q.text),
+        `Found inverted Mead quote in ${t.id}`
+      );
+    }
   }
-  assert.equal(countsByDisc.philosophy, 10);
-  assert.equal(countsByDisc.epistemology, 6);
+
+  assert.equal(countsByDisc.philosophy, 12);
+  assert.equal(countsByDisc.epistemology, 7);
   assert.equal(countsByDisc.political, 9);
   assert.equal(countsByDisc.anthropology, 6);
+
+  const schoolSum = Object.values(countsBySchool).reduce((a, b) => a + b, 0);
+  assert.equal(schoolSum, 34, 'School counts must sum to 34');
+
+  const countries = getCountryList();
+  assert.equal(countries.length, 12, 'Expected 12 countries');
+  assert.equal(countries.reduce((s, c) => s + c.count, 0), 34, 'Country counts must sum to 34');
+
+  const giants = THINKERS.filter((t) => t.isGiant);
+  assert.equal(giants.length, 10, 'Expected exactly 10 Giants');
+  for (const g of giants) {
+    assert.ok(g.giantNote && g.giantNote.length > 20, `Giant ${g.id} missing giantNote`);
+  }
 
   const polymathIds = THINKERS.filter((t) => t.isPolymath).map((t) => t.id).sort();
   assert.deepEqual(polymathIds, ['aristotle', 'ibn_khaldun', 'michel_foucault']);
@@ -74,36 +108,64 @@ async function runTests() {
     assert.ok(buf.byteLength > 2000, `Portrait too small for ${t.id}`);
     assert.ok(hasImageSignature(buf), `Invalid image header for ${t.id} (${fileName})`);
   }
-  console.log('   OK: 31 unique thinkers across 4 disciplines, 3 polymaths, textual mechanisms, and 31 verified portraits.');
+  console.log('   OK: 34 unique thinkers, 4 disciplines, 8 schools, 12 countries, 10 Giants, 3 polymaths, quotes & 34 portraits.');
 
-  console.log('2. Checking live news service (zero metrics)...');
-  const newsRes = await getLiveNews({ category: 'All' });
+  console.log('2. Checking live news service & refresh metadata (zero metrics)...');
+  const newsRes = await getLiveNews({ category: 'All', forceRefresh: true });
   assert.ok(Array.isArray(newsRes.stories) && newsRes.stories.length > 0, 'Expected live or fallback news stories');
+  assert.ok(Number.isFinite(newsRes.refreshIntervalMinutes) && newsRes.refreshIntervalMinutes >= 5, 'Expected refreshIntervalMinutes');
+  assert.ok(newsRes.nextRefreshAt, 'Expected nextRefreshAt timestamp');
   for (const s of newsRes.stories) {
     assert.ok(s.id && s.title && s.category, 'Story missing required fields');
+    assert.ok(
+      !/^(facebook|instagram|tiktok|reddit|youtube|x|twitter)$/i.test(s.source || ''),
+      `Unexpected social aggregator source: ${s.source}`
+    );
+    assert.ok(
+      !/(el paso times|bossier press-tribune|ktsm|parish voters)/i.test(`${s.title} ${s.source}`),
+      `Unexpected local announcement/promo story: ${s.title} (${s.source})`
+    );
     assert.equal(s.probability, undefined, 'Must not contain probability metric');
     assert.equal(s.brierScore, undefined, 'Must not contain brierScore metric');
     assert.equal(s.confidence_score, undefined, 'Must not contain confidence_score metric');
+    assert.equal(s.score, undefined, 'Must not expose internal score field');
+    assert.equal(s.editorialScore, undefined, 'Must not expose internal editorialScore field');
   }
-  console.log(`   OK: Loaded ${newsRes.stories.length} stories (status: ${newsRes.status}).`);
+  console.log(`   OK: Loaded ${newsRes.stories.length} stories (status: ${newsRes.status}, interval: ${newsRes.refreshIntervalMinutes}m).`);
 
-  console.log('3. Checking custom topic builder...');
+  console.log('3. Checking custom topic builder & WSJ URL resolution...');
   const customStory = await buildCustomNewsItem(
     'French election and Le Canon Français nostalgic banquets for people who miss old France'
   );
   assert.equal(customStory.category, 'Custom');
   assert.ok(customStory.title.includes('Canon Français'));
-  console.log('   OK: Custom topic normalized cleanly.');
 
-  console.log('4. Checking live Selection Agent & SQLite cache...');
+  const wsjUrlStory = await buildCustomNewsItem(
+    'https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?mod=hp_lead_pos7'
+  );
+  assert.equal(wsjUrlStory.category, 'Custom');
+  assert.ok(!wsjUrlStory.title.startsWith('Article from '), `Unexpected fallback title: ${wsjUrlStory.title}`);
+  assert.ok(/\b(math|ai|harvard)\b/i.test(wsjUrlStory.title), `Expected Math/AI/Harvard in title, got: ${wsjUrlStory.title}`);
+  console.log(`   OK: Custom topic & WSJ URL normalized cleanly ("${wsjUrlStory.title}").`);
+
+  console.log('4. Checking live Selection Agent, articleQuote & SQLite cache...');
   assert.ok(hasLlmConfigured(), 'Expected an LLM API key to be configured in this environment');
 
   const selection1 = await selectThinkersForNews({ news: customStory, forceRefresh: true });
   assert.notEqual(selection1.provider, 'fallback', 'Expected live LLM provider, got fallback');
   assert.ok(selection1.newsSummary.length > 20, 'Expected substantive newsSummary');
+  assert.ok(selection1.articleQuote?.text && selection1.articleQuote?.source && selection1.articleQuote?.thinkerName, 'Expected verified articleQuote');
+  const aqThinker = THINKER_MAP[selection1.articleQuote.thinkerId];
   assert.ok(
-    selection1.recommended.length >= 3 && selection1.recommended.length <= 4,
-    `Expected 3-4 recommended thinkers, got ${selection1.recommended.length}`
+    aqThinker?.quotes?.some(
+      (q) => q.text === selection1.articleQuote.text && q.source === selection1.articleQuote.source
+    ),
+    'articleQuote must match a verified quote verbatim from THINKER_MAP'
+  );
+  assert.equal(
+    selection1.recommended.length,
+    2,
+    `Expected exactly 2 recommended thinkers, got ${selection1.recommended.length}`
   );
   const recIds = new Set(selection1.recommended.map((r) => r.thinkerId));
   assert.equal(recIds.size, selection1.recommended.length, 'Recommended thinkers must be distinct');
@@ -116,7 +178,7 @@ async function runTests() {
     `   OK: Selection via ${selection1.provider}/${selection1.model}: [${[...recIds].join(', ')}], blindsided: ${selection1.blindsided.thinkerId}`
   );
 
-  console.log('5. Checking live Reading Agent (third-person, textual mechanisms, blindsided & advice)...');
+  console.log('5. Checking live Reading Agent (third-person, textual mechanisms, quote, blindsided & advice)...');
   const recPick = selection1.recommended[0];
   const recReading = await generateThinkerReading({
     news: customStory,
@@ -128,6 +190,13 @@ async function runTests() {
   assert.notEqual(recReading.provider, 'fallback', 'Expected live LLM reading for recommended thinker');
   assert.ok(recReading.headline.length > 5, 'Expected reading headline');
   assert.ok(Array.isArray(recReading.textsReferenced) && recReading.textsReferenced.length >= 1, 'Expected textsReferenced');
+  assert.ok(recReading.quote?.text && recReading.quote?.source, 'Expected contextual essay quote');
+  assert.ok(
+    THINKER_MAP[recPick.thinkerId]?.quotes?.some(
+      (q) => q.text === recReading.quote.text && q.source === recReading.quote.source
+    ),
+    'recReading.quote must match a verified quote verbatim from THINKER_MAP'
+  );
   assert.ok(Array.isArray(recReading.reading) && recReading.reading.length >= 2, 'Expected multi-paragraph prose');
   const joinedEssay = recReading.reading.join('\n');
   assert.ok(
@@ -145,6 +214,12 @@ async function runTests() {
     forceRefresh: true,
   });
   assert.notEqual(blindReading.provider, 'fallback', 'Expected live LLM reading for blindsided thinker');
+  assert.ok(
+    THINKER_MAP[selection1.blindsided.thinkerId]?.quotes?.some(
+      (q) => q.text === blindReading.quote?.text && q.source === blindReading.quote?.source
+    ),
+    'blindReading.quote must match a verified quote verbatim from THINKER_MAP'
+  );
   assert.ok(blindReading.blindsidedNote.heading.toLowerCase().includes('blindside'), 'Expected blindsided heading');
   assert.ok(blindReading.reading.length >= 2, 'Expected multi-paragraph blindsided reading');
 
@@ -156,7 +231,7 @@ async function runTests() {
   });
   assert.equal(recReadingCached.cached, true, 'Repeat reading call should hit SQLite cache');
   console.log(
-    `   OK: Readings via ${recReading.provider}/${recReading.model} (texts=${recReading.textsReferenced.join(', ')}; advice.isProbant=${recReading.advice.isProbant}).`
+    `   OK: Readings via ${recReading.provider}/${recReading.model} (quote=${recReading.quote.source}; advice.isProbant=${recReading.advice.isProbant}).`
   );
 
   console.log('6. Checking follow-up Q&A agent...');

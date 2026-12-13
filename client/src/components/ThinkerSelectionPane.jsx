@@ -10,7 +10,7 @@ function formatStoryDate(iso) {
 export default function ThinkerSelectionPane({
   story,
   selection,
-  thinkerCount = 31,
+  thinkerCount = 34,
   loadingSelection,
   selectionError,
   onSelectThinker,
@@ -63,6 +63,15 @@ export default function ThinkerSelectionPane({
               story.snippet ||
               'The agent is identifying which thinkers from philosophy, political theory, epistemology, and anthropology best illuminate this event.'}
           </p>
+
+          {selection?.articleQuote?.text && !loadingSelection && (
+            <blockquote id="article-quote" className="editorial-quote">
+              <p className="editorial-quote-text">“{selection.articleQuote.text}”</p>
+              <footer className="editorial-quote-source">
+                — {selection.articleQuote.thinkerName}, <cite>{selection.articleQuote.source}</cite>
+              </footer>
+            </blockquote>
+          )}
         </header>
 
         {loadingSelection && (
@@ -125,11 +134,14 @@ export default function ThinkerSelectionPane({
                   />
                   <div className="thinker-card-body">
                     <div className="thinker-card-header">
-                      <span className="thinker-name">{pick.name}</span>
+                      <div className="thinker-card-title-row">
+                        <span className="thinker-name">{pick.name}</span>
+                        {pick.isPolymath && <span className="polymath-tag">Polymath</span>}
+                      </div>
                       <span className="thinker-meta">
-                        {pick.lifespan} · {pick.discipline}
+                        {pick.lifespan}
+                        {pick.country ? ` · ${pick.country}` : ''} · {pick.discipline}
                       </span>
-                      {pick.isPolymath && <span className="polymath-tag">Polymath</span>}
                     </div>
                     <p className="thinker-concept">{pick.conceptTriggered}</p>
                     <p className="thinker-reason">{pick.whySelected}</p>
@@ -164,13 +176,17 @@ export default function ThinkerSelectionPane({
                   />
                   <div className="thinker-card-body">
                     <div className="thinker-card-header">
-                      <span className="thinker-name">{selection.blindsided.name}</span>
+                      <div className="thinker-card-title-row">
+                        <span className="thinker-name">{selection.blindsided.name}</span>
+                        {selection.blindsided.isPolymath && (
+                          <span className="polymath-tag">Polymath</span>
+                        )}
+                      </div>
                       <span className="thinker-meta">
-                        {selection.blindsided.lifespan} · {selection.blindsided.discipline}
+                        {selection.blindsided.lifespan}
+                        {selection.blindsided.country ? ` · ${selection.blindsided.country}` : ''} ·{' '}
+                        {selection.blindsided.discipline}
                       </span>
-                      {selection.blindsided.isPolymath && (
-                        <span className="polymath-tag">Polymath</span>
-                      )}
                     </div>
                     <p className="thinker-concept">{selection.blindsided.conceptChallenged}</p>
                     <p className="thinker-reason">{selection.blindsided.whyBlindsided}</p>
@@ -188,7 +204,7 @@ export default function ThinkerSelectionPane({
                 className="text-btn"
                 onClick={onOpenDirectory}
               >
-                Choose any of the {thinkerCount || 31} thinkers →
+                Explore all {thinkerCount || 34} thinkers by tradition, country, or Giants →
               </button>
             </div>
           </>

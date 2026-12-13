@@ -4,8 +4,18 @@ import cors from 'cors';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DISCIPLINES, THINKERS, getPublicThinkerRoster } from './config/thinkers.js';
-import { getLiveNews, buildCustomNewsItem } from './services/news_service.js';
+import {
+  DISCIPLINES,
+  SCHOOLS,
+  THINKERS,
+  getCountryList,
+  getPublicThinkerRoster,
+} from './config/thinkers.js';
+import {
+  getLiveNews,
+  buildCustomNewsItem,
+  startNewsRefreshScheduler,
+} from './services/news_service.js';
 import { hasLlmConfigured } from './services/llm_client.js';
 import {
   selectThinkersForNews,
@@ -65,6 +75,8 @@ app.get('/api/health', (_req, res) => {
 app.get('/api/thinkers', (_req, res) => {
   res.json({
     disciplines: DISCIPLINES,
+    schools: SCHOOLS,
+    countries: getCountryList(),
     thinkers: getPublicThinkerRoster(),
   });
 });
@@ -164,6 +176,8 @@ app.post('/api/agent/ask', async (req, res) => {
 
 const distDir = path.resolve(__dirname, '..', 'client', 'dist');
 if (fs.existsSync(distDir)) {
+  app.use('/assets', express.static(path.join(distDir, 'assets'), { maxAge: '1y', immutable: true }));
+  app.use('/portraits', express.static(path.join(distDir, 'portraits'), { maxAge: '7d' }));
   app.use(express.static(distDir));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
@@ -172,5 +186,6 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(PORT, () => {
+  startNewsRefreshScheduler();
   console.log(`Atlas Thinkers server running on http://localhost:${PORT} (${THINKERS.length} thinkers)`);
 });

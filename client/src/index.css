@@ -98,6 +98,27 @@ a {
   flex-shrink: 0;
 }
 
+.topbar-nav-btn {
+  background: none;
+  border: none;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar-nav-btn:hover {
+  color: var(--ink);
+}
+
+.topbar-nav-btn.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+
 .text-btn {
   background: none;
   border: none;
@@ -228,6 +249,15 @@ a {
   color: var(--ink);
   font-weight: 700;
   border-bottom-color: var(--ink);
+}
+
+.news-sync-status {
+  padding: 8px 20px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  flex-shrink: 0;
 }
 
 .news-list {
@@ -433,6 +463,7 @@ a {
 }
 
 .thinker-card:hover .portrait-frame,
+.thinker-explorer-card:hover .portrait-frame,
 .directory-card:hover .portrait-frame {
   filter: grayscale(40%) contrast(1.04);
 }
@@ -463,10 +494,16 @@ a {
 
 .thinker-card-header {
   display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.thinker-card-title-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 4px;
 }
 
 .thinker-name {
@@ -783,68 +820,93 @@ a {
   background: #f0f0f0;
 }
 
-/* ── All Thinkers Directory Modal ──────────────────────────────────────────── */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(17, 17, 17, 0.32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  z-index: 50;
-}
-
-.modal-panel {
-  width: 100%;
-  max-width: 920px;
-  max-height: 86vh;
+/* ── Full-Page Thinkers Explorer ────────────────────────────────────────────── */
+.thinkers-page {
+  flex: 1;
   background: var(--bg);
-  border: 1px solid var(--ink);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  padding: 36px 28px 80px;
 }
 
-.modal-header {
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--border);
+.thinkers-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.thinkers-page-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-}
-
-.modal-filter-bar {
-  padding: 12px 22px 0;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-subtle);
-  display: flex;
-  align-items: center;
   gap: 18px;
-  overflow-x: auto;
-  flex-shrink: 0;
+  margin-bottom: 18px;
 }
 
-.modal-title {
-  font-size: 15px;
+.thinkers-page-title {
+  font-size: 24px;
+  line-height: 1.24;
   font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.thinkers-page-subtitle {
+  font-size: 14px;
+  color: var(--ink-secondary);
   margin: 0;
 }
 
-.modal-subtitle {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  margin: 2px 0 0;
+.thinkers-context-bar {
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  border-left: 2.5px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-bottom: 20px;
 }
 
-.modal-body {
-  padding: 20px 22px 28px;
-  overflow-y: auto;
+.thinkers-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  overflow-x: auto;
+}
+
+.subfilter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.subfilter-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.subfilter-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.subfilter-btn.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.thinkers-sections {
+  margin-top: 8px;
 }
 
 .discipline-block {
-  margin-bottom: 26px;
+  margin-bottom: 34px;
 }
 
 .discipline-block:last-child {
@@ -857,8 +919,8 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink);
-  margin: 0 0 10px;
-  padding-bottom: 6px;
+  margin: 0 0 14px;
+  padding-bottom: 7px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -870,28 +932,36 @@ a {
   margin-left: 8px;
 }
 
-.directory-grid {
+.thinkers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
 }
 
-.directory-card {
+.thinker-explorer-card {
   text-align: left;
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 12px;
+  padding: 15px;
   display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 12px;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
   align-items: start;
   cursor: pointer;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
-.directory-card:hover {
+.thinker-explorer-card:hover {
   border-color: var(--ink);
   background: var(--bg-subtle);
+}
+
+.thinker-explorer-card:hover .portrait-frame {
+  filter: grayscale(40%) contrast(1.04);
+}
+
+.thinker-explorer-body {
+  min-width: 0;
 }
 
 .directory-name-row {
@@ -899,13 +969,24 @@ a {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 2px;
+  margin: 0 0 3px;
 }
 
 .directory-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--ink);
+}
+
+.giant-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 1px 5px;
+  background: var(--bg);
 }
 
 .polymath-tag {
@@ -922,23 +1003,66 @@ a {
 .directory-dates {
   font-size: 11.5px;
   color: var(--ink-muted);
-  margin: 0 0 5px;
+  margin: 0 0 6px;
 }
 
 .directory-summary {
-  font-size: 12px;
-  line-height: 1.42;
+  font-size: 12.5px;
+  line-height: 1.46;
   color: var(--ink-secondary);
   margin: 0;
 }
 
 .directory-polymath-note {
   font-size: 11.5px;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--ink-muted);
-  margin: 7px 0 0;
-  padding-top: 6px;
+  margin: 8px 0 0;
+  padding-top: 7px;
   border-top: 1px solid var(--border-light);
+}
+
+.card-quote {
+  margin: 9px 0 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--border);
+  font-size: 12px;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.card-quote cite {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ── Editorial Blockquote (Article Selection & Essay Reading) ───────────────── */
+.editorial-quote {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--ink);
+  background: var(--bg-subtle);
+}
+
+.editorial-quote-text {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  line-height: 1.56;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.editorial-quote-source {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.editorial-quote-source cite {
+  font-style: normal;
 }
 
 .texts-referenced-line {
@@ -969,6 +1093,18 @@ a {
   .detail-pane {
     height: auto;
     padding: 24px 18px 48px;
+  }
+
+  .thinkers-page {
+    padding: 22px 16px 48px;
+  }
+
+  .thinkers-page-header {
+    flex-direction: column;
+  }
+
+  .thinkers-grid {
+    grid-template-columns: 1fr;
   }
 
   .topbar {
