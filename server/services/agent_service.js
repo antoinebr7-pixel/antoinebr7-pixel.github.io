@@ -2,7 +2,7 @@
  * Two-Stage Philosophical Agent Service + SQLite 24h Cache.
  *
  * Stage 1 (Selection Agent): Reads a news story and chooses:
- *   - 3–4 most relevant thinkers from the 23-thinker roster
+ *   - 3–4 most relevant thinkers from the 31-thinker roster
  *   - 1 thinker who would be blindsided / challenged by the story
  *
  * Stage 2 (Reading Agent): Writes a bespoke philosophical reading through a
@@ -24,7 +24,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'atlas-agent.sqlite');
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const PROMPT_VERSION = 'v1';
+const PROMPT_VERSION = 'v3';
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const db = new DatabaseSync(DB_PATH);
@@ -95,6 +95,7 @@ function buildCompactDirectoryForPrompt() {
     discipline: t.discipline,
     isPolymath: t.isPolymath,
     keyConcepts: t.keyConcepts,
+    textualMechanisms: (t.textualMechanisms || []).map((m) => `${m.text}: ${m.mechanism}`),
     worldviewLens: t.worldviewLens,
     blindSpotTriggers: t.blindSpotTriggers,
   }));
@@ -190,7 +191,7 @@ export async function selectThinkersForNews({ news, forceRefresh = false, runtim
   }
 
   const systemPrompt = `You are the editorial routing agent for Atlas, a minimalist philosophical & social-science reader.
-Your job is to inspect a real-world news item and select thinkers from a fixed 23-person roster.
+Your job is to inspect a real-world news item and select thinkers from a fixed ${THINKERS.length}-person roster.
 
 RULES:
 1. Do NOT force bad fits. Pick 3 or 4 thinkers whose exact concepts genuinely illuminate this specific event.
@@ -216,7 +217,7 @@ Return valid JSON with this exact schema:
   }
 }`;
 
-  const userPrompt = `NEWS STORY:\n${formatNewsContext(news)}\n\nROSTER OF 23 THINKERS:\n${JSON.stringify(
+  const userPrompt = `NEWS STORY:\n${formatNewsContext(news)}\n\nROSTER OF ${THINKERS.length} THINKERS:\n${JSON.stringify(
     buildCompactDirectoryForPrompt()
   )}`;
 
@@ -300,15 +301,18 @@ Return valid JSON with this exact schema:
 
 function buildFallbackReading({ news, thinker, role }) {
   const isBlindsided = role === 'blindsided';
+  const mechA = thinker.textualMechanisms?.[0];
+  const mechB = thinker.textualMechanisms?.[1] || mechA;
   return {
     thinkerId: thinker.id,
     role,
     headline: `${thinker.name} on ${news.title.slice(0, 68)}`,
     keyConcepts: thinker.keyConcepts.slice(0, 3),
+    textsReferenced: [mechA?.text, mechB?.text].filter(Boolean),
     reading: [
-      `Viewed through ${thinker.name} (${thinker.lifespan}), the headline "${news.title}" is not merely an isolated news cycle; it reflects enduring dynamics captured in ${thinker.majorWorks[0]}. ${thinker.worldviewLens}`,
-      `In particular, ${thinker.keyConcepts[0]} and ${thinker.keyConcepts[1] || thinker.keyConcepts[0]} clarify what superficial commentary overlooks: behind institutional announcements and public reactions lie deeper structures of authority, habit, and meaning.`,
-      `Rather than taking the event at face value, a ${thinker.name}-inspired reading traces how these underlying forces reshape ordinary expectations and constrain the choices available to participants.`,
+      `Examining "${news.title}" alongside ${thinker.name}'s account in ${mechA?.text || thinker.majorWorks[0]} clarifies the structural forces beneath the immediate headline. ${mechA?.mechanism || thinker.worldviewLens}`,
+      `A complementary line of analysis from ${mechB?.text || thinker.majorWorks[0]} explains why ordinary institutional responses often misfire here: ${mechB?.mechanism || thinker.worldviewLens}`,
+      `Taken together, these mechanisms redirect attention away from surface personalities toward the durable incentives, categories, and expectations shaping how this episode unfolds.`,
     ],
     blindsidedNote: {
       heading: isBlindsided
@@ -322,6 +326,12 @@ function buildFallbackReading({ news, thinker, role }) {
       points: [],
     },
   };
+}
+
+function formatTextualMechanisms(thinker) {
+  return (thinker.textualMechanisms || [])
+    .map((m) => `- [${m.text}]: ${m.mechanism}`)
+    .join('\n');
 }
 
 /**
@@ -352,8 +362,8 @@ export async function generateThinkerReading({
   });
 
   onStep?.({
-    step: `Framing through ${thinker.name}`,
-    detail: `${thinker.discipline} · ${thinker.majorWorks[0]}`,
+    step: `Consulting ${thinker.name}'s texts`,
+    detail: `${thinker.discipline} · ${(thinker.textualMechanisms || []).slice(0, 2).map((m) => m.text).join(', ')}`,
   });
 
   const cacheKey = `read:${PROMPT_VERSION}:${hashNews(news)}:${thinker.id}:${normalizedRole}`;
@@ -384,43 +394,49 @@ export async function generateThinkerReading({
   }
 
   onStep?.({
-    step: `Drafting ${thinker.name}'s perspective`,
+    step: `Drafting analytical essay via ${thinker.name}`,
     detail:
       normalizedRole === 'blindsided'
-        ? 'Examining why this event catches their framework off guard'
-        : 'Connecting story facts to core concepts and testing whether advice is probant',
+        ? 'Testing which textual premise breaks against this event'
+        : 'Grounding story facts in textual mechanisms and evaluating advice',
   });
 
-  const systemPrompt = `You are the essay-writing agent for Atlas. Write a lucid, intellectually serious analysis of a real news story through the ideas of ${thinker.name} (${thinker.lifespan}).
+  const mechanismsBlock = formatTextualMechanisms(thinker);
+  const bannedList = (thinker.bannedCliches || []).map((c) => `"${c}"`).join(', ');
 
-STYLE & RIGOR RULES:
-- Write in clear, crisp third-person editorial prose grounded in ${thinker.name}'s genuine concepts and works (${thinker.majorWorks.join(', ')}). Never do cartoonish cosplay ("Hail, mortal!").
-- Reference specific tensions and facts from the news story—never generic summaries of the thinker's biography.
-- NEVER include numeric scores, percentages, confidence levels, probabilities, or metrics.
-- Include an honest critique in "blindsidedNote":
-  * If role is "blindsided": explain sharply why this specific real-world event contradicts, disrupts, or catches ${thinker.name}'s framework off guard.
-  * Otherwise: explain honestly where ${thinker.name}'s lens misses something important or hits its blind spot in this story.
-- ADVICE RULE ("advice"):
-  * Set "isProbant": true ONLY if ${thinker.name}'s framework genuinely offers substantive, illuminating, practical guidance for someone navigating or judging this specific situation (2 to 3 crisp, insightful points).
-  * If giving advice would feel forced, anachronistic, or purely decorative for this story/thinker, set "isProbant": false, "title": "", and "points": [].
+  const systemPrompt = `You are the senior analytical essayist for Atlas. Write a sharp, unsentimental, third-person analytical essay interpreting a real news story through the specific textual mechanisms of ${thinker.name} (${thinker.lifespan}).
+
+ANTI-CARICATURE & VOICE RULES (STRICTLY ENFORCED):
+1. THIRD-PERSON ANALYTICAL VOICE ONLY: Write in crisp editorial third-person (e.g., "Through ${thinker.name}'s lens...", "Measured against ${thinker.name}'s argument in...", "${thinker.name}'s account of..."). NEVER write in first person as the thinker ("I argue", "In my view", "As ${thinker.name}, I...", "Take my advice"), NEVER do theatrical cosplay or archaic costume-party dialogue.
+2. MECHANISM GROUNDING (MANDATORY): Anchor your diagnosis explicitly in AT LEAST TWO of the specific textual mechanisms listed below for ${thinker.name}, citing the actual text/chapter naturally and applying its causal logic to concrete actors, institutions, or tensions in this news story.
+3. BAN CATCHPHRASES & CARICATURES: Do NOT reduce ${thinker.name} to cartoon slogans. Explicitly avoid these banned clichés/tropes: ${bannedList || 'generic textbook slogans'}.
+4. VARY YOUR OPENINGS: Begin directly with the analytical tension in the story—do not open mechanically with generic biography or filler.
+5. ZERO METRICS: Never include numeric scores, confidence percentages, probabilities, or market tickers.
+6. HONEST BLIND SPOT ("blindsidedNote"):
+   - If role is "blindsided": detail precisely which textual premise or historical assumption of ${thinker.name} this real event contradicts or catches unprepared.
+   - Otherwise: explain honestly where ${thinker.name}'s framework reaches its analytical limit or misreads part of this story.
+7. PROBANT ADVICE RULE ("advice"):
+   - Set "isProbant": true ONLY if ${thinker.name}'s textual mechanisms yield genuinely illuminating, non-trivial, concrete guidance for citizens, policymakers, or observers navigating this specific situation (2 to 3 crisp points written in third-person analytical framing, e.g., "Audit...", "Distinguish...", never costume roleplay).
+   - If giving advice would feel forced, anachronistic, or preachy for this thinker/story, set "isProbant": false, "title": "", and "points": [].
 
 Return valid JSON with this exact schema:
 {
-  "headline": "6-11 word crisp editorial title capturing ${thinker.name}'s angle on this story",
-  "keyConcepts": ["2 to 4 exact concepts from ${thinker.name} applied here"],
+  "headline": "6-11 word crisp editorial title capturing ${thinker.name}'s analytical angle on this story",
+  "keyConcepts": ["2 to 4 exact mechanisms/concepts from ${thinker.name} applied here"],
+  "textsReferenced": ["1 to 3 specific texts/chapters invoked in the essay"],
   "reading": [
-    "Paragraph 1: Core diagnosis of what is really happening in this news story through ${thinker.name}'s central concept.",
-    "Paragraph 2: Deeper mechanism—drawing on ${thinker.name}'s specific framework/works to reveal what ordinary coverage misses.",
-    "Paragraph 3: What this reveals about society, power, or human judgment going forward."
+    "Paragraph 1: Direct diagnosis of the news story anchored in ${thinker.name}'s first specific textual mechanism and work.",
+    "Paragraph 2: Deeper structural dynamic—applying a second textual mechanism from ${thinker.name} to reveal what conventional coverage misses.",
+    "Paragraph 3: Broader analytical consequence for institutions, power, knowledge, or culture going forward."
   ],
   "blindsidedNote": {
     "heading": "${normalizedRole === 'blindsided' ? `Why this blindsides ${thinker.name}` : `Where ${thinker.name}'s lens falls short`}",
-    "text": "One rigorous paragraph detailing the exact assumption that breaks down or blind spot exposed."
+    "text": "One rigorous paragraph detailing the exact textual premise that breaks down or blind spot exposed."
   },
   "advice": {
     "isProbant": true,
-    "title": "What ${thinker.name} would advise",
-    "points": ["Concrete advice point 1", "Concrete advice point 2"]
+    "title": "Practical orientation from ${thinker.name}'s analysis",
+    "points": ["Concrete analytical/practical point 1", "Concrete analytical/practical point 2"]
   }
 }`;
 
@@ -428,10 +444,14 @@ Return valid JSON with this exact schema:
 Name: ${thinker.name} (${thinker.lifespan})
 Discipline: ${thinker.discipline}${thinker.isPolymath ? ' (Cross-Disciplinary Polymath)' : ''}
 Major Works: ${thinker.majorWorks.join(', ')}
-Core Concepts: ${thinker.keyConcepts.join(' | ')}
+
+TEXTUAL MECHANISMS TO ANCHOR TO:
+${mechanismsBlock}
+
 Worldview Lens: ${thinker.worldviewLens}
 Blind Spots: ${thinker.blindSpotTriggers}
 When Advice Is Probant: ${thinker.advisoryStyle}
+BANNED CLICHÉS: ${bannedList}
 Role for This Story: ${normalizedRole}${selectionReason ? `\nRouting Context: ${selectionReason}` : ''}
 
 NEWS STORY:
@@ -440,7 +460,7 @@ ${formatNewsContext(news)}`;
   const llmRes = await callLlmJson({
     systemPrompt,
     userPrompt,
-    temperature: 0.5,
+    temperature: 0.45,
     maxTokens: 4096,
     runtimeKeys,
   });
@@ -476,6 +496,10 @@ ${formatNewsContext(news)}`;
       ? raw.advice.points.map((p) => String(p || '').trim()).filter(Boolean).slice(0, 3)
       : [];
 
+  const textsReferenced = Array.isArray(raw.textsReferenced)
+    ? raw.textsReferenced.map((t) => String(t || '').trim()).filter(Boolean).slice(0, 3)
+    : (thinker.textualMechanisms || []).slice(0, 2).map((m) => m.text);
+
   const payload = {
     thinkerId: thinker.id,
     role: normalizedRole,
@@ -484,6 +508,7 @@ ${formatNewsContext(news)}`;
       Array.isArray(raw.keyConcepts) && raw.keyConcepts.length > 0
         ? raw.keyConcepts.map((c) => String(c || '').trim()).filter(Boolean).slice(0, 4)
         : thinker.keyConcepts.slice(0, 3),
+    textsReferenced,
     reading:
       readingParagraphs.length > 0
         ? readingParagraphs
@@ -501,7 +526,7 @@ ${formatNewsContext(news)}`;
       isProbant: isProbant && advicePoints.length > 0,
       title:
         isProbant && advicePoints.length > 0
-          ? String(raw?.advice?.title || '').trim() || `What ${thinker.name} would advise`
+          ? String(raw?.advice?.title || '').trim() || `Orientation from ${thinker.name}'s framework`
           : '',
       points: advicePoints,
     },
@@ -511,8 +536,8 @@ ${formatNewsContext(news)}`;
   onStep?.({
     step: 'Complete',
     detail: payload.advice.isProbant
-      ? `${thinker.name}'s reading & advice ready`
-      : `${thinker.name}'s reading ready`,
+      ? `${thinker.name}'s analytical reading & orientation ready`
+      : `${thinker.name}'s analytical reading ready`,
   });
 
   return {
@@ -552,25 +577,31 @@ export async function askThinkerFollowUp({
     throw new Error('Please enter a question.');
   }
 
-  const systemPrompt = `You are answering a reader's follow-up question about a live news story through the philosophical/theoretical lens of ${thinker.name} (${thinker.lifespan}).
-Be concise, lucid, and faithful to ${thinker.name}'s actual concepts (${thinker.keyConcepts.join(', ')}).
-Never invent numeric metrics or scores. If the question exposes a blind spot in ${thinker.name}'s framework, acknowledge it briefly and honestly.
+  const mechanismsBlock = formatTextualMechanisms(thinker);
+  const bannedList = (thinker.bannedCliches || []).map((c) => `"${c}"`).join(', ');
+
+  const systemPrompt = `You are answering a reader's follow-up question about a live news story using the analytical framework of ${thinker.name} (${thinker.lifespan}).
+RULES:
+- STRICT THIRD-PERSON ANALYTICAL VOICE: Never write in first-person roleplay as ${thinker.name}. Write concisely as an analyst ("Through ${thinker.name}'s account of...", "In ${thinker.textualMechanisms?.[0]?.text || thinker.majorWorks[0]}...").
+- Anchor your response in specific mechanisms from ${thinker.name}'s texts below rather than bare slogans.
+- AVOID BANNED CLICHÉS: ${bannedList || 'generic catchphrases'}.
+- Never invent numeric metrics or scores. If the question exposes a blind spot in ${thinker.name}'s framework, acknowledge it briefly and honestly.
 
 Return valid JSON:
 {
-  "answer": "1 to 2 crisp paragraphs directly answering the user's question in light of the news story."
+  "answer": "1 to 2 crisp analytical paragraphs directly answering the user's question in light of the news story."
 }`;
 
   const priorContext = priorReading?.headline
     ? `\nPRIOR READING HEADLINE: ${priorReading.headline}\nKEY CONCEPTS USED: ${(priorReading.keyConcepts || []).join(', ')}`
     : '';
 
-  const userPrompt = `NEWS STORY:\n${formatNewsContext(news)}${priorContext}\n\nUSER QUESTION: ${cleanQ}`;
+  const userPrompt = `THINKER TEXTUAL MECHANISMS:\n${mechanismsBlock}\n\nNEWS STORY:\n${formatNewsContext(news)}${priorContext}\n\nUSER QUESTION: ${cleanQ}`;
 
   const llmRes = await callLlmJson({
     systemPrompt,
     userPrompt,
-    temperature: 0.45,
+    temperature: 0.4,
     maxTokens: 2500,
     runtimeKeys,
   });
@@ -578,7 +609,7 @@ Return valid JSON:
   if (!llmRes) {
     return {
       thinkerId: thinker.id,
-      answer: `From ${thinker.name}'s perspective, the heart of your question turns on ${thinker.keyConcepts[0]}: ${thinker.worldviewLens}`,
+      answer: `Examined through ${thinker.name}'s analysis in ${thinker.textualMechanisms?.[0]?.text || thinker.majorWorks[0]}, this question turns on a concrete mechanism: ${thinker.textualMechanisms?.[0]?.mechanism || thinker.worldviewLens}`,
       provider: 'fallback',
       model: 'deterministic-offline',
     };
@@ -588,7 +619,7 @@ Return valid JSON:
     thinkerId: thinker.id,
     answer:
       String(llmRes.data?.answer || '').trim() ||
-      `Through ${thinker.name}'s framework, this centers on ${thinker.keyConcepts[0]}.`,
+      `Through ${thinker.name}'s framework in ${thinker.textualMechanisms?.[0]?.text || thinker.majorWorks[0]}, this turns on ${thinker.keyConcepts[0]}.`,
     provider: llmRes.provider,
     model: llmRes.model,
   };

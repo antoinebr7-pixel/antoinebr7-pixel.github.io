@@ -172,5 +172,5 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(PORT, () => {
-  console.log(`Atlas Thinkers server running on http://localhost:${PORT} (23 thinkers)`);
+  console.log(`Atlas Thinkers server running on http://localhost:${PORT} (${THINKERS.length} thinkers)`);
 });

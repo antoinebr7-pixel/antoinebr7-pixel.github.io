@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Minimalist world-news reader that routes current events to 23 philosophers, epistemologists, political theorists, anthropologists, and polymaths.",
+  "description": "Minimalist world-news reader that routes current events to 31 philosophers, epistemologists, political theorists, anthropologists, and polymaths.",
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,green \"node --watch server/index.js\" \"vite --config client/vite.config.js\"",
     "dev:api": "node --watch server/index.js",

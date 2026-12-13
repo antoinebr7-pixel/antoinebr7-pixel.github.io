@@ -1,6 +1,6 @@
 /**
- * Downloads portrait thumbnails from Wikipedia's REST summary API into
- * client/public/portraits/ for all 23 thinkers in server/config/thinkers.js.
+ * Downloads portrait thumbnails from Wikipedia's REST summary API (or explicit
+ * portraitSourceUrl override) into client/public/portraits/ for all thinkers.
  */
 
 import fs from 'node:fs/promises';
@@ -41,20 +41,23 @@ async function downloadPortrait(thinker) {
   const fileName = path.basename(thinker.portrait);
   const destPath = path.join(PORTRAITS_DIR, fileName);
 
-  const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(
-    thinker.wikiSlug
-  )}`;
-
-  const summaryRes = await fetchWithRetry(summaryUrl, {
-    headers: {
-      'User-Agent': USER_AGENT,
-      Accept: 'application/json',
-    },
-  });
-  const summary = await summaryRes.json();
-  const imgUrl = summary?.thumbnail?.source || summary?.originalimage?.source;
+  let imgUrl = thinker.portraitSourceUrl || '';
   if (!imgUrl) {
-    throw new Error(`No portrait thumbnail found on Wikipedia for ${thinker.name}`);
+    const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(
+      thinker.wikiSlug
+    )}`;
+
+    const summaryRes = await fetchWithRetry(summaryUrl, {
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'application/json',
+      },
+    });
+    const summary = await summaryRes.json();
+    imgUrl = summary?.thumbnail?.source || summary?.originalimage?.source;
+    if (!imgUrl) {
+      throw new Error(`No portrait thumbnail found on Wikipedia for ${thinker.name}`);
+    }
   }
 
   const imgRes = await fetchWithRetry(imgUrl, {

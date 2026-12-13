@@ -316,7 +316,7 @@ export default function App() {
             Atlas
           </button>
           <span className="topbar-subtitle">
-            Reading the world through 23 philosophers, theorists &amp; anthropologists
+            Reading the world through {thinkers.length || 31} philosophers, theorists &amp; anthropologists
           </span>
         </div>
 
@@ -327,7 +327,7 @@ export default function App() {
             className="text-btn"
             onClick={() => setDirectoryOpen(true)}
           >
-            All Thinkers ({thinkers.length || 23})
+            All Thinkers ({thinkers.length || 31})
           </button>
           <button
             id="btn-refresh-news"
@@ -361,6 +361,7 @@ export default function App() {
             selection={selection}
             activeThinker={activeThinker}
             activeRole={activeRole}
+            thinkerCount={thinkers.length}
             reading={reading}
             loadingReading={loadingReading}
             readingSteps={readingSteps}
@@ -386,6 +387,7 @@ export default function App() {
           <ThinkerSelectionPane
             story={selectedStory}
             selection={selection}
+            thinkerCount={thinkers.length}
             loadingSelection={loadingSelection}
             selectionError={selectionError}
             onSelectThinker={(opts) => openThinkerReading(opts)}

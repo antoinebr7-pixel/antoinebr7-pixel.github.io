@@ -5,6 +5,7 @@ export default function ThinkerReadingPane({
   selection,
   activeThinker,
   activeRole,
+  thinkerCount = 31,
   reading,
   loadingReading,
   readingSteps,
@@ -115,7 +116,7 @@ export default function ThinkerReadingPane({
                 style={{ fontSize: 12, marginLeft: 4 }}
                 onClick={onOpenDirectory}
               >
-                All 23 →
+                All {thinkerCount || 31} →
               </button>
             </div>
           )}
@@ -143,9 +144,7 @@ export default function ThinkerReadingPane({
               <h1 className="thinker-hero-name">{activeThinker.name}</h1>
               <p className="thinker-hero-meta">
                 {activeThinker.lifespan} · {activeThinker.discipline}
-                {activeThinker.isPolymath && activeThinker.discipline !== 'Polymath'
-                  ? ' · Cross-Disciplinary Polymath'
-                  : ''}
+                {activeThinker.isPolymath ? ' · Cross-Disciplinary Polymath' : ''}
                 {activeThinker.majorWorks?.length
                   ? ` · ${activeThinker.majorWorks.slice(0, 2).join(', ')}`
                   : ''}
@@ -205,6 +204,11 @@ export default function ThinkerReadingPane({
         {reading && !loadingReading && (
           <article>
             <h2 className="essay-headline">{reading.headline}</h2>
+            {reading.textsReferenced?.length > 0 && (
+              <p className="texts-referenced-line">
+                Texts invoked: {reading.textsReferenced.join(' · ')}
+              </p>
+            )}
 
             <div className="essay-body">
               {(reading.reading || []).map((para, idx) => (

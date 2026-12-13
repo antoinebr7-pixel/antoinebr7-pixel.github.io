@@ -12,9 +12,10 @@ const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const GEMINI_MODELS = [
   ...new Set([
     process.env.GEMINI_MODEL || 'gemini-3-flash-preview',
+    'gemini-3.1-flash-lite',
+    'gemini-flash-latest',
     'gemini-3.5-flash-lite',
     'gemini-flash-lite-latest',
-    'gemini-3.8-flash',
   ]),
 ];
 
@@ -65,7 +66,7 @@ async function callOpenAiCompat({
   temperature = 0.5,
   maxTokens = 4096,
   jsonMode = true,
-  timeoutMs = 30000,
+  timeoutMs = 20000,
 }) {
   const body = {
     model,

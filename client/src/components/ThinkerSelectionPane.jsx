@@ -10,6 +10,7 @@ function formatStoryDate(iso) {
 export default function ThinkerSelectionPane({
   story,
   selection,
+  thinkerCount = 31,
   loadingSelection,
   selectionError,
   onSelectThinker,
@@ -127,8 +128,8 @@ export default function ThinkerSelectionPane({
                       <span className="thinker-name">{pick.name}</span>
                       <span className="thinker-meta">
                         {pick.lifespan} · {pick.discipline}
-                        {pick.isPolymath && pick.discipline !== 'Polymath' ? ' · Polymath' : ''}
                       </span>
+                      {pick.isPolymath && <span className="polymath-tag">Polymath</span>}
                     </div>
                     <p className="thinker-concept">{pick.conceptTriggered}</p>
                     <p className="thinker-reason">{pick.whySelected}</p>
@@ -166,11 +167,10 @@ export default function ThinkerSelectionPane({
                       <span className="thinker-name">{selection.blindsided.name}</span>
                       <span className="thinker-meta">
                         {selection.blindsided.lifespan} · {selection.blindsided.discipline}
-                        {selection.blindsided.isPolymath &&
-                        selection.blindsided.discipline !== 'Polymath'
-                          ? ' · Polymath'
-                          : ''}
                       </span>
+                      {selection.blindsided.isPolymath && (
+                        <span className="polymath-tag">Polymath</span>
+                      )}
                     </div>
                     <p className="thinker-concept">{selection.blindsided.conceptChallenged}</p>
                     <p className="thinker-reason">{selection.blindsided.whyBlindsided}</p>
@@ -188,7 +188,7 @@ export default function ThinkerSelectionPane({
                 className="text-btn"
                 onClick={onOpenDirectory}
               >
-                Choose any of the 23 thinkers →
+                Choose any of the {thinkerCount || 31} thinkers →
               </button>
             </div>
           </>
