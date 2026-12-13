@@ -77,7 +77,7 @@ export default function ThinkerSelectionPane({
         {loadingSelection && (
           <div>
             <div className="agent-status-bar">
-              Agent is reading the story and selecting the sharpest thinkers…
+              Agent is verifying article facts and selecting the sharpest thinkers…
             </div>
             <div className="thinker-list">
               {[0, 1, 2].map((n) => (

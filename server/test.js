@@ -9,9 +9,17 @@ import {
   THINKER_MAP,
   getCountryList,
 } from './config/thinkers.js';
-import { getLiveNews, buildCustomNewsItem } from './services/news_service.js';
+import {
+  getLiveNews,
+  buildCustomNewsItem,
+  parseRssXml,
+  fetchArticleContext,
+  isPaywalledDomain,
+  isPaywallOrBlockedExcerpt,
+} from './services/news_service.js';
 import { hasLlmConfigured } from './services/llm_client.js';
 import {
+  enrichStoryContext,
   selectThinkersForNews,
   generateThinkerReading,
   askThinkerFollowUp,
@@ -110,13 +118,57 @@ async function runTests() {
   }
   console.log('   OK: 34 unique thinkers, 4 disciplines, 8 schools, 12 countries, 10 Giants, 3 polymaths, quotes & 34 portraits.');
 
-  console.log('2. Checking live news service & refresh metadata (zero metrics)...');
+  console.log('1b. Checking deterministic RSS 2.0, RDF & Atom parsing + paywall detectors...');
+  const sampleFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
+  <feed>
+    <item>
+      <title>Central Banks Weigh Rate Patience</title>
+      <link>https://example.org/rates</link>
+      <description>Policymakers warn sticky services inflation could delay easing into next year.</description>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item rdf:about="https://www.nature.com/articles/d41586-026-0001">
+      <title><![CDATA[Lawmakers Pause Research Overhaul]]></title>
+      <link>https://www.nature.com/articles/d41586-026-0001</link>
+      <content:encoded><![CDATA[<p>Nature, Published online: 12 December 2026; doi:10.1038/d41586-026-0001</p>Lawmakers reached a bipartisan budget compromise protecting basic science grants across national laboratories while extending oversight requirements for computational infrastructure, biomedical research fellowships, and public university partnerships through next spring.]]></content:encoded>
+    </item>
+    <entry>
+      <title type="html">Inside &lt;em&gt;Modern&lt;/em&gt; Classrooms</title>
+      <link href="https://www.theatlantic.com/ideas/sample-story/" rel="alternate" type="text/html" />
+      <link href="https://www.theatlantic.com/feed/all/" rel="self" />
+      <published>2026-12-13T10:00:00Z</published>
+      <summary>Schools adapt oral assessments as machine proofs reshape math instruction.</summary>
+      <content type="html">&lt;p&gt;Universities are moving rapidly away from take-home proofs toward in-person oral examinations. Faculty report that automated theorem provers and reasoning models have rendered unproctored problem sets obsolete, forcing a return to direct mathematical dialogue at the chalkboard.&lt;/p&gt;</content>
+      <media:content url="https://cdn.theatlantic.com/img.jpg" />
+    </entry>
+    <item>
+      <title>Sponsored Partner Post</title>
+      <link>https://example.org/promo</link>
+      <category>sponsored</category>
+      <description>Promoted content.</description>
+    </item>
+  </feed>`;
+  const parsedSample = parseRssXml(sampleFeedXml, 'Tech', 'Sample Outlet');
+  assert.equal(parsedSample.length, 3, 'Sponsored item should be filtered while RSS, RDF, and Atom items parse');
+  assert.equal(parsedSample[0].snippet, 'Policymakers warn sticky services inflation could delay easing into next year.');
+  assert.ok(!parsedSample[1].snippet.includes('doi:10.1038'), 'Nature DOI prefix should be stripped');
+  assert.ok(parsedSample[1].articleExcerpt.length >= 200, 'Nature content:encoded should populate articleExcerpt');
+  assert.equal(parsedSample[2].url, 'https://www.theatlantic.com/ideas/sample-story/');
+  assert.equal(parsedSample[2].title, 'Inside Modern Classrooms');
+  assert.ok(parsedSample[2].articleExcerpt.includes('in-person oral examinations'), 'Atom <content> should populate articleExcerpt');
+  assert.equal(isPaywalledDomain('https://www.wsj.com/tech/ai/story'), true);
+  assert.equal(isPaywalledDomain('https://www.npr.org/2026/12/11/story'), false);
+  assert.equal(isPaywallOrBlockedExcerpt('Please verify you are a human to continue'), true);
+  console.log('   OK: RSS 2.0, RDF, Atom, sponsored filtering & paywall helpers verified.');
+
+  console.log('2. Checking live direct-publisher news service, snippets & open article extraction...');
   const newsRes = await getLiveNews({ category: 'All', forceRefresh: true });
   assert.ok(Array.isArray(newsRes.stories) && newsRes.stories.length > 0, 'Expected live or fallback news stories');
   assert.ok(Number.isFinite(newsRes.refreshIntervalMinutes) && newsRes.refreshIntervalMinutes >= 5, 'Expected refreshIntervalMinutes');
   assert.ok(newsRes.nextRefreshAt, 'Expected nextRefreshAt timestamp');
   for (const s of newsRes.stories) {
     assert.ok(s.id && s.title && s.category, 'Story missing required fields');
+    assert.ok(!/news\.google\.com/i.test(s.url || ''), `Unexpected Google News redirect URL: ${s.url}`);
     assert.ok(
       !/^(facebook|instagram|tiktok|reddit|youtube|x|twitter)$/i.test(s.source || ''),
       `Unexpected social aggregator source: ${s.source}`
@@ -130,6 +182,26 @@ async function runTests() {
     assert.equal(s.confidence_score, undefined, 'Must not contain confidence_score metric');
     assert.equal(s.score, undefined, 'Must not expose internal score field');
     assert.equal(s.editorialScore, undefined, 'Must not expose internal editorialScore field');
+  }
+  if (newsRes.status === 'live') {
+    const withSnippets = newsRes.stories.filter((s) => s.snippet && s.snippet.length > 10).length;
+    assert.ok(
+      withSnippets >= Math.ceil(newsRes.stories.length * 0.8),
+      `Expected >= 80% of live stories to carry non-empty snippets, got ${withSnippets}/${newsRes.stories.length}`
+    );
+
+    const openStory =
+      newsRes.stories.find((s) => /\b(quanta|npr|bbc)\b/i.test(s.source || '') && !isPaywalledDomain(s.url)) ||
+      newsRes.stories.find((s) => s.url && !isPaywalledDomain(s.url));
+    if (openStory) {
+      const openCtx = await fetchArticleContext(openStory.url);
+      assert.equal(openCtx.ok, true, `Expected clean fetch for open story ${openStory.url}`);
+      assert.ok(
+        openCtx.excerpt && openCtx.excerpt.length > 250,
+        `Expected > 250 chars of clean prose for ${openStory.source}, got ${openCtx.excerpt?.length || 0}`
+      );
+      assert.equal(isPaywallOrBlockedExcerpt(openCtx.excerpt), false, 'Open story excerpt must not be paywall text');
+    }
   }
   console.log(`   OK: Loaded ${newsRes.stories.length} stories (status: ${newsRes.status}, interval: ${newsRes.refreshIntervalMinutes}m).`);
 
@@ -148,9 +220,57 @@ async function runTests() {
   assert.ok(/\b(math|ai|harvard)\b/i.test(wsjUrlStory.title), `Expected Math/AI/Harvard in title, got: ${wsjUrlStory.title}`);
   console.log(`   OK: Custom topic & WSJ URL normalized cleanly ("${wsjUrlStory.title}").`);
 
-  console.log('4. Checking live Selection Agent, articleQuote & SQLite cache...');
+  console.log('3b. Checking WSJ Harvard Math 55 grounding + Gilles Deleuze anti-inversion regression...');
   assert.ok(hasLlmConfigured(), 'Expected an LLM API key to be configured in this environment');
 
+  const wsjMathStory = {
+    title: "The World's Hardest Math Class Has a Brutal New Problem—and AI Can't Solve It",
+    source: 'Wall Street Journal',
+    url: 'https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?mod=hp_lead_pos7',
+    snippet: '',
+    category: 'Tech',
+  };
+  const enrichedCtx1 = await enrichStoryContext({ news: wsjMathStory, forceRefresh: true });
+  const factBriefText = enrichedCtx1.news.factBrief || '';
+  assert.ok(
+    /harvard|math 55/i.test(`${factBriefText} ${enrichedCtx1.news.snippet || ''}`),
+    `Expected enriched WSJ Math 55 context to reference Harvard / Math 55, got mode=${enrichedCtx1.groundingMode}`
+  );
+  assert.ok(
+    /mathocalypse|solv(?:ing|ed)|transform|rewrit/i.test(factBriefText),
+    `Expected factBrief to capture AI solving/transforming math, got: ${factBriefText}`
+  );
+  const invertedPremiseRx =
+    /(?:failure of (?:artificial intelligence|ai) to (?:resolve|conquer|solve)|ai (?:tools? |models? |systems? )?(?:that )?(?:fail|fails|failed|cannot|can't|struggle|struggles) to (?:consistently )?(?:solve|resolve|conquer) (?:the )?(?:world's most |unique|high-level|complex|math 55))/i;
+  assert.ok(
+    !invertedPremiseRx.test(factBriefText),
+    `factBrief inverted the premise: ${factBriefText}`
+  );
+  const enrichedCtx2 = await enrichStoryContext({ news: wsjMathStory, forceRefresh: false });
+  assert.equal(enrichedCtx2.cached, true, 'Repeat enrichStoryContext call should hit SQLite story_context_cache');
+
+  const deleuzeReading = await generateThinkerReading({
+    news: wsjMathStory,
+    thinkerId: 'gilles_deleuze',
+    role: 'recommended',
+    forceRefresh: true,
+  });
+  assert.notEqual(deleuzeReading.provider, 'fallback', 'Expected live LLM reading for WSJ Math 55 Deleuze regression');
+  const deleuzeProse = `${deleuzeReading.headline}\n${deleuzeReading.reading.join('\n')}`;
+  assert.ok(
+    /harvard|math 55|student|exam|course|mathocalypse|oral/i.test(deleuzeProse),
+    'Deleuze essay must engage the actual Harvard Math 55 classroom/exam story'
+  );
+  assert.ok(
+    !invertedPremiseRx.test(deleuzeProse),
+    `Deleuze essay inverted the premise despite grounded brief: ${deleuzeProse.slice(0, 320)}`
+  );
+  const briefFirstLine = factBriefText.split('\n')[0] || enrichedCtx1.news.snippet || '';
+  console.log(
+    `   OK: Grounded via ${enrichedCtx1.groundingMode} (${briefFirstLine.slice(0, 120)}); Deleuze reading verified ("${deleuzeReading.headline}").`
+  );
+
+  console.log('4. Checking live Selection Agent, articleQuote & SQLite cache...');
   const selection1 = await selectThinkersForNews({ news: customStory, forceRefresh: true });
   assert.notEqual(selection1.provider, 'fallback', 'Expected live LLM provider, got fallback');
   assert.ok(selection1.newsSummary.length > 20, 'Expected substantive newsSummary');

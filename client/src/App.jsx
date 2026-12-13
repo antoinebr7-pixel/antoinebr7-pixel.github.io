@@ -142,6 +142,13 @@ export default function App() {
       const json = await parseJsonResponse(res);
       if (controller.signal.aborted) return;
       setSelection(json);
+      if (json?.enrichedSnippet) {
+        setSelectedStory((prev) =>
+          prev && prev.id === story.id && (!prev.snippet || json.enrichedSnippet.length > prev.snippet.length)
+            ? { ...prev, snippet: json.enrichedSnippet }
+            : prev
+        );
+      }
     } catch (err) {
       if (err.name === 'AbortError') return;
       setSelectionError(err.message || 'Could not run thinker selection agent.');

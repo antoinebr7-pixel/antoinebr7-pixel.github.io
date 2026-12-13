@@ -13,11 +13,13 @@ const GEMINI_MODELS = [
   ...new Set([
     process.env.GEMINI_MODEL || 'gemini-3-flash-preview',
     'gemini-3.1-flash-lite',
-    'gemini-flash-latest',
     'gemini-3.5-flash-lite',
     'gemini-flash-lite-latest',
+    'gemini-flash-latest',
   ]),
 ];
+
+const GEMINI_NATIVE_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export function resolveKeys(runtimeKeys = {}) {
   return {
@@ -142,6 +144,105 @@ async function callAnthropic({
     throw new Error('Empty response from Anthropic');
   }
   return content;
+}
+
+/**
+ * Calls Gemini's native generateContent endpoint with Google Search grounding enabled.
+ * Fast-breaks on 400 API_KEY_INVALID / 401 / 403 (e.g., Bearer-only proxy environments)
+ * so callers can immediately fall back to companion-news search grounding.
+ * Returns { text, sources, provider, model } or null.
+ */
+export async function callGeminiGroundedSearch({
+  systemPrompt = '',
+  userPrompt,
+  temperature = 0.15,
+  maxTokens = 900,
+  timeoutMs = 15000,
+  runtimeKeys = {},
+}) {
+  const keys = resolveKeys(runtimeKeys);
+  if (!keys.gemini || !userPrompt) return null;
+
+  const errors = [];
+  for (const model of GEMINI_MODELS) {
+    const endpoint = `${GEMINI_NATIVE_BASE}/${encodeURIComponent(model)}:generateContent`;
+    const payload = {
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+      tools: [{ google_search: {} }],
+      generationConfig: {
+        temperature,
+        maxOutputTokens: maxTokens,
+      },
+    };
+    if (systemPrompt) {
+      payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': keys.gemini,
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        errors.push(`gemini-search/${model}: HTTP ${res.status}`);
+        // Fast-break when the API key/auth header itself is rejected (e.g. Bearer-only proxy)
+        if (
+          res.status === 401 ||
+          res.status === 403 ||
+          (res.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errText))
+        ) {
+          break;
+        }
+        continue;
+      }
+
+      const data = await res.json();
+      const candidate = data?.candidates?.[0];
+      const text = (candidate?.content?.parts || [])
+        .map((p) => p?.text || '')
+        .filter(Boolean)
+        .join('\n')
+        .trim();
+
+      if (!text) {
+        errors.push(`gemini-search/${model}: empty text`);
+        continue;
+      }
+
+      const seenUrls = new Set();
+      const sources = [];
+      for (const chunk of candidate?.groundingMetadata?.groundingChunks || []) {
+        const uri = String(chunk?.web?.uri || '').trim();
+        if (!uri || seenUrls.has(uri)) continue;
+        seenUrls.add(uri);
+        sources.push({
+          title: String(chunk?.web?.title || '').trim(),
+          url: uri,
+        });
+      }
+
+      return {
+        text,
+        sources,
+        provider: 'gemini-search',
+        model,
+      };
+    } catch (err) {
+      errors.push(`gemini-search/${model}: ${err.message}`);
+    }
+  }
+
+  if (errors.length > 0) {
+    console.warn('[llm_client] Grounded search unavailable:', errors.join(' | '));
+  }
+  return null;
 }
 
 /**
