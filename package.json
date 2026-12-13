@@ -1,17 +1,17 @@
 {
-  "name": "meridian-signal-atlas",
-  "version": "1.0.0",
+  "name": "atlas-thinkers",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Cross-market geopolitics, macro & AI intelligence platform connecting Kalshi, Polymarket, and Metaculus odds with 6-month asset trajectories.",
+  "description": "Minimalist world-news reader that routes current events to 23 philosophers, epistemologists, political theorists, anthropologists, and polymaths.",
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,green \"node --watch server/index.js\" \"vite --config client/vite.config.js\"",
     "dev:api": "node --watch server/index.js",
     "dev:web": "vite --config client/vite.config.js",
     "build": "vite build --config client/vite.config.js",
     "start": "NODE_ENV=production node server/index.js",
-    "refresh:news-lens": "node server/scripts/refresh_news_edition.js",
-    "test": "node server/test-smoke.js && node server/test-news-lens.js"
+    "fetch:portraits": "node server/scripts/fetch_portraits.js",
+    "test": "node server/test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

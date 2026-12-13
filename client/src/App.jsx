@@ -1,275 +1,416 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import BookScoreboardView from './components/BookScoreboardView.jsx';
-import TimelineCiaAuditView from './components/TimelineCiaAuditView.jsx';
-import LiveDivergenceView from './components/LiveDivergenceView.jsx';
-import AccountabilityLabView from './components/AccountabilityLabView.jsx';
-import GoodhartFeedsView from './components/GoodhartFeedsView.jsx';
-import NewsLensView from './components/NewsLensView.jsx';
-import BookDossierDrawer from './components/BookDossierDrawer.jsx';
-import SettingsModal from './components/SettingsModal.jsx';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import NewsSidebar from './components/NewsSidebar.jsx';
+import ThinkerSelectionPane from './components/ThinkerSelectionPane.jsx';
+import ThinkerReadingPane from './components/ThinkerReadingPane.jsx';
+import ThinkerDirectoryModal from './components/ThinkerDirectoryModal.jsx';
 
-const TABS = [
-  { id: 'scoreboard', label: 'Book Scoreboard' },
-  { id: 'newslens', label: 'News Lens' },
-  { id: 'timeline', label: 'Years, Decay & CIA/NIC' },
-  { id: 'accountability', label: 'Falsifiability vs. Accuracy' },
-  { id: 'divergences', label: 'Live Divergences' },
-  { id: 'goodhart', label: 'Goodhart & Feeds' },
-];
+const DEFAULT_CATEGORIES = ['All', 'World', 'Economy', 'Society', 'Tech'];
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState('scoreboard');
-  const [theme, setTheme] = useState(() => localStorage.getItem('meridian-theme') || 'light');
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState(null);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [selectedBook, setSelectedBook] = useState(null);
-  const [apiKeys, setApiKeys] = useState({});
-  const [newsLensSeed, setNewsLensSeed] = useState({
-    mode: 'compare',
-    bookAId: 'book_end_of_world_beginning',
-    bookBId: 'book_changing_world_order',
-    topic: "Today's Top News",
-    key: 0,
+async function streamAgentReading({ body, signal, onStep }) {
+  const res = await fetch('/api/agent/read/stream', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal,
   });
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('meridian-theme', theme);
-  }, [theme]);
+  if (!res.ok || !res.body) {
+    throw new Error(`HTTP ${res.status}`);
+  }
 
-  const fetchOverview = useCallback(
-    async (force = false, keys = apiKeys) => {
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let finalResult = null;
+  let streamError = null;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    let sepIdx;
+    while ((sepIdx = buffer.indexOf('\n\n')) !== -1) {
+      const rawBlock = buffer.slice(0, sepIdx);
+      buffer = buffer.slice(sepIdx + 2);
+
+      let eventName = 'message';
+      const dataLines = [];
+      for (const line of rawBlock.split('\n')) {
+        if (!line || line.startsWith(':')) continue;
+        if (line.startsWith('event:')) {
+          eventName = line.slice(6).trim();
+        } else if (line.startsWith('data:')) {
+          dataLines.push(line.slice(5).trim());
+        }
+      }
+
+      if (dataLines.length === 0) continue;
+      let parsed;
       try {
-        if (force) setRefreshing(true);
-        else setLoading(true);
-        setError(null);
-        const headers = {};
-        if (keys?.metaculusToken) headers['x-metaculus-token'] = keys.metaculusToken;
-        const res = await fetch(`/api/overview${force ? '?refresh=1' : ''}`, { headers });
-        if (!res.ok) throw new Error(`API HTTP ${res.status}`);
-        const json = await res.json();
-        setData(json);
-      } catch (err) {
-        setError(err.message);
+        parsed = JSON.parse(dataLines.join('\n'));
+      } catch {
+        continue;
+      }
+
+      if (eventName === 'step') {
+        onStep?.(parsed);
+      } else if (eventName === 'done') {
+        finalResult = parsed;
+      } else if (eventName === 'error') {
+        streamError = parsed?.error || 'Stream error';
+      }
+    }
+  }
+
+  if (streamError) throw new Error(streamError);
+  if (!finalResult) throw new Error('Reading stream ended unexpectedly.');
+  return finalResult;
+}
+
+export default function App() {
+  const [disciplines, setDisciplines] = useState([]);
+  const [thinkers, setThinkers] = useState([]);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [stories, setStories] = useState([]);
+  const [customStories, setCustomStories] = useState([]);
+  const [loadingNews, setLoadingNews] = useState(true);
+  const [refreshingNews, setRefreshingNews] = useState(false);
+
+  const [selectedStory, setSelectedStory] = useState(null);
+  const [selection, setSelection] = useState(null);
+  const [loadingSelection, setLoadingSelection] = useState(false);
+  const [selectionError, setSelectionError] = useState('');
+
+  const [activeThinkerId, setActiveThinkerId] = useState(null);
+  const [activeRole, setActiveRole] = useState('recommended');
+  const [activeSelectionReason, setActiveSelectionReason] = useState('');
+  const [reading, setReading] = useState(null);
+  const [loadingReading, setLoadingReading] = useState(false);
+  const [readingSteps, setReadingSteps] = useState([]);
+  const [readingError, setReadingError] = useState('');
+
+  const [submittingCustom, setSubmittingCustom] = useState(false);
+  const [customError, setCustomError] = useState('');
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+
+  const selectAbortRef = useRef(null);
+  const readAbortRef = useRef(null);
+
+  const runSelectionAgent = useCallback(async (story, { forceRefresh = false } = {}) => {
+    if (!story) return;
+    selectAbortRef.current?.abort();
+    const controller = new AbortController();
+    selectAbortRef.current = controller;
+
+    setLoadingSelection(true);
+    setSelectionError('');
+    setSelection(null);
+
+    try {
+      const res = await fetch('/api/agent/select', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ news: story, forceRefresh }),
+        signal: controller.signal,
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      if (controller.signal.aborted) return;
+      setSelection(json);
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      setSelectionError(err.message || 'Could not run thinker selection agent.');
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoadingSelection(false);
+      }
+    }
+  }, []);
+
+  const openStory = useCallback(
+    (story) => {
+      readAbortRef.current?.abort();
+      setSelectedStory(story);
+      setActiveThinkerId(null);
+      setReading(null);
+      setReadingSteps([]);
+      setReadingError('');
+      runSelectionAgent(story);
+    },
+    [runSelectionAgent]
+  );
+
+  const loadThinkersAndNews = useCallback(
+    async ({ refresh = false, autoSelectFirst = false } = {}) => {
+      try {
+        if (refresh) setRefreshingNews(true);
+        else setLoadingNews(true);
+
+        const [thinkersRes, newsRes] = await Promise.all([
+          thinkers.length > 0 ? Promise.resolve(null) : fetch('/api/thinkers'),
+          fetch(`/api/news${refresh ? '?refresh=1' : ''}`),
+        ]);
+
+        if (thinkersRes && thinkersRes.ok) {
+          const tData = await thinkersRes.json();
+          setDisciplines(tData.disciplines || []);
+          setThinkers(tData.thinkers || []);
+        }
+
+        if (newsRes.ok) {
+          const nData = await newsRes.json();
+          const fetchedStories = nData.stories || [];
+          setCategories(nData.categories || DEFAULT_CATEGORIES);
+          setStories(fetchedStories);
+
+          if (autoSelectFirst && fetchedStories.length > 0) {
+            openStory(fetchedStories[0]);
+          }
+        }
       } finally {
-        setLoading(false);
-        setRefreshing(false);
+        setLoadingNews(false);
+        setRefreshingNews(false);
       }
     },
-    [apiKeys]
+    [thinkers.length, openStory]
   );
 
   useEffect(() => {
-    fetchOverview(false, apiKeys);
+    loadThinkersAndNews({ autoSelectFirst: true });
+    return () => {
+      selectAbortRef.current?.abort();
+      readAbortRef.current?.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const assets = data ? Object.fromEntries(data.macro.assets.map((a) => [a.id, a])) : null;
+  const openThinkerReading = useCallback(
+    async ({ thinkerId, role = 'recommended', selectionReason = '', forceRefresh = false }) => {
+      if (!selectedStory || !thinkerId) return;
+
+      readAbortRef.current?.abort();
+      const controller = new AbortController();
+      readAbortRef.current = controller;
+
+      setActiveThinkerId(thinkerId);
+      setActiveRole(role);
+      setActiveSelectionReason(selectionReason);
+      setReading(null);
+      setReadingSteps([]);
+      setReadingError('');
+      setLoadingReading(true);
+
+      const body = {
+        news: selectedStory,
+        thinkerId,
+        role,
+        selectionReason,
+        forceRefresh,
+      };
+
+      try {
+        const result = await streamAgentReading({
+          body,
+          signal: controller.signal,
+          onStep: (stepInfo) => {
+            if (!controller.signal.aborted) {
+              setReadingSteps((prev) => [...prev, stepInfo]);
+            }
+          },
+        });
+        if (!controller.signal.aborted) {
+          setReading(result);
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        // Fallback to plain JSON endpoint if SSE fails
+        try {
+          const res = await fetch('/api/agent/read', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+            signal: controller.signal,
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+          if (!controller.signal.aborted) {
+            setReading(json);
+          }
+        } catch (fallbackErr) {
+          if (fallbackErr.name === 'AbortError') return;
+          setReadingError(fallbackErr.message || 'Could not generate reading.');
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingReading(false);
+        }
+      }
+    },
+    [selectedStory]
+  );
+
+  const handleSubmitCustom = async (input) => {
+    setSubmittingCustom(true);
+    setCustomError('');
+    try {
+      const res = await fetch('/api/news/custom', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      const story = json.story;
+      setCustomStories((prev) => [story, ...prev.filter((s) => s.id !== story.id)]);
+      setActiveCategory('All');
+      openStory(story);
+      return true;
+    } catch (err) {
+      setCustomError(err.message || 'Could not process that headline or URL.');
+      return false;
+    } finally {
+      setSubmittingCustom(false);
+    }
+  };
+
+  const handleAskQuestion = async ({ thinkerId, question, priorReading }) => {
+    const res = await fetch('/api/agent/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        news: selectedStory,
+        thinkerId,
+        question,
+        priorReading,
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+    return json;
+  };
+
+  const combinedStories = [
+    ...customStories,
+    ...stories.filter((s) => !customStories.some((c) => c.id === s.id)),
+  ];
+  const visibleStories =
+    activeCategory === 'All'
+      ? combinedStories
+      : combinedStories.filter((s) => s.category === activeCategory || s.category === 'Custom');
+
+  const activeThinker = thinkers.find((t) => t.id === activeThinkerId) || reading?.thinker || null;
 
   return (
     <div className="app-shell">
-      <header className="masthead">
-        <div className="masthead-inner">
-          <div className="brand">
-            <span className="brand-mark">
-              <span className="brand-rule" aria-hidden="true" />
-              <span className="brand-title">Meridian</span>
-            </span>
-            <span className="brand-sub">Live Book Scoreboard</span>
-          </div>
+      <header className="topbar">
+        <div className="topbar-brand">
+          <button
+            type="button"
+            className="topbar-wordmark"
+            onClick={() => {
+              if (activeThinkerId) setActiveThinkerId(null);
+            }}
+          >
+            Atlas
+          </button>
+          <span className="topbar-subtitle">
+            Reading the world through 23 philosophers, theorists &amp; anthropologists
+          </span>
+        </div>
 
-          <nav className="nav-tabs" aria-label="Primary sections">
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                id={`tab-${t.id}`}
-                type="button"
-                className={`nav-tab ${activeTab === t.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(t.id)}
-              >
-                {t.label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="masthead-actions">
-            <button
-              id="btn-refresh"
-              type="button"
-              className="btn"
-              onClick={() => fetchOverview(true, apiKeys)}
-              disabled={refreshing || loading}
-            >
-              {refreshing ? 'Syncing…' : '↻ Sync'}
-            </button>
-            <button
-              id="btn-theme"
-              type="button"
-              className="btn"
-              onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
-            >
-              {theme === 'light' ? 'Dark' : 'Light'}
-            </button>
-            <button
-              id="btn-settings"
-              type="button"
-              className="btn"
-              onClick={() => setSettingsOpen(true)}
-            >
-              Feeds
-            </button>
-          </div>
+        <div className="topbar-actions">
+          <button
+            id="btn-all-thinkers"
+            type="button"
+            className="text-btn"
+            onClick={() => setDirectoryOpen(true)}
+          >
+            All Thinkers ({thinkers.length || 23})
+          </button>
+          <button
+            id="btn-refresh-news"
+            type="button"
+            className="text-btn"
+            disabled={refreshingNews || loadingNews}
+            onClick={() => loadThinkersAndNews({ refresh: true })}
+          >
+            {refreshingNews ? 'Refreshing…' : 'Refresh'}
+          </button>
         </div>
       </header>
 
-      {/* Restrained Live Ground-Truth Pulse Strip */}
-      {data && assets && (
-        <div className="pulse-strip">
-          <div className="pulse-strip-inner">
-            <div className="pulse-items">
-              <span className="pulse-item">
-                <span className="pulse-label">BTC</span>
-                <span className="pulse-val">${Math.round(assets.btc.current).toLocaleString()}</span>
-                <span className={`mono ${assets.btc.change6mPct >= 0 ? 'delta-up' : 'delta-down'}`}>
-                  {assets.btc.change6mPct}% 6M
-                </span>
-              </span>
-              <span className="pulse-item">
-                <span className="pulse-label">GOLD</span>
-                <span className="pulse-val">${Math.round(assets.gold.current).toLocaleString()}</span>
-                <span className={`mono ${assets.gold.change6mPct >= 0 ? 'delta-up' : 'delta-down'}`}>
-                  {assets.gold.change6mPct}% 6M
-                </span>
-              </span>
-              <span className="pulse-item">
-                <span className="pulse-label">BRENT</span>
-                <span className="pulse-val">${assets.brent.current}</span>
-                <span className="mono delta-up">+{assets.brent.change6mPct}% 6M</span>
-              </span>
-              <span className="pulse-item">
-                <span className="pulse-label">US 10Y</span>
-                <span className="pulse-val">{assets.us10y.current}%</span>
-              </span>
-            </div>
+      <main className="workspace">
+        <NewsSidebar
+          stories={visibleStories}
+          categories={categories}
+          activeCategory={activeCategory}
+          onSelectCategory={setActiveCategory}
+          selectedStoryId={selectedStory?.id}
+          onSelectStory={openStory}
+          onSubmitCustom={handleSubmitCustom}
+          loadingNews={loadingNews}
+          submittingCustom={submittingCustom}
+          customError={customError}
+        />
 
-            <span className="pulse-audit">
-              Zero Sports · {data.filterAudit.excludedCount.toLocaleString()} filtered ·{' '}
-              {data.pipeline?.theoryReferee?.frameworks?.length || 105} Audited Works (incl. 6 CIA/NIC)
-            </span>
-          </div>
-        </div>
-      )}
-
-      <main className="main-wrap">
-        {loading && !data && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <div className="panel" style={{ padding: '32px 24px' }}>
-              <div className="skeleton" style={{ height: 14, width: 220, marginBottom: 14 }} />
-              <div className="skeleton" style={{ height: 34, width: '62%', marginBottom: 12 }} />
-              <div className="skeleton" style={{ height: 16, width: '80%' }} />
-            </div>
-            <div className="book-grid">
-              {[0, 1, 2, 3].map((n) => (
-                <div key={n} className="panel" style={{ height: 190 }}>
-                  <div className="skeleton" style={{ height: 22, width: '70%', marginBottom: 12 }} />
-                  <div className="skeleton" style={{ height: 14, width: '45%', marginBottom: 18 }} />
-                  <div className="skeleton" style={{ height: 48, width: '100%' }} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {error && !data && (
-          <div className="panel" style={{ borderColor: 'var(--challenged)' }}>
-            <strong style={{ color: 'var(--challenged)' }}>Unable to reach Meridian API:</strong> {error}
-            <div style={{ marginTop: 12 }}>
-              <button className="btn btn-primary" onClick={() => fetchOverview(false, apiKeys)}>
-                Retry Connection
-              </button>
-            </div>
-          </div>
-        )}
-
-        {data && activeTab === 'scoreboard' && (
-          <BookScoreboardView
-            data={data}
-            apiKeys={apiKeys}
-            onSelectBook={setSelectedBook}
-            onNavigate={setActiveTab}
+        {activeThinkerId ? (
+          <ThinkerReadingPane
+            story={selectedStory}
+            selection={selection}
+            activeThinker={activeThinker}
+            activeRole={activeRole}
+            reading={reading}
+            loadingReading={loadingReading}
+            readingSteps={readingSteps}
+            readingError={readingError}
+            onBack={() => {
+              readAbortRef.current?.abort();
+              setActiveThinkerId(null);
+              setReading(null);
+            }}
+            onSwitchThinker={(opts) => openThinkerReading(opts)}
+            onOpenDirectory={() => setDirectoryOpen(true)}
+            onRetryReading={() =>
+              openThinkerReading({
+                thinkerId: activeThinkerId,
+                role: activeRole,
+                selectionReason: activeSelectionReason,
+                forceRefresh: true,
+              })
+            }
+            onAskQuestion={handleAskQuestion}
+          />
+        ) : (
+          <ThinkerSelectionPane
+            story={selectedStory}
+            selection={selection}
+            loadingSelection={loadingSelection}
+            selectionError={selectionError}
+            onSelectThinker={(opts) => openThinkerReading(opts)}
+            onOpenDirectory={() => setDirectoryOpen(true)}
+            onRetrySelection={() => runSelectionAgent(selectedStory, { forceRefresh: true })}
           />
         )}
-        {data && activeTab === 'newslens' && (
-          <NewsLensView
-            data={data}
-            apiKeys={apiKeys}
-            seed={newsLensSeed}
-            onSelectBook={setSelectedBook}
-          />
-        )}
-        {data && activeTab === 'timeline' && (
-          <TimelineCiaAuditView data={data} onSelectBook={setSelectedBook} />
-        )}
-        {data && activeTab === 'divergences' && (
-          <LiveDivergenceView data={data} onSelectBook={setSelectedBook} />
-        )}
-        {data && activeTab === 'accountability' && (
-          <AccountabilityLabView data={data} onSelectBook={setSelectedBook} />
-        )}
-        {data && activeTab === 'goodhart' && <GoodhartFeedsView data={data} />}
       </main>
 
-      <footer className="footer">
-        <div className="footer-inner">
-          <span>
-            Meridian · Free Per-Book &amp; CIA/NIC Accountability Scoreboard · Horizon-Adjusted · Not financial advice.
-          </span>
-          {data && (
-            <span className="mono">
-              Synced {new Date(data.updatedAt).toLocaleTimeString()} · Kalshi ({data.connectors.kalshi.count}) · Polymarket (
-              {data.connectors.polymarket.count}) · Metaculus ({data.connectors.metaculus.count})
-            </span>
-          )}
-        </div>
-      </footer>
-
-      {selectedBook && (
-        <BookDossierDrawer
-          book={selectedBook}
-          apiKeys={apiKeys}
-          onCompareBook={(book) => {
-            const list = data?.pipeline?.theoryReferee?.frameworks || [];
-            const opponent =
-              list.find((f) => f.id !== book.id && f.pillar === book.pillar && f.verdict !== book.verdict) ||
-              list.find((f) => f.id !== book.id && f.pillar === book.pillar) ||
-              list.find((f) => f.id !== book.id);
-            setNewsLensSeed({
-              mode: 'compare',
-              bookAId: book.id,
-              bookBId: opponent?.id || 'book_changing_world_order',
-              topic: "Today's Top News",
-              key: Date.now(),
-            });
-            setSelectedBook(null);
-            setActiveTab('newslens');
-          }}
-          onClose={() => setSelectedBook(null)}
-        />
-      )}
-
-      {settingsOpen && data && (
-        <SettingsModal
-          data={data}
-          apiKeys={apiKeys}
-          onSave={(nextKeys) => {
-            setApiKeys(nextKeys);
-            fetchOverview(true, nextKeys);
-          }}
-          onClose={() => setSettingsOpen(false)}
-        />
-      )}
+      <ThinkerDirectoryModal
+        open={directoryOpen}
+        disciplines={disciplines}
+        thinkers={thinkers}
+        onClose={() => setDirectoryOpen(false)}
+        onChooseThinker={(thinkerId) => {
+          const isRec = selection?.recommended?.find((r) => r.thinkerId === thinkerId);
+          const isBlind =
+            selection?.blindsided?.thinkerId === thinkerId ? selection.blindsided : null;
+          openThinkerReading({
+            thinkerId,
+            role: isBlind ? 'blindsided' : isRec ? 'recommended' : 'directory',
+            selectionReason: isBlind?.whyBlindsided || isRec?.whySelected || '',
+          });
+        }}
+      />
     </div>
   );
 }

@@ -1,7 +1,6 @@
-# Render 1-Click Blueprint (supports private GitHub repo -> public HTTPS website)
 services:
   - type: web
-    name: meridian-signal-atlas
+    name: atlas-thinkers
     runtime: docker
     plan: free
     healthCheckPath: /api/health
@@ -14,10 +13,3 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
-      - key: METACULUS_API_TOKEN
-        sync: false
-      - key: NEWS_REFRESH_INTERVAL_HOURS
-        value: "12"
-      - key: ADMIN_REFRESH_SECRET
-        sync: false
-
