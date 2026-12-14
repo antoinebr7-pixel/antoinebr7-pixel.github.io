@@ -271,51 +271,68 @@
   },
   "archiveEdits": {
     "hannah_arendt": {
-      "headline": "The Erasure of Evidence in El Salvador’s Carceral State",
+      "headline": "Can facts survive in the dark?",
       "reading": [
-        "When a government suppresses records of deaths in custody, it does more than hide a crime; it attacks the shared reality required for political life. Hannah Arendt argued that modern organized lying aims not to replace one falsehood with another, but to destroy the very capacity of citizens to distinguish fact from fabrication. In El Salvador, the systematic obstruction of evidence forces families into a state of lonely uncertainty, effectively severing the ties that bind individuals into a coherent public.",
-        "This process relies on the atomization of the populace. By dismantling intermediate civic associations—the groups that provide individuals with a sense of belonging outside the state—the regime ensures that the tragedy of a lost loved one remains a private, isolated burden. Without a public space to verify these deaths, the state prevents the formation of a collective memory, rendering the victims invisible to the broader society.",
-        "If we imagine a scenario where the state provides a surplus of contradictory, state-sanctioned reports, we see how the mechanism shifts from simple censorship to the exhaustion of the public mind. The persistence of human rights investigators is a vital attempt to restore the texture of truth. Yet, if the state succeeds in making the search for facts seem tedious or irrelevant, it achieves a form of control that does not require total belief, only total indifference."
-      ],
-      "textsReferenced": [
-        "The Origins of Totalitarianism",
-        "Between Past and Future: 'Truth and Politics'"
+        "Two neighbors stand on a street corner. One claims a prisoner died in custody. The other claims the official report says he is alive. Without a shared space to verify these claims, they live in two different worlds. They cannot agree on what is real.",
+        "In The Origins of Totalitarianism, Arendt describes how regimes isolate citizens to prevent them from forming a common reality. This is called atomization. When the state hides evidence of deaths, it forces families to grieve in private. It prevents them from meeting to speak about what they know.",
+        "This isolation could also lead to a stronger, hidden resistance. If families are forced into the shadows, they might create their own secret records. These records could eventually challenge the state’s official story. The state’s attempt to destroy the public space might inadvertently create a new, more resilient one.",
+        "We are left with the uncertainty of what the state actually knows versus what it claims. If the public space is gone, truth becomes a matter of belief rather than evidence. The state relies on this doubt to stay in power."
       ],
       "keyConcepts": [
-        "Atomization",
-        "The destruction of factual reality",
-        "The public realm"
+        "Public space",
+        "Atomization"
+      ],
+      "textsReferenced": [
+        "The Origins of Totalitarianism"
       ],
       "blindsidedNote": {
-        "heading": "Where Hannah Arendt's lens falls short",
-        "text": "Arendt’s framework, rooted in the mid-twentieth-century experience of totalizing ideologies, may underestimate the role of digital-age surveillance and algorithmic social control. While she emphasizes the destruction of truth as a precursor to total rule, she might not fully account for how contemporary regimes utilize 'big data' to overwhelm the public with a surplus of contradictory information, rendering the search for truth seem irrelevant rather than impossible."
+        "heading": "Is the internet a new public space?",
+        "text": "If digital records reach the public despite state censorship, does atomization still work? We would need to see if these digital truths actually change state policy."
       },
-      "closingQuestion": "Can a public realm be reconstructed through the labor of truth-telling if the state has already successfully conditioned the populace to view all information as equally fabricated?",
-      "passageKey": "omit"
+      "closingQuestion": "Would you risk your safety to verify a fact that the state wants to keep hidden?"
     },
     "john_locke": {
-      "headline": "The Silent Breach: Locke and the Crisis of Accountability",
+      "headline": "Is a government still legitimate without laws?",
       "reading": [
-        "When a government hides the circumstances of deaths in custody, it does more than commit a crime; it breaks the fiduciary contract that justifies its existence. John Locke argued that political power is a conditional trust, granted by the people solely for the preservation of their lives and property. When a state operates in the shadows, it abandons the 'standing, known laws' that distinguish a legitimate government from a band of marauders.",
-        "The mechanism of this failure is the replacement of impartial adjudication with arbitrary executive discretion. In El Salvador, the suppression of investigative reports and the intimidation of civil society prevent citizens from proportioning their beliefs to evidence. Locke warned in his Essay that the 'association of ideas'—where fear and state-sponsored propaganda fuse into a false reality—can blind a populace to the actual state of their own rights. Without access to facts, the public cannot hold the state to its fiduciary duties.",
-        "One might argue, however, that the state is merely exercising its prerogative to maintain order in an emergency. Yet, Locke’s framework suggests that even in crisis, the law must remain the boundary of power. If the state uses its authority to shield itself from accountability, it creates a vacuum where the law ends and tyranny begins. The question remains whether a society can reclaim its trust when the very institutions meant to protect it have become the primary agents of its erasure."
-      ],
-      "textsReferenced": [
-        "Second Treatise of Government",
-        "An Essay Concerning Human Understanding"
+        "A citizen signs a contract to rent an apartment. He expects the landlord to follow the rules they both agreed upon. If the landlord changes the locks and refuses to explain why, the contract is broken. The citizen no longer owes the landlord his trust.",
+        "In Two Treatises of Government, Locke argues that a government is a fiduciary agent. It holds power only as a trust to protect the lives and property of the people. This trust depends on standing, known laws. If the state operates in secret, it violates this agreement.",
+        "This same lack of transparency could be argued as a necessity for national security. If the state believes it is protecting the majority, it might claim that secret detentions are a temporary, vital tool. The state would argue that the trust is preserved by the safety it provides, not by the rules it breaks.",
+        "It remains unclear if the state thinks it is still bound by the law. If the rules are ignored, the government loses its right to rule. We are left wondering if the state realizes it has abandoned its own foundation."
       ],
       "keyConcepts": [
-        "Fiduciary Trust",
-        "Arbitrary Power",
-        "Impartial Adjudication",
-        "Dissolution of Government"
+        "Fiduciary trust",
+        "Rule of law"
+      ],
+      "textsReferenced": [
+        "Two Treatises of Government"
       ],
       "blindsidedNote": {
-        "heading": "The Limits of Rational Resistance",
-        "text": "Locke’s political theory relies on the assumption that a rational public will recognize a breach of trust and act to restore the rule of law. He does not fully account for the modern state’s ability to use surveillance, information control, and the systematic destruction of civil society to prevent the public from ever reaching the consensus required to challenge the government. In such a scenario, the 'fiduciary' relationship is not just broken; it is rendered invisible by the state’s monopoly on the narrative of truth."
+        "heading": "What happens when the law is used to hide truth?",
+        "text": "If the state uses legal loopholes to keep records secret, is it still breaking its trust? We would need to see if the law itself has been corrupted."
       },
-      "closingQuestion": "If the state controls the evidence of its own transgressions, what mechanism remains for the governed to prove that the fiduciary trust has been breached?",
-      "passageKey": "omit"
+      "closingQuestion": "If your government breaks the law to keep you safe, do you still feel bound to obey it?"
+    },
+    "simone_weil": {
+      "headline": "Does force turn a person into a thing?",
+      "reading": [
+        "A heavy iron gate slams shut, sealing a prisoner away from the world of the living. To the guards, this person is no longer a neighbor or a father. He is a number on a ledger, a variable in a security equation. The state treats his body as a physical object to be moved or discarded.",
+        "In The Iliad, or the Poem of Force, Weil explains that force is the power to turn a human being into a thing. It strips away the capacity to speak or be heard. Once a person is reduced to an object, their suffering loses its human weight. It becomes mere data for the state to manage or bury.",
+        "This same force can point the other way. If the state recognizes the prisoner as a person, the machinery of control must break. The guard would have to acknowledge the prisoner’s life as equal to his own. This realization is a threat to the very system that relies on total obedience.",
+        "We cannot be sure if the state sees the prisoner as a person or a thing. The silence surrounding deaths in custody suggests a choice to look away. If the state refuses to see the human, the prisoner becomes a ghost in the system."
+      ],
+      "keyConcepts": [
+        "Force",
+        "Objectification"
+      ],
+      "textsReferenced": [
+        "The Iliad, or the Poem of Force"
+      ],
+      "blindsidedNote": {
+        "heading": "Can force ever be used to protect life?",
+        "text": "If a state uses force to prevent harm to others, does that justify objectification? We would need evidence that such force is limited and accountable."
+      },
+      "closingQuestion": "When you see a person treated as a statistic, do you feel the urge to restore their human story?"
     }
-  }
+  },
+  "editVersion": 2
 }

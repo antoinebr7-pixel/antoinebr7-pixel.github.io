@@ -268,5 +268,71 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
-  }
+  },
+  "archiveEdits": {
+    "ibn_khaldun": {
+      "headline": "does high taxation on scotch hurt the state?",
+      "reading": [
+        "A shopkeeper in a small village decides to double the price of his bread to pay off a sudden debt. He assumes his customers have nowhere else to go. Instead, his neighbors start baking at home or simply eat less. His total daily income drops because the high price destroyed the very habit of buying bread.",
+        "Ibn Khaldun describes this as fiscal exhaustion. When a state faces pressure to increase revenue, it often raises taxes or tariffs on goods like imported spirits. This feels like a smart way to fill the treasury quickly. It ignores the fact that commerce relies on a steady flow of goods. High barriers eventually stifle the enterprise needed to keep the state wealthy.",
+        "The concept of umran points to the foundational conditions of prosperity. It suggests that a state thrives when it facilitates the activities of its people rather than squeezing them for every coin. High tariffs on Scotch might look like a win for customs collectors today. Over time, these same barriers discourage the trade that creates a healthy tax base.",
+        "The same logic could work in reverse. If a state lowers its demands, it might see a surge in trade volume that actually increases total revenue. We cannot be sure if the state will choose the path of restraint or the path of extraction. It is a gamble between short-term gain and long-term health."
+      ],
+      "keyConcepts": [
+        "Fiscal exhaustion",
+        "Umran"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "blindsidedNote": {
+        "heading": "is there a tipping point?",
+        "text": "If a reduction in tariffs leads to a collapse in local industry rather than a rise in total tax collection, the theory of fiscal exhaustion would fail to explain the outcome."
+      },
+      "closingQuestion": "Would you lower the tax on a luxury good if you were unsure whether trade would increase enough to cover the loss?"
+    },
+    "thomas_hobbes": {
+      "headline": "can trade survive without a global judge?",
+      "reading": [
+        "Two neighbors agree to swap a bag of grain for a bottle of wine. They stand at a fence line, both holding their goods. Neither wants to put their item down first. If one hands over the grain, the other might simply walk away with both. They remain locked in place, staring at each other.",
+        "Hobbes calls this state of mind diffidence. It is the fear that a promise will be broken the moment it becomes convenient to do so. In the dispute over Scotch tariffs, nations act like these neighbors. They make agreements, but they lack a sword to force the other side to keep their word. Without an enforcer, every tariff change feels like a potential betrayal.",
+        "The concept of a covenant without the sword explains why these trade disputes drag on. A contract is only as strong as the power behind it. If India changes its classification of Scotch to raise costs, the UK has no central authority to appeal to. They are left in a state of nature where only their own leverage matters.",
+        "This same fear could actually spark a new agreement. If both sides realize that the cost of constant fighting outweighs the gain of cheating, they might build a stronger, more transparent framework. We remain uncertain if they will choose to build that trust or continue to treat every shipment as a new battleground."
+      ],
+      "keyConcepts": [
+        "Covenants",
+        "Diffidence"
+      ],
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "blindsidedNote": {
+        "heading": "does leverage replace law?",
+        "text": "If nations consistently honor trade deals despite having no external enforcer, it would suggest that reputation acts as a sufficient substitute for the sword."
+      },
+      "closingQuestion": "Would you rely on a competitor's word if you knew they had the power to change the rules at any moment?"
+    },
+    "john_stuart_mill": {
+      "headline": "does bureaucratic meddling erode public trust?",
+      "reading": [
+        "A city council decides to ban a specific brand of coffee because some members dislike the taste. They claim it is for the public good. Soon, residents stop trying new things because they fear the council will ban whatever becomes popular. The city becomes stagnant and predictable.",
+        "Mill warns against this kind of interference. In the Scotch tariff standoff, customs authorities use shifting rules to block imports. This is a form of coercive meddling. It disrupts the predictable justice needed for a market to function. When the state treats trade as a tool for arbitrary control, it destroys the utility that comes from open exchange.",
+        "The tyranny of prevailing opinion happens when domestic regulators prioritize their own protectionist bias over the aggregate welfare of the people. By making trade difficult, they stifle the experiments in living that lead to innovation and growth. They treat the economy as something to be managed by a few rather than a system that serves the many.",
+        "This same desire for control could be argued as a way to protect local workers. One could claim that stability is more important than the freedom to trade. We cannot be certain which choice leads to greater happiness. It remains a choice between the freedom to act and the security of a controlled environment."
+      ],
+      "keyConcepts": [
+        "Utilitarianism",
+        "Tyranny of opinion"
+      ],
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "blindsidedNote": {
+        "heading": "is stability a form of utility?",
+        "text": "If the protectionist measures actually lead to a more stable and satisfied society, the argument that trade freedom is always the highest utility would be undermined."
+      },
+      "closingQuestion": "Would you sacrifice the variety of goods in your local market to ensure the protection of domestic industries?"
+    }
+  },
+  "editVersion": 2
 }

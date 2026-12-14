@@ -275,75 +275,68 @@
   },
   "archiveEdits": {
     "ludwig_wittgenstein": {
-      "headline": "The Algorithmic Mimicry of Authorship as a Linguistic Game",
+      "headline": "Does machine text break our language of writing?",
       "reading": [
-        "What happens to a novel when we discover its author has no pulse? When readers debate whether artificial intelligence can produce genuine literature, they are rarely arguing about plot structures or grammar. Instead, they are colliding over the very rules governing what a 'novel' is meant to do.",
-        "The friction arises because participants are playing different language games with identical vocabulary. For critics, the word 'novel' is an instrument tied to a human form of life—a social practice rooted in shared vulnerability, intention, and lived experience. For technologists, 'novel' functions as an operational output defined by statistical probability and stylistic mimicry. Because both sides use the same word without sharing a rulebook, every defense of AI writing talks past every critique.",
-        "This confusion is sustained by a misleading picture holding our discourse captive: the unexamined assumption that a text must be a direct window into an isolated human mind. Suppose a machine generates a text that evokes profound sorrow. If we later learn it was written by an algorithm, does the sorrow vanish? The puzzle persists because our hinge propositions—the bedrock assumptions about authorship that we do not normally test—are suddenly forced into the open.",
-        "If authors and machines begin to write indistinguishable prose, society might slowly alter its criteria for what counts as literary value, adjusting its practices without any single philosophical breakthrough. The anxiety over AI literature is therefore not a dispute over technical competence, but a hesitation on the edge of a shifting linguistic landscape."
-      ],
-      "textsReferenced": [
-        "Philosophical Investigations",
-        "On Certainty"
+        "A person closes a book and smiles at the final page. Then someone whispers that a computer wrote every sentence. The smile freezes. The word novel suddenly feels like a trick played on the eye.",
+        "Philosophical Investigations teaches that the meaning of a word is its use in the language. People use writer to point to someone with a pulse and a childhood. Machines use statistics instead. The confusion grows when two groups argue about quality while speaking entirely different dialects.",
+        "The same word novel can mean a human confession or a neat arrangement of probabilities. One group treats text as a bridge between souls. Another treats it as a puzzle of pattern matching. Neither side can win because they are not standing on the same ground.",
+        "That very flexibility of language could also heal the breach. If readers start treating generated paragraphs as useful tools, the old rules might simply melt away. People might learn to care less about the origin of a metaphor and more about its surprise. No one knows which habit of speech will win the day."
       ],
       "keyConcepts": [
-        "Language games",
-        "Forms of life",
-        "Pictures held captive",
-        "Hinge propositions"
-      ],
-      "blindsidedNote": {
-        "heading": "Where the lens falls short",
-        "text": "Wittgenstein's framework assumes that language games evolve through slow, organic shifts in shared social practices. It struggles to account for rapid, brute-force transformations driven by capital and commercial scale. Market incentives can force a new language game onto an industry overnight, making economic survival more decisive for how people use words than any subtle conceptual agreement."
-      },
-      "closingQuestion": "If the social practice of reading survives the removal of human intention, what exactly are we asking the text to do for us?",
-      "passageKey": "omit"
-    },
-    "rene_girard": {
-      "headline": "The Mimetic Crisis of the Author in Algorithmic Literature",
-      "reading": [
-        "If a machine writes a novel that moves you to tears, does the emotional impact vanish the moment you discover the author is an algorithm? This anxiety suggests that literary prestige is not a property of the text itself, but a product of triangular desire. As René Girard argued, we do not desire objects in a vacuum; we desire what our models desire. When an algorithm mimics the structural markers of high-quality literature, it acts as a mediator that destabilizes the human author’s claim to unique status.",
-        "This tension mirrors the 'crisis of undifferentiation' in Violence and the Sacred. As the boundary between human-authored and machine-generated prose blurs, the social distinctions that once justified the hierarchy of the 'author' begin to collapse. When the difference between the creator and the tool becomes indiscernible, the resulting friction is not a rational debate over utility, but a defensive reaction to the loss of a sacred, human-only domain. Publishers distancing themselves from AI-assisted work may be an attempt to restore these vanishing boundaries.",
-        "Yet, consider a hypothetical: if AI were used exclusively as a private drafting tool, hidden from the public eye, would the mimetic rivalry persist? The conflict might be less about the machine itself and more about the fear that our own creative impulses are merely algorithmic patterns waiting to be decoded. By framing the machine as a rival, we avoid confronting the possibility that our own 'authentic' desires are equally mimetic, driven by the same competitive pressures we project onto the technology."
+        "Language game",
+        "Form of life"
       ],
       "textsReferenced": [
-        "Deceit, Desire, and the Novel (1961)",
-        "Violence and the Sacred (1972)"
+        "Philosophical Investigations"
+      ],
+      "blindsidedNote": {
+        "heading": "What if readers stop caring about origins?",
+        "text": "If millions buy machine-made stories without asking about the author, our current definitions of authorship will shift naturally, proving that language games adapt faster than philosophy predicts."
+      },
+      "closingQuestion": "Would you praise a breathtaking poem if you knew a server generated it in two seconds?"
+    },
+    "rene_girard": {
+      "headline": "Why do we treat algorithms as romantic rivals?",
+      "reading": [
+        "Two authors stare at a screen displaying a flawless machine-written chapter. Their panic has little to do with market share. They feel the cold gaze of a rival that wants the exact same crown.",
+        "Deceit, Desire, and the Novel shows how human longing is never simple. People want things because a mediator tells them those things are valuable. The machine steps into this triangle as a terrifying mirror. It reflects back the realization that literary prestige might just be a mechanical trick.",
+        "This creates a fierce scramble to preserve boundaries. Publishers ban generated texts to shore up crumbling hierarchies. They need a clear line between human soul and silicon chip. Without that wall, the status of the artist loses its sacred glow.",
+        "Yet that same rivalry might push human writers into stranger territory. Desperate to outrun the machine, authors could abandon neat formulas for wilder truths. The threat of the copycat could accidentally force a renaissance of genuine depth. No one can tell if this pressure will inspire or crush us."
       ],
       "keyConcepts": [
         "Triangular desire",
-        "Crisis of undifferentiation",
-        "Mimetic rivalry"
-      ],
-      "blindsidedNote": {
-        "heading": "Where René Girard's lens falls short",
-        "text": "Girard's framework assumes that rivalry is driven by the desire for prestige and the preservation of social hierarchies. It struggles to account for the mundane, non-rivalrous utility of AI as a collaborative tool. The analysis misses the possibility that many writers may adopt AI not to compete for status, but to overcome logistical bottlenecks or technical limitations in the creative process—factors that do not necessarily involve the mimetic escalation of desire."
-      },
-      "closingQuestion": "If we stripped away the social status attached to authorship, would the 'threat' of the machine-written novel retain any of its current power?",
-      "passageKey": "omit"
-    },
-    "aristotle": {
-      "headline": "Can an Algorithm Possess Practical Wisdom?",
-      "reading": [
-        "What happens when a novel is written by a machine that has never suffered, loved, or walked through a public square? In the Aristotelian view, the creation of literature is not merely a technical output but an extension of an author's hexis—a character shaped through the lived practice of navigating a human life. When an algorithm generates a narrative, it operates without phronesis, the situational discernment that allows a human agent to grasp the actual weight of tragedy and justice in real time.",
-        "The debate over machine-made prose exposes a fundamental tension around the nature of human speech. Aristotle argues in the Politics that human association uses logos not just to transmit data, but to deliberate over the just and the unjust. While a large language model arranges syntax to simulate emotional depth, it lacks any teleological pull toward human flourishing. If a story is severed from a moral agent who actually inhabits the world, does it still function as a bridge for genuine civic inquiry, or does it become a sophisticated echo?",
-        "To test this mechanism, suppose an algorithm produces a manuscript indistinguishable from that of a celebrated author. Does the text lose its value upon the revelation of its non-human origin? An uncompromising critic might argue that if the aesthetic experience of the reader remains identical, the author's internal state is irrelevant. Yet the Aristotelian framework insists that art is tied to the maker's soul; the value lies not only in the finished artifact, but in the character-forming struggle required to bring it forth."
+        "Crisis of undifferentiation"
       ],
       "textsReferenced": [
-        "Nicomachean Ethics II & VI",
-        "Politics I"
-      ],
-      "keyConcepts": [
-        "Phronesis",
-        "Hexis",
-        "Logos"
+        "Deceit, Desire, and the Novel"
       ],
       "blindsidedNote": {
-        "heading": "Why this blindsides Aristotle",
-        "text": "Aristotle’s framework assumes that productive craft and expressive speech are inextricably bound to a biological existence and a character formed by habit. He lacks a category for linguistic complexity that is entirely decoupled from a life lived, leaving his system unprepared for artifacts generated without an internal agent."
+        "heading": "What if machines make human status more secure?",
+        "text": "If readers value human flaws so much that they pay extra for clumsy, authentic memoirs, the machine might actually strengthen the prestige of real writers instead of destroying it."
       },
-      "closingQuestion": "If an algorithm can reliably stimulate our moral sentiments without possessing a soul, does the origin of the art alter its capacity to improve us?",
-      "passageKey": "omit"
+      "closingQuestion": "Would you stop reading your favorite author if they admitted to using a computer to write half their books?"
+    },
+    "aristotle": {
+      "headline": "Can a machine possess the character to tell a good story?",
+      "reading": [
+        "An automated tool arranges dramatic twists with mathematical precision. The plot moves fast and the dialogue snaps. Yet something feels flat, like a meal cooked without salt or hunger.",
+        "Nicomachean Ethics reminds us that art comes from hexis, a settled character formed through real suffering and choice. A computer knows nothing of the polis or the pain of loss. It calculates probabilities instead of wrestling with the good.",
+        "This absence turns the text into an empty shell. Literature matters because it is a shared moral inquiry between citizens. If the speaker has no soul, the speech cannot guide our lives. We are left admiring a mirror of our own data.",
+        "On the other hand, a clever machine might still act as a useful mirror for our own virtues. By showing us our patterns with ruthless clarity, it could force us to examine our own lives more deeply. The tool lacks character, but it might provoke it in us. We wait to see if the mirror teaches us or blinds us."
+      ],
+      "keyConcepts": [
+        "Hexis",
+        "Phronesis"
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics"
+      ],
+      "blindsidedNote": {
+        "heading": "Can an artificial output prompt genuine moral growth?",
+        "text": "If a purely algorithmic story moves a reader to tears and charitable action, we would have to admit that moral impact does not strictly require a biological author."
+      },
+      "closingQuestion": "Would you trust a moral lesson from a machine that has never lived through a single heartbreak?"
     }
-  }
+  },
+  "editVersion": 2
 }

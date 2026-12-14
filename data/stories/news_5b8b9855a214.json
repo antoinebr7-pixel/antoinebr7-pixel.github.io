@@ -277,29 +277,65 @@
   },
   "archiveEdits": {
     "aristotle": {
-      "headline": "The Ghost in the Machine: Phronesis and the Automated Factory",
+      "headline": "can a machine truly learn the art of a craft?",
       "reading": [
-        "When a factory worker’s precise hand movements are recorded to train an AI, are we capturing their skill or merely its shadow? Aristotle’s Nicomachean Ethics suggests that true excellence, or hexis, is not a static sequence of motions but a disposition developed through habituated practice. This practice is guided by phronesis—a situational discernment that allows a craftsman to adjust to the unique resistance of materials. If we treat these movements as mere data, we risk confusing the product of the craft with the soul of the craftsman.",
-        "In Politics I, Aristotle defines human association as a pursuit of shared deliberation through logos. When AI earpieces dictate every step of a worker’s day, they replace the worker’s internal deliberation with external commands. This shifts the factory floor from a site of purposeful action, or praxis, to a system of mere production, or poiesis. If the worker no longer exercises judgment, they cease to function as a political animal, becoming instead a biological extension of the machine’s logic.",
-        "Could this shift actually liberate the worker to engage in higher-order deliberation? If the machine handles the repetitive, we might imagine a scenario where the worker is freed to focus on the 'just and unjust' of the production process itself. However, Politics III-IV warns that stability requires a broad middle class of skilled citizens. If AI hollows out the middle by deskilling the workforce, it creates a dangerous polarization between the owners of the code and the instruction-dependent laborers, potentially destabilizing the civic foundations of the community."
-      ],
-      "textsReferenced": [
-        "Nicomachean Ethics II & VI",
-        "Politics I",
-        "Politics III-IV"
+        "Two artisans look at a piece of wood. One sees the grain and adjusts her pressure based on the humidity. The other follows a rigid manual. The first uses phronesis, or practical wisdom, to handle the unique situation. The second just follows a rule.",
+        "Aristotle teaches that true skill is a character trait developed through long practice. It is not just a sequence of physical outputs. When a factory records hand gestures to train a robot, it captures the output but ignores the wisdom behind it. The machine can copy the motion, but it cannot understand the purpose.",
+        "Some might say the robot is simply a tool, like a hammer. A hammer does not need wisdom to be useful. If the robot produces a better chair, perhaps the wisdom of the worker is less important than the quality of the result.",
+        "This view ignores the damage to the worker's own development. If we stop practicing the art of our work, we stop growing as people. We become passive recipients of instructions rather than active masters of our craft. We are left to wonder if a society built on automated obedience can truly flourish."
       ],
       "keyConcepts": [
-        "Hexis",
-        "Phronesis",
-        "Logos",
-        "Politeia"
+        "phronesis"
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics"
       ],
       "blindsidedNote": {
-        "heading": "The Limits of Embodied Wisdom",
-        "text": "Aristotle assumes that phronesis is inextricably tied to the human soul and biological experience. He is blindsided by the possibility that a machine could mimic the external results of wisdom so effectively that the internal state becomes economically irrelevant. He did not account for a world where the 'what' of a craft is decoupled from the 'who,' rendering the human capacity for discernment a luxury rather than a necessity of production."
+        "heading": "does the machine allow for higher-level craft?",
+        "text": "If AI takes over the mindless parts of a job, workers might have more time for creative design. Evidence that workers are using this time to develop deeper mastery of their craft would suggest that technology could support, rather than replace, human excellence."
       },
-      "closingQuestion": "If a machine can replicate the external motions of a master, does the master’s internal judgment retain any value in a system that only rewards the output?",
-      "passageKey": "omit"
+      "closingQuestion": "Do you value the final result of your work more than the wisdom you gain while doing it?"
+    },
+    "karl_marx": {
+      "headline": "does turning muscle memory into code create a new kind of poverty?",
+      "reading": [
+        "A weaver moves her hands across a loom with the rhythm of twenty years of practice. A camera captures every twitch. That footage becomes the blueprint for a robot arm. The worker has successfully taught the machine how to do her job. She has also finished her last day of meaningful work.",
+        "Marx describes this as the transformation of living labor into dead labor. The worker puts her own skill into the object. Once that skill is trapped in the machine, it no longer belongs to her. It becomes a permanent asset owned by the factory. The worker is now just an appendage to the system she built.",
+        "This same logic might suggest that the machine frees the worker from repetitive strain. If the robot takes the heavy lifting, the human could theoretically focus on more complex tasks. Yet the system tends to prioritize the efficiency of the machine over the dignity of the person. The worker remains a tool for the owner.",
+        "We cannot be certain if this leads to total obsolescence or just a shift in roles. The factory owner might claim that new roles will appear. The worker might find that her only remaining value is the speed at which she can train the next digital replacement."
+      ],
+      "keyConcepts": [
+        "dead labor"
+      ],
+      "textsReferenced": [
+        "Capital (Das Kapital)"
+      ],
+      "blindsidedNote": {
+        "heading": "can workers own their own data?",
+        "text": "If workers retained legal ownership of the movement data used to train robots, they could demand royalties. Evidence of workers successfully negotiating such a stake would challenge the idea that their labor is inevitably lost to the machine."
+      },
+      "closingQuestion": "Would you sell the rights to your own movements if it meant the robot would replace you tomorrow?"
+    },
+    "simone_weil": {
+      "headline": "is a worker still a person when an earpiece dictates every move?",
+      "reading": [
+        "A factory worker stands at a station while an AI earpiece whispers instructions for every turn of a screw. She does not need to think about the process. She only needs to obey the prompt. Her attention is no longer hers to give.",
+        "Weil warns that this reduces a human to a mere object. When we strip away the need for internal judgment, we strip away the worker's connection to her craft. This is a form of uprootedness. The worker loses the dignity that comes from knowing the work deeply and choosing how to execute it.",
+        "One could argue that this guidance helps the worker avoid mistakes. A novice might feel more secure with a digital mentor. The system ensures the product is perfect every time. It promises a world where human error is finally solved.",
+        "Yet this security comes at a high price. The worker is no longer a participant in a vocation. She is a biological component. We are left to wonder if a person can remain whole while their every gesture is dictated by an external authority."
+      ],
+      "keyConcepts": [
+        "uprootedness"
+      ],
+      "textsReferenced": [
+        "Oppression and Liberty"
+      ],
+      "blindsidedNote": {
+        "heading": "is there a middle ground for guidance?",
+        "text": "If workers used AI only to solve problems they could not handle alone, their agency might remain intact. Evidence of workers ignoring the earpiece to use their own judgment would show that human autonomy is harder to extinguish than we fear."
+      },
+      "closingQuestion": "Would you trade your own professional intuition for the perfect efficiency of an automated guide?"
     }
-  }
+  },
+  "editVersion": 2
 }

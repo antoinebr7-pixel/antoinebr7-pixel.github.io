@@ -278,51 +278,68 @@
   },
   "archiveEdits": {
     "gilles_deleuze": {
-      "headline": "The Algorithmic Gatekeeper: Civil Rights in the Age of Modulation",
+      "headline": "how does an algorithm modulate the flow of justice?",
       "reading": [
-        "When a family submits a civil rights complaint to the Department of Education, they are no longer addressing a human official but entering a digital filter. This transition mirrors the shift from disciplinary institutions—where individuals were molded in schools or offices—to 'societies of control,' where behavior is modulated by continuous, automated data processing. The complaint is no longer a narrative of grievance but a 'dividual' data point, stripped of context to fit the requirements of a triage algorithm.",
-        "This mechanism replaces the fixed, vertical authority of a federal investigator with a fluid, technical gatekeeper. If we imagine a scenario where the AI is programmed to prioritize 'efficiency' over 'equity,' the system does not merely process complaints; it defines the boundaries of what counts as a valid grievance. By treating justice as a throughput problem, the state effectively modulates the volume of public dissent, ensuring that only data that conforms to pre-set parameters reaches human eyes.",
-        "Yet, one must ask if this is truly a move toward a decentralized network or a new way to reinforce old hierarchies. While Deleuze suggests that control societies are open-ended, the state’s use of AI may actually be an 'arborescent' attempt to re-assert control over a chaotic, rhizomatic public. By automating the filter, the state does not abandon its power; it hides it behind a technical interface, making the mechanism of exclusion harder to challenge than a human bureaucrat."
-      ],
-      "textsReferenced": [
-        "Postscript on the Societies of Control (1990)",
-        "A Thousand Plateaus"
+        "A family submits a claim to the Education Department. They expect a debate about their rights. Instead, the claim enters a digital queue. It is broken down into bits of data. The system checks if the submission matches a pre-set threshold.",
+        "Deleuze speaks of societies of control where we are no longer confined by walls but managed by codes. The complaint becomes a data point, or a dividual, that the system modulates. It does not judge the person. It simply allows or denies passage based on the machine's current settings.",
+        "This shift might also allow for a more flexible government. If the code is updated, the state could instantly adapt to new types of harassment. It would not need to wait for new laws to be written. The system could learn to see patterns that human lawyers have missed for decades.",
+        "The transition turns justice into a black box. We lose the ability to see how the decision was made. The system remains opaque to the families it serves. We are left wondering if the state is protecting rights or just managing the volume of its own paperwork."
       ],
       "keyConcepts": [
-        "Societies of Control",
-        "Dividual",
-        "Modulation",
-        "Arborescent Hierarchy"
-      ],
-      "blindsidedNote": {
-        "heading": "The Persistence of the State",
-        "text": "Deleuze’s framework often treats the shift to control as an impersonal, technological evolution. However, the Education Department’s use of AI is a deliberate political choice. The 'dividual' is not just a byproduct of digital life; it is a category created by the state to simplify and neutralize political resistance. The framework risks ignoring that these tools are often deployed to strengthen, not dissolve, traditional state authority."
-      },
-      "closingQuestion": "If justice is mediated by an algorithm, can a system that prioritizes administrative throughput ever recognize a grievance that challenges the system itself?",
-      "passageKey": "omit"
-    },
-    "aristotle": {
-      "headline": "When Algorithmic Filters Replace the Phronesis of Federal Investigators",
-      "reading": [
-        "What happens to a family's civil rights grievance before a human investigator ever reads the file? The U.S. Education Department’s turn toward automated filtering of discrimination complaints exchanges a deliberative process for a computational triage. In Nicomachean Ethics VI, Aristotle insists that justice requires phronesis—a situational discernment that weighs particulars rather than applying rigid formulas.",
-        "The mechanism of this shift replaces active human speech with automated sorting. As outlined in Politics I, human communities deliberate over justice through logos. When an algorithm decides which complaints reach a human desk, the institution substitutes computational efficiency for shared moral reasoning, treating a grievance as a logistical backlog rather than a public claim.",
-        "Yet an alternate reading suggests that Aristotle might recognize a crude form of rule-governed routine in preliminary sorting, provided human phronesis retains final authority over the verdict. If standard operating procedures already constrain investigators, automation might simply accelerate a bureaucratic tendency rather than invent a new moral hazard. The risk, however, is that automated sorting hardens initial biases into invisible gatekeepers."
+        "Societies of control",
+        "Dividuals"
       ],
       "textsReferenced": [
-        "Nicomachean Ethics II & VI",
-        "Politics I"
+        "Postscript on the Societies of Control"
+      ],
+      "blindsidedNote": {
+        "heading": "is the code truly a black box?",
+        "text": "If the Department of Education released the source code and logic for public audit, the claim that the process is hidden would be significantly weakened."
+      },
+      "closingQuestion": "Does the convenience of an automated system outweigh the loss of a human witness to your claim?"
+    },
+    "aristotle": {
+      "headline": "is practical wisdom possible without a human judge?",
+      "reading": [
+        "A judge listens to two sides of a story. They weigh the context and the intent of the people involved. This is phronesis, or practical wisdom. It is the ability to discern the right path in a complex situation. Now, a computer program performs this task.",
+        "Aristotle argues that human association relies on logos, or shared speech. We deliberate together to find what is just. When an algorithm replaces this deliberation, the state stops being a community. It becomes a machine that sorts inputs. The moral weight of the decision is lost.",
+        "The same tool could be viewed as a way to remove human bias. A lawyer might be tired or prejudiced. A program follows the same rules for everyone, every time. It could ensure that the law is applied with perfect consistency across the country.",
+        "We are left with a system that can process cases but cannot understand them. It lacks the capacity to see the human life behind the data. Justice requires a person who can feel the weight of their own choices. A machine can only calculate the next step in a sequence."
       ],
       "keyConcepts": [
         "Phronesis",
-        "Logos",
-        "Politeia"
+        "Logos"
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics"
       ],
       "blindsidedNote": {
-        "heading": "Why this blindsides Aristotle",
-        "text": "Aristotle roots practical wisdom in a living agent’s character and ongoing habituation. He lacks a framework for automated systems that mimic the outputs of judgment without possessing a soul or the capacity for genuine civic deliberation."
+        "heading": "can algorithms be programmed for discernment?",
+        "text": "If developers successfully programmed the software to weigh context and nuance as a judge does, the claim that machines lack practical wisdom would face a serious challenge."
       },
-      "closingQuestion": "Can a computational system ever be designed to recognize the emotional weight of a civil rights grievance, or does automation inherently reduce human suffering to data points?",
-      "passageKey": "omit"
+      "closingQuestion": "Can a system that treats every case as a data point ever truly provide justice?"
+    },
+    "michel_foucault": {
+      "headline": "can a machine define the truth of a student's grievance?",
+      "reading": [
+        "A parent writes a letter detailing how a school ignores their child's needs. The paper used to land on a desk where a lawyer read every word. Now, a software program scans the text for specific keywords. It decides if the complaint is actionable or noise.",
+        "Foucault describes dividing practices as ways of sorting people into categories. The system labels a grievance as valid or invalid based on its own internal logic. This process creates a reality where only certain types of suffering exist for the state. If a student's experience does not fit the software's vocabulary, it vanishes from the record.",
+        "This same system could be seen as a tool for fairness. It might speed up the process for thousands of families who previously waited years for a human to finish reading their files. By clearing the backlog, it could ensure that the most urgent cases reach a person faster.",
+        "We cannot know if this filter truly protects rights or simply hides them. The machine manages the population as a set of data points. It does not engage with the student as a person. The state becomes a processor of statistics rather than a guardian of justice."
+      ],
+      "keyConcepts": [
+        "Biopower",
+        "Dividing practices"
+      ],
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "blindsidedNote": {
+        "heading": "does the filter actually improve speed?",
+        "text": "If data shows that AI screening leads to more investigations being opened than the human-only process, the argument that it silences voices would lose its primary evidence."
+      },
+      "closingQuestion": "Would you trust a machine to decide if your child's experience of discrimination is worth a human's time?"
     }
-  }
+  },
+  "editVersion": 2
 }

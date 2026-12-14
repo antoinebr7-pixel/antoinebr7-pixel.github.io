@@ -273,28 +273,26 @@
   },
   "archiveEdits": {
     "ibn_khaldun": {
-      "headline": "The Tax Trap: Ibn Khaldun and the Urban Fiscal Cycle",
+      "headline": "Does raising taxes on the wealthy always weaken a city?",
       "reading": [
-        "When a city begins to tax its most productive citizens at higher rates to cover rising costs, is it a sign of prudent management or the beginning of a terminal decline? Ibn Khaldun argued that the health of a state is tied to its fiscal modesty. In The Muqaddimah, he observed that low tax assessments encourage enterprise, while heavy burdens eventually shrink the tax base, forcing the state to raise rates further in a desperate cycle of exhaustion.",
-        "This mechanism suggests that New York’s current fiscal debates are not merely about policy, but about the underlying social cohesion, or asabiyyah. As urban centers grow, they often trade the shared sacrifice of their founding generations for complex, bureaucratic regulation. When a government relies on extraction rather than fostering the conditions for broad-based prosperity, it risks losing the very dynamism that once defined its success.",
-        "However, one must consider if this model holds in a modern context. If a city provides unique infrastructure, global market access, and institutional prestige, can it sustain higher taxes without the collapse Khaldun predicted? If the state’s value proposition remains high, the departure of capital might be slower or less absolute than his agrarian-based theory suggests."
-      ],
-      "textsReferenced": [
-        "The Muqaddimah III.38",
-        "The Muqaddimah Book III"
+        "A bakery owner in Brooklyn calculates his monthly flour bill against the latest municipal assessment. He wonders how many more price increases his neighborhood can absorb before regular customers stop buying bread entirely. Each rate adjustment alters the quiet calculations that keep a small enterprise open from one season to the next.",
+        "Ibn Khaldun describes how political entities rise through shared solidarity, which he calls asabiyyah. When a city is young, moderate assessments encourage merchants to build lasting enterprises because the rewards easily outweigh the costs. The community grows strong precisely because everyone feels a stake in collective prosperity.",
+        "A high tax policy can also signal a government deeply committed to public goods like transit and housing. If residents see reliable subways and well-funded schools, the higher extraction might simply purchase a better civic foundation rather than driving capital away.",
+        "The Muqaddimah shows that when the state turns to heavy extraction to offset declining growth, the math changes. The burden falls hardest on mobile producers who can simply move their operations across state lines. The remaining residents shoulder a heavier share, which accelerates the decline of local commerce.",
+        "We cannot know if current cost of living pressures in New York stem entirely from tax rates or from global supply chains. The outcome depends entirely on whether taxpayers feel included in the city's future or cornered by its demands. Every municipal budget vote forces leaders to choose between preserving enterprise and funding urgent social needs."
       ],
       "keyConcepts": [
         "Asabiyyah",
-        "Fiscal exhaustion",
-        "Umran",
-        "Institutional memory"
+        "Extractive taxation"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah"
       ],
       "blindsidedNote": {
-        "heading": "The Limits of the Agrarian Lens",
-        "text": "Ibn Khaldun’s model assumes an economy where taxation directly correlates to the physical output of land and local loyalty. He does not account for the resilience of globalized, high-tech urban hubs where capital is tied to international financial networks rather than local production. Consequently, he may overestimate the speed at which a city like New York collapses under fiscal pressure, as he ignores how institutional prestige and global market access can sustain a city despite inefficient local governance."
+        "heading": "Can tax increases ever strengthen social bonds?",
+        "text": "If revenue from high earners successfully funds universal childcare and housing stability, wealthy residents might stay for the improved quality of life, falsifying the prediction of inevitable capital flight."
       },
-      "closingQuestion": "If a city’s primary resource is its global connectivity rather than local physical production, does the traditional link between tax rates and social collapse still hold?",
-      "passageKey": "omit"
+      "closingQuestion": "Would you stay and pay more if you could not be sure your neighbors were doing the same?"
     },
     "rene_girard": {
       "headline": "The Ritual of the Tax Code: Mimetic Rivalry in Urban Policy",
@@ -320,5 +318,6 @@
       "closingQuestion": "If we strip away the moral framing of tax policy, does the underlying economic problem become more solvable, or does the loss of a common enemy reveal deeper, more dangerous fractures?",
       "passageKey": "omit"
     }
-  }
+  },
+  "editVersion": 2
 }

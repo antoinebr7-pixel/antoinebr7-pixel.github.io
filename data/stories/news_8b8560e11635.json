@@ -272,5 +272,71 @@
       "model": "gemini-3-flash-preview",
       "cached": false
     }
-  }
+  },
+  "archiveEdits": {
+    "michel_foucault": {
+      "headline": "does federal oversight change the truth of legal training?",
+      "reading": [
+        "A law school dean reviews a stack of applications. They check for grades, but also for specific institutional markers. These markers act as a filter. They define what a competent lawyer looks like before a student ever enters a courtroom.",
+        "Foucault describes dividing practices as the ways institutions categorize people to maintain order. By challenging the accreditation authority of the American Bar Association, the state shifts how it sorts these schools. It moves from a professional guild model to a state-led classification system. This changes the regime of truth, or the set of rules that decide which knowledge is considered valid.",
+        "This shift could be seen as a way to strip away biased standards. Yet, it could also be a way to impose a new set of state-mandated biases. The schools must now align with federal metrics to survive. They become visible to a new set of inspectors who define excellence through political compliance.",
+        "We cannot know if this leads to better lawyers or simply more compliant ones. The power to define the expert is the power to shape the profession. The dean must now decide whether to adapt to these new categories or risk losing the status that makes their school legitimate."
+      ],
+      "keyConcepts": [
+        "dividing practices",
+        "regime of truth"
+      ],
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "blindsidedNote": {
+        "heading": "can professional autonomy survive state pressure?",
+        "text": "If law schools find ways to maintain high standards despite new federal rules, we would have to admit that professional identity is more resilient than the state's gaze."
+      },
+      "closingQuestion": "Would you accept a degree from an institution that prioritizes state alignment over professional tradition?"
+    },
+    "confucius": {
+      "headline": "can a title hold meaning without public trust?",
+      "reading": [
+        "Two neighbors argue over a property line. One claims the survey is wrong because the surveyor was biased. The other argues the survey is valid because the surveyor holds the official title. They cannot agree on the truth because they have lost faith in the referee.",
+        "Confucius discusses Zhengming, or the rectification of names, in the Analects. He argues that if a title does not match the reality of a person's conduct, the state falls into disorder. When the administration claims the American Bar Association has strayed from its role, it is attacking the association's name. It suggests the institution no longer performs the duty it claims to represent.",
+        "This also touches on Xin, or public confidence. If the public no longer believes the accreditor acts with neutrality, the authority of that body vanishes. Alternatively, if the state replaces the accreditor for political reasons, it might destroy the very trust it claims to restore. The institution loses its function when it is seen as a tool for personal gain rather than public duty.",
+        "There is no certainty that a new system will be better. It may only lead to more confusion. The institution faces a choice: prove its impartiality through transparent action or lose its place as a trusted guide."
+      ],
+      "keyConcepts": [
+        "Zhengming",
+        "Xin"
+      ],
+      "textsReferenced": [
+        "Analects"
+      ],
+      "blindsidedNote": {
+        "heading": "is trust restored by changing the guard?",
+        "text": "If a new accreditation body gains immediate respect from law schools and the public, we would have to reconsider if the old institution was as essential as we thought."
+      },
+      "closingQuestion": "When an institution loses your trust, do you prefer to reform it from within or replace it entirely?"
+    },
+    "john_locke": {
+      "headline": "does executive power threaten the stability of professional life?",
+      "reading": [
+        "A shopkeeper keeps their ledger in a locked drawer. They expect the law to protect that drawer from arbitrary search. If the local magistrate suddenly demands the ledger without a clear reason, the shopkeeper loses their sense of security. The rules of business have changed overnight.",
+        "Locke argues in the Second Treatise that political power is a fiduciary trust. It is granted to protect civil interests through standing laws. When the state revokes the accreditation authority of the American Bar Association, it risks replacing these stable rules with executive discretion. This makes the future of legal education feel unpredictable to those who have invested their careers in it.",
+        "This action might be seen as a necessary correction to a system that has become too insular. However, it could also be a misuse of civil power. If the state uses its reach to punish associations for their internal ideological commitments, it oversteps its role as an impartial judge. It creates a climate where professional standing depends on the current administration's favor.",
+        "The uncertainty here is deep. We do not know if this move will strengthen the law or erode the trust that keeps it functioning. The legal profession must decide if it will defend its independence or yield to the pressure of the state."
+      ],
+      "keyConcepts": [
+        "fiduciary trust",
+        "standing laws"
+      ],
+      "textsReferenced": [
+        "Two Treatises of Government"
+      ],
+      "blindsidedNote": {
+        "heading": "does political intervention always lead to instability?",
+        "text": "If the new accreditation process leads to clearer, more objective standards that everyone accepts, we would have to admit that executive intervention can sometimes serve the public interest."
+      },
+      "closingQuestion": "Is it better to have a flawed system that is predictable or a new system that promises change but lacks a history of trust?"
+    }
+  },
+  "editVersion": 2
 }

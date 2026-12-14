@@ -275,28 +275,68 @@
   },
   "archiveEdits": {
     "rene_girard": {
-      "headline": "The Mirror Race for the Ghost in the Machine",
+      "headline": "How does rivalry turn AI labs into mirror images?",
       "reading": [
-        "Why does the tech industry treat recursive self-improvement (RSI) as a holy grail despite evidence of a 'creativity' plateau? In 'Deceit, Desire, and the Novel', desire is never direct; it is triangular. A lab does not value RSI for its objective utility alone, but because a prestigious rival has designated it the ultimate prize. The competitor is not just an obstacle but a 'model' whose very pursuit validates the object’s worth, turning a technical milestone into a metaphysical necessity.",
-        "As labs converge on identical benchmarks and secret development cycles, they enter what 'Violence and the Sacred' calls a 'crisis of undifferentiation.' The more they compete, the more they resemble one another, losing their unique institutional identities to become mirror images. This symmetry fuels a paranoid feedback loop: if a rival goes silent, it is interpreted not as a technical failure, but as a sign they have crossed the threshold, compelling others to accelerate regardless of the material risks or the lack of creative persistence in their models.",
-        "Hypothetically, this could lead to an escalation described in 'Battling to the End', where the rivalry becomes detached from rational self-interest. If the 'creativity' required for RSI remains elusive, the industry might not pivot to more grounded goals. Instead, the mimetic pressure could drive them to double down on hardware and scale, treating the sheer magnitude of investment as a way to maintain parity with a rival who is perceived to be on the verge of a breakthrough, even if that breakthrough remains a mirage."
-      ],
-      "textsReferenced": [
-        "Deceit, Desire, and the Novel",
-        "Violence and the Sacred",
-        "Battling to the End"
+        "Two rival laboratories build identical computing clusters because each fears the other will reach recursive self-improvement first. Neither lab wants the technology for its own use. Each wants it simply because the competitor treats it as the ultimate prize.",
+        "Girard explores in Deceit, Desire, and the Novel how human ambition is rarely direct. We choose our goals by watching what other people desire, letting our rivals point us toward the objects we chase.",
+        "As both firms buy the same hardware and hire the same specialists, their differences melt away. They become mirror images locked in a tight loop of mutual imitation and escalating suspicion.",
+        "The silence at academic conferences reflects this deep mimetic crisis. When every conversation becomes a weapon in a secret race, open scientific exchange collapses into competitive rivalry."
       ],
       "keyConcepts": [
         "Triangular desire",
-        "Crisis of undifferentiation",
-        "Mimetic reciprocity"
+        "Mimetic crisis"
+      ],
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel"
       ],
       "blindsidedNote": {
-        "heading": "The Materiality of the Bottleneck",
-        "text": "Girard’s framework assumes that the 'obstacle' is always another human subject or rival. This lens might misinterpret a purely engineering-based failure—such as the physical limits of current silicon or the lack of novel data—as a manifestation of social rivalry. If the 'race' is hitting a hard ceiling of physical reality, Girard’s focus on human desire risks ignoring the possibility that the technology simply cannot do what the rivals imagine it can."
+        "heading": "Can collaborative safety ever break a mimetic deadlock?",
+        "text": "If three independent laboratories suddenly agreed to share safety benchmarks without losing competitive standing, our belief in inevitable rivalry would weaken."
       },
-      "closingQuestion": "If the breakthrough of recursive improvement remains a mirage, who will be cast as the scapegoat for the billions in wasted capital?",
-      "passageKey": "omit"
+      "closingQuestion": "Would you abandon a race if winning meant becoming identical to your fiercest rival?"
+    },
+    "bronislaw_malinowski": {
+      "headline": "Why do labs chase the myth of self-improving machines?",
+      "reading": [
+        "Engineers stare at blank terminal screens waiting for code to rewrite itself. When tests reveal current models lack basic creativity, the team does not stop working. Instead, the lab increases security and starts whispering about hidden breakthroughs.",
+        "Malinowski describes in Magic, Science and Religion how rituals emerge where practical control ends. Sailors do not use magic in calm harbors where ordinary navigation works. They turn to spells only when facing open water and unpredictable storms.",
+        "Recursive self-improvement functions as modern magic for researchers facing an unbridgeable technical gap. The uncertain reality of machine intelligence creates anxiety that simple hardware upgrades cannot cure.",
+        "The intense secrecy surrounding these projects serves a psychological need rather than a technical one. By hiding their progress behind locked doors, developers create a sacred space where failure is temporarily suspended and hope remains intact."
+      ],
+      "keyConcepts": [
+        "Functional magic",
+        "Institutional rituals"
+      ],
+      "textsReferenced": [
+        "Magic, Science and Religion"
+      ],
+      "blindsidedNote": {
+        "heading": "Does ritual ever produce real breakthroughs?",
+        "text": "If a secret laboratory actually achieves autonomous improvement next month, our view of these secrecy practices as mere magic would need immediate revision."
+      },
+      "closingQuestion": "Would you protect your team with comforting rituals if your project faced certain failure?"
+    },
+    "karl_popper": {
+      "headline": "Why does secrecy turn computer code into dogma?",
+      "reading": [
+        "A research team claims its newest model can improve its own architecture overnight. When outside experts ask to inspect the training runs, the lab shuts the door in the name of proprietary security.",
+        "Popper argues in The Logic of Scientific Discovery that a claim must risk refutation to remain scientific. If a theory is protected from any possible test, it ceases to be science and hardens into dogma.",
+        "Hiding software development behind high fences creates a convenient immunizing stratagem. Internal failures are quietly erased while unsupported claims about recursive capabilities circulate without challenge.",
+        "This retreat from open peer review destroys the feedback loops needed to catch errors early. A system shielded from empirical correction grows more brittle even as its makers proclaim its expanding strength."
+      ],
+      "keyConcepts": [
+        "Immunizing stratagems",
+        "Falsifiability"
+      ],
+      "textsReferenced": [
+        "The Logic of Scientific Discovery"
+      ],
+      "blindsidedNote": {
+        "heading": "Can proprietary audits replace open science?",
+        "text": "If independent third-party inspectors consistently verified secret breakthroughs without leaks, our insistence on total transparency might look overly rigid."
+      },
+      "closingQuestion": "Would you trust a machine's capability if its makers refused to let anyone test it?"
     }
-  }
+  },
+  "editVersion": 2
 }

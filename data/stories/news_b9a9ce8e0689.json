@@ -274,28 +274,68 @@
   },
   "archiveEdits": {
     "thomas_hobbes": {
-      "headline": "The Sovereign’s Promise and the Waiting Room",
+      "headline": "who holds the power to prioritize a patient?",
       "reading": [
-        "If a patient waits six months for a surgery, is this a failure of medicine or a failure of the social contract? Thomas Hobbes would argue that the problem is not the scarcity of doctors, but the absence of a credible mechanism to enforce the state’s promise of care. When the sovereign guarantees health but cannot deliver it, the 'covenant' becomes a hollow word, leaving citizens to navigate a system where they must compete for access as if they were in a state of nature.",
-        "In this view, the queue is not merely a logistical bottleneck; it is a structural breakdown. Hobbes posited that without a 'sword'—a power capable of compelling performance—agreements are void. If the state promises universal access but lacks the authority or capacity to enforce that promise, it creates a vacuum. Patients, fearing they will be left behind, begin to view the system with the same 'diffidence' or preemptive anxiety that Hobbes described as the root of human conflict.",
-        "Yet, one might argue that the state’s failure to provide care does not necessarily lead to the collapse of public order. Hobbes’s model assumes that the sovereign must be absolute to prevent chaos, but modern systems often function through a messy, decentralized compromise. If citizens continue to pay taxes and follow laws despite long wait times, it suggests that the 'covenant' is sustained by more than just the threat of the sword; it is sustained by a shared, if frustrated, belief in the legitimacy of the institution itself."
-      ],
-      "textsReferenced": [
-        "Leviathan Ch. XIII",
-        "Leviathan Ch. XVII"
+        "Two people reach a doorway at the same time. Both want to pass through, but neither knows if the other will yield. They hesitate, creating a bottleneck. The delay is not because they dislike each other, but because they both fear being pushed aside.",
+        "Hobbes calls this state of mind diffidence in Leviathan. It is the natural anxiety that arises when we do not know if others will play by the rules. In a medical system, if patients do not trust that the rules are fair, they worry about being left behind. This fear creates the long lines we see in the news.",
+        "The problem is a covenant without the sword. A promise to provide care is only as good as the power to enforce it. If the state cannot guarantee that an appointment will happen on time, the promise loses its meaning. The system becomes a scramble for resources where everyone tries to get ahead of the next person.",
+        "Conversely, this same lack of a sword could lead to a new form of cooperation. If patients and doctors realize the system is failing, they might create their own informal networks to help each other. We are left wondering if the state is the only one who can fix the wait times or if the people themselves will find a way to enforce their own order."
       ],
       "keyConcepts": [
         "Diffidence",
-        "Covenants",
-        "Sovereign Authority",
-        "Public Judgment"
+        "Covenants without the sword"
+      ],
+      "textsReferenced": [
+        "Leviathan"
       ],
       "blindsidedNote": {
-        "heading": "The Limits of the Sovereign Lens",
-        "text": "Hobbes’s framework focuses on the necessity of a singular, absolute authority to prevent conflict. It struggles to explain how modern societies maintain stability through decentralized, non-state actors—such as private clinics, community health initiatives, or digital platforms—that often bypass the sovereign to solve problems. Hobbes assumes that if the central authority fails, the system must collapse, but he overlooks the capacity for social cooperation to persist in the gaps left by a weak or inefficient state."
+        "heading": "is the state truly the only enforcer?",
+        "text": "If private medical groups create reliable, self-governing waitlist standards that people trust, it would show that a central sovereign is not the only way to resolve diffidence."
       },
-      "closingQuestion": "If a government fails to fulfill its core promises, does the social contract dissolve, or does it merely transform into a different, less formal set of expectations?",
-      "passageKey": "omit"
+      "closingQuestion": "Do you trust a central authority to decide your place in line, or would you rather negotiate your own path?"
+    },
+    "ibn_khaldun": {
+      "headline": "does fiscal strain define the length of a medical queue?",
+      "reading": [
+        "A small town builds a stone wall to keep out invaders. At first, everyone helps because they share a common goal. Over time, they hire guards to watch the wall. Eventually, the town grows, the guards demand higher pay, and the wall falls into disrepair because no one remembers why it was built.",
+        "In The Muqaddimah, Ibn Khaldun describes asabiyyah as this shared purpose that binds a group together. It is the social glue that makes a state strong. When a state takes on too many tasks, like managing every medical appointment, it stretches its resources thin. The original spirit of the project fades.",
+        "Long wait times for care might show that the state has moved past its foundational strength. It tries to manage a vast system while its tax base struggles to keep up with the cost. The system shifts from a shared mission to a rigid, bureaucratic machine that simply tries to survive.",
+        "This same idea could suggest that the state is merely evolving. Perhaps a large, standardized system is the only way to reach everyone. If we see shorter wait times in the future, it might mean the state has found a new way to align its goals with its citizens. We cannot be sure if this is a sign of decline or a necessary phase of growth."
+      ],
+      "keyConcepts": [
+        "Asabiyyah",
+        "Fiscal limits"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah (Prolegomena)"
+      ],
+      "blindsidedNote": {
+        "heading": "can a system regain its purpose?",
+        "text": "If a state successfully decentralizes medical funding while keeping service quality high, it would challenge the idea that administrative expansion always leads to decay."
+      },
+      "closingQuestion": "Would you prefer a smaller system that reflects your local community or a massive one that promises to cover everyone?"
+    },
+    "john_stuart_mill": {
+      "headline": "does standardization stifle the quality of care?",
+      "reading": [
+        "A gardener plants only one type of rose across an entire field. The flowers look uniform and neat. When a new blight arrives, the entire crop dies because no variety exists to resist the disease. A messy, diverse garden might have survived.",
+        "John Stuart Mill argues in On Liberty that progress depends on experiments in living. When we force every medical clinic to follow the same rules, we lose the chance to see which methods work best. Long wait times might be the price we pay for a system that prevents anyone from trying a different approach.",
+        "The tyranny of prevailing opinion can trap a system in a dead dogma. If the public believes that only one model of care is correct, they will stop looking for improvements. The system becomes rigid and slow, unable to adapt to the changing needs of patients. The wait times become a permanent feature of a landscape that refuses to change.",
+        "This same push for uniformity could also be a shield. It might protect the vulnerable from being exploited by experimental, unproven treatments. If we allow too much variety, we risk losing the safety that comes with a standard. We are uncertain if the wait is a symptom of a dying model or a necessary safeguard for the public good."
+      ],
+      "keyConcepts": [
+        "Experiments in living",
+        "Tyranny of prevailing opinion"
+      ],
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "blindsidedNote": {
+        "heading": "can standardization ever lead to innovation?",
+        "text": "If a centralized system creates a high-speed data loop that allows it to test and adopt new clinic methods faster than a fragmented market, it would challenge the claim that variety is the only path to progress."
+      },
+      "closingQuestion": "Would you accept a less standardized medical system if it meant shorter waits but also less certainty about the quality of care?"
     }
-  }
+  },
+  "editVersion": 2
 }

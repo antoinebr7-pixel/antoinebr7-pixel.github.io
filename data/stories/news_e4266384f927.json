@@ -272,28 +272,65 @@
   },
   "archiveEdits": {
     "gilles_deleuze": {
-      "headline": "The Gated Horizon: Financial Modulation and the Private Firm",
+      "headline": "why is access becoming a form of control?",
       "reading": [
-        "When a company like OpenAI captures massive value while remaining private, it creates a horizon that most people can see but never reach. This is not the old-fashioned factory gate, where you either punch in or stay out. Instead, it functions like a digital password or a credit score: a continuous, invisible modulation of access that determines who participates in the growth of the future and who remains a mere user of the output.",
-        "Deleuze argued that we have moved from disciplinary sites—schools and factories—to open-ended control. In this model, power does not just lock you in; it tracks your data profile, your 'dividual' status, and your proximity to capital. By keeping growth private, these firms create a closed circuit where the 'rhizome' of innovation is actually a gated network. The mechanism is not just secrecy, but the constant adjustment of who is allowed to hold equity, effectively turning financial participation into a high-speed, algorithmic privilege.",
-        "Yet, one could argue this is less a new form of control and more a return to older, exclusionary forms of aristocratic capital. If we view these firms through the lens of 'A Thousand Plateaus,' we might see their private status as a desperate attempt to reterritorialize value in an age where digital information wants to flow freely. Is this truly a new society of control, or is it simply a brittle, defensive reaction by institutions trying to stop the decentralizing power of the network?"
-      ],
-      "textsReferenced": [
-        "Postscript on the Societies of Control (1990)",
-        "A Thousand Plateaus"
+        "Two people stand before a digital gate. One has the right credentials and passes through instantly. The other lacks the correct institutional standing and remains outside. The gate does not use a physical wall to stop the second person. It uses a silent, invisible check of their status.",
+        "Deleuze identifies this as the shift toward societies of control. Power no longer relies on confining people within a factory or a prison. Instead, it manages access through constant modulation. A private company that limits investment to a select group is using this exact mechanism. It does not forbid the public from participating by decree; it simply gates the flow of capital through passwords and institutional requirements.",
+        "This same gatekeeping can be viewed as a way to preserve order. If the firm argues that only elite investors have the expertise to manage such complex technology, the control appears as a protective measure. It prevents the volatility that might come from broader, less informed participation.",
+        "We remain uncertain if this system is stable. If the gate becomes too exclusive, the network might lose its vitality. If it opens too wide, the power to modulate access might dissolve entirely."
       ],
       "keyConcepts": [
-        "Societies of Control",
-        "Dividual",
-        "Deterritorialization",
-        "Modulation"
+        "societies of control"
+      ],
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
       ],
       "blindsidedNote": {
-        "heading": "The Weight of the Law",
-        "text": "Deleuze’s framework often treats power as a fluid, algorithmic flow, which risks ignoring the heavy, static reality of securities law. These regulations are not merely 'control' mechanisms; they are rigid, state-mandated bottlenecks designed to prevent retail participation. By focusing on the 'modulation' of access, the analysis may overlook that these barriers are often the result of legacy legal frameworks rather than a sophisticated, modern strategy of control."
+        "heading": "is exclusion the only way to manage high-velocity systems?",
+        "text": "If a system requires constant adjustment of access to function, what evidence would prove that this control is actually harming the public rather than just protecting the firm's internal stability?"
       },
-      "closingQuestion": "If the most significant value-generating networks are now privately gated, does the 'dividual' retain any capacity to influence the direction of the technology they help train?",
-      "passageKey": "omit"
+      "closingQuestion": "Would you accept a restricted system if it guaranteed the survival of the technology you use every day?"
+    },
+    "karl_marx": {
+      "headline": "how does private ownership of growth mask social labor?",
+      "reading": [
+        "A baker sells bread in the morning. The price seems to reflect only the flour and the time spent kneading. We rarely see the thousands of hands that harvested the grain or the engineers who built the oven. The bread exists as a simple object on a shelf, divorced from the complex web of human effort that brought it to life.",
+        "Marx describes this as commodity fetishism. It is the process where the social relations between people are hidden behind the appearance of a thing. When a private tech firm grows its value in secret, the company acts like that loaf of bread. Its valuation appears to be a natural, autonomous number on a screen. It hides the fact that the growth relies on the collective data and intellectual heritage of the public.",
+        "This same logic can also show how value is created. If workers gain ownership of their tools, the fetishism fades. The social nature of their labor becomes clear because they control the output. The mystery of the price vanishes when the producers are the ones setting the terms.",
+        "We are left with a persistent uncertainty about who truly owns the future. If the firm remains private, the public labor that fuels the model stays invisible. If the firm goes public, the market might just turn that same labor into a new type of fetishized stock."
+      ],
+      "keyConcepts": [
+        "commodity fetishism"
+      ],
+      "textsReferenced": [
+        "Capital (Das Kapital)"
+      ],
+      "blindsidedNote": {
+        "heading": "does transparency change the nature of capital?",
+        "text": "If a firm went public tomorrow, would the underlying labor become visible, or would the stock price simply become a new fetishized object that hides the same exploitative relations?"
+      },
+      "closingQuestion": "Would you value a company differently if you could see the specific individual contributions behind every line of its code?"
+    },
+    "john_rawls": {
+      "headline": "can private wealth creation ever be just?",
+      "reading": [
+        "Two paths lie before a growing company. One path keeps shares within a small circle of wealthy backers. The other path opens ownership to the public as soon as the firm turns a profit. The first path might lead to faster innovation. The second path might lead to a more equal distribution of wealth.",
+        "Rawls introduces the difference principle to judge such choices. It suggests that economic inequality is only fair if it benefits the least advantaged members of society. When a company sequesters its growth, it fails this test. The public is excluded from the gains, while the risks of the new technology—such as job displacement—are shared by everyone.",
+        "The same principle could point the other way. If the private nature of the firm allows it to solve a major social problem more quickly than a public company could, the inequality might be justified. The gain for the least advantaged would come from the technology itself, not from owning the stock.",
+        "This leaves us in a state of deep doubt. We cannot know if the private path is helping or hurting until we see the long-term impact on the most vulnerable."
+      ],
+      "keyConcepts": [
+        "difference principle"
+      ],
+      "textsReferenced": [
+        "A Theory of Justice"
+      ],
+      "blindsidedNote": {
+        "heading": "how do we weigh technological benefit against ownership?",
+        "text": "If a private firm provides a service that makes life cheaper for the poor, does that outweigh the injustice of excluding them from the firm's financial growth?"
+      },
+      "closingQuestion": "Would you support a company that excludes you from its profits if it also significantly improved your quality of life?"
     }
-  }
+  },
+  "editVersion": 2
 }
