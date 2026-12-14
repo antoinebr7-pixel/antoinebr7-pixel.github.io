@@ -13,7 +13,7 @@ const paths = [
   ['Political realism', 'What can leaders afford to do to keep power?', 'niccolo_machiavelli thomas_hobbes'],
   ['Mimetic theory', 'How do rivals come to want the same thing?', 'rene_girard'],
   ['Empiricism', 'How far can experience take us in predicting what comes next?', 'david_hume john_locke'],
-  ['Rationalism', 'What can we establish by reasoning alone?', 'rene_descartes'],
+  ['Rationalism', 'What can we establish by reasoning alone?', 'rene_descartes baruch_spinoza'],
   ['Kantian ethics', 'Could everyone live by the rule behind this choice?', 'immanuel_kant'],
   ['Utilitarianism', 'Whose well-being counts when we weigh the consequences?', 'john_stuart_mill'],
   ['Critical rationalism', 'What evidence would change our minds?', 'karl_popper'],

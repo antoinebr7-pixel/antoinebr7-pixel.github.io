@@ -1,5 +1,5 @@
 /**
- * Curated Roster of 34 Thinkers across 4 Primary Disciplines,
+ * Curated Roster of 35 Thinkers across 4 Primary Disciplines,
  * 8 Philosophical Traditions/Schools, 12 Countries, Top 10 Giants,
  * and 3 Cross-Disciplinary Polymaths (Aristotle, Ibn Khaldun, Michel Foucault).
  *
@@ -787,7 +787,7 @@ const RAW_THINKERS = [
     ],
   },
 
-  // ── Epistemology (The Theory of Knowledge) — 7 ────────────────────────────
+  // ── Epistemology (The Theory of Knowledge) — 8 ────────────────────────────
   {
     id: 'rene_descartes',
     name: 'René Descartes',
@@ -845,6 +845,38 @@ const RAW_THINKERS = [
       'deepfake', 'synthetic', 'ai', 'truth', 'doubt', 'verify',
       'certainty', 'misinformation', 'simulation', 'consciousness', 'rational',
     ],
+  },
+  {
+    id: 'baruch_spinoza',
+    name: 'Baruch Spinoza',
+    lifespan: '1632–1677',
+    discipline: 'Epistemology',
+    disciplineId: 'epistemology',
+    isPolymath: false,
+    wikiSlug: 'Baruch_Spinoza',
+    portrait: '/portraits/baruch_spinoza.jpg',
+    summary: 'A Dutch rationalist who examined how emotions, social conditions, and understanding shape our freedom.',
+    majorWorks: ['Ethics', 'Theological-Political Treatise', 'Political Treatise'],
+    keyConcepts: ['Conatus', 'Imitation of the affects', 'Freedom to philosophize'],
+    textualMechanisms: [
+      {
+        text: 'Ethics III, propositions 6 and 27',
+        mechanism: 'Each thing strives to persist. When we imagine someone like us experiencing an emotion, we can come to feel it ourselves. Look at how the circle of people we identify with spreads fear, anger, or solidarity.',
+      },
+      {
+        text: 'Ethics V, proposition 3',
+        mechanism: 'Forming a clear idea of a passion changes how it acts on us. Ask whether understanding the causes of a reaction changes the choices available to the people feeling it.',
+      },
+      {
+        text: 'Theological-Political Treatise, chapter 20',
+        mechanism: 'Authorities can restrict what people say more readily than what they think. Restrictions on speech can feed distrust or hypocrisy where they seek to secure public order.',
+      },
+    ],
+    bannedCliches: ['everything happens for a reason', 'emotion is the enemy of reason'],
+    worldviewLens: 'Traces how shared emotions and institutional conditions shape what people are able to think and do together.',
+    blindSpotTriggers: 'Cases where similar social pressures produce different responses and the evidence is too thin to identify what caused the difference.',
+    advisoryStyle: 'Useful when shared affects or restrictions on public argument change what a group can do.',
+    fallbackKeywords: ['fear', 'hope', 'censorship', 'speech', 'polarization', 'solidarity', 'outrage'],
   },
   {
     id: 'david_hume',
@@ -2085,7 +2117,7 @@ const RAW_THINKERS = [
 const SCHOOL_MAP = Object.fromEntries(SCHOOLS.map((s) => [s.id, s]));
 
 /**
- * Canonical metadata for all 34 thinkers:
+ * Canonical metadata for all 35 thinkers:
  * - country / originDetail
  * - schoolId (maps to SCHOOLS)
  * - isGiant / giantNote (curated Top 10 Giants)
@@ -2307,6 +2339,17 @@ const THINKER_METADATA = {
       {
         text: 'Divide each of the difficulties under examination into as many parts as possible, and as might be necessary for its adequate solution.',
         source: 'Discourse on the Method II (1637)',
+      },
+    ],
+  },
+  baruch_spinoza: {
+    country: 'Netherlands',
+    originDetail: 'Dutch Republic',
+    schoolId: 'empiricism_analytic',
+    quotes: [
+      {
+        text: 'Everything, in so far as it is in itself, endeavours to persist in its own being.',
+        source: 'Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)',
       },
     ],
   },

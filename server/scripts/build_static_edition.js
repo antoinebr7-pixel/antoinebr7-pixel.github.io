@@ -421,12 +421,13 @@ async function run() {
       `[build_static_edition] [new ${newlyAdded.length + 1}/${MAX_NEW_STORIES}] Selecting thinkers for (${story.source}): ${story.title}`
     );
 
-    let selection = await selectThinkersForNews({ news: story, forceRefresh: false });
+    const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
+    let selection = await selectThinkersForNews({ news: story, recentStories });
     await sleep(500);
     if (!selection || selection.provider === 'fallback') {
       console.log('[build_static_edition]   Retrying selection after 2s...');
       await sleep(2000);
-      selection = await selectThinkersForNews({ news: story, forceRefresh: true });
+      selection = await selectThinkersForNews({ news: story, recentStories, forceRefresh: true });
       await sleep(500);
     }
 

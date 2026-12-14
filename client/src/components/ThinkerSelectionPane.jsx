@@ -11,7 +11,7 @@ function formatStoryDate(iso) {
 export default function ThinkerSelectionPane({
   story,
   selection,
-  thinkerCount = 34,
+  thinkerCount = 35,
   loadingSelection,
   selectionError,
   onSelectThinker,
@@ -196,7 +196,7 @@ export default function ThinkerSelectionPane({
                 className="text-btn"
                 onClick={onOpenDirectory}
               >
-                Explore all {thinkerCount || 34} thinkers →
+                Explore all {thinkerCount || 35} thinkers →
               </button>
             </div>
           </>

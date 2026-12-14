@@ -547,6 +547,7 @@ export async function selectThinkersForNews({
   news,
   forceRefresh = false,
   forceRefreshContext = false,
+  recentStories = [],
   runtimeKeys = {},
 }) {
   if (!news || !news.title) {
@@ -564,7 +565,22 @@ export async function selectThinkersForNews({
       ? enrichedNews.snippet
       : undefined;
 
-  const cacheKey = `sel:${PROMPT_VERSION}:${hashNews(enrichedNews)}`;
+  const storyHash = hashNews(enrichedNews);
+  const appearances = new Map();
+  for (const story of recentStories.slice(0, 30)) {
+    for (const id of new Set(story.thinkerIds || [])) {
+      appearances.set(id, (appearances.get(id) || 0) + 1);
+    }
+  }
+  // Among equally featured thinkers, vary the order by story and keep retries stable.
+  const explorationIds = THINKERS.map(({ id }) => ({
+    id,
+    count: appearances.get(id) || 0,
+    tieBreaker: crypto.createHash('sha256').update(`${storyHash}:${id}`).digest('hex'),
+  })).sort((a, b) => a.count - b.count || a.tieBreaker.localeCompare(b.tieBreaker))
+    .slice(0, 8).map(({ id }) => id);
+
+  const cacheKey = `sel:rotation1:${PROMPT_VERSION}:${storyHash}:${explorationIds.join(',')}`;
   if (!forceRefresh) {
     const cached = getCachedRow('selection_cache', cacheKey);
     if (cached) {
@@ -583,10 +599,15 @@ export async function selectThinkersForNews({
 Your job is to inspect a real-world news item and select thinkers from a fixed ${THINKERS.length}-person roster.
 
 RULES:
-1. Pick strictly the 2 sharpest, highest-signal thinkers (exact length 2) whose specific concepts genuinely illuminate this event—do not pad with weaker third or fourth picks.
+1. Pick exactly two recommended thinkers. Make the first the strongest fit for this story.
+For the second, actively consider the exploration shortlist of less recently featured thinkers.
+Prefer a shortlisted thinker if their concept explains or questions a specific detail and adds
+a genuinely distinct interpretation. Use the full roster when the shortlist has no defensible fit.
+A good fit can illuminate a choice, conflict of duties, hidden assumption, or overlooked consequence.
+Topic overlap by itself is insufficient. Apply the same evidence standard to both picks.
 2. Pick exactly 1 distinct thinker (NOT in the recommended list) who would be BLINDSIDED, surprised, or whose core assumptions are contradicted by this event.
 3. Use ONLY exact thinkerId values from the provided roster.
-4. Pick the single most resonant verified quote for this story from one of your recommended thinkers by returning its exact thinkerId and quoteIndex (0 or 1 from their "quotes" array). Never invent quotes.
+4. Pick the single most resonant verified quote for this story from one of your recommended thinkers by returning its exact thinkerId and quoteIndex (a valid zero-based index from their "quotes" array). Never invent quotes.
 5. ANTI-HYPE SUMMARY: Interrogate the headline skeptically instead of repeating PR, clickbait, or viral hype. Distinguish surface spectacle or viral spikes from durable economic, institutional, or cultural tension (e.g., fleeting viral windfall vs. sustainable value, policy rhetoric vs. real enforcement, breakthrough hype vs. unresolved uncertainty).
 6. FACTUAL GROUNDING & HEADLINE-WORDPLAY GUARDRAIL: Base newsSummary, whySelected, and whyBlindsided strictly on Verified Factual Brief, Article Excerpt, and Summary/Snippet. Never take ironic, metaphorical, or punny headlines literally against the reported facts (for example, do not misread a headline about a "problem AI can't solve" as a mathematical failure if reporting shows the problem is pedagogical or institutional). If only a bare headline is available, keep the summary cautious and avoid inventing unverified empirical claims.
 7. Write for a curious reader over breakfast. Start with a concrete action, then ask a short question that opens up the puzzle. Explain the mechanism in everyday words. Prefer named actors and verbs. Avoid jargon, decorative metaphors, and claims about hidden motives. Use your own words throughout. Never supply direct quotations in prose.
@@ -617,7 +638,7 @@ Return valid JSON with this exact schema:
   }
 }`;
 
-  const userPrompt = `NEWS STORY:\n${formatNewsContext(enrichedNews)}\n\nROSTER OF ${THINKERS.length} THINKERS:\n${JSON.stringify(
+  const userPrompt = `NEWS STORY:\n${formatNewsContext(enrichedNews)}\n\nEXPLORATION SHORTLIST: ${explorationIds.join(', ')}\n\nROSTER OF ${THINKERS.length} THINKERS:\n${JSON.stringify(
     buildCompactDirectoryForPrompt()
   )}`;
 

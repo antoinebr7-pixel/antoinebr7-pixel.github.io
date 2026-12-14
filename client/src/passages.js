@@ -5,6 +5,11 @@ export const passages = {
     work: 'Second Treatise of Government, §202',
     url: 'https://www.gutenberg.org/files/7370/7370-h/7370-h.htm',
   },
+  baruch_spinoza: {
+    text: 'Everything, in so far as it is in itself, endeavours to persist in its own being.',
+    work: 'Ethics, Part III, proposition 6 (trans. Elwes)',
+    url: 'https://www.gutenberg.org/files/3800/3800-h/3800-h.htm',
+  },
   rene_descartes: {
     text: 'Good sense is, of all things among men, the most equally distributed',
     work: 'Discourse on Method, I',

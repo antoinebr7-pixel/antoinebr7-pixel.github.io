@@ -110,6 +110,11 @@
       "count": 1
     },
     {
+      "id": "Netherlands",
+      "label": "Netherlands",
+      "count": 1
+    },
+    {
       "id": "Poland",
       "label": "Poland",
       "count": 1
@@ -390,7 +395,8 @@
       "majorWorks": [
         "On the Genealogy of Morality",
         "Beyond Good and Evil",
-        "Thus Spoke Zarathustra"
+        "Thus Spoke Zarathustra",
+        "The Gay Science"
       ],
       "keyConcepts": [
         "Ressentiment & Moral Inversion",
@@ -411,6 +417,10 @@
         {
           "text": "Beyond Good and Evil I & V",
           "mechanism": "Moral and political vocabularies act as sign-language for underlying drives—often codifying herd risk-aversion as universal virtue."
+        },
+        {
+          "text": "The Gay Science, §370",
+          "mechanism": "Ask what draws someone to art. Exhaustion may seek rest, while an abundance of feeling may seek expression. The surface form of the artwork alone cannot settle the question."
         },
         {
           "text": "Thus Spoke Zarathustra, Prologue §5",
@@ -652,17 +662,17 @@
         },
         {
           "text": "Meditations V.20 & IX.42",
-          "mechanism": "Institutional obstruction and bad-faith opponents are treated not as shocking anomalies, but as the expected raw material upon which steady civic craft operates."
+          "mechanism": "Expect to encounter difficult people. Ask which duties remain within reach even when others refuse to cooperate."
         },
         {
-          "text": "Meditations VI.54 & IX.23",
-          "mechanism": "Through cosmic and civic interdependence (sympatheia), any faction attempting to secure narrow advantage at the expense of the whole civic body injures itself."
+          "text": "Meditations, Book VI (bee and hive, §49 in Project Gutenberg 2680) & IX.23",
+          "mechanism": "A personal victory can harm the community on which the victor depends. Ask who belongs to that community and who bears the costs."
         }
       ],
       "quotes": [
         {
-          "text": "What is not good for the swarm is not good for the bee.",
-          "source": "Meditations VI.54"
+          "text": "That which is not good for the bee-hive, cannot be good for the bee.",
+          "source": "Meditations, Book VI, §49 in Project Gutenberg 2680"
         },
         {
           "text": "Always make a sketch or plan of whatever presents itself to your mind, so as to see what sort of thing it is when stripped down to its essence.",
@@ -670,8 +680,8 @@
         }
       ],
       "quote": {
-        "text": "What is not good for the swarm is not good for the bee.",
-        "source": "Meditations VI.54"
+        "text": "That which is not good for the bee-hive, cannot be good for the bee.",
+        "source": "Meditations, Book VI, §49 in Project Gutenberg 2680"
       }
     },
     {
@@ -915,6 +925,57 @@
       "quote": {
         "text": "It is never prudent to trust completely those who have deceived us even once.",
         "source": "Meditations on First Philosophy I (1641)"
+      }
+    },
+    {
+      "id": "baruch_spinoza",
+      "name": "Baruch Spinoza",
+      "lifespan": "1632–1677",
+      "discipline": "Epistemology",
+      "disciplineId": "epistemology",
+      "country": "Netherlands",
+      "originDetail": "Dutch Republic",
+      "schoolId": "empiricism_analytic",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "giantNote": null,
+      "portrait": "/portraits/baruch_spinoza.jpg",
+      "summary": "A Dutch rationalist who examined how emotions, social conditions, and understanding shape our freedom.",
+      "polymathNote": null,
+      "majorWorks": [
+        "Ethics",
+        "Theological-Political Treatise",
+        "Political Treatise"
+      ],
+      "keyConcepts": [
+        "Conatus",
+        "Imitation of the affects",
+        "Freedom to philosophize"
+      ],
+      "textualMechanisms": [
+        {
+          "text": "Ethics III, propositions 6 and 27",
+          "mechanism": "Each thing strives to persist. When we imagine someone like us experiencing an emotion, we can come to feel it ourselves. Look at how the circle of people we identify with spreads fear, anger, or solidarity."
+        },
+        {
+          "text": "Ethics V, proposition 3",
+          "mechanism": "Forming a clear idea of a passion changes how it acts on us. Ask whether understanding the causes of a reaction changes the choices available to the people feeling it."
+        },
+        {
+          "text": "Theological-Political Treatise, chapter 20",
+          "mechanism": "Authorities can restrict what people say more readily than what they think. Restrictions on speech can feed distrust or hypocrisy where they seek to secure public order."
+        }
+      ],
+      "quotes": [
+        {
+          "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+          "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+        }
+      ],
+      "quote": {
+        "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+        "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
       }
     },
     {
