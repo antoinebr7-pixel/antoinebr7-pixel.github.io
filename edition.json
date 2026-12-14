@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T19:23:44.685Z",
+  "generatedAt": "2026-12-14T22:12:10.494Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
-  "lastRefreshAdded": 0,
-  "totalStories": 42,
+  "lastRefreshAdded": 9,
+  "totalStories": 51,
   "categories": [
     "All",
     "World",
@@ -13,18 +13,27 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "thomas_hobbes",
+    "niccolo_machiavelli",
+    "karl_popper",
+    "laozi",
+    "ludwig_wittgenstein",
+    "aristotle",
+    "ibn_khaldun",
+    "peter_sloterdijk",
+    "immanuel_kant",
+    "simone_weil",
+    "marcus_aurelius",
+    "bronislaw_malinowski",
+    "rene_descartes",
+    "clifford_geertz",
+    "frantz_fanon",
     "max_weber",
+    "rene_girard",
+    "thomas_hobbes",
     "john_locke",
     "margaret_mead",
-    "aristotle",
-    "rene_descartes",
     "friedrich_nietzsche",
-    "rene_girard",
-    "bronislaw_malinowski",
     "confucius",
-    "marcus_aurelius",
-    "niccolo_machiavelli",
     "karl_marx",
     "gilles_deleuze",
     "john_rawls",
@@ -32,44 +41,45 @@
     "claude_levi_strauss",
     "michel_foucault",
     "david_hume",
-    "immanuel_kant",
-    "ibn_khaldun",
-    "frantz_fanon",
-    "ludwig_wittgenstein",
     "hannah_arendt",
-    "clifford_geertz",
-    "laozi",
-    "simone_weil",
-    "karl_popper",
     "simone_de_beauvoir"
   ],
   "thinkerStoryMap": {
-    "thomas_hobbes": [
-      "news_c3020f8df528",
+    "niccolo_machiavelli": [
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
       "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
+      "news_333039a998e2",
+      "news_10c8d488984e"
     ],
-    "max_weber": [
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
+    "karl_popper": [
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
       "news_80c73472b5e0",
-      "news_49f821c44566"
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
     ],
-    "john_locke": [
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
+    "laozi": [
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
     ],
-    "margaret_mead": [
-      "news_0f39d9b20719",
-      "news_debeca363ed9",
-      "news_79fecba76e51",
+    "ludwig_wittgenstein": [
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
       "news_9cf552e23663",
-      "news_c6d02b705737"
+      "news_f6591f923ff3"
     ],
     "aristotle": [
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
       "news_0f39d9b20719",
       "news_0f1c0c12bca8",
       "news_5895115c4745",
@@ -83,21 +93,86 @@
       "news_f6591f923ff3",
       "news_10c8d488984e"
     ],
+    "ibn_khaldun": [
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "peter_sloterdijk": [
+      "news_7ec9ad69672d"
+    ],
+    "immanuel_kant": [
+      "news_7ec9ad69672d",
+      "news_01c31f7951dc",
+      "news_debeca363ed9",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230"
+    ],
+    "simone_weil": [
+      "news_edaf76629e27",
+      "news_d154244b7f1e",
+      "news_cca57dc957f0",
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "marcus_aurelius": [
+      "news_edaf76629e27",
+      "news_cca57dc957f0",
+      "news_ddeb7c0f6f1f",
+      "news_3b340bc77779",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "bronislaw_malinowski": [
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
     "rene_descartes": [
+      "news_d154244b7f1e",
       "news_0f39d9b20719",
       "news_64fa7f19dff3",
       "news_8592ab5b8b06",
       "news_1423b7d86862"
     ],
-    "friedrich_nietzsche": [
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
+    "clifford_geertz": [
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "frantz_fanon": [
+      "news_e5923a404bad",
+      "news_79fecba76e51"
+    ],
+    "max_weber": [
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
     ],
     "rene_girard": [
+      "news_380f45a304a0",
       "news_0f1c0c12bca8",
       "news_5dc4af01cf11",
       "news_5895115c4745",
@@ -109,35 +184,38 @@
       "news_680f66eaa28b",
       "news_3026155f49ff"
     ],
-    "bronislaw_malinowski": [
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
+    "thomas_hobbes": [
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "john_locke": [
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "margaret_mead": [
+      "news_0f39d9b20719",
+      "news_debeca363ed9",
+      "news_79fecba76e51",
+      "news_9cf552e23663",
+      "news_c6d02b705737"
+    ],
+    "friedrich_nietzsche": [
+      "news_0f1c0c12bca8",
       "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
     ],
     "confucius": [
       "news_5dc4af01cf11",
       "news_8b8560e11635",
       "news_1423b7d86862",
       "news_e4c63ff116d9"
-    ],
-    "marcus_aurelius": [
-      "news_ddeb7c0f6f1f",
-      "news_3b340bc77779",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "niccolo_machiavelli": [
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
     ],
     "karl_marx": [
       "news_e4266384f927",
@@ -173,63 +251,150 @@
     "david_hume": [
       "news_373c6fb08155"
     ],
-    "immanuel_kant": [
-      "news_debeca363ed9",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230"
-    ],
-    "ibn_khaldun": [
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
-    ],
-    "frantz_fanon": [
-      "news_79fecba76e51"
-    ],
-    "ludwig_wittgenstein": [
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
-    ],
     "hannah_arendt": [
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
-    ],
-    "clifford_geertz": [
-      "news_ed5c6b1c80df"
-    ],
-    "laozi": [
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
-    ],
-    "simone_weil": [
-      "news_5b8b9855a214",
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
-    ],
-    "karl_popper": [
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "simone_de_beauvoir": [
       "news_3bdfe4c0afce"
     ]
   },
   "stories": [
+    {
+      "id": "news_d55007c7ea03",
+      "title": "$11bn deal exposes battle to consolidate chip supply chain",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/35190016-1800-4f0b-b388-87bffb34d23a",
+      "publishedAt": "2026-12-14T21:00:07.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "Critics say JSR’s acquisition by Mitsui Chemicals risks squandering Japan’s lead in next-generation semiconductor technology ...",
+      "category": "World",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "karl_popper",
+        "laozi"
+      ]
+    },
+    {
+      "id": "news_a3729b63a68a",
+      "title": "Is mathematics solved? How AI took over a field in four years",
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04090-z",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "And why it might be coming for your discipline next.",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_popper",
+        "ludwig_wittgenstein",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_7ec9ad69672d",
+      "title": "Trade wars, real wars and the economics of the G20",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-14T15:44:55.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "From trade wars to actual wars and the risks posed by AI, the BBC's Faisal Islam unpacks the big issues on the table at the G20 summit.",
+      "category": "Economy",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "peter_sloterdijk",
+        "immanuel_kant"
+      ]
+    },
+    {
+      "id": "news_edaf76629e27",
+      "title": "What's happening with BP's sell-off in the North Sea?",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/cm5y15w1x743o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-14T14:38:35.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "The British company, which pioneered offshore drilling in a region once rich with energy, is trying to streamline and focus its operations.",
+      "category": "Economy",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "simone_weil",
+        "marcus_aurelius"
+      ]
+    },
+    {
+      "id": "news_d154244b7f1e",
+      "title": "A dog is used to smell for water pollution by a North Carlina county",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/14/nx-s1-6068176/a-dog-is-used-to-smell-for-water-pollution-by-a-north-carlina-county",
+      "publishedAt": "2026-12-14T21:57:08.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "Waste water pollution can be hard to detect. In one North Carolina county, a dog is helping out.",
+      "category": "Tech",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "simone_weil",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_01c31f7951dc",
+      "title": "Do blacklisted Russian firms still channel a vital alloy to America?",
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/09/do-blacklisted-russian-firms-still-channel-a-vital-alloy-to-america",
+      "publishedAt": "2026-12-09T22:23:54.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "After Russia invaded Ukraine in February 2022 Evraz became toxic. In 2023 Evraz Nikom was renamed Czech Vanadium. The following year Evraz sold it to a company called Metco and incorporated in Abu ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "bronislaw_malinowski",
+        "immanuel_kant"
+      ]
+    },
+    {
+      "id": "news_cca57dc957f0",
+      "title": "The War Room newsletter: Songs of war",
+      "source": "The Economist",
+      "url": "https://www.economist.com/international/2026/12/14/the-war-room-newsletter-songs-of-war",
+      "publishedAt": "2026-12-14T17:02:45.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "For those who have not experienced war, songs are a superb way to gain a sense of it, writes Alex Turner, our defence editor, who ranks our readers’ favourite wartime tracks ...",
+      "category": "World",
+      "thinkerIds": [
+        "simone_weil",
+        "clifford_geertz",
+        "marcus_aurelius"
+      ]
+    },
+    {
+      "id": "news_e5923a404bad",
+      "title": "Honor, Shields and Swagger: The Legend of Zulu Stick Fighting in South Africa",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/world/africa/stick-fighting-zulu-kwazulu-natal.html",
+      "publishedAt": "2026-12-14T19:59:00.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "Young men in South Africa are maintaining a centuries-old practice, uniting their communities and history, even as unemployment dims their future.",
+      "category": "World",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "frantz_fanon",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_380f45a304a0",
+      "title": "FOMO? More Like FOBO.",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/briefing/fomo-more-like-fobo.html",
+      "publishedAt": "2026-12-14T16:00:05.000Z",
+      "addedAt": "2026-12-14T22:12:10.494Z",
+      "snippet": "I’ve had some weird dreams in the past that I don’t need to share, but I’d like to know what they meant. Scientists want to know why we evolved to have them in the first place. Plan a fun trip. I’m ...",
+      "category": "Society",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "rene_girard",
+        "aristotle"
+      ]
+    },
     {
       "id": "news_c3020f8df528",
       "title": "AI-powered hacking tools behind recent surge in attacks",

@@ -1,0 +1,275 @@
+{
+  "story": {
+    "id": "news_7ec9ad69672d",
+    "title": "Trade wars, real wars and the economics of the G20",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
+    "publishedAt": "2026-12-14T15:44:55.000Z",
+    "addedAt": "2026-12-14T22:12:10.494Z",
+    "snippet": "From trade wars to actual wars and the risks posed by AI, the BBC's Faisal Islam unpacks the big issues on the table at the G20 summit.",
+    "category": "Economy",
+    "thinkerIds": [
+      "ibn_khaldun",
+      "peter_sloterdijk",
+      "immanuel_kant"
+    ]
+  },
+  "selection": {
+    "disagreement": "Ibn Khaldun and John Stuart Mill explain the G20's difficulty differently: Ibn Khaldun views the friction as a symptom of declining group solidarity (asabiyyah) and elite detachment, where leaders prioritize symbolic posturing over the fiscal health of their states. Mill, conversely, sees the conflict as a failure of epistemic fallibilism, where leaders cling to rigid, dogmatic trade positions rather than engaging in the open, evidence-based contestation necessary to resolve aggregate welfare trade-offs.",
+    "counterevidence": "For Ibn Khaldun, one could observe whether the summit's fiscal policies actually correlate with declining tax revenues or increased reliance on mercenary-like external debt. For Mill, one could test if the leaders' refusal to compromise is based on a genuine lack of information or if it is a calculated, instrumental choice to satisfy domestic political passions regardless of the net welfare cost.",
+    "historicalParallel": "The 1933 London Economic Conference, where nations failed to coordinate on currency stabilization and trade, leading to a decade of protectionist escalation. A precise similarity is the breakdown of consensus due to domestic economic pressures; an important difference is the 2026 summit's additional, unprecedented focus on the systemic governance of artificial intelligence.",
+    "newsSummary": "The G20 summit in Miami gathers global leaders amidst trade protectionism, military conflict, and AI governance debates. As the U.S.-China trade truce nears expiration, can these major economies find common ground, or will their competing interests deepen the current geopolitical deadlock?",
+    "articleQuote": {
+      "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+      "source": "The Muqaddimah III.38 (1377)",
+      "thinkerId": "ibn_khaldun",
+      "thinkerName": "Ibn Khaldun"
+    },
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        },
+        "conceptTriggered": "Asabiyyah and Urban Erosion",
+        "whySelected": "He identifies how the summit's location and agenda reflect a late-stage dynasty's focus on symbolic ritual and elite luxury rather than the foundational solidarity required to solve global trade crises."
+      },
+      {
+        "thinkerId": "peter_sloterdijk",
+        "name": "Peter Sloterdijk",
+        "lifespan": "born 1947",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/peter_sloterdijk.jpg",
+        "quote": {
+          "text": "Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.",
+          "source": "Critique of Cynical Reason (1983)"
+        },
+        "conceptTriggered": "Thymotic Banking",
+        "whySelected": "He highlights how the summit serves as a stage for leaders to bank their nations' pride and indignation (thymos) in response to trade threats, rather than engaging in sober economic negotiation."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "immanuel_kant",
+      "name": "Immanuel Kant",
+      "lifespan": "1724–1804",
+      "discipline": "Philosophy",
+      "country": "Germany",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": true,
+      "portrait": "/portraits/immanuel_kant.jpg",
+      "quote": {
+        "text": "Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.",
+        "source": "Groundwork of the Metaphysics of Morals (1785)"
+      },
+      "conceptChallenged": "Republican War Restraint",
+      "whyBlindsided": "He assumes that states with constitutional mechanisms and mutual economic dependence would naturally gravitate toward perpetual peace, failing to account for how modern leaders might weaponize trade and AI to actively bypass these restraints."
+    },
+    "groundingMode": "companion-search",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_7ec9ad69672d:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "role": "recommended",
+      "headline": "The G20 and the Paradox of Protectionist Revenue",
+      "keyConcepts": [
+        "Asabiyyah",
+        "Fiscal Exhaustion"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+        "source": "The Muqaddimah III.38 (1377)"
+      },
+      "reading": [
+        "As leaders convene at the Trump National Doral for the 2026 G20 summit, the primary friction point is the impending expiration of the U.S.-China trade truce. While the agenda includes AI governance and energy policy, the central tension remains the clash between protectionist tariffs and the desire for global economic growth. This standoff is not merely a diplomatic disagreement; it reflects a structural struggle over how states extract and distribute wealth in an era of waning international consensus.",
+        "Ibn Khaldun’s analysis in The Muqaddimah suggests that when states face fiscal pressure, they often resort to higher tax rates and protectionist barriers to compensate for shrinking production. Khaldun observed that early, low-tax environments stimulate enterprise, while late-stage fiscal burdens—driven by the need to fund centralized hierarchies or military interests—eventually exhaust the very base they tax. The G20’s current difficulty in reaching a joint declaration suggests that member nations are prioritizing domestic revenue and control over the collective stability that once facilitated global trade.",
+        "A rival interpretation argues that these trade barriers are not signs of exhaustion but strategic tools for 're-shoring' and securing supply chains against AI-driven volatility. If these protectionist measures successfully foster domestic industrial resilience, the G20 might evolve into a forum for managing a multipolar, rather than globalized, economy. This view would be supported if the current trade disputes lead to a new, more stable equilibrium of regionalized production rather than a general contraction of global output.",
+        "This lens helps us notice that the G20’s struggle is less about a lack of diplomatic will and more about the material limits of state cooperation. When the shared sacrifice that once underpinned global trade is replaced by the pursuit of immediate fiscal advantage, the institution shifts from a engine of growth to a theater of competition. The focus on high-level summits may mask the reality that the foundational discipline required for international cooperation is being sacrificed for the sake of domestic political survival."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "Does the transition toward protectionist trade policies represent a rational adaptation to new geopolitical risks, or is it the inevitable result of states exhausting their capacity for international cooperation?",
+      "blindsidedNote": {
+        "heading": "The Technological Variable",
+        "text": "Khaldun’s model of fiscal exhaustion assumes a static technological base. The argument would be weakened if the integration of artificial intelligence significantly lowers the cost of production, allowing states to maintain high tax revenues and protectionist policies without triggering the economic decline Khaldun predicted."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "originDetail": "Tunis / North Africa",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Pioneered historical sociology, fiscal-cycle economics, and social cohesion theory (Asabiyyah) four centuries before European sociology.",
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "majorWorks": [
+          "The Muqaddimah (Prolegomena)"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Developed a critical, empirical method for verifying historical truth against social possibility.",
+          "politicalAnthropological": "Pioneered historiography, sociology, fiscal-imperial cycles, and social cohesion theory (Asabiyyah)."
+        },
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_7ec9ad69672d:peter_sloterdijk": {
+      "thinkerId": "peter_sloterdijk",
+      "role": "recommended",
+      "headline": "The G20 Summit as a Theater of National Dignity",
+      "keyConcepts": [
+        "Thymos",
+        "Anthropotechnics"
+      ],
+      "textsReferenced": [
+        "Rage and Time",
+        "You Must Change Your Life"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.",
+        "source": "Critique of Cynical Reason (1983)"
+      },
+      "reading": [
+        "At the 2026 G20 summit in Miami, leaders are negotiating the expiration of a U.S.-China trade truce while grappling with AI governance and active military conflicts. While the agenda is framed around macroeconomic stability and energy policy, the persistent difficulty in securing a joint declaration suggests the summit functions less as a technical forum and more as a stage for the performance of national pride.",
+        "Peter Sloterdijk’s concept of 'thymos'—the human drive for recognition and indignation—suggests that these summits serve as arenas where leaders must bank or spend the collective pride of their populations. When leaders like those from China and Brazil challenge U.S. protectionist tariffs, they are not merely debating trade math; they are asserting a claim to symbolic standing. In this light, the G20 acts as a container for the 'thymotic' energy that, if left unaddressed, risks spilling over into unpredictable, free-floating rage.",
+        "A rival interpretation posits that these tensions are purely rational, driven by the cold calculation of domestic economic interests under the pressure of an impending January 2027 deadline. This view would be favored by evidence showing that negotiators are prioritizing specific sectoral concessions over symbolic posturing, treating the summit as a ledger rather than a stage.",
+        "Viewing the G20 through the lens of thymotic politics reveals that the failure to reach a consensus is often a strategic choice to preserve political capital. This matters because it suggests that global stability depends less on the technical alignment of trade policies and more on the 'anthropotechnics'—the shared rituals and training regimes—that allow leaders to exit public commitments without sacrificing their dignity. When these rituals fail, the forum loses its capacity to sublimate national frustration."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "When international forums shift from technical coordination to the management of national pride, what mechanisms remain to prevent the escalation of unbanked political rage?",
+      "blindsidedNote": {
+        "heading": "The Limits of Symbolic Analysis",
+        "text": "This interpretation prioritizes psychological and cultural motivations over quantitative economic constraints. The argument would be weakened if evidence emerged that the primary obstacles to a joint declaration were strictly mechanical, such as irreconcilable differences in balance-of-payments accounting or specific algorithmic liability standards that preclude any symbolic compromise."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "peter_sloterdijk",
+        "name": "Peter Sloterdijk",
+        "lifespan": "born 1947",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "originDetail": "Karlsruhe",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/peter_sloterdijk.jpg",
+        "majorWorks": [
+          "Critique of Cynical Reason",
+          "Spheres III: Foams",
+          "Rage and Time",
+          "You Must Change Your Life"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.",
+          "source": "Critique of Cynical Reason (1983)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_7ec9ad69672d:immanuel_kant": {
+      "thinkerId": "immanuel_kant",
+      "role": "blindsided",
+      "headline": "The G20 and the Cost of Instrumentalizing Trade",
+      "keyConcepts": [
+        "Formula of Humanity",
+        "Unsocial sociability"
+      ],
+      "textsReferenced": [
+        "Groundwork of the Metaphysics of Morals",
+        "Perpetual Peace"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.",
+        "source": "Groundwork of the Metaphysics of Morals (1785)"
+      },
+      "reading": [
+        "As leaders convene at the 2026 G20 summit in Miami, the looming expiration of a U.S.-China trade truce highlights a fundamental tension: can global economic policy function when nations treat trade partners as mere instruments of domestic political strategy? With protectionist tariffs and AI governance on the table, the summit faces the challenge of whether these frameworks will serve as binding agreements or temporary tactical pauses.",
+        "Immanuel Kant’s 'Groundwork of the Metaphysics of Morals' offers a sharp critique of this instrumentalism. His 'Formula of Humanity' posits that rational agents must be treated as ends in themselves, never merely as means. When states treat foreign economies as disposable inputs for macroeconomic targets or strategic deterrence, they violate this principle, reducing complex human systems to replaceable parts. This suggests that the current trade friction is not just a policy disagreement, but a failure to recognize the agency of the populations affected by these economic shifts.",
+        "A rival interpretation, drawn from Kant’s 'Idea for a Universal History,' views this friction as 'unsocial sociability'—a necessary antagonism that forces states to eventually codify more robust, binding legal architectures. Under this view, the current instability is not a breakdown, but a precursor to a more mature international order. Evidence for this would be the emergence of a durable, enforceable treaty on AI governance or trade, rather than a mere extension of a temporary truce.",
+        "This lens helps us notice that the stability of the global order depends less on the volume of trade and more on whether citizens can restrain their leaders from using economic policy as a weapon. If the G20 continues to prioritize executive-led protectionism, it risks treating the global economy as a zero-sum game, ultimately undermining the very interdependence it seeks to manage."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "Will the G20 participants prioritize long-term legal stability over the immediate political utility of protectionist trade policies?",
+      "blindsidedNote": {
+        "heading": "The Weaponization of Interdependence",
+        "text": "The interpretation assumes that economic integration is a pacifying force. If leaders successfully weaponize trade and AI to consolidate power rather than solve disputes, this would weaken the claim that 'unsocial sociability' leads to legal architecture, suggesting instead that it leads to systemic fragmentation."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "immanuel_kant",
+        "name": "Immanuel Kant",
+        "lifespan": "1724–1804",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "originDetail": "Königsberg (Prussia)",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Rebuilt epistemology, moral autonomy, and international legal philosophy—anchoring modern human dignity and constitutional peace.",
+        "portrait": "/portraits/immanuel_kant.jpg",
+        "majorWorks": [
+          "Perpetual Peace",
+          "Groundwork of the Metaphysics of Morals",
+          "Critique of Pure Reason"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.",
+          "source": "Groundwork of the Metaphysics of Morals (1785)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    }
+  }
+}
