@@ -135,9 +135,47 @@
       "marcus_aurelius",
       "niccolo_machiavelli"
     ],
-    "newsSummary": "What can two diplomats accomplish by meeting when neither expects a deal?",
-    "disagreement": "Malinowski looks for the trust built by repeated ceremony. Marcus Aurelius asks whether showing up is a duty even if trust never follows.",
-    "counterevidence": "If repeated meetings leave trust unchanged, the ritual account weakens. If participants attend only when rewards are likely, duty explains less."
+    "newsSummary": "The US and Chinese leaders can meet for hours and leave without a deal. How would we know whether the meeting was worth having?",
+    "disagreement": "Malinowski would watch what the ritual makes easier the next time the two sides meet. Marcus Aurelius would ask who benefits. A summit could make two presidents more comfortable with each other while leaving everyone else less safe.",
+    "counterevidence": "If officials are just as reluctant to call one another after repeated summits, the case for ritual weakens. If the two governments preserve their relationship by shifting risks onto their neighbours, the case for a common good weakens too.",
+    "recommended": [
+      {
+        "conceptTriggered": "The work of ritual",
+        "whySelected": "Why repeat the same handshake, photograph and carefully worded statement? A familiar routine can make it easier to meet an adversary without appearing to give in."
+      },
+      {
+        "conceptTriggered": "The common good",
+        "whySelected": "A president can come home looking tough and leave citizens more exposed. Whose interests should count when we judge the meeting?"
+      }
+    ],
+    "blindsided": {
+      "conceptChallenged": "Appearances and power",
+      "whyBlindsided": "A photograph can look like an empty gesture. What if it gives both leaders the political cover they need to make a concession later?"
+    },
+    "essays": {
+      "marcus_aurelius": {
+        "headline": "What counts as a win when nobody signs a deal?",
+        "keyConcepts": [
+          "The common good",
+          "Duty"
+        ],
+        "textsReferenced": [
+          "Meditations, Book VI, §49 in the linked edition"
+        ],
+        "reading": [
+          "Imagine two versions of the same summit. In the first, a president wins a concession in front of the cameras. His counterpart goes home humiliated and spends the next month looking for a chance to hit back. In the second, both leaders leave empty-handed, but each finally understands what the other would regard as a provocation.",
+          "Which version would you want your president to bring home?",
+          "In the Meditations, Marcus Aurelius reminds himself that a bee depends on the health of its hive. The image carries a small sting for anyone keeping score at a summit. A victory can damage the very conditions that make it worth winning.",
+          "Consider the latest talks between the United States and China. Suppose a conversation helps one side recognise a routine military exercise that it might otherwise have mistaken for a threat. The benefit would be a crisis that never happened. Nobody could photograph it.",
+          "Yet the same argument could give both leaders an excuse to meet indefinitely. If officials already understand the danger and keep postponing an agreement that could reduce it, another cordial meeting might serve the people in the room at everyone else’s expense. A duty to protect the public could just as easily demand a difficult confrontation."
+        ],
+        "blindsidedNote": {
+          "heading": "Who belongs to the hive?",
+          "text": "The metaphor leaves the hardest question open. A deal that reassures Washington and Beijing might alarm a smaller neighbour. Whose safety would we measure before calling it a success?"
+        },
+        "closingQuestion": "Would you give a leader credit for preventing a crisis if the best evidence was a phone call nobody heard?"
+      }
+    }
   },
   "news_e4266384f927": {
     "thinkers": [

@@ -42,7 +42,7 @@ export const passages = {
   },
   marcus_aurelius: {
     text: 'That which is not good for the bee-hive, cannot be good for the bee.',
-    work: 'Meditations, VI.49',
+    work: 'Meditations, Book VI, §49 in this edition',
     url: 'https://www.gutenberg.org/files/2680/2680-h/2680-h.htm',
   },
   immanuel_kant: {

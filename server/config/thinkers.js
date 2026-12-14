@@ -581,12 +581,12 @@ const RAW_THINKERS = [
       {
         text: 'Meditations V.20 & IX.42',
         mechanism:
-          'Institutional obstruction and bad-faith opponents are treated not as shocking anomalies, but as the expected raw material upon which steady civic craft operates.',
+          'Expect to encounter difficult people. Ask which duties remain within reach even when others refuse to cooperate.',
       },
       {
-        text: 'Meditations VI.54 & IX.23',
+        text: 'Meditations, Book VI (bee and hive, §49 in Project Gutenberg 2680) & IX.23',
         mechanism:
-          'Through cosmic and civic interdependence (sympatheia), any faction attempting to secure narrow advantage at the expense of the whole civic body injures itself.',
+          'A personal victory can harm the community on which the victor depends. Ask who belongs to that community and who bears the costs.',
       },
     ],
     bannedCliches: [
@@ -2237,8 +2237,8 @@ const THINKER_METADATA = {
     isGiant: false,
     quotes: [
       {
-        text: 'What is not good for the swarm is not good for the bee.',
-        source: 'Meditations VI.54',
+        text: 'That which is not good for the bee-hive, cannot be good for the bee.',
+        source: 'Meditations, Book VI, §49 in Project Gutenberg 2680',
       },
       {
         text: 'Always make a sketch or plan of whatever presents itself to your mind, so as to see what sort of thing it is when stripped down to its essence.',
