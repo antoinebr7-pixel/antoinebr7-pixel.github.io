@@ -323,7 +323,7 @@ const RAW_THINKERS = [
     portrait: '/portraits/friedrich_nietzsche.jpg',
     summary:
       'Dismantled traditional religious and moral absolutes, analyzing power, psychology, and value creation in ways that shaped existentialism and postmodernism.',
-    majorWorks: ['On the Genealogy of Morality', 'Beyond Good and Evil', 'Thus Spoke Zarathustra'],
+    majorWorks: ['On the Genealogy of Morality', 'Beyond Good and Evil', 'Thus Spoke Zarathustra', 'The Gay Science'],
     keyConcepts: [
       'Ressentiment & Moral Inversion',
       'Ascetic Ideals',
@@ -346,6 +346,10 @@ const RAW_THINKERS = [
         text: 'Beyond Good and Evil I & V',
         mechanism:
           'Moral and political vocabularies act as sign-language for underlying drives—often codifying herd risk-aversion as universal virtue.',
+      },
+      {
+        text: 'The Gay Science, §370',
+        mechanism: 'Ask what draws someone to art. Exhaustion may seek rest, while an abundance of feeling may seek expression. The surface form of the artwork alone cannot settle the question.',
       },
       {
         text: 'Thus Spoke Zarathustra, Prologue §5',

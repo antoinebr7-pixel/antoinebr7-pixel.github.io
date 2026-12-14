@@ -4,17 +4,21 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 const root = new URL('../../client/dist/', import.meta.url);
 const read = async url => JSON.parse(await readFile(url, 'utf8'));
 const notes = await read(new URL('../config/edition_notes.json', import.meta.url));
-const internal = new Set(['quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
+const internal = new Set(['advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
   'articleExcerpt', 'factBrief', 'rawGroundingResponse']);
 const publish = (url, data) => writeFile(url, JSON.stringify(data,
   (key, value) => internal.has(key) ? undefined : value, 2) + '\n');
 
-function applyNotes(id, selection) {
+function applyNotes(id, { selection, readings }) {
   if (!notes[id] || !selection) return;
-  const { thinkers, recommended, blindsided, ...copy } = notes[id];
+  const { thinkers, recommended, blindsided, essays, ...copy } = notes[id];
   const ids = [...selection.recommended.map(pick => pick.thinkerId), selection.blindsided?.thinkerId];
   if (thinkers.some((expected, i) => ids[i] !== expected)) return;
   Object.assign(selection, copy);
+  for (const [thinkerId, edit] of Object.entries(essays || {})) {
+    const essay = readings?.[`${id}:${thinkerId}`];
+    if (essay?.thinkerId === thinkerId) Object.assign(essay, edit);
+  }
   recommended?.forEach((edit, i) => Object.assign(selection.recommended[i], edit));
   if (blindsided) Object.assign(selection.blindsided, blindsided);
 }
@@ -30,7 +34,13 @@ for (const file of await readdir(stories)) {
   const url = new URL(file, stories);
   const bundle = await read(url);
   const id = file.slice(0, -5);
-  applyNotes(id, bundle.selection);
+  applyNotes(id, bundle);
+  const reviewed = Object.values(bundle.readings || {}).filter(item => item.passageKey);
+  if (bundle.selection && reviewed.length) {
+    bundle.selection.reviewedPassages = Object.fromEntries(
+      reviewed.map(item => [item.thinkerId, item.passageKey])
+    );
+  }
   const summary = bundle.selection?.newsSummary || '';
   if (bundle.story) bundle.story.snippet = summary;
   if (byId.has(id)) byId.get(id).snippet = summary;

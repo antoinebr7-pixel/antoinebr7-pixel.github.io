@@ -208,17 +208,24 @@ export default function ThinkerReadingPane({
           </div>
         )}
 
-        {reading && !loadingReading && (
+        {reading?.reviewUnavailable && !loadingReading && (
+          <div className="agent-status-bar">
+            No reviewed essay is available for this story yet.{' '}
+            <button className="text-btn" onClick={onRetryReading}>Try again</button>
+          </div>
+        )}
+
+        {reading && !reading.reviewUnavailable && !loadingReading && (
           <article>
             <span className="micro-label">AI interpretation</span>
             <h2 className="essay-headline">{reading.headline}</h2>
             {reading.textsReferenced?.length > 0 && (
               <p className="texts-referenced-line">
-                Texts invoked: {reading.textsReferenced.join(' · ')}
+                Works discussed · {reading.textsReferenced.join(' · ')}
               </p>
             )}
 
-            <SourcePassage thinker={activeThinker} />
+            <SourcePassage thinker={activeThinker} passageKey={reading.passageKey} />
 
             <div className="essay-body">
               {(reading.reading || []).map((para, idx) => (
@@ -233,16 +240,8 @@ export default function ThinkerReadingPane({
               </div>
             )}
 
-            {reading.advice?.isProbant && reading.advice.points?.length > 0 && (
-              <div className="advice-box">
-                <p className="micro-label">Probant Advice</p>
-                <h3 className="advice-title">{reading.advice.title}</h3>
-                <ul className="advice-list">
-                  {reading.advice.points.map((pt, i) => (
-                    <li key={i}>{pt}</li>
-                  ))}
-                </ul>
-              </div>
+            {reading.closingQuestion && (
+              <p className="closing-question">{reading.closingQuestion}</p>
             )}
 
             {!isStaticEdition && (

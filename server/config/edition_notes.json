@@ -10,7 +10,8 @@
     "counterevidence": "If voluntary groups consistently coordinate under pressure, Hobbes has less to explain. If equally capable agencies get different results, Weber’s account needs another factor.",
     "recommended": [
       {
-        "whySelected": "If every firm expects an attack, each has a reason to guard its own systems. Who can persuade rivals to share a warning in time?"
+        "whySelected": "If every firm expects an attack, each has a reason to guard its own systems. Who can persuade rivals to share a warning in time?",
+        "conceptTriggered": "Mutual distrust"
       },
       {
         "whySelected": "A government can order firms to report attacks. Whether anyone can act on those reports depends on the people and procedures behind the order."
@@ -18,6 +19,30 @@
     ],
     "blindsided": {
       "whyBlindsided": "What good is a right to property if victims cannot identify who took it or find a court that can hear the case?"
+    },
+    "essays": {
+      "thomas_hobbes": {
+        "headline": "When does fear make cooperation harder?",
+        "keyConcepts": [
+          "Mutual distrust",
+          "Covenants"
+        ],
+        "textsReferenced": [
+          "Leviathan, chapters XIII and XVII"
+        ],
+        "reading": [
+          "Imagine two companies that depend on each other. One discovers a problem that could affect both. A quick warning would help its partner, but admitting a weakness might cost it the contract. Each company wants the other to speak first.",
+          "In chapter XIII of Leviathan, Hobbes calls this kind of distrust diffidence. Neither party needs to wish the other harm. Each has to decide what to do before it knows what the other will do. Fear alone can make a sensible precaution look threatening from across the table.",
+          "Reports that AI tools are speeding up attacks give the dilemma a sharper edge. The less time companies have to compare notes, the more it matters whether they have already agreed on what to share and who can hold them to that agreement.",
+          "That is where the sword in chapter XVII comes in. It stands for the power to enforce a promise. A security firm running out of staff would tell us about its capacity to serve clients. It would tell us very little about whether those clients can trust one another.",
+          "Hobbes also gives us a reason to expect cooperation. The same fear that makes a company hesitate can make the cost of facing the next crisis alone unbearable."
+        ],
+        "blindsidedNote": {
+          "heading": "How much authority is enough?",
+          "text": "If firms repeatedly share costly warnings across borders because they expect help in return, a single global enforcer starts to look less necessary. We would still need to ask how much those relationships depend on existing law."
+        },
+        "closingQuestion": "Would you warn a competitor today if the only thing you could count on was needing their help tomorrow?"
+      }
     }
   },
   "news_0f39d9b20719": {
@@ -47,20 +72,52 @@
       "rene_girard",
       "aristotle"
     ],
-    "newsSummary": "When a computer can imitate a sound, who gets to decide what counts as original music?",
-    "disagreement": "Nietzsche asks who gets to set the standard for originality. Girard asks whose taste listeners imitate when they judge a track.",
-    "counterevidence": "If gatekeepers cannot shift the standard, the first account weakens. If listeners keep their verdict after hearing their idols disagree, the second loses force.",
+    "newsSummary": "A few words typed into a music generator can produce a blues song in seconds. What happens when a voice that never lived through heartbreak helps a listener through it?",
+    "disagreement": "Nietzsche would ask what the song lets the listener do next. Girard would ask how we learned to hear one kind of voice as the sound of an honest feeling.",
+    "counterevidence": "If comfort leads someone back to a difficult task, the fear of passive escape loses force. If listeners with very different musical models agree on what sounds sincere, imitation alone may explain little.",
     "recommended": [
       {
-        "whySelected": "Which musicians get to call a new sound a breakthrough, and which find their own style suddenly easy to reproduce?"
+        "whySelected": "A song can help someone avoid a difficult feeling. Could the same song give someone else the courage to face it?",
+        "conceptTriggered": "The Last Man"
       },
       {
-        "whySelected": "When everyone can imitate a star, the scarce prize may be the audience’s desire to imitate them too."
+        "whySelected": "Who taught us that a weathered voice sounds truthful? A machine can imitate the singer, but listeners have models of their own.",
+        "conceptTriggered": "Imitation and desire"
       }
     ],
     "blindsided": {
-      "whyBlindsided": "If a song moves us, how much does it matter whether its maker learned the craft through years of practice?"
-    }
+      "whyBlindsided": "If a listener feels genuine relief, how much does it matter that the singer never felt a thing? Aristotle’s account of tragedy gives us a place to start, though a song is a different kind of work.",
+      "conceptChallenged": "Art and catharsis"
+    },
+    "passageKey": "lastMan",
+    "essays": {
+      "friedrich_nietzsche": {
+        "headline": "Can a machine that has never suffered write the blues?",
+        "passageKey": "lastMan",
+        "keyConcepts": [
+          "The Last Man",
+          "Art and consolation"
+        ],
+        "textsReferenced": [
+          "Thus Spoke Zarathustra, Prologue §5",
+          "The Gay Science, §370"
+        ],
+        "reading": [
+          "Imagine hearing a blues singer hold a cracked note just long enough for something in you to give way. The sadness you brought to the song begins to lift. Then you learn that the singer never existed. Which part of the experience changes?",
+          "In Thus Spoke Zarathustra, the last men have arranged their lives around small pleasures and the avoidance of discomfort. What makes them unsettling is how little they still want to become. A machine that can supply a new song for every passing mood seems almost designed for them.",
+          "But relief tells us surprisingly little about a listener. In The Gay Science, Nietzsche asks what draws people to art. Some come to it exhausted, longing for rest. Others have more feeling than they know what to do with and need to give it form.",
+          "Picture someone who has spent years trying to write a song about a brother who died. A music generator offers a polished first take. The listener hates it. He changes a line, cuts the chorus and spends the night trying to get one phrase right. The easy part lasted seconds. The hard part began when he heard what was missing.",
+          "Both listeners might feel better by morning. Only one detail would tell us much about Nietzsche’s worry. What did each of them feel able to do next?"
+        ],
+        "blindsidedNote": {
+          "heading": "What comfort can make possible",
+          "text": "The same person can need rest one evening and make something demanding the next day. Following what listeners actually do after the music stops could overturn the suspicion that easy consolation makes them passive."
+        },
+        "closingQuestion": "If a song helped you finally speak about a loss, how much would you need to know about the voice that sang it?"
+      }
+    },
+    "historicalParallel": "In the 1930s, Walter Benjamin asked what happens to the unique presence of a work when copies can travel anywhere. A record lets us hear a performance far from the room where it happened. An AI singer raises a stranger possibility. There may never have been a room.",
+    "parallelUrl": "https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm"
   },
   "news_5dc4af01cf11": {
     "thinkers": [
