@@ -33,3 +33,24 @@ test('an unknown quotation is suppressed', async () => {
   const result = await review({ ...response, essay: { ...essay, passageKey: 'invented' } });
   assert.equal(result.data.passageKey, 'omit');
 });
+
+for (const [id, context, claim] of [
+  ['laozi', 'Burnham will call out Putin if he joins G20 via video', 'The confrontation hardened his resolve.'],
+  ['john_locke', 'A challenge to bar association accreditation', 'The authority has been revoked.'],
+]) {
+  test(`${id} review separates the draft from reporting and can withhold unsupported claims`, async () => {
+    const result = await reviewEssay({
+      thinker: { id }, context, draft: { reading: [claim] },
+      generate: async ({ systemPrompt, userPrompt }) => {
+        const input = JSON.parse(userPrompt);
+        assert.equal(input.context, context);
+        assert.deepEqual(input.draft.reading, [claim]);
+        assert.ok(input.candidates.primary);
+        assert.match(systemPrompt, /The draft is not evidence/);
+        assert.match(systemPrompt, /what observation would actually weaken/);
+        return { data: { verdict: 'withhold', objection: 'Outcome unconfirmed', essay } };
+      },
+    });
+    assert.equal(result, null);
+  });
+}
