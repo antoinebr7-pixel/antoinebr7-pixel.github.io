@@ -1,0 +1,477 @@
+{
+  "news_c3020f8df528": {
+    "thinkers": [
+      "thomas_hobbes",
+      "max_weber",
+      "john_locke"
+    ],
+    "newsSummary": "When attacks get cheaper to launch, who can make a network of strangers safer?",
+    "disagreement": "Hobbes asks who can compel cooperation. Weber asks whether the people charged with protection have the staff and routines to deliver it.",
+    "counterevidence": "If voluntary groups consistently coordinate under pressure, Hobbes has less to explain. If equally capable agencies get different results, Weber’s account needs another factor.",
+    "recommended": [
+      {
+        "whySelected": "If every firm expects an attack, each has a reason to guard its own systems. Who can persuade rivals to share a warning in time?"
+      },
+      {
+        "whySelected": "A government can order firms to report attacks. Whether anyone can act on those reports depends on the people and procedures behind the order."
+      }
+    ],
+    "blindsided": {
+      "whyBlindsided": "What good is a right to property if victims cannot identify who took it or find a court that can hear the case?"
+    }
+  },
+  "news_0f39d9b20719": {
+    "thinkers": [
+      "margaret_mead",
+      "aristotle",
+      "rene_descartes"
+    ],
+    "newsSummary": "What should a demanding maths class teach when a machine can do more of the exercises?",
+    "disagreement": "Mead asks who teaches whom when students master new tools first. Aristotle asks which skills students can acquire only through practice.",
+    "counterevidence": "If teachers still lead the change, Mead’s generational reversal looks weaker. If students transfer skills to unfamiliar problems without practising them, the case for repetition weakens.",
+    "recommended": [
+      {
+        "whySelected": "Students may discover how to use a new tool before their teachers do. Who then decides what a beginner needs to learn?"
+      },
+      {
+        "whySelected": "Working through a difficult proof trains judgment. Which parts of that practice disappear when the answer arrives first?"
+      }
+    ],
+    "blindsided": {
+      "whyBlindsided": "Can you be certain of a proof if you cannot follow the steps that produced it?"
+    }
+  },
+  "news_0f1c0c12bca8": {
+    "thinkers": [
+      "friedrich_nietzsche",
+      "rene_girard",
+      "aristotle"
+    ],
+    "newsSummary": "When a computer can imitate a sound, who gets to decide what counts as original music?",
+    "disagreement": "Nietzsche asks who gets to set the standard for originality. Girard asks whose taste listeners imitate when they judge a track.",
+    "counterevidence": "If gatekeepers cannot shift the standard, the first account weakens. If listeners keep their verdict after hearing their idols disagree, the second loses force.",
+    "recommended": [
+      {
+        "whySelected": "Which musicians get to call a new sound a breakthrough, and which find their own style suddenly easy to reproduce?"
+      },
+      {
+        "whySelected": "When everyone can imitate a star, the scarce prize may be the audience’s desire to imitate them too."
+      }
+    ],
+    "blindsided": {
+      "whyBlindsided": "If a song moves us, how much does it matter whether its maker learned the craft through years of practice?"
+    }
+  },
+  "news_5dc4af01cf11": {
+    "thinkers": [
+      "bronislaw_malinowski",
+      "rene_girard",
+      "confucius"
+    ],
+    "newsSummary": "A new hire can ask an AI mentor how the company works. Whose habits will it pass on?",
+    "disagreement": "Malinowski would look for the reassurance of a familiar procedure. Girard would ask whether workers copy a prestigious colleague even when another method works better.",
+    "counterevidence": "If uncertainty stays high despite repeated advice, reassurance explains less. If people choose the better method regardless of prestige, imitation explains less."
+  },
+  "news_ddeb7c0f6f1f": {
+    "thinkers": [
+      "bronislaw_malinowski",
+      "marcus_aurelius",
+      "niccolo_machiavelli"
+    ],
+    "newsSummary": "What can two diplomats accomplish by meeting when neither expects a deal?",
+    "disagreement": "Malinowski looks for the trust built by repeated ceremony. Marcus Aurelius asks whether showing up is a duty even if trust never follows.",
+    "counterevidence": "If repeated meetings leave trust unchanged, the ritual account weakens. If participants attend only when rewards are likely, duty explains less."
+  },
+  "news_e4266384f927": {
+    "thinkers": [
+      "karl_marx",
+      "gilles_deleuze",
+      "john_rawls"
+    ],
+    "newsSummary": "What happens when much of a company’s growth occurs before ordinary investors can buy shares?",
+    "disagreement": "Marx asks who already owns the capital. Deleuze asks how eligibility checks decide who can enter the market.",
+    "counterevidence": "If wealth fails to predict access, the first explanation weakens. If removing eligibility barriers changes nobody’s access, the second needs revision."
+  },
+  "news_5895115c4745": {
+    "thinkers": [
+      "john_stuart_mill",
+      "rene_girard",
+      "aristotle"
+    ],
+    "newsSummary": "What do people lose when they stop listening to their political opponents?",
+    "disagreement": "Mill asks which beliefs escape a serious challenge. Girard asks whether dismissing an opponent helps people win approval from allies.",
+    "counterevidence": "If people hear strong counterarguments elsewhere, Mill’s concern recedes. If private and public reactions match, peer approval explains less."
+  },
+  "news_2ba05b27d445": {
+    "thinkers": [
+      "claude_levi_strauss",
+      "bronislaw_malinowski",
+      "friedrich_nietzsche"
+    ],
+    "newsSummary": "What ends a meal when guests are still talking and the food is still out?",
+    "disagreement": "Lévi-Strauss would examine the boundary between a meal and leftovers. Malinowski would ask what keeping food on the table does for the guests.",
+    "counterevidence": "If classifications vary at random, the first reading weakens. If clearing the table leaves the gathering untouched, the social function looks less important."
+  },
+  "news_421a357d538a": {
+    "thinkers": [
+      "michel_foucault",
+      "gilles_deleuze",
+      "aristotle"
+    ],
+    "newsSummary": "What happens to a family’s complaint before a human investigator sees it?",
+    "disagreement": "Foucault asks how families adapt their words to official categories. Deleuze asks how a changing filter controls passage from one stage to the next.",
+    "counterevidence": "If families keep telling their stories the same way, self-policing looks weaker. If every complaint reaches an investigator on equal terms, filtering explains less."
+  },
+  "news_3b340bc77779": {
+    "thinkers": [
+      "marcus_aurelius",
+      "bronislaw_malinowski",
+      "karl_marx"
+    ],
+    "newsSummary": "Why plan an evening around a meteor shower when clouds could spoil the whole thing?",
+    "disagreement": "Marcus Aurelius invites us to look at how observers accept uncertainty. Malinowski asks whether preparing together makes uncertainty easier to bear.",
+    "counterevidence": "If observers value only a perfect view, acceptance explains less. If shared rituals bring no reassurance, the second reading loses force."
+  },
+  "news_373c6fb08155": {
+    "thinkers": [
+      "niccolo_machiavelli",
+      "bronislaw_malinowski",
+      "david_hume"
+    ],
+    "newsSummary": "Why might a utility put off work on a risk it already knows about?",
+    "disagreement": "Machiavelli asks whether leaders see a reward for acting early. Malinowski asks whether reassuring routines give people a sense of protection.",
+    "counterevidence": "If rewarding early action changes little, incentives explain less. If teams already doubt their routines, false reassurance looks unlikely."
+  },
+  "news_debeca363ed9": {
+    "thinkers": [
+      "immanuel_kant",
+      "margaret_mead",
+      "friedrich_nietzsche"
+    ],
+    "newsSummary": "Whose judgment should guide a child’s first encounters with AI?",
+    "disagreement": "Kant asks what duties adults owe children regardless of convenience. Mead asks what adults need to learn from children about the ways they use these tools.",
+    "counterevidence": "If safeguards preserve children’s agency, concerns about treating them as means weaken. If adults already anticipate how children use the tools, the learning gap shrinks."
+  },
+  "news_79fecba76e51": {
+    "thinkers": [
+      "margaret_mead",
+      "ibn_khaldun",
+      "frantz_fanon"
+    ],
+    "newsSummary": "What would show that a generation has lost political influence?",
+    "disagreement": "Mead looks for a break in how generations learn from each other. Ibn Khaldun asks whether a cohort can act together to secure concessions.",
+    "counterevidence": "If political skills still pass easily between generations, the first reading weakens. If a cohesive cohort still gets ignored, solidarity alone explains little."
+  },
+  "news_64fa7f19dff3": {
+    "thinkers": [
+      "bronislaw_malinowski",
+      "ludwig_wittgenstein",
+      "rene_descartes"
+    ],
+    "newsSummary": "What does it mean to understand a system if you can predict some of its answers but cannot trace how it reached them?",
+    "disagreement": "Malinowski would ask how teams manage uncertainty. Wittgenstein would ask whether engineers and users mean the same thing by understanding.",
+    "counterevidence": "If routines offer no reassurance, the first explanation weakens. If everyone agrees on a test of understanding, the second puzzle recedes."
+  },
+  "news_8592ab5b8b06": {
+    "thinkers": [
+      "max_weber",
+      "rene_girard",
+      "rene_descartes"
+    ],
+    "newsSummary": "How does a research topic become the one everyone discusses at a conference?",
+    "disagreement": "Weber points to the committees that allocate attention. Girard points to the researchers who follow a rival’s lead.",
+    "counterevidence": "If the busiest conversations happen outside the programme, formal authority explains less. If independent groups converge before they hear from rivals, imitation explains less."
+  },
+  "news_8b8560e11635": {
+    "thinkers": [
+      "michel_foucault",
+      "confucius",
+      "john_locke"
+    ],
+    "newsSummary": "Who decides what a future lawyer must learn?",
+    "disagreement": "Foucault focuses on the power to examine and rank schools. Confucius asks what future lawyers learn by following an example.",
+    "counterevidence": "If standards change without affecting teaching, accreditation explains less. If graduates’ habits bear little relation to their mentors, example explains less."
+  },
+  "news_ed5c6b1c80df": {
+    "thinkers": [
+      "hannah_arendt",
+      "clifford_geertz",
+      "laozi"
+    ],
+    "newsSummary": "Does a public challenge carry the same weight when the other leader appears on a screen?",
+    "disagreement": "Arendt focuses on witnesses who can answer a public act. Geertz asks what the ceremony of a summit makes that gesture mean.",
+    "counterevidence": "If the audience makes no difference, the public setting matters less. If the gesture means the same thing outside a summit, ritual adds little."
+  },
+  "news_1423b7d86862": {
+    "thinkers": [
+      "confucius",
+      "rene_descartes",
+      "aristotle"
+    ],
+    "newsSummary": "How can a researcher tell whether a learned society deserves its name?",
+    "disagreement": "Confucius would compare its title with the duties it performs. Descartes would ask which claims an outsider can verify independently.",
+    "counterevidence": "If the society fulfils its stated duties, a charge of empty titles weakens. If independent checks repeatedly confirm its claims, suspicion loses force."
+  },
+  "news_5b8b9855a214": {
+    "thinkers": [
+      "karl_marx",
+      "simone_weil",
+      "aristotle"
+    ],
+    "newsSummary": "When workers teach a machine how to run a factory, what happens to the knowledge they share?",
+    "disagreement": "Marx would track who controls the resulting gains. Weil would ask what happens to the worker’s attention during a shift.",
+    "counterevidence": "Shared control over the gains weakens a story of dispossession. More room for skilled judgment weakens a prediction of mindless work."
+  },
+  "news_80c73472b5e0": {
+    "thinkers": [
+      "ibn_khaldun",
+      "max_weber",
+      "karl_popper"
+    ],
+    "newsSummary": "Two central banks can make the same move and send very different signals. What should borrowers listen for?",
+    "disagreement": "Ibn Khaldun directs attention to the economic pressures limiting each bank’s choices. Weber asks how an institution makes its guidance credible.",
+    "counterevidence": "If banks facing different pressures follow identical paths, the first explanation weakens. If credibility stays constant across different procedures, the second loses force."
+  },
+  "news_bb2459fb926e": {
+    "thinkers": [
+      "karl_popper",
+      "michel_foucault",
+      "aristotle"
+    ],
+    "newsSummary": "When AI suggests a proof, who gets to declare the problem solved?",
+    "disagreement": "Popper asks whether a critic can find a flaw. Foucault asks whose judgment the profession accepts when a proof is disputed.",
+    "counterevidence": "If rigorous tests fail to shape acceptance, the first account explains less. If anonymous outsiders regularly overturn expert verdicts, rank carries less weight."
+  },
+  "news_c8e47f53e00f": {
+    "thinkers": [
+      "karl_marx",
+      "rene_girard",
+      "immanuel_kant"
+    ],
+    "newsSummary": "A joke about AI agents forming a union raises a practical question. Who can actually withhold labour?",
+    "disagreement": "Marx looks for bargaining power in the ability to interrupt production. Girard asks why people imagine machines copying a familiar human rivalry.",
+    "counterevidence": "If an interruption costs the owner nothing, bargaining power looks weak. If the analogy survives without a rival, imitation explains less."
+  },
+  "news_e4c63ff116d9": {
+    "thinkers": [
+      "confucius",
+      "gilles_deleuze",
+      "marcus_aurelius"
+    ],
+    "newsSummary": "What makes a bank customer feel that a deposit is safe?",
+    "disagreement": "Confucius looks for officials who honour the duties of their office. Deleuze asks whether the customer can still access the account when a system changes its rules.",
+    "counterevidence": "If broken promises leave trust untouched, the first reading weakens. If access remains reliable while fear rises, the second misses something."
+  },
+  "news_49f821c44566": {
+    "thinkers": [
+      "aristotle",
+      "ludwig_wittgenstein",
+      "max_weber"
+    ],
+    "newsSummary": "Who gets to define good behaviour for an AI assistant?",
+    "disagreement": "Aristotle asks what human purpose the system should serve. Wittgenstein asks how different communities use the word aligned in practice.",
+    "counterevidence": "If agreement on purpose leaves the dispute intact, the first view needs more detail. If every group uses the same test, language explains less."
+  },
+  "news_1416b84769b4": {
+    "thinkers": [
+      "niccolo_machiavelli",
+      "ibn_khaldun",
+      "thomas_hobbes"
+    ],
+    "newsSummary": "What does an energy company give up when it sells a business it has run for decades?",
+    "disagreement": "Machiavelli would examine the strategic choices the sale opens up. Ibn Khaldun would look for the ties among workers and partners that made the old business viable.",
+    "counterevidence": "If the sale creates no new room to act, the strategy account weakens. If the old ties survive intact, the loss of solidarity looks smaller."
+  },
+  "news_f424e1cf7230": {
+    "thinkers": [
+      "thomas_hobbes",
+      "rene_girard",
+      "immanuel_kant"
+    ],
+    "newsSummary": "What makes an alliance’s promise credible before a crisis?",
+    "disagreement": "Hobbes asks who can enforce the promise. Girard asks how each side’s show of resolve might encourage the other to escalate.",
+    "counterevidence": "If partners cooperate reliably without penalties, enforcement explains less. If gestures of resolve consistently prompt restraint, escalation looks less likely."
+  },
+  "news_9cf552e23663": {
+    "thinkers": [
+      "margaret_mead",
+      "ludwig_wittgenstein",
+      "friedrich_nietzsche"
+    ],
+    "newsSummary": "What can a student learn from struggling with a problem a machine solves in seconds?",
+    "disagreement": "Mead asks how a new generation learns to use tools. Wittgenstein asks what teachers count as understanding when they mark the answer.",
+    "counterevidence": "If teaching methods stay stable across generations, the first reading weakens. If teachers agree on what demonstrates understanding, the second dispute narrows."
+  },
+  "news_de3b94baebac": {
+    "thinkers": [
+      "gilles_deleuze",
+      "ibn_khaldun",
+      "marcus_aurelius"
+    ],
+    "newsSummary": "What happens to a loan backed by chips when a faster generation arrives?",
+    "disagreement": "Deleuze would follow changes in who qualifies for credit. Ibn Khaldun would ask how long a group of lenders can sustain confidence in a shared venture.",
+    "counterevidence": "If collateral values change without affecting eligibility, the first account weakens. If lenders keep cooperating through losses, a breakdown in solidarity looks less likely."
+  },
+  "news_d2f38201745d": {
+    "thinkers": [
+      "karl_popper",
+      "michel_foucault",
+      "aristotle"
+    ],
+    "newsSummary": "How far does a partial result take mathematicians toward a proof?",
+    "disagreement": "Popper asks what would expose a gap in the argument. Foucault asks who has the standing to decide which advances count.",
+    "counterevidence": "If criticism has little effect on the verdict, the first account weakens. If status has no effect under blind review, the second explains less."
+  },
+  "news_e4e0c536b220": {
+    "thinkers": [
+      "simone_weil",
+      "hannah_arendt",
+      "john_locke"
+    ],
+    "newsSummary": "When a report raises questions about deaths in custody, what evidence can families bring into public view?",
+    "disagreement": "Weil asks whether someone has listened closely to individual testimony. Arendt asks whether institutions allow that testimony to become part of a shared public record.",
+    "counterevidence": "If families already receive sustained attention, the first diagnosis weakens. If records are accessible and publicly debated, exclusion from public life explains less."
+  },
+  "news_9b646e5d89c7": {
+    "thinkers": [
+      "rene_girard",
+      "ibn_khaldun",
+      "john_rawls"
+    ],
+    "newsSummary": "Israel has changed leaders. Why might the same political fight survive the handover?",
+    "disagreement": "Girard would watch the rivals copy each other’s tactics. Ibn Khaldun would look inside the new coalition. A government could face fierce protests and still hold together if its members keep making sacrifices for one another.",
+    "counterevidence": "If the rivals consistently respond in different ways, Girard’s account loses force. If coalition partners keep backing each other through painful votes, the case for weakening solidarity fades.",
+    "historicalParallel": "In 1801, Thomas Jefferson appealed for unity after a bitter US election. Both leaders faced the problem of winning trust after winning office. Jefferson’s election had been settled by the House of Representatives, a very different test of authority.",
+    "parallelUrl": "https://www.loc.gov/exhibits/creating-the-united-states/peaceful-transition.html",
+    "recommended": [
+      {
+        "conceptTriggered": "Mimetic rivalry",
+        "whySelected": "Watch what each side borrows from the other. If one calls supporters into the streets, does the other feel obliged to answer in kind?"
+      },
+      {
+        "conceptTriggered": "Group solidarity",
+        "whySelected": "A coalition can agree on replacing a leader. What happens when its members have to make a costly compromise together?"
+      }
+    ],
+    "blindsided": {
+      "conceptChallenged": "Public reason",
+      "whyBlindsided": "A protest can challenge a government while defending the rules of democracy. How could we tell which principles the two sides still share?"
+    }
+  },
+  "news_0b8d2f355d61": {
+    "thinkers": [
+      "ibn_khaldun",
+      "bronislaw_malinowski",
+      "karl_popper"
+    ],
+    "newsSummary": "An investor who once inspired fear is fighting to keep his business together. What holds an empire together when confidence slips?",
+    "disagreement": "Ibn Khaldun would look for allies withdrawing their support. Malinowski would ask whether familiar routines still reassure people when they can no longer predict the outcome.",
+    "counterevidence": "Loyal partners who continue to commit capital would weaken the first explanation. If reassurance has no effect on decisions, the second loses force."
+  },
+  "news_c6d02b705737": {
+    "thinkers": [
+      "margaret_mead",
+      "friedrich_nietzsche",
+      "aristotle"
+    ],
+    "newsSummary": "A child takes a difficult question to a chatbot first. What made it easier to ask a machine?",
+    "disagreement": "Mead points to a shift in who teaches whom. Nietzsche raises a different possibility. A child might choose the answer least likely to hurt.",
+    "counterevidence": "If children keep asking adults to interpret the advice, authority may have barely shifted. If they seek out hard criticism from the bot, comfort explains less."
+  },
+  "news_333039a998e2": {
+    "thinkers": [
+      "niccolo_machiavelli",
+      "ibn_khaldun",
+      "laozi"
+    ],
+    "newsSummary": "European banks want to grow across borders. Would a bigger bank have more power, or simply more people to answer to?",
+    "disagreement": "Machiavelli would ask who controls the merged bank in a crisis. Ibn Khaldun would ask whether its teams would share losses willingly.",
+    "counterevidence": "Unchanged control after a merger weakens the leverage argument. Teams that reliably absorb each other’s losses undermine the case for weak solidarity."
+  },
+  "news_b9a9ce8e0689": {
+    "thinkers": [
+      "ibn_khaldun",
+      "thomas_hobbes",
+      "john_stuart_mill"
+    ],
+    "newsSummary": "When patients wait months for care, what should we examine first? The budget, the number of clinicians, or the rules for getting an appointment?",
+    "disagreement": "Ibn Khaldun directs attention to what the state can afford to provide. Hobbes would ask who has the authority to decide which patient goes first.",
+    "counterevidence": "If more staff and funding leave queues untouched, scarcity explains less. If different allocation rules produce identical delays, the authority argument weakens."
+  },
+  "news_f6591f923ff3": {
+    "thinkers": [
+      "ludwig_wittgenstein",
+      "rene_girard",
+      "aristotle"
+    ],
+    "newsSummary": "Would you change your mind about a novel if you learned a machine had written it?",
+    "disagreement": "Wittgenstein would ask what readers mean by good writing. Girard would watch whether a respected critic changes their minds about the same page.",
+    "counterevidence": "If readers across genres apply the same criteria, the importance of local conventions recedes. If revealing a critic’s verdict changes nothing, imitation explains less.",
+    "historicalParallel": "In 1884, the US Supreme Court considered the creative decisions behind a photograph of Oscar Wilde. The camera also raised questions about authorship. The court examined a particular photographer’s choices, while these readers are judging literary quality.",
+    "parallelUrl": "https://www.copyright.gov/ai/docs/us-brief-for-appellees.pdf"
+  },
+  "news_ed470ac94601": {
+    "thinkers": [
+      "bronislaw_malinowski",
+      "simone_weil",
+      "karl_popper"
+    ],
+    "newsSummary": "When conviction fades, why might someone still pray?",
+    "disagreement": "Malinowski would look for the steadiness a ritual brings in uncertain times. Weil would ask whether prayer makes room for someone else’s suffering, even when it offers no comfort.",
+    "counterevidence": "If the practice brings no reassurance, the first reading weakens. If it repeatedly draws attention away from others, the second becomes harder to defend."
+  },
+  "news_3bdfe4c0afce": {
+    "thinkers": [
+      "simone_de_beauvoir",
+      "ibn_khaldun",
+      "friedrich_nietzsche"
+    ],
+    "newsSummary": "Lincolnshire wants to expand free holiday activities for children. Who gains freedom when a family can count on a place?",
+    "disagreement": "Beauvoir draws attention to the hours a caregiver gets back. Ibn Khaldun asks what makes people willing to keep paying for a shared service.",
+    "counterevidence": "If caregivers gain no usable time, the first claim weakens. If support for the service holds steady as costs rise, a prediction of fraying solidarity looks premature."
+  },
+  "news_ce7faf18797b": {
+    "thinkers": [
+      "ibn_khaldun",
+      "thomas_hobbes",
+      "john_stuart_mill"
+    ],
+    "newsSummary": "Why would two governments spend so much effort arguing over a bottle of Scotch?",
+    "disagreement": "Ibn Khaldun would trace what happens to tax receipts as duties rise. Hobbes would look for a promise each side can trust the other to keep.",
+    "counterevidence": "If revenue estimates change without moving either side, the fiscal explanation weakens. If enforceable guarantees leave the dispute untouched, trust may be secondary.",
+    "historicalParallel": "Britain repealed the Corn Laws in 1846 after a long fight over imports. Both disputes ask whom a trade barrier protects. Grain prices affected the cost of a staple food, giving that fight very different stakes.",
+    "parallelUrl": "https://committees.parliament.uk/committee/326/petitions-committee/news/99040/petitions-and-the-corn-laws"
+  },
+  "news_680f66eaa28b": {
+    "thinkers": [
+      "bronislaw_malinowski",
+      "rene_girard",
+      "karl_popper"
+    ],
+    "newsSummary": "What would count as evidence that an AI system can improve its own successor?",
+    "disagreement": "Malinowski would ask whether forecasts make uncertainty easier to bear. Girard would look for labs adopting a goal because their rivals already chase it.",
+    "counterevidence": "Consistently accurate, testable forecasts weaken the reassurance account. Teams that choose the same goal independently, before seeing rivals’ plans, weaken the imitation account."
+  },
+  "news_10c8d488984e": {
+    "thinkers": [
+      "michel_foucault",
+      "niccolo_machiavelli",
+      "aristotle"
+    ],
+    "newsSummary": "When a president leaves office, which powers go with him and which stay behind?",
+    "disagreement": "Foucault would examine the routines officials have learned to follow. Machiavelli would look for a successor who finds the same tools too useful to surrender.",
+    "counterevidence": "If routines vanish as soon as leadership changes, the first account weakens. If successors voluntarily give up useful powers, the second needs revision.",
+    "historicalParallel": "Congress passed the War Powers Resolution in 1973 over Richard Nixon’s veto. It offers one example of legislators trying to bind future presidents, though its focus on military action limits the comparison.",
+    "parallelUrl": "https://www.archives.gov/files/legislative/resources/education/war-powers/all-lesson-materials.pdf"
+  },
+  "news_3026155f49ff": {
+    "thinkers": [
+      "ibn_khaldun",
+      "rene_girard",
+      "laozi"
+    ],
+    "newsSummary": "An opinion writer blames high taxes for New York’s cost of living. What would it take to test that claim?",
+    "disagreement": "Ibn Khaldun would track how taxpayers respond to a rate change. Girard would look at how people with different grievances come to blame the same target.",
+    "counterevidence": "Stable economic activity after a tax increase weakens a prediction of retreat. Persistent disagreement over who is responsible weakens the scapegoating account."
+  }
+}

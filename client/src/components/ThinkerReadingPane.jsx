@@ -1,3 +1,4 @@
+import { SourcePassage } from './Editorial.jsx';
 import React, { useState, useEffect } from 'react';
 
 export default function ThinkerReadingPane({
@@ -73,14 +74,13 @@ export default function ThinkerReadingPane({
 
   const isBlindsided = activeRole === 'blindsided';
   const latestStep = readingSteps[readingSteps.length - 1];
-  const displayQuote = reading?.quote || activeThinker?.quote || null;
 
   return (
     <section className="detail-pane" aria-label="Philosophical Reading">
       <div className="detail-inner">
         <div className="reading-switcher">
           <button id="btn-back-selection" type="button" className="text-btn" onClick={onBack}>
-            ← Back to selection
+            ← Perspectives
           </button>
 
           {quickThinkers.length > 0 && (
@@ -210,6 +210,7 @@ export default function ThinkerReadingPane({
 
         {reading && !loadingReading && (
           <article>
+            <span className="micro-label">AI interpretation</span>
             <h2 className="essay-headline">{reading.headline}</h2>
             {reading.textsReferenced?.length > 0 && (
               <p className="texts-referenced-line">
@@ -217,14 +218,7 @@ export default function ThinkerReadingPane({
               </p>
             )}
 
-            {displayQuote?.text && (
-              <blockquote id="essay-quote" className="editorial-quote">
-                <p className="editorial-quote-text">“{displayQuote.text}”</p>
-                <footer className="editorial-quote-source">
-                  — {activeThinker?.name}, <cite>{displayQuote.source}</cite>
-                </footer>
-              </blockquote>
-            )}
+            <SourcePassage thinker={activeThinker} />
 
             <div className="essay-body">
               {(reading.reading || []).map((para, idx) => (

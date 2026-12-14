@@ -1,3 +1,4 @@
+import { Methodology } from './components/Editorial.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import NewsSidebar from './components/NewsSidebar.jsx';
 import ThinkerSelectionPane from './components/ThinkerSelectionPane.jsx';
@@ -90,7 +91,18 @@ async function streamAgentReading({ body, signal, onStep }) {
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState('news'); // 'news' | 'thinkers'
+  const [activeView, setActiveView] = useState('news');
+  const [readingStory, setReadingStory] = useState(false);
+  const [initialConcept, setInitialConcept] = useState('');
+  const showHeadlines = () => {
+    setActiveView('news');
+    setReadingStory(false);
+    setActiveThinkerId(null);
+  };
+  const openDirectory = (concept = '') => {
+    setInitialConcept(concept);
+    setActiveView('thinkers');
+  };
   const [disciplines, setDisciplines] = useState([]);
   const [schools, setSchools] = useState([]);
   const [countries, setCountries] = useState([]);
@@ -102,7 +114,6 @@ export default function App() {
   const [newsUpdatedAt, setNewsUpdatedAt] = useState('');
   const [refreshIntervalMinutes, setRefreshIntervalMinutes] = useState(15);
   const [loadingNews, setLoadingNews] = useState(true);
-  const [refreshingNews, setRefreshingNews] = useState(false);
 
   const [selectedStory, setSelectedStory] = useState(null);
   const [selection, setSelection] = useState(null);
@@ -120,6 +131,10 @@ export default function App() {
   const [submittingCustom, setSubmittingCustom] = useState(false);
   const [customError, setCustomError] = useState('');
   const [staticEdition, setStaticEdition] = useState(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 860px)').matches) window.scrollTo(0, 0);
+  }, [activeView, readingStory, activeThinkerId, selectedStory?.id]);
 
   const staticEditionRef = useRef(null);
   const storyBundleCacheRef = useRef(new Map());
@@ -268,10 +283,7 @@ export default function App() {
   const loadThinkersAndNews = useCallback(
     async ({ refresh = false, silent = false, autoSelectFirst = false } = {}) => {
       try {
-        if (!silent) {
-          if (refresh) setRefreshingNews(true);
-          else setLoadingNews(true);
-        }
+        if (!silent && !refresh) setLoadingNews(true);
 
         if (IS_STATIC_EDITION) {
           if (refresh) {
@@ -337,10 +349,7 @@ export default function App() {
           }
         }
       } finally {
-        if (!silent) {
-          setLoadingNews(false);
-          setRefreshingNews(false);
-        }
+        if (!silent) setLoadingNews(false);
       }
     },
     [thinkers.length, openStory]
@@ -394,6 +403,7 @@ export default function App() {
       readAbortRef.current = controller;
 
       setActiveView('news');
+      setReadingStory(true);
       if (storyOverride && storyOverride.id !== selectedStory?.id) {
         setSelectedStory(storyOverride);
         const cachedSel =
@@ -517,6 +527,7 @@ export default function App() {
       const story = json.story;
       setCustomStories((prev) => [story, ...prev.filter((s) => s.id !== story.id)]);
       setActiveCategory('All');
+      setReadingStory(true);
       openStory(story);
       return true;
     } catch (err) {
@@ -560,15 +571,12 @@ export default function App() {
           <button
             type="button"
             className="topbar-wordmark"
-            onClick={() => {
-              setActiveView('news');
-              if (activeThinkerId) setActiveThinkerId(null);
-            }}
+            onClick={showHeadlines}
           >
             Atlas
           </button>
           <span className="topbar-subtitle">
-            Reading the world through {thinkers.length || 34} philosophers, theorists &amp; anthropologists
+            One world. Many interpretations.
           </span>
         </div>
 
@@ -577,7 +585,7 @@ export default function App() {
             id="nav-news"
             type="button"
             className={`topbar-nav-btn ${activeView === 'news' ? 'active' : ''}`}
-            onClick={() => setActiveView('news')}
+            onClick={showHeadlines}
           >
             News
           </button>
@@ -585,34 +593,26 @@ export default function App() {
             id="nav-thinkers"
             type="button"
             className={`topbar-nav-btn ${activeView === 'thinkers' ? 'active' : ''}`}
-            onClick={() => setActiveView('thinkers')}
+            onClick={() => openDirectory()}
           >
             Thinkers ({thinkers.length || 34})
           </button>
-          <button
-            id="btn-refresh-news"
-            type="button"
-            className="text-btn"
-            disabled={refreshingNews || loadingNews}
-            onClick={() => loadThinkersAndNews({ refresh: true })}
-          >
-            {refreshingNews ? 'Refreshing…' : 'Refresh'}
-          </button>
+          <button type="button" className={`topbar-nav-btn ${activeView === 'method' ? 'active' : ''}`}
+            onClick={() => setActiveView('method')}>Methodology</button>
         </nav>
       </header>
 
-      {activeView === 'thinkers' ? (
+      {activeView === 'method' ? <Methodology onBack={showHeadlines} /> : activeView === 'thinkers' ? (
         <ThinkersView
+          initialConcept={initialConcept}
           disciplines={disciplines}
           schools={schools}
           countries={countries}
           thinkers={thinkers}
-          selectedStory={selectedStory}
           isStaticEdition={IS_STATIC_EDITION}
           editionReadings={staticEdition?.readings || null}
           editionThinkerMap={staticEdition?.thinkerStoryMap || null}
-          totalArchiveStories={staticEdition?.totalStories || staticEdition?.stories?.length || stories.length}
-          onBackToNews={() => setActiveView('news')}
+          onBackToNews={showHeadlines}
           onChooseThinker={(thinkerId) => {
             if (IS_STATIC_EDITION) {
               const edition = staticEditionRef.current;
@@ -665,14 +665,15 @@ export default function App() {
           }}
         />
       ) : (
-        <main className="workspace">
+        <main className={`workspace ${readingStory ? 'show-story' : 'show-headlines'}`}>
+          <button className="mobile-back text-btn" onClick={showHeadlines}>← Headlines</button>
           <NewsSidebar
             stories={visibleStories}
             categories={categories}
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}
             selectedStoryId={selectedStory?.id}
-            onSelectStory={openStory}
+            onSelectStory={(story) => { setReadingStory(true); openStory(story); }}
             onSubmitCustom={handleSubmitCustom}
             loadingNews={loadingNews}
             submittingCustom={submittingCustom}
@@ -685,6 +686,7 @@ export default function App() {
 
           {activeThinkerId ? (
             <ThinkerReadingPane
+              key={activeThinkerId}
               story={selectedStory}
               selection={selection}
               activeThinker={activeThinker}
@@ -701,7 +703,7 @@ export default function App() {
                 setReading(null);
               }}
               onSwitchThinker={(opts) => openThinkerReading(opts)}
-              onOpenDirectory={() => setActiveView('thinkers')}
+              onOpenDirectory={() => openDirectory()}
               onRetryReading={() =>
                 openThinkerReading({
                   thinkerId: activeThinkerId,
@@ -714,13 +716,15 @@ export default function App() {
             />
           ) : (
             <ThinkerSelectionPane
+              key={selectedStory?.id}
+              onExplore={openDirectory}
               story={selectedStory}
               selection={selection}
               thinkerCount={thinkers.length}
               loadingSelection={loadingSelection}
               selectionError={selectionError}
               onSelectThinker={(opts) => openThinkerReading(opts)}
-              onOpenDirectory={() => setActiveView('thinkers')}
+              onOpenDirectory={() => openDirectory()}
               onRetrySelection={() => runSelectionAgent(selectedStory, { forceRefresh: true })}
             />
           )}
