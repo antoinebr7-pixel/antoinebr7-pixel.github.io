@@ -271,5 +271,31 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "thomas_hobbes": {
+      "headline": "The Sovereign’s Promise and the Waiting Room",
+      "reading": [
+        "If a patient waits six months for a surgery, is this a failure of medicine or a failure of the social contract? Thomas Hobbes would argue that the problem is not the scarcity of doctors, but the absence of a credible mechanism to enforce the state’s promise of care. When the sovereign guarantees health but cannot deliver it, the 'covenant' becomes a hollow word, leaving citizens to navigate a system where they must compete for access as if they were in a state of nature.",
+        "In this view, the queue is not merely a logistical bottleneck; it is a structural breakdown. Hobbes posited that without a 'sword'—a power capable of compelling performance—agreements are void. If the state promises universal access but lacks the authority or capacity to enforce that promise, it creates a vacuum. Patients, fearing they will be left behind, begin to view the system with the same 'diffidence' or preemptive anxiety that Hobbes described as the root of human conflict.",
+        "Yet, one might argue that the state’s failure to provide care does not necessarily lead to the collapse of public order. Hobbes’s model assumes that the sovereign must be absolute to prevent chaos, but modern systems often function through a messy, decentralized compromise. If citizens continue to pay taxes and follow laws despite long wait times, it suggests that the 'covenant' is sustained by more than just the threat of the sword; it is sustained by a shared, if frustrated, belief in the legitimacy of the institution itself."
+      ],
+      "textsReferenced": [
+        "Leviathan Ch. XIII",
+        "Leviathan Ch. XVII"
+      ],
+      "keyConcepts": [
+        "Diffidence",
+        "Covenants",
+        "Sovereign Authority",
+        "Public Judgment"
+      ],
+      "blindsidedNote": {
+        "heading": "The Limits of the Sovereign Lens",
+        "text": "Hobbes’s framework focuses on the necessity of a singular, absolute authority to prevent conflict. It struggles to explain how modern societies maintain stability through decentralized, non-state actors—such as private clinics, community health initiatives, or digital platforms—that often bypass the sovereign to solve problems. Hobbes assumes that if the central authority fails, the system must collapse, but he overlooks the capacity for social cooperation to persist in the gaps left by a weak or inefficient state."
+      },
+      "closingQuestion": "If a government fails to fulfill its core promises, does the social contract dissolve, or does it merely transform into a different, less formal set of expectations?",
+      "passageKey": "omit"
+    }
   }
 }

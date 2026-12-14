@@ -275,5 +275,54 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "gilles_deleuze": {
+      "headline": "The Algorithmic Gatekeeper: Civil Rights in the Age of Modulation",
+      "reading": [
+        "When a family submits a civil rights complaint to the Department of Education, they are no longer addressing a human official but entering a digital filter. This transition mirrors the shift from disciplinary institutions—where individuals were molded in schools or offices—to 'societies of control,' where behavior is modulated by continuous, automated data processing. The complaint is no longer a narrative of grievance but a 'dividual' data point, stripped of context to fit the requirements of a triage algorithm.",
+        "This mechanism replaces the fixed, vertical authority of a federal investigator with a fluid, technical gatekeeper. If we imagine a scenario where the AI is programmed to prioritize 'efficiency' over 'equity,' the system does not merely process complaints; it defines the boundaries of what counts as a valid grievance. By treating justice as a throughput problem, the state effectively modulates the volume of public dissent, ensuring that only data that conforms to pre-set parameters reaches human eyes.",
+        "Yet, one must ask if this is truly a move toward a decentralized network or a new way to reinforce old hierarchies. While Deleuze suggests that control societies are open-ended, the state’s use of AI may actually be an 'arborescent' attempt to re-assert control over a chaotic, rhizomatic public. By automating the filter, the state does not abandon its power; it hides it behind a technical interface, making the mechanism of exclusion harder to challenge than a human bureaucrat."
+      ],
+      "textsReferenced": [
+        "Postscript on the Societies of Control (1990)",
+        "A Thousand Plateaus"
+      ],
+      "keyConcepts": [
+        "Societies of Control",
+        "Dividual",
+        "Modulation",
+        "Arborescent Hierarchy"
+      ],
+      "blindsidedNote": {
+        "heading": "The Persistence of the State",
+        "text": "Deleuze’s framework often treats the shift to control as an impersonal, technological evolution. However, the Education Department’s use of AI is a deliberate political choice. The 'dividual' is not just a byproduct of digital life; it is a category created by the state to simplify and neutralize political resistance. The framework risks ignoring that these tools are often deployed to strengthen, not dissolve, traditional state authority."
+      },
+      "closingQuestion": "If justice is mediated by an algorithm, can a system that prioritizes administrative throughput ever recognize a grievance that challenges the system itself?",
+      "passageKey": "omit"
+    },
+    "aristotle": {
+      "headline": "When Algorithmic Filters Replace the Phronesis of Federal Investigators",
+      "reading": [
+        "What happens to a family's civil rights grievance before a human investigator ever reads the file? The U.S. Education Department’s turn toward automated filtering of discrimination complaints exchanges a deliberative process for a computational triage. In Nicomachean Ethics VI, Aristotle insists that justice requires phronesis—a situational discernment that weighs particulars rather than applying rigid formulas.",
+        "The mechanism of this shift replaces active human speech with automated sorting. As outlined in Politics I, human communities deliberate over justice through logos. When an algorithm decides which complaints reach a human desk, the institution substitutes computational efficiency for shared moral reasoning, treating a grievance as a logistical backlog rather than a public claim.",
+        "Yet an alternate reading suggests that Aristotle might recognize a crude form of rule-governed routine in preliminary sorting, provided human phronesis retains final authority over the verdict. If standard operating procedures already constrain investigators, automation might simply accelerate a bureaucratic tendency rather than invent a new moral hazard. The risk, however, is that automated sorting hardens initial biases into invisible gatekeepers."
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics II & VI",
+        "Politics I"
+      ],
+      "keyConcepts": [
+        "Phronesis",
+        "Logos",
+        "Politeia"
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides Aristotle",
+        "text": "Aristotle roots practical wisdom in a living agent’s character and ongoing habituation. He lacks a framework for automated systems that mimic the outputs of judgment without possessing a soul or the capacity for genuine civic deliberation."
+      },
+      "closingQuestion": "Can a computational system ever be designed to recognize the emotional weight of a civil rights grievance, or does automation inherently reduce human suffering to data points?",
+      "passageKey": "omit"
+    }
   }
 }

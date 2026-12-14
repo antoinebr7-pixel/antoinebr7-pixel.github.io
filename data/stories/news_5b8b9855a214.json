@@ -274,5 +274,32 @@
       "model": "gemini-3-flash-preview",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "aristotle": {
+      "headline": "The Ghost in the Machine: Phronesis and the Automated Factory",
+      "reading": [
+        "When a factory worker’s precise hand movements are recorded to train an AI, are we capturing their skill or merely its shadow? Aristotle’s Nicomachean Ethics suggests that true excellence, or hexis, is not a static sequence of motions but a disposition developed through habituated practice. This practice is guided by phronesis—a situational discernment that allows a craftsman to adjust to the unique resistance of materials. If we treat these movements as mere data, we risk confusing the product of the craft with the soul of the craftsman.",
+        "In Politics I, Aristotle defines human association as a pursuit of shared deliberation through logos. When AI earpieces dictate every step of a worker’s day, they replace the worker’s internal deliberation with external commands. This shifts the factory floor from a site of purposeful action, or praxis, to a system of mere production, or poiesis. If the worker no longer exercises judgment, they cease to function as a political animal, becoming instead a biological extension of the machine’s logic.",
+        "Could this shift actually liberate the worker to engage in higher-order deliberation? If the machine handles the repetitive, we might imagine a scenario where the worker is freed to focus on the 'just and unjust' of the production process itself. However, Politics III-IV warns that stability requires a broad middle class of skilled citizens. If AI hollows out the middle by deskilling the workforce, it creates a dangerous polarization between the owners of the code and the instruction-dependent laborers, potentially destabilizing the civic foundations of the community."
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics II & VI",
+        "Politics I",
+        "Politics III-IV"
+      ],
+      "keyConcepts": [
+        "Hexis",
+        "Phronesis",
+        "Logos",
+        "Politeia"
+      ],
+      "blindsidedNote": {
+        "heading": "The Limits of Embodied Wisdom",
+        "text": "Aristotle assumes that phronesis is inextricably tied to the human soul and biological experience. He is blindsided by the possibility that a machine could mimic the external results of wisdom so effectively that the internal state becomes economically irrelevant. He did not account for a world where the 'what' of a craft is decoupled from the 'who,' rendering the human capacity for discernment a luxury rather than a necessity of production."
+      },
+      "closingQuestion": "If a machine can replicate the external motions of a master, does the master’s internal judgment retain any value in a system that only rewards the output?",
+      "passageKey": "omit"
+    }
   }
 }

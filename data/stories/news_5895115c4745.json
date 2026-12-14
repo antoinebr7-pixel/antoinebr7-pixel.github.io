@@ -274,5 +274,30 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "john_stuart_mill": {
+      "headline": "The Peril of Intellectual Insulation",
+      "reading": [
+        "When an institution systematically silences dissent, it often justifies the act as a defense of its core values. Yet, John Stuart Mill suggests that this protective impulse is precisely what invites decay. If a belief is never challenged, it ceases to be a living truth and instead becomes a 'dead dogma'—a hollowed-out set of slogans that adherents repeat without understanding the reasons behind them.",
+        "The mechanism here is the 'tyranny of prevailing opinion.' Mill argued that social pressure is often more effective at enforcing conformity than any law. When academic or political groups treat critique as a pollutant, they inadvertently strip their own positions of the vitality required to survive real-world testing. By insulating themselves from opposing views, they lose the ability to defend their own arguments when they are eventually confronted by reality.",
+        "Consider a hypothetical: if a policy is shielded from all criticism, it may appear robust in the short term, but it becomes brittle. If the underlying conditions change, the institution lacks the intellectual agility to pivot. Mill’s framework suggests that the health of a society is measured not by the consensus it maintains, but by the diversity of 'experiments in living' and the robustness of the debate it permits."
+      ],
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "keyConcepts": [
+        "Tyranny of prevailing opinion",
+        "Dead dogma",
+        "Experiments in living",
+        "Epistemic resilience"
+      ],
+      "blindsidedNote": {
+        "heading": "The Limits of Rational Contestation",
+        "text": "Mill’s framework assumes that open debate functions as a neutral engine for truth. However, in highly polarized environments, discourse is often used as a tactical weapon to exhaust opponents or signal tribal loyalty. Mill’s optimism may overlook scenarios where increased friction does not lead to enlightenment, but rather to deeper entrenchment and the further erosion of shared reality."
+      },
+      "closingQuestion": "If an institution is convinced its core principles are objectively correct, what mechanism could possibly persuade it that its refusal to listen is actually a sign of weakness rather than strength?",
+      "passageKey": "omit"
+    }
   }
 }

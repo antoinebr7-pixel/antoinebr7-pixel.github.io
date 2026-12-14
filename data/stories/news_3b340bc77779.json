@@ -262,5 +262,29 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "marcus_aurelius": {
+      "headline": "Why Stargazing Headlines Deserve a Stoic Strip-Down",
+      "reading": [
+        "When a weekend weather forecast threatens to ruin a heavily hyped meteor shower, why does the disappointment feel so personal? The frustration arises because media outlets frame natural events as high-stakes theatrical spectacles, priming audiences for awe and subsequent deflation.",
+        "Marcus Aurelius offers a mechanical antidote to this emotional cycle. By applying the discipline found in Meditations IV.3 and VII.29, an observer strips alarming headlines and romantic adjectives away, reducing the shooting stars to bare physical components: particulate matter entering an atmosphere at predictable velocities. The event is neutral, entirely indifferent to weekend viewing schedules.",
+        "Yet, what happens when individual detachment conflicts with shared human rituals? As noted in the bee-and-hive metaphor of Book VI, isolation from collective experiences can harm the community on which an individual depends. If an astronomer opts out of communal stargazing purely to practice cold psychological detachment, they risk missing how shared wonder binds a society together, even if the underlying mechanics are starkly impersonal."
+      ],
+      "textsReferenced": [
+        "Meditations"
+      ],
+      "keyConcepts": [
+        "Phantasiai",
+        "Bare physical components",
+        "Interdependence"
+      ],
+      "blindsidedNote": {
+        "heading": "Where Marcus Aurelius's lens falls short",
+        "text": "The strictly reductionist approach of Marcus Aurelius struggles to account for the social and aesthetic value of shared cultural rituals. By stripping astronomical events down to cold physical mechanics, the framework overlooks how collective stargazing fosters a sense of communal belonging and shared human scale within a vast universe."
+      },
+      "closingQuestion": "Can a person maintain a rigorously stripped-down view of physical reality without losing the emotional warmth required to sustain a community?",
+      "passageKey": "omit"
+    }
   }
 }

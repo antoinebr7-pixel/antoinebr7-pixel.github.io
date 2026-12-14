@@ -274,5 +274,55 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "aristotle": {
+      "headline": "Why AI Alignment Is a Constitutional Crisis, Not a Code Problem",
+      "reading": [
+        "What happens when the rules governing daily human interaction are written not by citizens through speech, but by automated systems optimizing for engagement? In ancient terms, human association aims beyond mere survival toward shared deliberation over the just and the unjust. When technology firms treat alignment as a proprietary technical specification, they remove the question from public political life, treating the populace as passive recipients of an engineered reality.",
+        "This approach ignores the requirement for situational discernment, known as phronesis. Because automated systems operate in complex contexts, their behavior cannot be settled by a rigid formula detached from the lived experiences of a community. If alignment remains confined to private laboratories, the resulting social architecture lacks the legitimacy that only broad civic participation provides. Suppose a city council outsourced its laws to an opaque algorithm; citizens would instantly recognize the loss of self-governance.",
+        "The pursuit of advanced technology requires a shift from viewing alignment as a software optimization problem to viewing it as a constitutional challenge. Only by integrating diverse human perspectives into the deliberative process can societies ensure that these tools serve the common good rather than the interests of their developers."
+      ],
+      "textsReferenced": [
+        "Politics I",
+        "Nicomachean Ethics VI"
+      ],
+      "keyConcepts": [
+        "Polis",
+        "Phronesis",
+        "Deliberation",
+        "Common Good"
+      ],
+      "blindsidedNote": {
+        "heading": "Where the ancient framework falls short",
+        "text": "Aristotle assumes a bounded, face-to-face community where interaction allows for direct, speech-based deliberation. He is ill-equipped to address global digital networks where the speed of technological change renders slow civic participation structurally obsolete. His model fails to account for a world where consequential decisions are executed by systems at speeds exceeding human cognitive capacity."
+      },
+      "closingQuestion": "How can a mass society deliberate over machine behavior when the scale of the technology outpaces human speech?",
+      "passageKey": "omit"
+    },
+    "max_weber": {
+      "headline": "The Bureaucratic Trap of Algorithmic Alignment",
+      "reading": [
+        "When a tech company defines 'alignment' for an AI, are they solving a technical problem or exercising political power? Max Weber’s work suggests that what we call alignment is actually the latest phase of instrumental rationalization. By reducing human values to metrics, corporations attempt to replace messy, public deliberation with procedural efficiency. This is the hallmark of the 'steel-hard casing,' where the question of what is 'good' is treated as a variable to be optimized rather than a value to be debated.",
+        "Consider the tension between the 'ethic of conviction'—the visionary drive of researchers to build superintelligence—and the 'ethic of responsibility' required by those managing the fallout. As these systems move from experimental prototypes to social infrastructure, they undergo a 'routinization of charisma.' The initial, radical promise of AI is being folded into corporate policy and state oversight. This process seeks to stabilize the unpredictable power of the technology, turning a disruptive force into a predictable, administrative tool.",
+        "Yet, this rationalization is not inevitable. If we imagine a scenario where public outcry forces these firms to open their 'black boxes' to democratic oversight, the bureaucratic monopoly on defining 'alignment' would fracture. Weber’s framework reminds us that the state’s monopoly on legitimate coercion is always contested. If algorithms begin to exert social control, the public may demand a return to substantive political judgment, proving that the drive to define the 'good' is not easily automated away by technical calculation."
+      ],
+      "textsReferenced": [
+        "Economy and Society",
+        "Politics as a Vocation"
+      ],
+      "keyConcepts": [
+        "Zweckrationalität",
+        "Routinization of Charisma",
+        "Ethic of Responsibility",
+        "Monopoly on Legitimate Coercion"
+      ],
+      "blindsidedNote": {
+        "heading": "The Resilience of Value",
+        "text": "Weber feared that rationalization would lead to a disenchanted world where substantive values were permanently sidelined. He did not foresee that the technology itself would become a lightning rod for intense, global re-politicization. Instead of a silent, bureaucratic world, the AI era has triggered a chaotic struggle that forces society to confront the 'good' with renewed fervor, suggesting that human meaning is more resilient to rationalization than Weber’s pessimistic outlook allowed."
+      },
+      "closingQuestion": "If the definition of 'alignment' is inherently political, can any technical framework ever be neutral, or is the search for a 'value-aligned' AI simply a new form of ideological imposition?",
+      "passageKey": "omit"
+    }
   }
 }

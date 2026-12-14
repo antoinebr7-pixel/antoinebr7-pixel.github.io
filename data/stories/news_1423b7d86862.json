@@ -272,5 +272,56 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "confucius": {
+      "headline": "The Rectification of Academic Names",
+      "reading": [
+        "When a researcher receives an invitation to join a prestigious-sounding society that turns out to be a digital shell, they are witnessing a breakdown of 'zhengming'. Confucius argued that if names do not match the reality of things, the social order loses its anchor. In the academic world, the title 'scientific society' implies a commitment to peer review and knowledge dissemination; when that title is used to harvest fees, the language itself becomes a lie.",
+        "This decay is driven by the prioritization of 'li' (profit) over 'yi' (rightness). When institutions optimize for metrics and prestige rather than the substance of scholarly contribution, they create a vacuum that sham societies fill. If an organization exists only to sell status, it is not a society but a transaction. This shift from community-building to transactional status-seeking mirrors the decline Confucius warned against when elites abandon their role-anchored responsibilities.",
+        "Ultimately, the health of the scientific enterprise depends on 'xin' (public confidence). If the scholarly community cannot distinguish between authentic bodies and fraudulent shells, the entire apparatus of recognition becomes suspect. If we treat these societies as mere annoyances rather than symptoms of a deeper crisis, we risk losing the trust that allows science to function as a collective pursuit of truth."
+      ],
+      "textsReferenced": [
+        "Analects 13.3",
+        "Analects 12.7",
+        "Analects 4.16"
+      ],
+      "keyConcepts": [
+        "Zhengming (Rectification of Names)",
+        "Yi (Rightness)",
+        "Xin (Public Confidence)"
+      ],
+      "blindsidedNote": {
+        "heading": "The Limits of Moral Rectitude",
+        "text": "Confucius assumes that social order is maintained through the moral rectitude of individuals and the transparency of their roles. However, the rise of automated, AI-driven fraud introduces a level of technological impersonation that renders traditional appeals to 'moral example' insufficient. Confucius struggles to account for a world where the 'name' is not merely misused by a person, but generated at scale by non-human actors, making the rectification of names a technical and algorithmic challenge rather than a purely ethical one."
+      },
+      "closingQuestion": "If the incentive structures of modern academia reward the appearance of prestige over the substance of research, can any amount of individual moral rectitude restore the integrity of the system?",
+      "passageKey": "omit"
+    },
+    "aristotle": {
+      "headline": "The Mirage of Authority: Reputation in the Age of Digital Mimicry",
+      "reading": [
+        "When a researcher encounters a 'scientific society' that exists only as a website, they are witnessing a failure of discernment. Aristotle suggests in Poetics IV that imitation is a natural human instinct, yet in the digital age, this capacity for mimicry has outpaced our ability to exercise phronesis—the situational wisdom required to distinguish a genuine institution from a hollow shell. These sham societies exploit the human tendency to trust established markers of prestige, effectively turning the pursuit of knowledge into a transactional game.",
+        "The draft argues that this is a collapse of civic trust, but it is more accurately a failure of the 'hexis'—the habituated character—of the scientific community itself. If reputation is treated as a commodity to be bought or displayed, it ceases to be the byproduct of sustained, observable excellence. Aristotle’s Politics I reminds us that human association aims at shared deliberation over justice, not merely the exchange of status. When prestige is decoupled from the actual practice of inquiry, the 'logos' of the community is replaced by the noise of digital artifice.",
+        "Consider a hypothetical: if a society produces perfect, algorithmically generated credentials, does the 'institution' exist? Aristotle would likely argue that without the lived, physical practice of shared inquiry, the society is a phantom. The danger is not just that researchers are fooled, but that the community stops valuing the slow, difficult work of building a reputation through action, preferring instead the immediate, synthetic signal of authority."
+      ],
+      "textsReferenced": [
+        "Politics I",
+        "Nicomachean Ethics II",
+        "Poetics IV"
+      ],
+      "keyConcepts": [
+        "Hexis",
+        "Oikonomia",
+        "Logos",
+        "Phronesis"
+      ],
+      "blindsidedNote": {
+        "heading": "The Limit of Habituation",
+        "text": "Aristotle’s model of reputation relies on the 'polis' as a face-to-face community where character is observed over time. He lacks a framework for 'asynchronous' or 'remote' reputation, where digital signals can be forged without any underlying habituated practice, rendering his reliance on 'hexis' vulnerable to high-speed, scalable deception."
+      },
+      "closingQuestion": "If reputation can be synthesized, what concrete, non-digital actions remain to anchor the credibility of a scientific community?",
+      "passageKey": "omit"
+    }
   }
 }

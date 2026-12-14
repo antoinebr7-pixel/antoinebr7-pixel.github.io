@@ -269,5 +269,31 @@
       "model": "gemini-3.1-flash-lite",
       "cached": false
     }
+  },
+  "archiveEdits": {
+    "gilles_deleuze": {
+      "headline": "The Gated Horizon: Financial Modulation and the Private Firm",
+      "reading": [
+        "When a company like OpenAI captures massive value while remaining private, it creates a horizon that most people can see but never reach. This is not the old-fashioned factory gate, where you either punch in or stay out. Instead, it functions like a digital password or a credit score: a continuous, invisible modulation of access that determines who participates in the growth of the future and who remains a mere user of the output.",
+        "Deleuze argued that we have moved from disciplinary sites—schools and factories—to open-ended control. In this model, power does not just lock you in; it tracks your data profile, your 'dividual' status, and your proximity to capital. By keeping growth private, these firms create a closed circuit where the 'rhizome' of innovation is actually a gated network. The mechanism is not just secrecy, but the constant adjustment of who is allowed to hold equity, effectively turning financial participation into a high-speed, algorithmic privilege.",
+        "Yet, one could argue this is less a new form of control and more a return to older, exclusionary forms of aristocratic capital. If we view these firms through the lens of 'A Thousand Plateaus,' we might see their private status as a desperate attempt to reterritorialize value in an age where digital information wants to flow freely. Is this truly a new society of control, or is it simply a brittle, defensive reaction by institutions trying to stop the decentralizing power of the network?"
+      ],
+      "textsReferenced": [
+        "Postscript on the Societies of Control (1990)",
+        "A Thousand Plateaus"
+      ],
+      "keyConcepts": [
+        "Societies of Control",
+        "Dividual",
+        "Deterritorialization",
+        "Modulation"
+      ],
+      "blindsidedNote": {
+        "heading": "The Weight of the Law",
+        "text": "Deleuze’s framework often treats power as a fluid, algorithmic flow, which risks ignoring the heavy, static reality of securities law. These regulations are not merely 'control' mechanisms; they are rigid, state-mandated bottlenecks designed to prevent retail participation. By focusing on the 'modulation' of access, the analysis may overlook that these barriers are often the result of legacy legal frameworks rather than a sophisticated, modern strategy of control."
+      },
+      "closingQuestion": "If the most significant value-generating networks are now privately gated, does the 'dividual' retain any capacity to influence the direction of the technology they help train?",
+      "passageKey": "omit"
+    }
   }
 }

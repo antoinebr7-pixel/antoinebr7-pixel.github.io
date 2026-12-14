@@ -272,5 +272,31 @@
       "model": "gemini-3.1-flash-lite",
       "cached": true
     }
+  },
+  "archiveEdits": {
+    "rene_girard": {
+      "headline": "The Mirror Race for the Ghost in the Machine",
+      "reading": [
+        "Why does the tech industry treat recursive self-improvement (RSI) as a holy grail despite evidence of a 'creativity' plateau? In 'Deceit, Desire, and the Novel', desire is never direct; it is triangular. A lab does not value RSI for its objective utility alone, but because a prestigious rival has designated it the ultimate prize. The competitor is not just an obstacle but a 'model' whose very pursuit validates the object’s worth, turning a technical milestone into a metaphysical necessity.",
+        "As labs converge on identical benchmarks and secret development cycles, they enter what 'Violence and the Sacred' calls a 'crisis of undifferentiation.' The more they compete, the more they resemble one another, losing their unique institutional identities to become mirror images. This symmetry fuels a paranoid feedback loop: if a rival goes silent, it is interpreted not as a technical failure, but as a sign they have crossed the threshold, compelling others to accelerate regardless of the material risks or the lack of creative persistence in their models.",
+        "Hypothetically, this could lead to an escalation described in 'Battling to the End', where the rivalry becomes detached from rational self-interest. If the 'creativity' required for RSI remains elusive, the industry might not pivot to more grounded goals. Instead, the mimetic pressure could drive them to double down on hardware and scale, treating the sheer magnitude of investment as a way to maintain parity with a rival who is perceived to be on the verge of a breakthrough, even if that breakthrough remains a mirage."
+      ],
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel",
+        "Violence and the Sacred",
+        "Battling to the End"
+      ],
+      "keyConcepts": [
+        "Triangular desire",
+        "Crisis of undifferentiation",
+        "Mimetic reciprocity"
+      ],
+      "blindsidedNote": {
+        "heading": "The Materiality of the Bottleneck",
+        "text": "Girard’s framework assumes that the 'obstacle' is always another human subject or rival. This lens might misinterpret a purely engineering-based failure—such as the physical limits of current silicon or the lack of novel data—as a manifestation of social rivalry. If the 'race' is hitting a hard ceiling of physical reality, Girard’s focus on human desire risks ignoring the possibility that the technology simply cannot do what the rivals imagine it can."
+      },
+      "closingQuestion": "If the breakthrough of recursive improvement remains a mirage, who will be cast as the scapegoat for the billions in wasted capital?",
+      "passageKey": "omit"
+    }
   }
 }
