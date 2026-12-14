@@ -1052,9 +1052,7 @@ a {
 
 .editorial-quote-text {
   margin: 0 0 6px;
-  font-size: 14.5px;
-  line-height: 1.56;
-  font-style: italic;
+  font: italic 19px/1.5 Georgia, serif;
   color: var(--ink);
 }
 
@@ -1063,8 +1061,8 @@ a {
   color: var(--ink-muted);
 }
 
-.editorial-quote-source cite {
-  font-style: normal;
+.editorial-quote-source a {
+  text-underline-offset: 3px;
 }
 
 .texts-referenced-line {
