@@ -68,7 +68,7 @@ async function callOpenAiCompat({
   temperature = 0.5,
   maxTokens = 4096,
   jsonMode = true,
-  timeoutMs = 60000,
+  timeoutMs = 20000,
 }) {
   const body = {
     model,
