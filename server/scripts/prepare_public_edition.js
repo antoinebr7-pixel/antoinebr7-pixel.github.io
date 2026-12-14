@@ -4,7 +4,7 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 const root = new URL('../../client/dist/', import.meta.url);
 const read = async url => JSON.parse(await readFile(url, 'utf8'));
 const notes = await read(new URL('../config/edition_notes.json', import.meta.url));
-const internal = new Set(['advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
+const internal = new Set(['archiveEdits', 'advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
   'articleExcerpt', 'factBrief', 'rawGroundingResponse']);
 const publish = (url, data) => writeFile(url, JSON.stringify(data,
   (key, value) => internal.has(key) ? undefined : value, 2) + '\n');

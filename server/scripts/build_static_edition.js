@@ -368,6 +368,46 @@ async function run() {
 
   // 2. Restore & auto-migrate existing archive before checking skips
   const { archivedStories, generatedAt: prevGeneratedAt } = await loadAndMigrateArchive();
+  if (process.env.GITHUB_EVENT_NAME === 'push' && hasLlmConfigured()) {
+    const { THINKER_MAP } = await import('../config/thinkers.js');
+    const { reviewEssay } = await import('../services/essay_review.js');
+    const notes = JSON.parse(await fs.readFile(path.join(__dirname, '../config/edition_notes.json')));
+    const queue = archivedStories.filter(s => notes[s.id]);
+    let done = 0, skipped = 0;
+    async function worker() {
+      while (queue.length) {
+        const { id, title } = queue.shift();
+        const file = storyBundlePath(id);
+        const bundle = await readJsonSafe(file);
+        const note = notes[id];
+        for (const thinkerId of note.thinkers) {
+          const original = bundle?.readings?.[id + ':' + thinkerId];
+          if (!original || original.closingQuestion || note.essays?.[thinkerId] || bundle.archiveEdits?.[thinkerId]) continue;
+          const { headline, reading, textsReferenced, blindsidedNote } = original;
+          try {
+            const result = await reviewEssay({
+              thinker: THINKER_MAP[thinkerId],
+              context: { title, summary: note.newsSummary },
+              draft: { headline, reading, textsReferenced, blindsidedNote }
+            });
+            if (!result) { skipped++; continue; }
+            const e = result.data;
+            bundle.archiveEdits ??= {};
+            bundle.archiveEdits[thinkerId] = {
+              headline: e.headline, reading: e.reading, textsReferenced: e.textsReferenced,
+              keyConcepts: e.keyConcepts, blindsidedNote: e.blindsidedNote,
+              closingQuestion: e.closingQuestion, passageKey: e.passageKey
+            };
+            done++;
+          } catch { skipped++; }
+        }
+        if (bundle?.archiveEdits) await fs.writeFile(file, JSON.stringify(bundle, null, 2));
+        console.log('Editorial pass', done, 'edited,', skipped, 'pending');
+      }
+    }
+    await Promise.all(Array.from({ length: 5 }, worker));
+    return;
+  }
 
   if (IF_CONFIGURED && !hasLlmConfigured()) {
     if (archivedStories.length >= 1) {
