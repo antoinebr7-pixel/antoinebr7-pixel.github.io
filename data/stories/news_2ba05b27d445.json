@@ -1,0 +1,273 @@
+{
+  "story": {
+    "id": "news_2ba05b27d445",
+    "title": "How long should you leave food on the table?",
+    "source": "The Economist",
+    "url": "https://www.economist.com/science-and-technology/2026/12/11/how-long-should-you-leave-food-on-the-table",
+    "publishedAt": "2026-12-11T17:34:34.000Z",
+    "addedAt": "2026-12-14T13:51:53.557Z",
+    "snippet": "These 5 everyday foods should not be left uncovered overnight. Learn why cooked rice, dairy, cut fruits, curries and cooked meat need safe storage.",
+    "category": "Tech",
+    "thinkerIds": [
+      "claude_levi_strauss",
+      "bronislaw_malinowski",
+      "friedrich_nietzsche"
+    ]
+  },
+  "selection": {
+    "newsSummary": "The article addresses the mundane but critical intersection of domestic habit and food safety, highlighting how modern convenience often obscures the biological reality of bacterial growth. It distinguishes between the surface-level chore of kitchen management and the durable, non-negotiable physical risks of improper food storage.",
+    "articleQuote": {
+      "text": "The purpose of myth is to provide a logical model capable of overcoming a contradiction.",
+      "source": "Structural Anthropology (1958)",
+      "thinkerId": "claude_levi_strauss",
+      "thinkerName": "Claude Lévi-Strauss"
+    },
+    "recommended": [
+      {
+        "thinkerId": "claude_levi_strauss",
+        "name": "Claude Lévi-Strauss",
+        "lifespan": "1908–2009",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/claude_levi_strauss.jpg",
+        "quote": {
+          "text": "The purpose of myth is to provide a logical model capable of overcoming a contradiction.",
+          "source": "Structural Anthropology (1958)"
+        },
+        "conceptTriggered": "Binary Codes (Raw/Cooked)",
+        "whySelected": "This thinker identifies food preparation and storage as a fundamental structural binary that societies use to organize their relationship with nature and safety."
+      },
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "quote": {
+          "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+          "source": "Argonauts of the Western Pacific (1922)"
+        },
+        "conceptTriggered": "Stated Rules vs. Imponderabilia",
+        "whySelected": "He highlights how everyday habits like storing leftovers are often governed by informal, unexamined domestic rituals that frequently clash with the actual biological requirements for safety."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "friedrich_nietzsche",
+      "name": "Friedrich Nietzsche",
+      "lifespan": "1844–1900",
+      "discipline": "Philosophy",
+      "country": "Germany",
+      "school": "Existentialism & Critique of Modernity",
+      "isPolymath": false,
+      "isGiant": true,
+      "portrait": "/portraits/friedrich_nietzsche.jpg",
+      "quote": {
+        "text": "Whoever fights monsters should see to it that in the process he does not become a monster.",
+        "source": "Beyond Good and Evil §146 (1886)"
+      },
+      "conceptChallenged": "Last Man Comfort Exhaustion",
+      "whyBlindsided": "Nietzsche would be surprised that a society characterized by the 'Last Man'—which prioritizes low-friction comfort and convenience—would be forced to confront such a basic, unglamorous, and restrictive biological constraint."
+    },
+    "groundingMode": "companion-search",
+    "enrichedSnippet": "These 5 everyday foods should not be left uncovered overnight. Learn why cooked rice, dairy, cut fruits, curries and cooked meat need safe storage.",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_2ba05b27d445:claude_levi_strauss": {
+      "thinkerId": "claude_levi_strauss",
+      "role": "recommended",
+      "headline": "Domestic Hygiene Norms Encode Deep Structural Boundaries Against Nature",
+      "keyConcepts": [
+        "Culinary, spatial, and political symbols encode deep binary oppositions",
+        "Bricolage repurposing inherited historical fragments"
+      ],
+      "textsReferenced": [
+        "The Raw and the Cooked",
+        "Structural Anthropology"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The purpose of myth is to provide a logical model capable of overcoming a contradiction.",
+        "source": "Structural Anthropology (1958)"
+      },
+      "reading": [
+        "Through Claude Lévi-Strauss's lens in The Raw and the Cooked, domestic culinary practices do not merely serve physiological survival; they operate as primary structural mechanisms that establish distance between human order and natural decay. The Economist's reporting on food storage guidelines—warning against leaving cooked rice, dairy, and meats at room temperature overnight—lays bare a foundational cultural anxiety regarding the transition from the prepared domain to the wild wilderness of bacterial proliferation.",
+        "Measured against Claude Lévi-Strauss's argument in Structural Anthropology, everyday household rules function as symbolic systems that organize group boundaries. The injunction to refrigerate leftovers instantly codifies the raw-versus-cooked opposition into daily ritual, transforming a mundane kitchen habit into an ongoing ideological defense mechanism against environmental entropy and contamination.",
+        "The broader consequence of such domestic instructions is that they sustain an invisible boundary line between civilization and biological breakdown. By codifying what must be hidden away in cold storage versus what may remain exposed on the table, households reenact ancient structural classifications that mediate the perpetual tension between human cultivation and natural deterioration."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Claude Lévi-Strauss's lens falls short",
+        "text": "Claude Lévi-Strauss's framework struggles to account for pure material contingencies like modern microbial biology and industrial temperature metrics, reducing concrete epidemiological data to an exercise in abstract culinary semiotics and binary classification."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Claude Lévi-Strauss's analysis",
+        "points": [
+          "Audit domestic food safety habits not merely as sanitary routines, but as active cultural rituals that establish boundaries between human order and natural decay.",
+          "Distinguish between the symbolic comfort of kitchen cleanliness and the precise material requirements of temperature control to avoid conflating ritual purity with actual microbiological safety."
+        ]
+      },
+      "thinker": {
+        "id": "claude_levi_strauss",
+        "name": "Claude Lévi-Strauss",
+        "lifespan": "1908–2009",
+        "discipline": "Anthropology",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/claude_levi_strauss.jpg",
+        "majorWorks": [
+          "The Savage Mind",
+          "The Raw and the Cooked",
+          "Structural Anthropology"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The purpose of myth is to provide a logical model capable of overcoming a contradiction.",
+          "source": "Structural Anthropology (1958)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-flash-lite-latest",
+      "cached": false
+    },
+    "news_2ba05b27d445:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "role": "recommended",
+      "headline": "The Domestic Ritual of Leaving Food Out Defies Biological Safety",
+      "keyConcepts": [
+        "imponderabilia of actual life",
+        "magic, science and religion",
+        "scientific theory of culture"
+      ],
+      "textsReferenced": [
+        "Argonauts of the Western Pacific",
+        "Magic, Science and Religion"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+        "source": "Argonauts of the Western Pacific (1922)"
+      },
+      "reading": [
+        "The persistence of leaving cooked food on the table overnight, despite clear empirical warnings regarding bacterial proliferation, reveals a tension between formal food safety guidelines and the 'imponderabilia of actual life.' As Bronisław Malinowski noted in his introduction to Argonauts of the Western Pacific, official normative charts—in this case, health department mandates—often fail to capture the informal, habitual workarounds that define domestic existence. The act of leaving food out is not merely an oversight; it is a tacit, ritualized behavior that functions as a domestic default, operating beneath the threshold of conscious scientific deliberation.",
+        "Measured against the framework of Magic, Science and Religion, the household's reliance on 'leaving it out' suggests a domain where empirical technique is bypassed in favor of habitual superstition. Where individuals lack immediate, visible evidence of spoilage, they often substitute scientific caution with a belief in the resilience of their own environment. This creates a hiatus in practical control, where the 'magic' of domestic custom—the assumption that the kitchen remains a safe zone regardless of time elapsed—fills the gap left by an incomplete understanding of microbial growth.",
+        "Ultimately, these domestic habits endure because they satisfy a psychological need for convenience that formal institutions have failed to replace with accessible, low-friction alternatives. When institutional advice ignores the 'native’s point of view'—the reality of the exhausted household seeking to minimize the labor of storage—the advice remains unheeded. The institutional challenge lies not in providing more data, but in acknowledging the social and temporal pressures that make the 'unsafe' practice feel like the most efficient, and therefore most 'rational,' choice for the individual."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Bronisław Malinowski's lens falls short",
+        "text": "Malinowski’s framework assumes that persistent customs satisfy concrete biological or psychological needs. In the case of leaving food out, the behavior is often not a functional adaptation but a manifestation of cognitive bias or simple inertia. His theory struggles to account for behaviors that are actively maladaptive—where the 'ritual' does not merely fail to serve a biological need but directly threatens the organism's survival, suggesting that some cultural habits are not functional stabilizers but dangerous remnants of ignorance."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Bronisław Malinowski's analysis",
+        "points": [
+          "Audit the friction points in the domestic environment that make 'safe' storage feel like an excessive labor cost compared to the 'unsafe' habit.",
+          "Distinguish between the public's lack of scientific knowledge and the social reality of domestic fatigue, shifting communication from abstract warnings to low-effort, high-compliance storage solutions."
+        ]
+      },
+      "thinker": {
+        "id": "bronislaw_malinowski",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "originDetail": "Polish-British",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "majorWorks": [
+          "Argonauts of the Western Pacific",
+          "Magic, Science and Religion",
+          "A Scientific Theory of Culture"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+          "source": "Argonauts of the Western Pacific (1922)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_2ba05b27d445:friedrich_nietzsche": {
+      "thinkerId": "friedrich_nietzsche",
+      "role": "blindsided",
+      "headline": "The Last Man’s Fragile Feast: Comfort Versus Biological Reality",
+      "keyConcepts": [
+        "Last Man culture",
+        "Ascetic meaning-seeking"
+      ],
+      "textsReferenced": [
+        "Thus Spoke Zarathustra, Prologue §5",
+        "On the Genealogy of Morality III"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Whoever fights monsters should see to it that in the process he does not become a monster.",
+        "source": "Beyond Good and Evil §146 (1886)"
+      },
+      "reading": [
+        "The modern preoccupation with the trivial mechanics of food storage serves as a diagnostic indicator of the 'Last Man' culture described in the Prologue of Thus Spoke Zarathustra. In a society that has successfully engineered away the grander, more tragic struggles of human existence, the individual is left to navigate a landscape of low-friction comfort. When the existential horizon is flattened into a series of domestic maintenance tasks, the preservation of leftovers becomes a surrogate for the mastery of one's environment. The anxiety surrounding the duration of food on a table reflects a civilization that has traded the risks of ambition for the obsessive, microscopic management of physical security.",
+        "Furthermore, the reliance on expert directives regarding bacterial growth illustrates the mechanism of ascetic meaning-seeking from On the Genealogy of Morality III. When a population is disoriented by the absence of higher, unifying purposes, it clings to punitive ideological narratives—in this case, the rigid moralism of food safety—to imbue daily life with a sense of urgency. By elevating the refrigeration of rice or curry to a matter of moral imperative, the individual transforms a mundane biological constraint into a battleground of righteousness, finding a perverse satisfaction in the strict adherence to institutional guidelines that promise protection from the chaotic, invisible threats of the natural world.",
+        "Ultimately, this focus on the domestic 'how' of survival reveals a culture that has become profoundly alienated from the raw, unmediated experience of the world. By hyper-regulating the kitchen, institutions reinforce a state of perpetual risk-aversion, ensuring that the subject remains focused on the maintenance of their own comfort rather than the pursuit of any significant, outward-facing endeavor. The danger, as suggested in Beyond Good and Evil, is that in the process of obsessively fighting the 'monster' of bacterial contamination, the individual becomes a prisoner of their own domestic precautions, losing the capacity for any action that is not sanctioned by a safety protocol."
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides Friedrich Nietzsche",
+        "text": "Nietzsche’s framework assumes that the 'Last Man' would be defined by a totalizing, frictionless comfort that effectively suppresses all anxiety. He is blindsided by the reality that modern, comfort-obsessed societies do not achieve peace, but rather invent new, hyper-specific anxieties to fill the vacuum. He fails to account for how institutional expertise can turn the most basic, unglamorous biological constraints into a source of constant, low-level existential dread, proving that even a culture of total convenience cannot escape the human need to be governed by fear."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Friedrich Nietzsche's analysis",
+        "points": [
+          "Distinguish between genuine biological necessity and the performative anxiety of institutional risk-aversion to reclaim mental space from trivial domestic monitoring.",
+          "Recognize that the urge to codify every aspect of daily life into safety protocols is a symptom of a vacuum of purpose, and seek to replace this preoccupation with more expansive, non-therapeutic objectives."
+        ]
+      },
+      "thinker": {
+        "id": "friedrich_nietzsche",
+        "name": "Friedrich Nietzsche",
+        "lifespan": "1844–1900",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "originDetail": "Prussia / Sils Maria",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Transformed modern psychology, cultural criticism, and value theory by exposing ressentiment and nihilism beneath moralized consensus.",
+        "portrait": "/portraits/friedrich_nietzsche.jpg",
+        "majorWorks": [
+          "On the Genealogy of Morality",
+          "Beyond Good and Evil",
+          "Thus Spoke Zarathustra"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Whoever fights monsters should see to it that in the process he does not become a monster.",
+          "source": "Beyond Good and Evil §146 (1886)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    }
+  }
+}

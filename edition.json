@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T08:14:43.774Z",
+  "generatedAt": "2026-12-14T13:51:53.557Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
   "lastRefreshAdded": 10,
-  "totalStories": 32,
+  "totalStories": 42,
   "categories": [
     "All",
     "World",
@@ -13,48 +13,162 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "niccolo_machiavelli",
+    "thomas_hobbes",
+    "max_weber",
+    "john_locke",
+    "margaret_mead",
+    "aristotle",
+    "rene_descartes",
+    "friedrich_nietzsche",
+    "rene_girard",
     "bronislaw_malinowski",
+    "confucius",
+    "marcus_aurelius",
+    "niccolo_machiavelli",
+    "karl_marx",
+    "gilles_deleuze",
+    "john_rawls",
+    "john_stuart_mill",
+    "claude_levi_strauss",
+    "michel_foucault",
     "david_hume",
     "immanuel_kant",
-    "margaret_mead",
-    "friedrich_nietzsche",
     "ibn_khaldun",
     "frantz_fanon",
     "ludwig_wittgenstein",
-    "rene_descartes",
-    "max_weber",
-    "rene_girard",
-    "michel_foucault",
-    "confucius",
-    "john_locke",
     "hannah_arendt",
     "clifford_geertz",
     "laozi",
-    "aristotle",
-    "karl_marx",
     "simone_weil",
     "karl_popper",
-    "gilles_deleuze",
-    "marcus_aurelius",
-    "thomas_hobbes",
-    "john_rawls",
-    "john_stuart_mill",
     "simone_de_beauvoir"
   ],
   "thinkerStoryMap": {
-    "niccolo_machiavelli": [
-      "news_373c6fb08155",
+    "thomas_hobbes": [
+      "news_c3020f8df528",
       "news_1416b84769b4",
-      "news_333039a998e2",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "max_weber": [
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "john_locke": [
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "margaret_mead": [
+      "news_0f39d9b20719",
+      "news_debeca363ed9",
+      "news_79fecba76e51",
+      "news_9cf552e23663",
+      "news_c6d02b705737"
+    ],
+    "aristotle": [
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
       "news_10c8d488984e"
     ],
+    "rene_descartes": [
+      "news_0f39d9b20719",
+      "news_64fa7f19dff3",
+      "news_8592ab5b8b06",
+      "news_1423b7d86862"
+    ],
+    "friedrich_nietzsche": [
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "rene_girard": [
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
     "bronislaw_malinowski": [
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
       "news_373c6fb08155",
       "news_64fa7f19dff3",
       "news_0b8d2f355d61",
       "news_ed470ac94601",
       "news_680f66eaa28b"
+    ],
+    "confucius": [
+      "news_5dc4af01cf11",
+      "news_8b8560e11635",
+      "news_1423b7d86862",
+      "news_e4c63ff116d9"
+    ],
+    "marcus_aurelius": [
+      "news_ddeb7c0f6f1f",
+      "news_3b340bc77779",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "niccolo_machiavelli": [
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "karl_marx": [
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "gilles_deleuze": [
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "john_rawls": [
+      "news_e4266384f927",
+      "news_9b646e5d89c7"
+    ],
+    "john_stuart_mill": [
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "claude_levi_strauss": [
+      "news_2ba05b27d445"
+    ],
+    "michel_foucault": [
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
     ],
     "david_hume": [
       "news_373c6fb08155"
@@ -63,18 +177,6 @@
       "news_debeca363ed9",
       "news_c8e47f53e00f",
       "news_f424e1cf7230"
-    ],
-    "margaret_mead": [
-      "news_debeca363ed9",
-      "news_79fecba76e51",
-      "news_9cf552e23663",
-      "news_c6d02b705737"
-    ],
-    "friedrich_nietzsche": [
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
     ],
     "ibn_khaldun": [
       "news_79fecba76e51",
@@ -98,40 +200,6 @@
       "news_9cf552e23663",
       "news_f6591f923ff3"
     ],
-    "rene_descartes": [
-      "news_64fa7f19dff3",
-      "news_8592ab5b8b06",
-      "news_1423b7d86862"
-    ],
-    "max_weber": [
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
-    ],
-    "rene_girard": [
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
-    "michel_foucault": [
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
-    "confucius": [
-      "news_8b8560e11635",
-      "news_1423b7d86862",
-      "news_e4c63ff116d9"
-    ],
-    "john_locke": [
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
-    ],
     "hannah_arendt": [
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
@@ -143,20 +211,6 @@
       "news_ed5c6b1c80df",
       "news_333039a998e2",
       "news_3026155f49ff"
-    ],
-    "aristotle": [
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
-    "karl_marx": [
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
     ],
     "simone_weil": [
       "news_5b8b9855a214",
@@ -171,32 +225,161 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "gilles_deleuze": [
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "marcus_aurelius": [
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "thomas_hobbes": [
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
-    "john_rawls": [
-      "news_9b646e5d89c7"
-    ],
-    "john_stuart_mill": [
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "simone_de_beauvoir": [
       "news_3bdfe4c0afce"
     ]
   },
   "stories": [
+    {
+      "id": "news_c3020f8df528",
+      "title": "AI-powered hacking tools behind recent surge in attacks",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/29b48eba-6d9b-4665-bdaa-8bc01fe40808",
+      "publishedAt": "2026-12-14T13:15:53.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "Chinese AI hacking tools like Artex are helping cybercriminals launch attacks at shocking speed. Among the victims are $8.3 billion law enforcement contractor Chainalysis and a latin American bank.",
+      "category": "World",
+      "thinkerIds": [
+        "thomas_hobbes",
+        "max_weber",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_0f39d9b20719",
+      "title": "The World’s Hardest Math Class Has a Brutal New Problem—and AI Can’t Solve It",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?mod=rss_Technology",
+      "publishedAt": "2026-12-13T02:00:00.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "A notoriously difficult class at Harvard has never been more popular. Now its students are left confronting the ‘mathocalypse.’ ...",
+      "category": "Tech",
+      "thinkerIds": [
+        "margaret_mead",
+        "aristotle",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_0f1c0c12bca8",
+      "title": "The Music Industry Is Getting an A.I. Remix",
+      "source": "The New Yorker",
+      "url": "https://www.newyorker.com/magazine/2026/12/21/the-music-industry-is-getting-an-ai-remix",
+      "publishedAt": "2026-12-14T11:00:00.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "Anyone using Suno or other A.I. music generators can now create a professional-sounding song in a matter of seconds. What does that mean for the actual pros?",
+      "category": "Society",
+      "thinkerIds": [
+        "friedrich_nietzsche",
+        "rene_girard",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_5dc4af01cf11",
+      "title": "Companies Race to Instill AI Mentors With ‘Tribal Knowledge’",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/logistics-report/companies-race-to-instill-ai-mentors-with-tribal-knowledge-fb4e1383?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-14T12:06:00.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "Plus, China says some groups fighting a flood of counterfeit goods are weaponizing consumer-protection laws.",
+      "category": "Economy",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "rene_girard",
+        "confucius"
+      ]
+    },
+    {
+      "id": "news_ddeb7c0f6f1f",
+      "title": "In praise of pointless diplomacy",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/89664f1a-4c2b-4f86-afa9-efd787585ddb",
+      "publishedAt": "2026-12-14T12:52:15.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "Nothing burger’ summits can help to build trust — and four US-China leader-level meetings in a year is unprecedented ...",
+      "category": "World",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "marcus_aurelius",
+        "niccolo_machiavelli"
+      ]
+    },
+    {
+      "id": "news_e4266384f927",
+      "title": "Privately Held Start-Ups Like OpenAI Are Making Investors Rich. Few Can Participate.",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/technology/private-market-start-up-ipo.html",
+      "publishedAt": "2026-12-14T10:01:39.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "Privately held start-ups have matured into a major investment arena with trillion-dollar companies like OpenAI. But only the wealthy can access them.",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_marx",
+        "gilles_deleuze",
+        "john_rawls"
+      ]
+    },
+    {
+      "id": "news_5895115c4745",
+      "title": "When Progressives Cover Their Ears",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/opinion/progressives-boycott-students.html",
+      "publishedAt": "2026-12-14T10:02:32.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "When we included the sociologist Ashley Rubin, one of the authors of a report that questioned the influence of progressive ideology on academia, on a panel about the future of American higher ...",
+      "category": "Society",
+      "thinkerIds": [
+        "john_stuart_mill",
+        "rene_girard",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_2ba05b27d445",
+      "title": "How long should you leave food on the table?",
+      "source": "The Economist",
+      "url": "https://www.economist.com/science-and-technology/2026/12/11/how-long-should-you-leave-food-on-the-table",
+      "publishedAt": "2026-12-11T17:34:34.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "These 5 everyday foods should not be left uncovered overnight. Learn why cooked rice, dairy, cut fruits, curries and cooked meat need safe storage.",
+      "category": "Tech",
+      "thinkerIds": [
+        "claude_levi_strauss",
+        "bronislaw_malinowski",
+        "friedrich_nietzsche"
+      ]
+    },
+    {
+      "id": "news_421a357d538a",
+      "title": "Education Department change means AI will filter families' civil rights complaints",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
+      "category": "Society",
+      "thinkerIds": [
+        "michel_foucault",
+        "gilles_deleuze",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_3b340bc77779",
+      "title": "One of the biggest meteor showers of the year peaks Sunday. Here's how to see it",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/12/nx-s1-6076837/geminids-meteor-shower-peaks",
+      "publishedAt": "2026-12-12T20:20:28.000Z",
+      "addedAt": "2026-12-14T13:51:53.557Z",
+      "snippet": "Stargazers can expect to see around 50 to 150 Geminid meteors per hour under the best conditions, according to NASA.",
+      "category": "Tech",
+      "thinkerIds": [
+        "marcus_aurelius",
+        "bronislaw_malinowski",
+        "karl_marx"
+      ]
+    },
     {
       "id": "news_373c6fb08155",
       "title": "Most UK utilities yet to start critical cyber defence work",
