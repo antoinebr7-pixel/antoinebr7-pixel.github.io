@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 7,19 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -18,13 +18,14 @@ concurrency:
 
 jobs:
   build:
+    if: endsWith(github.repository, '.github.io')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -32,28 +33,73 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Refresh static edition when LLM secrets are configured
+      - name: Restore archive from edition-archive branch
+        run: |
+          if git ls-remote --exit-code --heads origin edition-archive >/dev/null 2>&1; then
+            git fetch --depth 1 origin edition-archive
+            git worktree add --detach /tmp/edition-archive FETCH_HEAD
+            mkdir -p client/public/data/stories
+            [ -f /tmp/edition-archive/edition.json ] && cp /tmp/edition-archive/edition.json client/public/edition.json
+            [ -d /tmp/edition-archive/data/stories ] && cp -r /tmp/edition-archive/data/stories/. client/public/data/stories/
+            git worktree remove --force /tmp/edition-archive || rm -rf /tmp/edition-archive
+            echo "Restored existing archive from edition-archive branch."
+          else
+            echo "No edition-archive branch yet; using repository seed."
+          fi
+
+      - name: Refresh static edition archive (max 10 new articles)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EDITION_MAX_NEW: '10'
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            node server/scripts/build_static_edition.js --if-configured --max-age-hours 6
+            node server/scripts/build_static_edition.js --if-configured --max-age-hours 5
           else
             node server/scripts/build_static_edition.js --if-configured
           fi
+
+      - name: Persist updated archive to edition-archive branch
+        run: |
+          ARCHIVE_DIR="/tmp/atlas-archive-push"
+          rm -rf "$ARCHIVE_DIR"
+          if git ls-remote --exit-code --heads origin edition-archive >/dev/null 2>&1; then
+            git fetch --depth 1 origin edition-archive
+            git worktree add -B edition-archive "$ARCHIVE_DIR" FETCH_HEAD
+          else
+            git worktree add --detach "$ARCHIVE_DIR"
+            git -C "$ARCHIVE_DIR" checkout --orphan edition-archive
+            git -C "$ARCHIVE_DIR" rm -rf --ignore-unmatch . >/dev/null 2>&1 || true
+            git -C "$ARCHIVE_DIR" clean -fd >/dev/null 2>&1 || true
+          fi
+          mkdir -p "$ARCHIVE_DIR/data/stories"
+          cp client/public/edition.json "$ARCHIVE_DIR/edition.json"
+          if [ -d client/public/data/stories ]; then
+            cp -r client/public/data/stories/. "$ARCHIVE_DIR/data/stories/"
+          fi
+          git -C "$ARCHIVE_DIR" config user.name "github-actions[bot]"
+          git -C "$ARCHIVE_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$ARCHIVE_DIR" add edition.json data/stories
+          if ! git -C "$ARCHIVE_DIR" diff --cached --quiet; then
+            TOTAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$ARCHIVE_DIR/edition.json','utf8')).stories.length)")
+            git -C "$ARCHIVE_DIR" commit -m "Archive update: ${TOTAL} stories ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git -C "$ARCHIVE_DIR" push origin HEAD:refs/heads/edition-archive
+          else
+            echo "Archive unchanged; skipping push to edition-archive."
+          fi
+          git worktree remove --force "$ARCHIVE_DIR" 2>/dev/null || rm -rf "$ARCHIVE_DIR"
 
       - name: Build GitHub Pages bundle
         run: npm run build:pages
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         with:
           enablement: true
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: client/dist
 
@@ -66,4 +112,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -122,69 +122,134 @@ export default function App() {
   const [staticEdition, setStaticEdition] = useState(null);
 
   const staticEditionRef = useRef(null);
+  const storyBundleCacheRef = useRef(new Map());
   const selectAbortRef = useRef(null);
   const readAbortRef = useRef(null);
 
-  const runSelectionAgent = useCallback(async (story, { forceRefresh = false } = {}) => {
-    if (!story) return;
+  const loadStaticStoryBundle = useCallback(async (storyId, { signal, cacheBust = false } = {}) => {
+    if (!storyId) return null;
 
-    if (IS_STATIC_EDITION) {
+    if (!cacheBust && storyBundleCacheRef.current.has(storyId)) {
+      return storyBundleCacheRef.current.get(storyId);
+    }
+
+    const legacyEdition = staticEditionRef.current;
+    if (legacyEdition?.selections?.[storyId]) {
+      const legacyPrefix = `${storyId}:`;
+      const legacyReadings = {};
+      for (const [k, v] of Object.entries(legacyEdition.readings || {})) {
+        if (k.startsWith(legacyPrefix)) {
+          legacyReadings[k] = v;
+        }
+      }
+      const bundle = {
+        story: (legacyEdition.stories || []).find((s) => s.id === storyId) || null,
+        selection: legacyEdition.selections[storyId],
+        readings: legacyReadings,
+      };
+      storyBundleCacheRef.current.set(storyId, bundle);
+      return bundle;
+    }
+
+    const safeFileId = String(storyId).replace(/[^a-zA-Z0-9_-]/g, '_');
+    const url = `./data/stories/${encodeURIComponent(safeFileId)}.json${cacheBust ? `?t=${Date.now()}` : ''}`;
+    const res = await fetch(url, { signal });
+    const bundle = await parseJsonResponse(res);
+    storyBundleCacheRef.current.set(storyId, bundle);
+    return bundle;
+  }, []);
+
+  const runSelectionAgent = useCallback(
+    async (story, { forceRefresh = false } = {}) => {
+      if (!story) return;
+
+      if (IS_STATIC_EDITION) {
+        selectAbortRef.current?.abort();
+        const controller = new AbortController();
+        selectAbortRef.current = controller;
+
+        setSelectionError('');
+        const hasCachedSync =
+          !forceRefresh &&
+          (storyBundleCacheRef.current.has(story.id) ||
+            Boolean(staticEditionRef.current?.selections?.[story.id]));
+
+        if (!hasCachedSync) {
+          setLoadingSelection(true);
+          setSelection(null);
+        }
+
+        try {
+          const bundle = await loadStaticStoryBundle(story.id, {
+            signal: controller.signal,
+            cacheBust: forceRefresh,
+          });
+          if (controller.signal.aborted) return;
+
+          const precomputed = bundle?.selection || null;
+          if (precomputed) {
+            setSelection(precomputed);
+            if (precomputed.enrichedSnippet) {
+              setSelectedStory((prev) =>
+                prev &&
+                prev.id === story.id &&
+                (!prev.snippet || precomputed.enrichedSnippet.length > prev.snippet.length)
+                  ? { ...prev, snippet: precomputed.enrichedSnippet }
+                  : prev
+              );
+            }
+          } else {
+            setSelection(null);
+            setSelectionError('This story does not have a pre-generated council selection yet.');
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          setSelection(null);
+          setSelectionError(err.message || 'Could not load pre-generated council selection.');
+        } finally {
+          if (!controller.signal.aborted) {
+            setLoadingSelection(false);
+          }
+        }
+        return;
+      }
+
       selectAbortRef.current?.abort();
+      const controller = new AbortController();
+      selectAbortRef.current = controller;
+
+      setLoadingSelection(true);
       setSelectionError('');
-      const precomputed = staticEditionRef.current?.selections?.[story.id] || null;
-      if (precomputed) {
-        setSelection(precomputed);
-        if (precomputed.enrichedSnippet) {
+      setSelection(null);
+
+      try {
+        const res = await fetch('/api/agent/select', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ news: story, forceRefresh }),
+          signal: controller.signal,
+        });
+        const json = await parseJsonResponse(res);
+        if (controller.signal.aborted) return;
+        setSelection(json);
+        if (json?.enrichedSnippet) {
           setSelectedStory((prev) =>
-            prev &&
-            prev.id === story.id &&
-            (!prev.snippet || precomputed.enrichedSnippet.length > prev.snippet.length)
-              ? { ...prev, snippet: precomputed.enrichedSnippet }
+            prev && prev.id === story.id && (!prev.snippet || json.enrichedSnippet.length > prev.snippet.length)
+              ? { ...prev, snippet: json.enrichedSnippet }
               : prev
           );
         }
-      } else {
-        setSelection(null);
-        setSelectionError('This story does not have a pre-generated council selection yet.');
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        setSelectionError(err.message || 'Could not run thinker selection agent.');
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingSelection(false);
+        }
       }
-      setLoadingSelection(false);
-      return;
-    }
-
-    selectAbortRef.current?.abort();
-    const controller = new AbortController();
-    selectAbortRef.current = controller;
-
-    setLoadingSelection(true);
-    setSelectionError('');
-    setSelection(null);
-
-    try {
-      const res = await fetch('/api/agent/select', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ news: story, forceRefresh }),
-        signal: controller.signal,
-      });
-      const json = await parseJsonResponse(res);
-      if (controller.signal.aborted) return;
-      setSelection(json);
-      if (json?.enrichedSnippet) {
-        setSelectedStory((prev) =>
-          prev && prev.id === story.id && (!prev.snippet || json.enrichedSnippet.length > prev.snippet.length)
-            ? { ...prev, snippet: json.enrichedSnippet }
-            : prev
-        );
-      }
-    } catch (err) {
-      if (err.name === 'AbortError') return;
-      setSelectionError(err.message || 'Could not run thinker selection agent.');
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoadingSelection(false);
-      }
-    }
-  }, []);
+    },
+    [loadStaticStoryBundle]
+  );
 
   const openStory = useCallback(
     (story) => {
@@ -209,6 +274,9 @@ export default function App() {
         }
 
         if (IS_STATIC_EDITION) {
+          if (refresh) {
+            storyBundleCacheRef.current.clear();
+          }
           const cacheBust = refresh ? `?t=${Date.now()}` : '';
           const [thinkersRes, editionRes] = await Promise.all([
             thinkers.length > 0 ? Promise.resolve(null) : fetch('./thinkers.json'),
@@ -328,9 +396,11 @@ export default function App() {
       setActiveView('news');
       if (storyOverride && storyOverride.id !== selectedStory?.id) {
         setSelectedStory(storyOverride);
-        const preSel = staticEditionRef.current?.selections?.[storyOverride.id];
-        if (preSel) {
-          setSelection(preSel);
+        const cachedSel =
+          storyBundleCacheRef.current.get(storyOverride.id)?.selection ||
+          staticEditionRef.current?.selections?.[storyOverride.id];
+        if (cachedSel) {
+          setSelection(cachedSel);
         }
         setActiveCategory((prev) =>
           prev !== 'All' && storyOverride.category !== prev ? 'All' : prev
@@ -345,14 +415,45 @@ export default function App() {
       setLoadingReading(true);
 
       if (IS_STATIC_EDITION) {
-        const edition = staticEditionRef.current;
-        const precomputed = edition?.readings?.[`${targetStory.id}:${thinkerId}`] || null;
-        if (precomputed) {
-          setReading(precomputed);
-        } else {
-          setReadingError('This thinker reading is not included in the current static edition.');
+        try {
+          const bundle = await loadStaticStoryBundle(targetStory.id, {
+            signal: controller.signal,
+            cacheBust: forceRefresh,
+          });
+          if (controller.signal.aborted) return;
+
+          if (bundle?.selection) {
+            if (storyOverride || !selection) {
+              setSelection(bundle.selection);
+            }
+            const isBlind =
+              bundle.selection?.blindsided?.thinkerId === thinkerId
+                ? bundle.selection.blindsided
+                : null;
+            const isRec = (bundle.selection?.recommended || []).find(
+              (r) => r.thinkerId === thinkerId
+            );
+            const resolvedRole = isBlind ? 'blindsided' : isRec ? 'recommended' : role;
+            const resolvedReason =
+              selectionReason || isBlind?.whyBlindsided || isRec?.whySelected || '';
+            setActiveRole(resolvedRole);
+            setActiveSelectionReason(resolvedReason);
+          }
+
+          const precomputed = bundle?.readings?.[`${targetStory.id}:${thinkerId}`] || null;
+          if (precomputed) {
+            setReading(precomputed);
+          } else {
+            setReadingError('This thinker reading is not included in the current static edition.');
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          setReadingError(err.message || 'Could not load pre-generated reading.');
+        } finally {
+          if (!controller.signal.aborted) {
+            setLoadingReading(false);
+          }
         }
-        setLoadingReading(false);
         return;
       }
 
@@ -400,7 +501,7 @@ export default function App() {
         }
       }
     },
-    [selectedStory]
+    [selectedStory, selection, loadStaticStoryBundle]
   );
 
   const handleSubmitCustom = async (input) => {
@@ -509,20 +610,41 @@ export default function App() {
           selectedStory={selectedStory}
           isStaticEdition={IS_STATIC_EDITION}
           editionReadings={staticEdition?.readings || null}
+          editionThinkerMap={staticEdition?.thinkerStoryMap || null}
+          totalArchiveStories={staticEdition?.totalStories || staticEdition?.stories?.length || stories.length}
           onBackToNews={() => setActiveView('news')}
           onChooseThinker={(thinkerId) => {
             if (IS_STATIC_EDITION) {
               const edition = staticEditionRef.current;
-              const currentHasReading =
-                selectedStory && edition?.readings?.[`${selectedStory.id}:${thinkerId}`];
-              const targetStory = currentHasReading
-                ? selectedStory
-                : (edition?.stories || []).find((s) => edition?.readings?.[`${s.id}:${thinkerId}`]);
+              const currentHasReading = Boolean(
+                selectedStory &&
+                  (selectedStory.thinkerIds?.includes(thinkerId) ||
+                    storyBundleCacheRef.current.get(selectedStory.id)?.readings?.[
+                      `${selectedStory.id}:${thinkerId}`
+                    ] ||
+                    edition?.readings?.[`${selectedStory.id}:${thinkerId}`])
+              );
+              let targetStory = currentHasReading ? selectedStory : null;
+              if (!targetStory && edition?.thinkerStoryMap?.[thinkerId]?.length > 0) {
+                const targetId = edition.thinkerStoryMap[thinkerId][0];
+                targetStory = (edition.stories || []).find((s) => s.id === targetId) || null;
+              }
+              if (!targetStory) {
+                targetStory = (edition?.stories || []).find(
+                  (s) =>
+                    s.thinkerIds?.includes(thinkerId) ||
+                    Boolean(edition?.readings?.[`${s.id}:${thinkerId}`])
+                );
+              }
               if (targetStory) {
-                const targetSel = edition?.selections?.[targetStory.id] || selection;
-                const isRec = targetSel?.recommended?.find((r) => r.thinkerId === thinkerId);
+                const cachedBundle = storyBundleCacheRef.current.get(targetStory.id);
+                const cachedSel =
+                  targetStory.id === selectedStory?.id
+                    ? selection
+                    : cachedBundle?.selection || edition?.selections?.[targetStory.id];
+                const isRec = cachedSel?.recommended?.find((r) => r.thinkerId === thinkerId);
                 const isBlind =
-                  targetSel?.blindsided?.thinkerId === thinkerId ? targetSel.blindsided : null;
+                  cachedSel?.blindsided?.thinkerId === thinkerId ? cachedSel.blindsided : null;
                 openThinkerReading({
                   thinkerId,
                   role: isBlind ? 'blindsided' : isRec ? 'recommended' : 'directory',
@@ -558,6 +680,7 @@ export default function App() {
             newsUpdatedAt={newsUpdatedAt}
             refreshIntervalMinutes={refreshIntervalMinutes}
             isStaticEdition={IS_STATIC_EDITION}
+            totalArchiveCount={staticEdition?.totalStories || staticEdition?.stories?.length || stories.length}
           />
 
           {activeThinkerId ? (

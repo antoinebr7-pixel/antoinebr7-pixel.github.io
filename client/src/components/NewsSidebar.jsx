@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 function formatRelativeTime(iso) {
   if (!iso) return '';
@@ -23,6 +23,17 @@ function formatEditionDate(iso) {
   });
 }
 
+function formatEditionDateTime(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  const safeDate = Number.isNaN(d.getTime()) ? new Date() : d;
+  return safeDate.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 export default function NewsSidebar({
   stories,
   categories,
@@ -37,8 +48,15 @@ export default function NewsSidebar({
   newsUpdatedAt,
   refreshIntervalMinutes = 15,
   isStaticEdition = false,
+  totalArchiveCount = null,
 }) {
   const [customInput, setCustomInput] = useState('');
+  const [archiveQuery, setArchiveQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(30);
+
+  useEffect(() => {
+    setVisibleCount(30);
+  }, [activeCategory, archiveQuery]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,12 +68,48 @@ export default function NewsSidebar({
     }
   };
 
-  const editionLabel = formatEditionDate(newsUpdatedAt);
+  const filteredStories = useMemo(() => {
+    if (!isStaticEdition) return stories;
+    const q = archiveQuery.trim().toLowerCase();
+    if (!q) return stories;
+    return stories.filter((s) => {
+      const hay = `${s.title || ''} ${s.source || ''} ${s.snippet || ''} ${s.category || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [isStaticEdition, stories, archiveQuery]);
+
+  const displayedStories = isStaticEdition ? filteredStories.slice(0, visibleCount) : filteredStories;
+  const remainingCount = isStaticEdition ? Math.max(0, filteredStories.length - displayedStories.length) : 0;
+
+  const editionLabel = isStaticEdition
+    ? formatEditionDateTime(newsUpdatedAt)
+    : formatEditionDate(newsUpdatedAt);
 
   return (
     <aside className="news-pane" aria-label="World News">
       <div className="news-controls">
-        {!isStaticEdition && (
+        {isStaticEdition ? (
+          <div className="custom-news-form">
+            <input
+              id="input-archive-search"
+              type="search"
+              className="custom-news-input"
+              placeholder="Search archive by headline, outlet, or topic..."
+              value={archiveQuery}
+              onChange={(e) => setArchiveQuery(e.target.value)}
+            />
+            {archiveQuery && (
+              <button
+                id="btn-clear-archive-search"
+                type="button"
+                className="solid-btn"
+                onClick={() => setArchiveQuery('')}
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        ) : (
           <>
             <form className="custom-news-form" onSubmit={handleSubmit}>
               <input
@@ -99,7 +153,9 @@ export default function NewsSidebar({
       </div>
 
       <div id="news-edition-bar" className="news-sync-status">
-        Edition · {editionLabel}
+        {isStaticEdition
+          ? `Archive · ${totalArchiveCount ?? stories.length} stories · Updated ${editionLabel}`
+          : `Edition · ${editionLabel}`}
       </div>
 
       <div className="news-list">
@@ -113,35 +169,60 @@ export default function NewsSidebar({
               </div>
             ))}
           </div>
-        ) : stories.length === 0 ? (
-          <div className="empty-state">No headlines in this category right now.</div>
+        ) : displayedStories.length === 0 ? (
+          <div className="empty-state">
+            {isStaticEdition && archiveQuery.trim()
+              ? 'No archived stories match your search.'
+              : 'No headlines in this category right now.'}
+          </div>
         ) : (
-          stories.map((story) => {
-            const isActive = story.id === selectedStoryId;
-            const rel = formatRelativeTime(story.publishedAt);
-            return (
-              <button
-                key={story.id}
-                type="button"
-                className={`news-item ${isActive ? 'active' : ''}`}
-                onClick={() => onSelectStory(story)}
+          <>
+            {displayedStories.map((story) => {
+              const isActive = story.id === selectedStoryId;
+              const rel = formatRelativeTime(story.publishedAt || story.addedAt);
+              return (
+                <button
+                  key={story.id}
+                  type="button"
+                  className={`news-item ${isActive ? 'active' : ''}`}
+                  onClick={() => onSelectStory(story)}
+                >
+                  <div className="news-item-meta">
+                    <span className="news-item-cat">{story.category}</span>
+                    <span>·</span>
+                    <span>{story.source}</span>
+                    {rel && (
+                      <>
+                        <span>·</span>
+                        <span>{rel}</span>
+                      </>
+                    )}
+                  </div>
+                  <h2 className="news-item-title">{story.title}</h2>
+                  {story.snippet && <p className="news-item-snippet">{story.snippet}</p>}
+                </button>
+              );
+            })}
+
+            {remainingCount > 0 && (
+              <div
+                style={{
+                  padding: '16px 20px',
+                  textAlign: 'center',
+                  borderTop: '1px solid var(--border-light)',
+                }}
               >
-                <div className="news-item-meta">
-                  <span className="news-item-cat">{story.category}</span>
-                  <span>·</span>
-                  <span>{story.source}</span>
-                  {rel && (
-                    <>
-                      <span>·</span>
-                      <span>{rel}</span>
-                    </>
-                  )}
-                </div>
-                <h2 className="news-item-title">{story.title}</h2>
-                {story.snippet && <p className="news-item-snippet">{story.snippet}</p>}
-              </button>
-            );
-          })
+                <button
+                  id="btn-load-more-stories"
+                  type="button"
+                  className="text-btn"
+                  onClick={() => setVisibleCount((prev) => prev + 30)}
+                >
+                  Show older stories ({remainingCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </aside>

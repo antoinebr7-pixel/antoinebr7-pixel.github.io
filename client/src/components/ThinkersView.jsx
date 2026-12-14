@@ -10,6 +10,8 @@ export default function ThinkersView({
   onChooseThinker,
   isStaticEdition = false,
   editionReadings = null,
+  editionThinkerMap = null,
+  totalArchiveStories = 0,
 }) {
   const [mode, setMode] = useState('all'); // 'all' | 'giants' | 'tradition' | 'country' | 'polymaths'
   const [selectedSchool, setSelectedSchool] = useState('all');
@@ -18,15 +20,28 @@ export default function ThinkersView({
 
   const giants = useMemo(() => thinkers.filter((t) => t.isGiant), [thinkers]);
   const polymaths = useMemo(() => thinkers.filter((t) => t.isPolymath), [thinkers]);
-  const featuredThinkerIds = useMemo(() => {
-    const ids = new Set();
-    if (!editionReadings) return ids;
-    for (const [key, val] of Object.entries(editionReadings)) {
-      const tid = val?.thinker?.id || val?.thinkerId || key.slice(key.lastIndexOf(':') + 1);
-      if (tid) ids.add(tid);
+  const thinkerEssayCounts = useMemo(() => {
+    const counts = new Map();
+    if (editionThinkerMap) {
+      for (const [tid, storyIds] of Object.entries(editionThinkerMap)) {
+        const count = Array.isArray(storyIds) ? storyIds.length : 0;
+        if (tid && count > 0) counts.set(tid, count);
+      }
+      return counts;
     }
-    return ids;
-  }, [editionReadings]);
+    if (editionReadings) {
+      for (const [key, val] of Object.entries(editionReadings)) {
+        const tid = val?.thinker?.id || val?.thinkerId || key.slice(key.lastIndexOf(':') + 1);
+        if (tid) counts.set(tid, (counts.get(tid) || 0) + 1);
+      }
+    }
+    return counts;
+  }, [editionThinkerMap, editionReadings]);
+
+  const featuredThinkerIds = useMemo(
+    () => new Set(thinkerEssayCounts.keys()),
+    [thinkerEssayCounts]
+  );
 
   const modeTabs = [
     { id: 'all', label: `All (${thinkers.length})` },
@@ -45,7 +60,8 @@ export default function ThinkersView({
   };
 
   const renderCard = (t, { showGiantNote = false, showPolymathNote = false } = {}) => {
-    const isFeaturedInEdition = isStaticEdition && featuredThinkerIds.has(t.id);
+    const essayCount = isStaticEdition ? thinkerEssayCounts.get(t.id) || 0 : 0;
+    const isFeaturedInEdition = isStaticEdition && essayCount > 0;
     const isExpanded = isStaticEdition && !isFeaturedInEdition && Boolean(expandedIds[t.id]);
 
     return (
@@ -69,7 +85,11 @@ export default function ThinkersView({
           <div className="directory-name-row">
             <span className="directory-name">{t.name}</span>
             {t.isPolymath && <span className="polymath-tag">Polymath</span>}
-            {isFeaturedInEdition && <span className="polymath-tag">In today’s edition</span>}
+            {isFeaturedInEdition && (
+              <span className="polymath-tag">
+                {essayCount > 1 ? `${essayCount} essays` : 'In archive'}
+              </span>
+            )}
           </div>
           <p className="directory-dates">
             {t.lifespan} ·{' '}
@@ -146,10 +166,10 @@ export default function ThinkersView({
           <div className="thinkers-context-bar">
             {isStaticEdition ? (
               <span>
-                Today’s scheduled edition features{' '}
-                <strong>{featuredThinkerIds.size} thinkers</strong> across the headlines — click any{' '}
-                <strong>In today’s edition</strong> thinker to read their essay, or click any
-                other thinker to preview their core texts &amp; mechanisms.
+                Archive features <strong>{featuredThinkerIds.size} thinkers</strong> across{' '}
+                <strong>{totalArchiveStories || 'archived'} stories</strong> — click any thinker
+                with an essay badge to read their analysis, or click any other thinker to preview
+                their core texts &amp; mechanisms.
               </span>
             ) : (
               <span>

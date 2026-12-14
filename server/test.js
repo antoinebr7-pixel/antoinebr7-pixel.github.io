@@ -14,6 +14,7 @@ import {
   buildCustomNewsItem,
   parseRssXml,
   fetchArticleContext,
+  canonicalizeNewsUrl,
   isPaywalledDomain,
   isPaywallOrBlockedExcerpt,
 } from './services/news_service.js';
@@ -147,19 +148,36 @@ async function runTests() {
       <category>sponsored</category>
       <description>Promoted content.</description>
     </item>
+    <item>
+      <title><![CDATA[FirstFT: Glitz and low expectations at Miami summit]]></title>
+      <link>https://www.ft.com/content/firstft-digest?syn-25a6b1a6=1</link>
+      <description><![CDATA[Also in today’s newsletter: multiple unrelated briefs.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Chip-backed AI debt deals surpass $200bn]]></title>
+      <link>https://www.ft.com/content/ai-debt-deals?syn-25a6b1a6=1&amp;utm_source=rss</link>
+      <description><![CDATA[Investors structure sprawling silicon-collateralized facilities for hyperscale clusters.]]></description>
+      <pubDate>Sun, 13 Dec 2026 21:00:07 GMT</pubDate>
+    </item>
   </feed>`;
-  const parsedSample = parseRssXml(sampleFeedXml, 'Tech', 'Sample Outlet');
-  assert.equal(parsedSample.length, 3, 'Sponsored item should be filtered while RSS, RDF, and Atom items parse');
+  const parsedSample = parseRssXml(sampleFeedXml, 'Tech', 'Financial Times');
+  assert.equal(parsedSample.length, 4, 'Sponsored & FirstFT items should be filtered while RSS, RDF, Atom & FT article items parse');
   assert.equal(parsedSample[0].snippet, 'Policymakers warn sticky services inflation could delay easing into next year.');
   assert.ok(!parsedSample[1].snippet.includes('doi:10.1038'), 'Nature DOI prefix should be stripped');
   assert.ok(parsedSample[1].articleExcerpt.length >= 200, 'Nature content:encoded should populate articleExcerpt');
   assert.equal(parsedSample[2].url, 'https://www.theatlantic.com/ideas/sample-story/');
   assert.equal(parsedSample[2].title, 'Inside Modern Classrooms');
   assert.ok(parsedSample[2].articleExcerpt.includes('in-person oral examinations'), 'Atom <content> should populate articleExcerpt');
+  assert.equal(
+    canonicalizeNewsUrl('https://www.ft.com/content/abc?syn-25a6b1a6=1&utm_source=rss'),
+    'https://www.ft.com/content/abc'
+  );
+  assert.equal(parsedSample[3].url, 'https://www.ft.com/content/ai-debt-deals');
+  assert.equal(parsedSample[3].source, 'Financial Times');
   assert.equal(isPaywalledDomain('https://www.wsj.com/tech/ai/story'), true);
   assert.equal(isPaywalledDomain('https://www.npr.org/2026/12/11/story'), false);
   assert.equal(isPaywallOrBlockedExcerpt('Please verify you are a human to continue'), true);
-  console.log('   OK: RSS 2.0, RDF, Atom, sponsored filtering & paywall helpers verified.');
+  console.log('   OK: RSS 2.0, RDF, Atom, sponsored/FirstFT filtering, canonicalizeNewsUrl & paywall helpers verified.');
 
   console.log('2. Checking live direct-publisher news service, snippets & open article extraction...');
   const newsRes = await getLiveNews({ category: 'All', forceRefresh: true });
@@ -184,6 +202,8 @@ async function runTests() {
     assert.equal(s.editorialScore, undefined, 'Must not expose internal editorialScore field');
   }
   if (newsRes.status === 'live') {
+    const distinctSources = [...new Set(newsRes.stories.map((s) => s.source))];
+    console.log(`   Live distinct sources (${distinctSources.length}): ${distinctSources.join(', ')}`);
     const withSnippets = newsRes.stories.filter((s) => s.snippet && s.snippet.length > 10).length;
     assert.ok(
       withSnippets >= Math.ceil(newsRes.stories.length * 0.8),

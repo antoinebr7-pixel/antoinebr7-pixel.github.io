@@ -26,6 +26,11 @@ let schedulerStarted = false;
 const FEED_BUCKETS = [
   {
     category: 'World',
+    defaultSource: 'Financial Times',
+    url: 'https://www.ft.com/world?format=rss',
+  },
+  {
+    category: 'World',
     defaultSource: 'BBC News',
     url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
   },
@@ -43,6 +48,16 @@ const FEED_BUCKETS = [
     category: 'World',
     defaultSource: 'The Economist',
     url: 'https://www.economist.com/international/rss.xml',
+  },
+  {
+    category: 'Economy',
+    defaultSource: 'Financial Times',
+    url: 'https://www.ft.com/global-economy?format=rss',
+  },
+  {
+    category: 'Economy',
+    defaultSource: 'Financial Times',
+    url: 'https://www.ft.com/markets?format=rss',
   },
   {
     category: 'Economy',
@@ -71,6 +86,11 @@ const FEED_BUCKETS = [
   },
   {
     category: 'Society',
+    defaultSource: 'Financial Times',
+    url: 'https://www.ft.com/opinion?format=rss',
+  },
+  {
+    category: 'Society',
     defaultSource: 'New York Times',
     url: 'https://rss.nytimes.com/services/xml/rss/nyt/Education.xml',
   },
@@ -93,6 +113,26 @@ const FEED_BUCKETS = [
     category: 'Tech',
     defaultSource: 'Quanta Magazine',
     url: 'https://api.quantamagazine.org/feed/',
+  },
+  {
+    category: 'Tech',
+    defaultSource: 'Quanta Magazine',
+    url: 'https://api.quantamagazine.org/mathematics/feed/',
+  },
+  {
+    category: 'Tech',
+    defaultSource: 'Quanta Magazine',
+    url: 'https://api.quantamagazine.org/computer-science/feed/',
+  },
+  {
+    category: 'Tech',
+    defaultSource: 'Quanta Magazine',
+    url: 'https://api.quantamagazine.org/physics/feed/',
+  },
+  {
+    category: 'Tech',
+    defaultSource: 'Financial Times',
+    url: 'https://www.ft.com/technology?format=rss',
   },
   {
     category: 'Tech',
@@ -129,6 +169,9 @@ const EXCLUDED_NEWS_PATTERNS = [
   /\b(side hustle|passive income|millionaire by|how to make \$|price outlook|price prediction|stocks to buy|best stocks)\b/i,
   /\b(team up for .* coverage|parish voters|tax renewal|school board runoff|climbs national rankings|social media channels rank|watch live:|live updates?:)\b/i,
   /\b(facebook|instagram|tiktok|reddit|youtube)\b/i,
+  /^firstft\b/i,
+  /\bfirstft:/i,
+  /\balso in today[’']s newsletter:/i,
 ];
 
 const STOP_WORDS = new Set([
@@ -181,6 +224,27 @@ function extractHostname(rawUrl = '') {
     return new URL(String(rawUrl).trim()).hostname.replace(/^www\./i, '').toLowerCase();
   } catch {
     return '';
+  }
+}
+
+export function canonicalizeNewsUrl(rawUrl = '') {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    const toDelete = [];
+    for (const [key] of parsed.searchParams.entries()) {
+      if (/^(utm_|syn-|fbclid$|gclid$|mc_cid$|mc_eid$)/i.test(key)) {
+        toDelete.push(key);
+      }
+    }
+    for (const key of toDelete) {
+      parsed.searchParams.delete(key);
+    }
+    parsed.hash = '';
+    return parsed.toString();
+  } catch {
+    return trimmed;
   }
 }
 
@@ -437,7 +501,7 @@ export function parseRssXml(xml, category = 'World', defaultSource = 'News Wire'
   while ((match = itemRx.exec(xml)) !== null) {
     const block = match[2];
     const rawTitle = extractTagValue(block, 'title');
-    const url = extractItemLink(block);
+    const url = canonicalizeNewsUrl(extractItemLink(block));
     const rawPubDate =
       extractTagValue(block, 'pubDate') ||
       extractTagValue(block, 'dc:date') ||
@@ -540,16 +604,26 @@ const EDITORIAL_THEME_PATTERNS = [
   /(\?|\b(future|uncertain|uncertainty|existential|crisis|dilemma|problem|question|debate|reshapes?|upend(?:s|ed)?|ban(?:s|ning)?|ethics|truth|meaning|can't solve|isn't ready)\b)/i,
 ];
 
+const LONGFORM_JOURNAL_PATTERN =
+  /\b(quanta magazine|the new yorker|the atlantic|nature)\b/i;
+
 function scoreEditorialDepth(story) {
   let weight = 0;
 
   const pubMs = Date.parse(story.publishedAt || '');
   if (!Number.isNaN(pubMs)) {
     const ageHours = Math.max(0, (Date.now() - pubMs) / (1000 * 60 * 60));
-    if (ageHours <= 12) weight += 3;
-    else if (ageHours <= 36) weight += 2;
-    else if (ageHours <= 72) weight += 1;
-    else if (ageHours > 168) weight -= 2;
+    if (LONGFORM_JOURNAL_PATTERN.test(story.source || '')) {
+      if (ageHours <= 72) weight += 3;
+      else if (ageHours <= 168) weight += 2;
+      else if (ageHours <= 336) weight += 1;
+      else if (ageHours > 504) weight -= 2;
+    } else {
+      if (ageHours <= 12) weight += 3;
+      else if (ageHours <= 36) weight += 2;
+      else if (ageHours <= 72) weight += 1;
+      else if (ageHours > 168) weight -= 2;
+    }
   }
 
   if (EDITORIAL_SOURCE_PATTERN.test(story.source || '')) {
@@ -643,17 +717,17 @@ async function fetchAndCacheAllNews() {
         } else {
           overflow.push(story);
         }
-        if (picked.length >= 8) break;
+        if (picked.length >= 14) break;
       }
       for (const story of overflow) {
-        if (picked.length >= 8) break;
+        if (picked.length >= 14) break;
         picked.push(story);
       }
       return picked;
     });
 
     const interleaved = interleaveBuckets(balancedBuckets);
-    const deduped = dedupeStories(interleaved).slice(0, 28);
+    const deduped = dedupeStories(interleaved).slice(0, 48);
 
     const status = deduped.length > 0 ? 'live' : 'fallback';
     const stories = deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;

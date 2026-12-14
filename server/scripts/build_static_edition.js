@@ -1,8 +1,14 @@
 /**
- * Builds static JSON bundles for GitHub Pages (client/public/thinkers.json and client/public/edition.json).
+ * Builds and updates a persistent split-file archive for GitHub Pages:
+ *   - client/public/thinkers.json
+ *   - client/public/edition.json            (lightweight archive index, Schema v2)
+ *   - client/public/data/stories/<id>.json  (per-story selection & 3 essays)
+ *
+ * Each refresh preserves every previously archived story/essay and appends at most
+ * MAX_NEW_STORIES (default: 10) new deduplicated stories.
  *
  * Usage:
- *   node server/scripts/build_static_edition.js [--if-configured] [--max-age-hours 6]
+ *   node server/scripts/build_static_edition.js [--if-configured] [--max-age-hours 5]
  */
 
 import 'dotenv/config';
@@ -15,7 +21,7 @@ import {
   getCountryList,
   getPublicThinkerRoster,
 } from '../config/thinkers.js';
-import { getLiveNews, NEWS_CATEGORIES } from '../services/news_service.js';
+import { canonicalizeNewsUrl, getLiveNews, NEWS_CATEGORIES } from '../services/news_service.js';
 import { hasLlmConfigured } from '../services/llm_client.js';
 import { selectThinkersForNews, generateThinkerReading } from '../services/agent_service.js';
 
@@ -23,58 +29,114 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, '..', '..', 'client', 'public');
 const THINKERS_OUT = path.join(PUBLIC_DIR, 'thinkers.json');
 const EDITION_OUT = path.join(PUBLIC_DIR, 'edition.json');
+const STORIES_DIR = path.join(PUBLIC_DIR, 'data', 'stories');
 
 const args = process.argv.slice(2);
 const IF_CONFIGURED = args.includes('--if-configured');
 const maxAgeIdx = args.indexOf('--max-age-hours');
 const MAX_AGE_HOURS =
   maxAgeIdx !== -1 && args[maxAgeIdx + 1] ? Number(args[maxAgeIdx + 1]) : null;
-const STORY_LIMIT = Math.max(4, Number(process.env.EDITION_STORY_LIMIT || 12));
+const MAX_NEW_STORIES = Math.max(
+  1,
+  Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 10)
+);
+const REFRESH_INTERVAL_HOURS = 6;
+
+const DEDUPE_STOP_WORDS = new Set([
+  'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'at', 'by', 'from',
+  'as', 'is', 'are', 'was', 'were', 'be', 'will', 'has', 'have', 'that', 'this', 'its', 'it',
+  'over', 'after', 'into', 'amid', 'new', 'says', 'say', 'how', 'why', 'what', 'could', 'would',
+]);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function readExistingEdition() {
+function safeStoryFilename(id) {
+  return `${String(id).replace(/[^a-zA-Z0-9_-]/g, '_')}.json`;
+}
+
+function storyBundlePath(id) {
+  return path.join(STORIES_DIR, safeStoryFilename(id));
+}
+
+function normalizeUrlForDedupe(rawUrl = '') {
+  const cleaned = canonicalizeNewsUrl(rawUrl);
+  if (!cleaned) return '';
   try {
-    const raw = await fs.readFile(EDITION_OUT, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.stories) && parsed.stories.length >= 4) {
-      return parsed;
-    }
-    return null;
+    const parsed = new URL(cleaned);
+    const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+    const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
+    return `${parsed.protocol}//${host}${pathname}${parsed.search}`.toLowerCase();
   } catch {
-    return null;
+    return cleaned.toLowerCase();
   }
 }
 
-function pickBalancedStories(allStories = [], limit = 12) {
-  const orderedCats = ['World', 'Tech', 'Society', 'Economy'];
-  const perCat = Math.max(1, Math.ceil(limit / orderedCats.length));
-  const buckets = orderedCats.map((cat) =>
-    allStories.filter((s) => s.category === cat).slice(0, perCat)
-  );
+function normalizeTitleKey(title = '') {
+  return String(title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
 
-  const picked = [];
-  const seenIds = new Set();
-  for (let i = 0; i < perCat; i++) {
-    for (const arr of buckets) {
-      const s = arr[i];
-      if (!s || seenIds.has(s.id)) continue;
-      seenIds.add(s.id);
-      picked.push(s);
-      if (picked.length >= limit) return picked;
+function titleTokensForDedupe(title = '') {
+  return new Set(
+    String(title || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 3 && !DEDUPE_STOP_WORDS.has(t))
+  );
+}
+
+function jaccardSimilarity(setA, setB) {
+  if (setA.size === 0 || setB.size === 0) return 0;
+  let inter = 0;
+  for (const t of setA) {
+    if (setB.has(t)) inter += 1;
+  }
+  const union = setA.size + setB.size - inter;
+  return union === 0 ? 0 : inter / union;
+}
+
+function isAlreadyArchived(candidate, archivedStories) {
+  if (!candidate || !candidate.title) return true;
+  const candUrlNorm = normalizeUrlForDedupe(candidate.url || '');
+  const candTitleNorm = normalizeTitleKey(candidate.title);
+  const candTokens = titleTokensForDedupe(candidate.title);
+
+  for (const existing of archivedStories) {
+    if (!existing) continue;
+    if (candidate.id && existing.id === candidate.id) return true;
+    const exUrlNorm = normalizeUrlForDedupe(existing.url || '');
+    if (candUrlNorm && exUrlNorm && candUrlNorm === exUrlNorm) return true;
+    const exTitleNorm = normalizeTitleKey(existing.title || '');
+    if (candTitleNorm && exTitleNorm && candTitleNorm === exTitleNorm) return true;
+    if (candTokens.size > 0 && jaccardSimilarity(candTokens, titleTokensForDedupe(existing.title)) >= 0.62) {
+      return true;
     }
   }
-
-  for (const s of allStories) {
-    if (picked.length >= limit) break;
-    if (seenIds.has(s.id)) continue;
-    seenIds.add(s.id);
-    picked.push(s);
-  }
-  return picked;
+  return false;
 }
 
-function sanitizeStoryForEdition(story, selection) {
+function extractThinkerIds(selection, readings = {}) {
+  const ids = [];
+  const seen = new Set();
+  const push = (id) => {
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  };
+  for (const rec of selection?.recommended || []) {
+    push(rec?.thinkerId);
+  }
+  if (selection?.blindsided?.thinkerId) {
+    push(selection.blindsided.thinkerId);
+  }
+  for (const [key, val] of Object.entries(readings || {})) {
+    push(val?.thinker?.id || val?.thinkerId || key.slice(key.lastIndexOf(':') + 1));
+  }
+  return ids;
+}
+
+function sanitizeStoryForEdition(story, selection, { addedAt, thinkerIds } = {}) {
   const snippet =
     selection?.enrichedSnippet &&
     selection.enrichedSnippet.length > String(story.snippet || '').length
@@ -85,15 +147,214 @@ function sanitizeStoryForEdition(story, selection) {
     id: story.id,
     title: story.title,
     source: story.source,
-    url: story.url,
-    publishedAt: story.publishedAt,
+    url: canonicalizeNewsUrl(story.url || '') || '',
+    publishedAt: story.publishedAt || '',
+    addedAt: addedAt || story.addedAt || new Date().toISOString(),
     snippet,
     category: story.category,
+    thinkerIds: Array.isArray(thinkerIds) ? thinkerIds : story.thinkerIds || [],
   };
+}
+
+function buildArchiveIndexPayload(stories, { generatedAt, lastRefreshAdded = 0 }) {
+  const thinkerStoryMap = {};
+  for (const story of stories) {
+    for (const tid of story.thinkerIds || []) {
+      if (!thinkerStoryMap[tid]) thinkerStoryMap[tid] = [];
+      if (!thinkerStoryMap[tid].includes(story.id)) {
+        thinkerStoryMap[tid].push(story.id);
+      }
+    }
+  }
+
+  return {
+    schemaVersion: 2,
+    generatedAt,
+    refreshIntervalHours: REFRESH_INTERVAL_HOURS,
+    maxNewPerRefresh: MAX_NEW_STORIES,
+    lastRefreshAdded,
+    totalStories: stories.length,
+    categories: NEWS_CATEGORIES,
+    featuredThinkerIds: Object.keys(thinkerStoryMap),
+    thinkerStoryMap,
+    stories,
+  };
+}
+
+async function readJsonSafe(filePath) {
+  try {
+    const raw = await fs.readFile(filePath, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+async function loadAndMigrateArchive() {
+  await fs.mkdir(STORIES_DIR, { recursive: true });
+  const existing = await readJsonSafe(EDITION_OUT);
+  const archivedStories = [];
+  const seenIds = new Set();
+  let migrated = false;
+
+  if (existing && Array.isArray(existing.stories)) {
+    const hasInlineLegacy =
+      existing.schemaVersion !== 2 &&
+      (Boolean(existing.selections) || Boolean(existing.readings));
+
+    if (hasInlineLegacy) {
+      migrated = true;
+      for (const s of existing.stories) {
+        if (!s?.id || seenIds.has(s.id)) continue;
+        const selection = existing.selections?.[s.id] || null;
+        const storyReadings = {};
+        const prefix = `${s.id}:`;
+        for (const [k, v] of Object.entries(existing.readings || {})) {
+          if (k.startsWith(prefix)) {
+            storyReadings[k] = v;
+          }
+        }
+        if (!selection || Object.keys(storyReadings).length === 0) continue;
+
+        const thinkerIds = extractThinkerIds(selection, storyReadings);
+        const cleanStory = sanitizeStoryForEdition(s, selection, {
+          addedAt: s.addedAt || existing.generatedAt || new Date().toISOString(),
+          thinkerIds,
+        });
+        const bundle = {
+          story: cleanStory,
+          selection,
+          readings: storyReadings,
+        };
+        await fs.writeFile(storyBundlePath(cleanStory.id), JSON.stringify(bundle, null, 2) + '\n', 'utf8');
+        archivedStories.push(cleanStory);
+        seenIds.add(cleanStory.id);
+      }
+    } else {
+      for (const s of existing.stories) {
+        if (!s?.id || seenIds.has(s.id)) continue;
+        const bundle = await readJsonSafe(storyBundlePath(s.id));
+        if (!bundle || !bundle.selection || !bundle.readings) continue;
+
+        const thinkerIds =
+          Array.isArray(s.thinkerIds) && s.thinkerIds.length > 0
+            ? s.thinkerIds
+            : extractThinkerIds(bundle.selection, bundle.readings);
+        const cleanStory = sanitizeStoryForEdition(s, bundle.selection, {
+          addedAt: s.addedAt || bundle.story?.addedAt || existing.generatedAt || new Date().toISOString(),
+          thinkerIds,
+        });
+        archivedStories.push(cleanStory);
+        seenIds.add(cleanStory.id);
+      }
+    }
+  }
+
+  // Pick up any orphaned story bundles present in client/public/data/stories/
+  try {
+    const files = await fs.readdir(STORIES_DIR);
+    for (const file of files) {
+      if (!file.endsWith('.json')) continue;
+      const bundle = await readJsonSafe(path.join(STORIES_DIR, file));
+      const s = bundle?.story;
+      if (!s?.id || seenIds.has(s.id) || !bundle.selection || !bundle.readings) continue;
+
+      const thinkerIds = extractThinkerIds(bundle.selection, bundle.readings);
+      const cleanStory = sanitizeStoryForEdition(s, bundle.selection, {
+        addedAt: s.addedAt || existing?.generatedAt || new Date().toISOString(),
+        thinkerIds,
+      });
+      archivedStories.push(cleanStory);
+      seenIds.add(cleanStory.id);
+      migrated = true;
+    }
+  } catch {
+    // ignore missing dir
+  }
+
+  const generatedAt = existing?.generatedAt || null;
+
+  if (migrated && archivedStories.length > 0) {
+    const v2Index = buildArchiveIndexPayload(archivedStories, {
+      generatedAt: generatedAt || new Date().toISOString(),
+      lastRefreshAdded: existing?.lastRefreshAdded ?? archivedStories.length,
+    });
+    await fs.writeFile(EDITION_OUT, JSON.stringify(v2Index, null, 2) + '\n', 'utf8');
+    console.log(
+      `[build_static_edition] Migrated archive to Schema v2 (${archivedStories.length} stories in split bundles).`
+    );
+  }
+
+  return { existing, archivedStories, generatedAt };
+}
+
+function pickNewCandidates(unseenStories = [], maxCandidates = 18) {
+  const orderedCats = ['World', 'Tech', 'Society', 'Economy'];
+  const perSourceCap = 2;
+  const picked = [];
+  const seenIds = new Set();
+  const sourceCounts = new Map();
+
+  const canTakeWithinSourceCap = (s) => {
+    const src = String(s?.source || '').toLowerCase();
+    return (sourceCounts.get(src) || 0) < perSourceCap;
+  };
+
+  const addCandidate = (s) => {
+    if (!s || seenIds.has(s.id)) return false;
+    seenIds.add(s.id);
+    const src = String(s.source || '').toLowerCase();
+    sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
+    picked.push(s);
+    return true;
+  };
+
+  // Ensure Quanta Magazine & Financial Times representation near the top when unseen items exist
+  const quantaFirst = unseenStories.find((s) => /\bquanta magazine\b/i.test(s.source || ''));
+  if (quantaFirst && picked.length < maxCandidates) {
+    addCandidate(quantaFirst);
+  }
+  const ftFirst = unseenStories.find(
+    (s) => /\bfinancial times\b/i.test(s.source || '') && !seenIds.has(s.id)
+  );
+  if (ftFirst && picked.length < maxCandidates) {
+    addCandidate(ftFirst);
+  }
+
+  // Round-robin balanced pass across categories honoring perSourceCap
+  const buckets = orderedCats.map((cat) => unseenStories.filter((s) => s.category === cat));
+  const maxBucketLen = Math.max(0, ...buckets.map((b) => b.length));
+  for (let i = 0; i < maxBucketLen && picked.length < maxCandidates; i++) {
+    for (const arr of buckets) {
+      const s = arr[i];
+      if (!s || seenIds.has(s.id) || !canTakeWithinSourceCap(s)) continue;
+      addCandidate(s);
+      if (picked.length >= maxCandidates) break;
+    }
+  }
+
+  // Pass 2: fill any remaining slots within perSourceCap regardless of category order
+  for (const s of unseenStories) {
+    if (picked.length >= maxCandidates) break;
+    if (!seenIds.has(s.id) && canTakeWithinSourceCap(s)) {
+      addCandidate(s);
+    }
+  }
+
+  // Pass 3: overflow buffer if fewer unique sources exist
+  for (const s of unseenStories) {
+    if (picked.length >= maxCandidates) break;
+    if (!seenIds.has(s.id)) {
+      addCandidate(s);
+    }
+  }
+
+  return picked;
 }
 
 async function run() {
   await fs.mkdir(PUBLIC_DIR, { recursive: true });
+  await fs.mkdir(STORIES_DIR, { recursive: true });
 
   // 1. Always write deterministic thinkers.json
   const thinkersPayload = {
@@ -105,48 +366,60 @@ async function run() {
   await fs.writeFile(THINKERS_OUT, JSON.stringify(thinkersPayload, null, 2) + '\n', 'utf8');
   console.log(`[build_static_edition] Wrote ${thinkersPayload.thinkers.length} thinkers to thinkers.json`);
 
-  const existingEdition = await readExistingEdition();
+  // 2. Restore & auto-migrate existing archive before checking skips
+  const { archivedStories, generatedAt: prevGeneratedAt } = await loadAndMigrateArchive();
 
   if (IF_CONFIGURED && !hasLlmConfigured()) {
-    if (existingEdition) {
+    if (archivedStories.length >= 1) {
       console.log(
-        `[build_static_edition] No LLM API key configured; keeping existing edition.json (${existingEdition.stories.length} stories).`
+        `[build_static_edition] No LLM API key configured; keeping existing archive (${archivedStories.length} stories).`
       );
       return;
     }
-    throw new Error('No LLM API key configured and no existing edition.json found.');
+    throw new Error('No LLM API key configured and no existing edition archive found.');
   }
 
   if (
     MAX_AGE_HOURS &&
     Number.isFinite(MAX_AGE_HOURS) &&
     MAX_AGE_HOURS > 0 &&
-    existingEdition?.generatedAt
+    prevGeneratedAt &&
+    archivedStories.length >= 4
   ) {
-    const ageMs = Date.now() - Date.parse(existingEdition.generatedAt);
+    const ageMs = Date.now() - Date.parse(prevGeneratedAt);
     if (!Number.isNaN(ageMs) && ageMs >= 0 && ageMs < MAX_AGE_HOURS * 3600 * 1000) {
       console.log(
-        `[build_static_edition] Existing edition.json is ${(ageMs / 3600000).toFixed(2)}h old (< ${MAX_AGE_HOURS}h); keeping it.`
+        `[build_static_edition] Existing archive (${archivedStories.length} stories) is ${(ageMs / 3600000).toFixed(2)}h old (< ${MAX_AGE_HOURS}h); keeping it.`
       );
       return;
     }
   }
 
   if (!hasLlmConfigured()) {
-    throw new Error('LLM API key is required to build a fresh static edition.');
+    throw new Error('LLM API key is required to refresh the static edition archive.');
   }
 
-  console.log('[build_static_edition] Fetching live news across World, Economy, Society, Tech...');
+  console.log('[build_static_edition] Fetching live news across World, Economy, Society, Tech (incl. Quanta Magazine & Financial Times)...');
   const liveNews = await getLiveNews({ category: 'All', forceRefresh: true });
-  const candidates = pickBalancedStories(liveNews.stories || [], Math.min(liveNews.stories.length, STORY_LIMIT + 6));
+  const liveStories = (liveNews.stories || []).map((s) => ({
+    ...s,
+    url: canonicalizeNewsUrl(s.url || '') || '',
+  }));
 
-  const editionStories = [];
-  const selections = {};
-  const readings = {};
+  const unseen = liveStories.filter((candidate) => !isAlreadyArchived(candidate, archivedStories));
+  console.log(
+    `[build_static_edition] Archive currently holds ${archivedStories.length} stories; ${unseen.length}/${liveStories.length} live stories are new.`
+  );
 
-  for (const story of candidates) {
-    if (editionStories.length >= STORY_LIMIT) break;
-    console.log(`[build_static_edition] [${editionStories.length + 1}/${STORY_LIMIT}] Selecting thinkers for: ${story.title}`);
+  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES + 8);
+  const newlyAdded = [];
+  const batchTimestamp = new Date().toISOString();
+
+  for (const story of candidateBuffer) {
+    if (newlyAdded.length >= MAX_NEW_STORIES) break;
+    console.log(
+      `[build_static_edition] [new ${newlyAdded.length + 1}/${MAX_NEW_STORIES}] Selecting thinkers for (${story.source}): ${story.title}`
+    );
 
     let selection = await selectThinkersForNews({ news: story, forceRefresh: false });
     await sleep(500);
@@ -217,29 +490,36 @@ async function run() {
       continue;
     }
 
-    const cleanStory = sanitizeStoryForEdition(story, selection);
-    editionStories.push(cleanStory);
-    selections[cleanStory.id] = selection;
-    Object.assign(readings, storyReadings);
+    const thinkerIds = extractThinkerIds(selection, storyReadings);
+    const cleanStory = sanitizeStoryForEdition(story, selection, {
+      addedAt: batchTimestamp,
+      thinkerIds,
+    });
+    const bundle = {
+      story: cleanStory,
+      selection,
+      readings: storyReadings,
+    };
+
+    await fs.writeFile(storyBundlePath(cleanStory.id), JSON.stringify(bundle, null, 2) + '\n', 'utf8');
+    newlyAdded.push(cleanStory);
   }
 
-  if (editionStories.length < 4) {
+  if (archivedStories.length === 0 && newlyAdded.length < 4) {
     throw new Error(
-      `Only ${editionStories.length} stories generated with live LLM output; aborting before overwriting edition.json.`
+      `Cold start only generated ${newlyAdded.length} stories with live LLM output; aborting.`
     );
   }
 
-  const editionPayload = {
-    generatedAt: new Date().toISOString(),
-    categories: NEWS_CATEGORIES,
-    stories: editionStories,
-    selections,
-    readings,
-  };
+  const combinedStories = [...newlyAdded, ...archivedStories];
+  const indexPayload = buildArchiveIndexPayload(combinedStories, {
+    generatedAt: batchTimestamp,
+    lastRefreshAdded: newlyAdded.length,
+  });
 
-  await fs.writeFile(EDITION_OUT, JSON.stringify(editionPayload, null, 2) + '\n', 'utf8');
+  await fs.writeFile(EDITION_OUT, JSON.stringify(indexPayload, null, 2) + '\n', 'utf8');
   console.log(
-    `[build_static_edition] Wrote ${editionStories.length} stories and ${Object.keys(readings).length} essays to edition.json`
+    `[build_static_edition] Archive updated: +${newlyAdded.length} new stories (${combinedStories.length} total preserved) written to edition.json + data/stories/`
   );
 }
 
