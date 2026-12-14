@@ -1100,24 +1100,25 @@
     "counterevidence": "If the busiest conversations happen outside the programme, formal authority explains less. If independent groups converge before they hear from rivals, imitation explains less.",
     "essays": {
       "max_weber": {
-        "headline": "Does bureaucratic efficiency lead to a loss of human purpose?",
+        "headline": "Who sets the goals that AI research gets better at meeting?",
         "reading": [
-          "A clerk spends his morning filling out forms to ensure a high-speed train arrives on time. He does not know the passengers or why they travel. He only knows that his process must be precise. The train arrives exactly as scheduled, yet the purpose of the journey remains buried under layers of paperwork.",
-          "Weber describes this as Zweckrationalität, or instrumental rationality. It is the drive to find the most efficient means to reach a goal. In AI research, this means optimizing algorithms for speed and power. The goal is clear, but the broader human meaning of these tools often disappears behind the technical requirements of the build.",
-          "This same focus can work in reverse. When researchers prioritize technical mastery, they may accidentally build systems that function perfectly while ignoring the social costs of their deployment. The efficiency itself becomes the goal, shielding the creator from the consequences of their creation.",
-          "We are left to wonder if our pursuit of better tools is actually a retreat from the responsibility of choosing our own ends. If we define success only by what we can calculate, we may find that our most efficient systems serve no human purpose at all."
+          "At a major AI conference, a place on the programme gives a research question an audience. It gives other researchers a reason to ask whether they could answer the same question better. Who decides which questions get that chance?",
+          "In Economy and Society, Max Weber calls one way of acting Zweckrationalität, or instrumental rationality. It means weighing the available means and their consequences in light of a goal. Once a field agrees on a measure of success, researchers can compare methods and build on each other’s work.",
+          "That can help a field make real progress. But suppose researchers compare customer-service systems by how quickly they close cases. A team could improve its score while leaving more customers with unresolved problems. The benchmark makes one outcome easy to see and lets another drop out of view.",
+          "Weber’s lens shifts our attention from the teams improving their scores to the institutions that decide what scores count. The choice of metric can settle a question about whose experience matters before anyone presents a result."
         ],
         "keyConcepts": [
-          "Zweckrationalität"
+          "Zweckrationalität",
+          "Institutional authority"
         ],
         "textsReferenced": [
           "Economy and Society"
         ],
         "blindsidedNote": {
-          "heading": "Can values exist outside of bureaucracy?",
-          "text": "If researchers successfully integrate ethics committees into every technical stage, does that prove Zweckrationalität can be redirected, or does it just mean that ethics has become another bureaucratic task?"
+          "heading": "Who can change the measure of success?",
+          "text": "Formal procedures can give people a way to challenge the target. If reviewers can require teams to measure whether customers actually got help, the procedure can widen what counts as success. And if a topic gains traction in conversations outside the programme before committees give it space, those committees may be following the field’s priorities."
         },
-        "closingQuestion": "Do you value the efficiency of your work more than the outcome it produces?"
+        "closingQuestion": "Whose evidence should persuade an AI conference to rethink a benchmark its field has come to rely on?"
       },
       "rene_girard": {
         "headline": "Why do rivals always end up chasing the same goal?",

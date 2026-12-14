@@ -47,7 +47,7 @@ for (const [id, context, claim] of [
         assert.deepEqual(input.draft.reading, [claim]);
         assert.ok(input.candidates.primary);
         assert.match(systemPrompt, /The draft is not evidence/);
-        assert.match(systemPrompt, /what observation would actually weaken/);
+        assert.match(systemPrompt, /what observation\s+would actually weaken/);
         return { data: { verdict: 'withhold', objection: 'Outcome unconfirmed', essay } };
       },
     });
