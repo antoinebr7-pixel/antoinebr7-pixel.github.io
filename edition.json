@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T13:51:53.557Z",
+  "generatedAt": "2026-12-14T19:23:44.685Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
-  "lastRefreshAdded": 10,
+  "lastRefreshAdded": 0,
   "totalStories": 42,
   "categories": [
     "All",
