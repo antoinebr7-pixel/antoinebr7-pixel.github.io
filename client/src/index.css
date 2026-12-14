@@ -1,11 +1,11 @@
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #fafafa;
+  --bg: #fffefa;
+  --bg-subtle: #f8f7f2;
   --bg-hover: #f4f4f4;
   --bg-active: #f1f1f1;
   --ink: #111111;
   --ink-secondary: #555555;
-  --ink-muted: #767676;
+  --ink-muted: #66645f;
   --border: #e5e5e5;
   --border-light: #efefef;
   --blind-ink: #8c2d19;
@@ -144,7 +144,7 @@ a {
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(320px, 38%) 1fr;
+  grid-template-columns: minmax(320px, 30%) minmax(0, 1fr);
   height: calc(100vh - 54px);
   min-height: 520px;
 }
@@ -322,7 +322,7 @@ a {
   line-height: 1.45;
   color: var(--ink-secondary);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -427,11 +427,12 @@ a {
   width: 100%;
   text-align: left;
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 0;
+  border-bottom: 1px solid var(--border);
   border-radius: 0;
-  padding: 16px;
+  padding: 16px 0;
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
   cursor: pointer;
@@ -444,7 +445,7 @@ a {
 }
 
 .thinker-card.blindsided {
-  background: var(--blind-bg);
+  background: transparent;
   border-color: var(--blind-border);
 }
 
@@ -465,7 +466,7 @@ a {
 .thinker-card:hover .portrait-frame,
 .thinker-explorer-card:hover .portrait-frame,
 .directory-card:hover .portrait-frame {
-  filter: grayscale(40%) contrast(1.04);
+  filter: grayscale(100%) contrast(1.04);
 }
 
 .portrait-card {
@@ -941,8 +942,9 @@ a {
 .thinker-explorer-card {
   text-align: left;
   background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 15px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 0;
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 14px;
@@ -957,7 +959,7 @@ a {
 }
 
 .thinker-explorer-card:hover .portrait-frame {
-  filter: grayscale(40%) contrast(1.04);
+  filter: grayscale(100%) contrast(1.04);
 }
 
 .thinker-explorer-body {
@@ -1080,14 +1082,15 @@ a {
 /* ── Responsive Layout ──────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
 
   .news-pane {
     border-right: none;
     border-bottom: 1px solid var(--border);
-    max-height: 52vh;
+    max-height: none;
+    height: calc(100dvh - 54px);
   }
 
   .detail-pane {
@@ -1132,4 +1135,59 @@ a {
     width: 76px;
     height: 92px;
   }
+}
+
+/* Editorial typography and reading controls */
+.topbar-wordmark, .story-headline, .essay-headline, .thinker-name,
+.directory-name, .thinkers-page-title, .debate h2, .methodology h1, .methodology h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.topbar-wordmark { font-size: 20px; letter-spacing: .09em; }
+.story-headline, .essay-headline, .methodology h1 {
+  font-size: clamp(29px, 3vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.story-summary, .essay-body p, .methodology p, .concept-definition {
+  font: 18px/1.6 Georgia, serif;
+  color: #393832;
+}
+.thinker-name, .directory-name { font-size: 20px; }
+.thinker-reason, .debate p, .directory-summary { font-size: 15px; line-height: 1.6; }
+.thinker-list { gap: 0; }
+.thinker-card:hover .thinker-name, .thinker-explorer-card:hover .directory-name,
+.daily-concept:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.debate { margin: 0 0 32px; }
+.debate h2 { margin: 0; font-size: 25px; }
+.debate p { margin: 8px 0 18px; color: #41403b; }
+.debate details { border-top: 1px solid var(--border); }
+.debate summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+.debate summary::marker { color: var(--blind-ink); }
+.daily-concept {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  padding: 24px 0;
+  cursor: pointer;
+  font: 17px/1.5 Georgia, serif;
+}
+.daily-concept span { display: block; font-family: var(--font); }
+.daily-concept strong { display: block; color: var(--blind-ink); font-size: 21px; }
+.methodology { width: min(100%, 700px); margin: 40px auto; padding: 0 22px; }
+.methodology h2 { margin: 1.4em 0 0; }
+.methodology p { margin: .35em 0; }
+.mobile-back { display: none; }
+@media (max-width: 860px) {
+  .show-story .news-pane, .show-headlines .detail-pane { display: none; }
+  .show-story .mobile-back { display: block; justify-self: start; margin: 16px 18px 0; }
+  .workspace { display: block; min-height: 0; }
+  .topbar-actions { gap: 12px; }
+  .topbar-nav-btn { white-space: nowrap; font-size: 12px; }
+  .topbar { gap: 8px; padding: 0 12px; }
+  .topbar-wordmark { font-size: 16px; }
+  .detail-inner, .thinkers-inner { overflow-wrap: anywhere; }
+  .thinkers-mode-tabs { flex-wrap: wrap; gap: 6px 16px; }
+  .portrait-card { width: 54px; height: 68px; }
 }

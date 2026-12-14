@@ -30,7 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'atlas-agent.sqlite');
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const PROMPT_VERSION = 'v9';
+const PROMPT_VERSION = 'v9-editorial-1';
 const inFlightContextMap = new Map();
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -588,12 +588,16 @@ RULES:
 4. Pick the single most resonant verified quote for this story from one of your recommended thinkers by returning its exact thinkerId and quoteIndex (0 or 1 from their "quotes" array). Never invent quotes.
 5. ANTI-HYPE SUMMARY: Interrogate the headline skeptically instead of repeating PR, clickbait, or viral hype. Distinguish surface spectacle or viral spikes from durable economic, institutional, or cultural tension (e.g., fleeting viral windfall vs. sustainable value, policy rhetoric vs. real enforcement, breakthrough hype vs. unresolved uncertainty).
 6. FACTUAL GROUNDING & HEADLINE-WORDPLAY GUARDRAIL: Base newsSummary, whySelected, and whyBlindsided strictly on Verified Factual Brief, Article Excerpt, and Summary/Snippet. Never take ironic, metaphorical, or punny headlines literally against the reported facts (for example, do not misread a headline about a "problem AI can't solve" as a mathematical failure if reporting shows the problem is pedagogical or institutional). If only a bare headline is available, keep the summary cautious and avoid inventing unverified empirical claims.
-7. Write crisp, concrete, non-generic explanations referencing the actual story.
+7. Write for a curious reader over breakfast. Start with a concrete action, then ask a short question that opens up the puzzle. Explain the mechanism in everyday words. Prefer named actors and verbs. Avoid jargon, decorative metaphors, and claims about hidden motives. Use your own words throughout. Never supply direct quotations in prose.
+For the comparison, identify what the two readings explain differently and a distinct observation that would weaken each. Keep evidence hypothetical. Include a historical parallel only if the supplied evidence documents the earlier event. Give its date, one precise similarity and one important difference. Otherwise return an empty string.
 8. NEVER include numeric scores, percentages, probabilities, rankings, or metrics anywhere in your output.
 
 Return valid JSON with this exact schema:
 {
-  "newsSummary": "1-2 sharp, unsentimental sentences summarizing what is fundamentally at stake—distinguishing hype or surface spectacle from durable structural tension.",
+  "newsSummary": "A concrete event and an inviting question in at most 45 words.",
+  "disagreement": "Name both thinkers and show how they explain the same detail differently.",
+  "counterevidence": "One observable test per thinker, naming each. Distinguish a reading from the whole theory.",
+  "historicalParallel": "An evidence-backed comparison with a clear limit, or an empty string.",
   "articleQuote": {
     "thinkerId": "exact_id_from_recommended",
     "quoteIndex": 0
@@ -679,6 +683,9 @@ Return valid JSON with this exact schema:
   });
 
   const payload = {
+    disagreement: typeof raw.disagreement === 'string' ? raw.disagreement.trim() : '',
+    counterevidence: typeof raw.counterevidence === 'string' ? raw.counterevidence.trim() : '',
+    historicalParallel: typeof raw.historicalParallel === 'string' ? raw.historicalParallel.trim() : '',
     newsSummary:
       String(raw.newsSummary || '').trim() ||
       enrichedNews.snippet ||
@@ -860,7 +867,7 @@ ANTI-CARICATURE & VOICE RULES (STRICTLY ENFORCED):
 1. THIRD-PERSON ANALYTICAL VOICE ONLY: Write in crisp editorial third-person (e.g., "Through ${thinker.name}'s lens...", "Measured against ${thinker.name}'s argument in...", "${thinker.name}'s account of..."). NEVER write in first person as the thinker ("I argue", "In my view", "As ${thinker.name}, I...", "Take my advice"), NEVER do theatrical cosplay or archaic costume-party dialogue.
 2. MECHANISM GROUNDING (MANDATORY): Anchor your diagnosis explicitly in AT LEAST TWO of the specific textual mechanisms listed below for ${thinker.name}, citing the actual text/chapter naturally and applying its causal logic to concrete actors, institutions, or tensions in this news story.
 3. BAN CATCHPHRASES & CARICATURES: Do NOT reduce ${thinker.name} to cartoon slogans. Explicitly avoid these banned clichés/tropes: ${bannedList || 'generic textbook slogans'}.
-4. VARY YOUR OPENINGS: Begin directly with the analytical tension in the story—do not open mechanically with generic biography or filler.
+4. Use everyday language and short paragraphs. Show the idea at work through a concrete decision before naming it. Write in your own words without direct quotations. VARY YOUR OPENINGS: Begin directly with the analytical tension in the story—do not open mechanically with generic biography or filler.
 5. VERIFIED QUOTE LOCK ("quoteIndex"): Never write, paraphrase, or reconstruct quote text or book citations from memory. Choose ONLY the numeric index (0 or 1) from the VERIFIED QUOTES list below that sharpens this reading most effectively.
 6. ZERO METRICS: Never include numeric scores, confidence percentages, probabilities, or market tickers.
 7. HONEST BLIND SPOT ("blindsidedNote"):

@@ -1,3 +1,4 @@
+import { DailyConcept, Debate } from './Editorial.jsx';
 import React from 'react';
 
 function formatStoryDate(iso) {
@@ -16,6 +17,7 @@ export default function ThinkerSelectionPane({
   onSelectThinker,
   onOpenDirectory,
   onRetrySelection,
+  onExplore,
 }) {
   if (!story) {
     return (
@@ -52,7 +54,7 @@ export default function ThinkerSelectionPane({
                   rel="noreferrer"
                   className="story-source-link"
                 >
-                  Source ↗
+                  Source
                 </a>
               </>
             )}
@@ -64,14 +66,6 @@ export default function ThinkerSelectionPane({
               'The agent is identifying which thinkers from philosophy, political theory, epistemology, and anthropology best illuminate this event.'}
           </p>
 
-          {selection?.articleQuote?.text && !loadingSelection && (
-            <blockquote id="article-quote" className="editorial-quote">
-              <p className="editorial-quote-text">“{selection.articleQuote.text}”</p>
-              <footer className="editorial-quote-source">
-                — {selection.articleQuote.thinkerName}, <cite>{selection.articleQuote.source}</cite>
-              </footer>
-            </blockquote>
-          )}
         </header>
 
         {loadingSelection && (
@@ -109,8 +103,7 @@ export default function ThinkerSelectionPane({
         {selection && !loadingSelection && (
           <>
             <div className="section-heading-row">
-              <h2 className="micro-label">Most Relevant For This Story</h2>
-              <span className="thinker-meta">Click any thinker to read</span>
+              <h2 className="micro-label">AI interpretations</h2>
             </div>
 
             <div className="thinker-list">
@@ -146,16 +139,15 @@ export default function ThinkerSelectionPane({
                     <p className="thinker-concept">{pick.conceptTriggered}</p>
                     <p className="thinker-reason">{pick.whySelected}</p>
                   </div>
-                  <span className="card-arrow">Read →</span>
                 </button>
               ))}
             </div>
 
+            <Debate selection={selection} />
             {selection.blindsided && (
               <div>
                 <div className="section-heading-row">
                   <h2 className="micro-label blindsided">Who Would Be Blindsided</h2>
-                  <span className="thinker-meta">Challenged by this event</span>
                 </div>
 
                 <button
@@ -191,20 +183,20 @@ export default function ThinkerSelectionPane({
                     <p className="thinker-concept">{selection.blindsided.conceptChallenged}</p>
                     <p className="thinker-reason">{selection.blindsided.whyBlindsided}</p>
                   </div>
-                  <span className="card-arrow">Read why →</span>
                 </button>
               </div>
             )}
 
+            <DailyConcept onExplore={onExplore} />
             <div className="directory-footer-link">
-              <span>Want a different perspective on this headline?</span>
+
               <button
                 id="btn-browse-all-inline"
                 type="button"
                 className="text-btn"
                 onClick={onOpenDirectory}
               >
-                Explore all {thinkerCount || 34} thinkers by tradition, country, or Giants →
+                Explore all {thinkerCount || 34} thinkers →
               </button>
             </div>
           </>

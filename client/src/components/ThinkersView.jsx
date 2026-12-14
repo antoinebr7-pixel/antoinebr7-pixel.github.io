@@ -1,3 +1,4 @@
+import { concepts } from './Editorial.jsx';
 import React, { useMemo, useState } from 'react';
 
 export default function ThinkersView({
@@ -5,15 +6,16 @@ export default function ThinkersView({
   schools = [],
   countries = [],
   thinkers = [],
-  selectedStory = null,
   onBackToNews,
   onChooseThinker,
   isStaticEdition = false,
   editionReadings = null,
   editionThinkerMap = null,
-  totalArchiveStories = 0,
+  initialConcept = '',
 }) {
-  const [mode, setMode] = useState('all'); // 'all' | 'giants' | 'tradition' | 'country' | 'polymaths'
+  const [mode, setMode] = useState(initialConcept ? 'concept' : 'all');
+  const [concept, setConcept] = useState(initialConcept || concepts[0][0]);
+  const [, definition, members] = concepts.find(([name]) => name === concept);
   const [selectedSchool, setSelectedSchool] = useState('all');
   const [selectedCountry, setSelectedCountry] = useState('all');
   const [expandedIds, setExpandedIds] = useState({});
@@ -38,13 +40,9 @@ export default function ThinkersView({
     return counts;
   }, [editionThinkerMap, editionReadings]);
 
-  const featuredThinkerIds = useMemo(
-    () => new Set(thinkerEssayCounts.keys()),
-    [thinkerEssayCounts]
-  );
-
   const modeTabs = [
     { id: 'all', label: `All (${thinkers.length})` },
+    { id: 'concept', label: 'By Concept' },
     { id: 'giants', label: `The Giants (${giants.length})` },
     { id: 'tradition', label: 'By Tradition' },
     { id: 'country', label: 'By Country' },
@@ -128,12 +126,6 @@ export default function ThinkersView({
             </div>
           )}
 
-          {t.quote?.text && (
-            <blockquote className="card-quote">
-              “{t.quote.text}”
-              <cite> — {t.quote.source}</cite>
-            </blockquote>
-          )}
         </div>
       </button>
     );
@@ -144,13 +136,7 @@ export default function ThinkersView({
       <div className="thinkers-inner">
         <div className="thinkers-page-header">
           <div>
-            <h1 className="thinkers-page-title">
-              {thinkers.length} Thinkers Across Philosophy, Epistemology, Politics &amp; Anthropology
-            </h1>
-            <p className="thinkers-page-subtitle">
-              Browse the full council by primary discipline, the Top {giants.length} Giants,
-              philosophical tradition, country of origin, or cross-disciplinary polymaths.
-            </p>
+            <h1 className="thinkers-page-title">Thinkers</h1>
           </div>
           <button
             id="btn-thinkers-back-news"
@@ -158,27 +144,9 @@ export default function ThinkersView({
             className="text-btn"
             onClick={onBackToNews}
           >
-            ← Back to News
+            ← Headlines
           </button>
         </div>
-
-        {(selectedStory || isStaticEdition) && (
-          <div className="thinkers-context-bar">
-            {isStaticEdition ? (
-              <span>
-                Archive features <strong>{featuredThinkerIds.size} thinkers</strong> across{' '}
-                <strong>{totalArchiveStories || 'archived'} stories</strong> — click any thinker
-                with an essay badge to read their analysis, or click any other thinker to preview
-                their core texts &amp; mechanisms.
-              </span>
-            ) : (
-              <span>
-                Active story: <strong>{selectedStory.title}</strong> — click any thinker to read
-                their analysis.
-              </span>
-            )}
-          </div>
-        )}
 
         <div className="thinkers-mode-tabs" role="tablist" aria-label="Explorer view modes">
           {modeTabs.map((tab) => (
@@ -247,6 +215,21 @@ export default function ThinkersView({
           </div>
         )}
 
+        {mode === 'concept' && (
+          <section className="discipline-block">
+            <div className="subfilter-bar" aria-label="Concepts">
+              {concepts.map(([name]) => (
+                <button key={name} aria-pressed={concept === name}
+                  className={`subfilter-btn ${concept === name ? 'active' : ''}`}
+                  onClick={() => setConcept(name)}>{name}</button>
+              ))}
+            </div>
+            <p className="concept-definition">{definition}</p>
+            <div className="thinkers-grid">
+              {thinkers.filter(t => members.includes(t.id)).map(t => renderCard(t))}
+            </div>
+          </section>
+        )}
         <div className="thinkers-sections">
           {mode === 'all' &&
             disciplines.map((disc) => {
