@@ -1191,3 +1191,25 @@ a {
   .thinkers-mode-tabs { flex-wrap: wrap; gap: 6px 16px; }
   .portrait-card { width: 54px; height: 68px; }
 }
+
+.schools-page { width: min(100%, 900px); margin: 40px auto; padding: 0 22px 48px; }
+.schools-page h1, .school-grid strong, .school-story h2 { font-family: Georgia, serif; font-weight: 500; }
+.schools-page h1 { font-size: clamp(32px, 5vw, 46px); margin: 16px 0 6px; }
+.schools-page p { color: var(--ink-secondary); line-height: 1.6; margin: 0 0 32px; }
+.school-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); column-gap: 48px; }
+.school-grid button, .school-story button { display: flex; text-align: left; border: 0; background: none; color: var(--ink); cursor: pointer; gap: 9px; }
+.school-grid button, .school-story { border-top: 1px solid var(--border); padding: 22px 0; }
+.school-grid button { flex-direction: column; font-size: 15px; line-height: 1.45; }
+.school-grid strong, .school-story h2 { font-size: 23px; line-height: 1.2; }
+.school-grid small { margin-top: auto; color: var(--ink-muted); }
+.school-grid button:hover strong, .school-story button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.school-filter { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; gap: 8px; }
+.school-filter select { max-width: 68%; background: transparent; padding: 8px; color: inherit; border: 1px solid var(--border); }
+.school-story h2 { margin: 8px 0; }
+.school-story button { display: inline-flex; align-items: center; padding: 5px 20px 5px 0; font-size: 14px; }
+.school-story img { width: 32px; height: 40px; object-fit: cover; filter: grayscale(1); }
+@media (max-width: 440px) {
+  .topbar { height: auto; padding-top: 12px; flex-direction: column; }
+  .topbar-actions { width: 100%; justify-content: space-between; }
+  .schools-page { margin-top: 12px; }
+}

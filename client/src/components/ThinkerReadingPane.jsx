@@ -11,6 +11,7 @@ export default function ThinkerReadingPane({
   loadingReading,
   readingSteps,
   readingError,
+  school,
   onBack,
   onSwitchThinker,
   onOpenDirectory,
@@ -80,7 +81,7 @@ export default function ThinkerReadingPane({
       <div className="detail-inner">
         <div className="reading-switcher">
           <button id="btn-back-selection" type="button" className="text-btn" onClick={onBack}>
-            ← Perspectives
+            ← {school || 'Perspectives'}
           </button>
 
           {quickThinkers.length > 0 && (

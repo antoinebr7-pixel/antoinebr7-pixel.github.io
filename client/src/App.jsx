@@ -1,3 +1,4 @@
+import SchoolsView from './components/SchoolsView.jsx';
 import { Methodology } from './components/Editorial.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import NewsSidebar from './components/NewsSidebar.jsx';
@@ -94,12 +95,15 @@ export default function App() {
   const [activeView, setActiveView] = useState('news');
   const [readingStory, setReadingStory] = useState(false);
   const [initialConcept, setInitialConcept] = useState('');
+  const [school, setSchool] = useState('');
   const showHeadlines = () => {
+    setSchool('');
     setActiveView('news');
     setReadingStory(false);
     setActiveThinkerId(null);
   };
   const openDirectory = (concept = '') => {
+    setSchool('');
     setInitialConcept(concept);
     setActiveView('thinkers');
   };
@@ -587,7 +591,7 @@ export default function App() {
             className={`topbar-nav-btn ${activeView === 'news' ? 'active' : ''}`}
             onClick={showHeadlines}
           >
-            News
+            Headlines
           </button>
           <button
             id="nav-thinkers"
@@ -595,14 +599,21 @@ export default function App() {
             className={`topbar-nav-btn ${activeView === 'thinkers' ? 'active' : ''}`}
             onClick={() => openDirectory()}
           >
-            Thinkers ({thinkers.length || 34})
+            Thinkers
           </button>
+          {IS_STATIC_EDITION && <button type="button" id="nav-schools"
+            className={`topbar-nav-btn ${activeView === 'schools' ? 'active' : ''}`}
+            onClick={() => { setSchool(''); setActiveView('schools'); }}>Schools</button>}
           <button type="button" className={`topbar-nav-btn ${activeView === 'method' ? 'active' : ''}`}
             onClick={() => setActiveView('method')}>Methodology</button>
         </nav>
       </header>
 
-      {activeView === 'method' ? <Methodology onBack={showHeadlines} /> : activeView === 'thinkers' ? (
+      {activeView === 'schools' ? (
+        <SchoolsView stories={stories} thinkers={thinkers} loading={loadingNews}
+          school={school} onChange={setSchool}
+          onRead={(story, thinkerId) => openThinkerReading({ storyOverride: story, thinkerId })} />
+      ) : activeView === 'method' ? <Methodology onBack={showHeadlines} /> : activeView === 'thinkers' ? (
         <ThinkersView
           initialConcept={initialConcept}
           disciplines={disciplines}
@@ -673,7 +684,7 @@ export default function App() {
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}
             selectedStoryId={selectedStory?.id}
-            onSelectStory={(story) => { setReadingStory(true); openStory(story); }}
+            onSelectStory={(story) => { setSchool(''); setReadingStory(true); openStory(story); }}
             onSubmitCustom={handleSubmitCustom}
             loadingNews={loadingNews}
             submittingCustom={submittingCustom}
@@ -697,7 +708,9 @@ export default function App() {
               readingSteps={readingSteps}
               readingError={readingError}
               isStaticEdition={IS_STATIC_EDITION}
+              school={school}
               onBack={() => {
+                if (school) setActiveView('schools');
                 readAbortRef.current?.abort();
                 setActiveThinkerId(null);
                 setReading(null);
