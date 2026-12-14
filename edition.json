@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T04:26:57.113Z",
+  "generatedAt": "2026-12-14T08:14:43.774Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
   "lastRefreshAdded": 10,
-  "totalStories": 22,
+  "totalStories": 32,
   "categories": [
     "All",
     "World",
@@ -13,92 +13,72 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "karl_popper",
-    "michel_foucault",
-    "aristotle",
-    "karl_marx",
-    "rene_girard",
-    "immanuel_kant",
-    "confucius",
-    "gilles_deleuze",
-    "marcus_aurelius",
-    "ludwig_wittgenstein",
-    "max_weber",
     "niccolo_machiavelli",
-    "ibn_khaldun",
-    "thomas_hobbes",
+    "bronislaw_malinowski",
+    "david_hume",
+    "immanuel_kant",
     "margaret_mead",
     "friedrich_nietzsche",
-    "simone_weil",
-    "hannah_arendt",
+    "ibn_khaldun",
+    "frantz_fanon",
+    "ludwig_wittgenstein",
+    "rene_descartes",
+    "max_weber",
+    "rene_girard",
+    "michel_foucault",
+    "confucius",
     "john_locke",
-    "john_rawls",
-    "bronislaw_malinowski",
+    "hannah_arendt",
+    "clifford_geertz",
     "laozi",
+    "aristotle",
+    "karl_marx",
+    "simone_weil",
+    "karl_popper",
+    "gilles_deleuze",
+    "marcus_aurelius",
+    "thomas_hobbes",
+    "john_rawls",
     "john_stuart_mill",
     "simone_de_beauvoir"
   ],
   "thinkerStoryMap": {
-    "karl_popper": [
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
-    "michel_foucault": [
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
-    "aristotle": [
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
-    "karl_marx": [
-      "news_c8e47f53e00f"
-    ],
-    "rene_girard": [
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
-    "immanuel_kant": [
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230"
-    ],
-    "confucius": [
-      "news_e4c63ff116d9"
-    ],
-    "gilles_deleuze": [
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "marcus_aurelius": [
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "ludwig_wittgenstein": [
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
-    ],
-    "max_weber": [
-      "news_49f821c44566"
-    ],
     "niccolo_machiavelli": [
+      "news_373c6fb08155",
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
     ],
+    "bronislaw_malinowski": [
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "david_hume": [
+      "news_373c6fb08155"
+    ],
+    "immanuel_kant": [
+      "news_debeca363ed9",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230"
+    ],
+    "margaret_mead": [
+      "news_debeca363ed9",
+      "news_79fecba76e51",
+      "news_9cf552e23663",
+      "news_c6d02b705737"
+    ],
+    "friedrich_nietzsche": [
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
     "ibn_khaldun": [
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
       "news_1416b84769b4",
       "news_de3b94baebac",
       "news_9b646e5d89c7",
@@ -109,42 +89,104 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
+    "frantz_fanon": [
+      "news_79fecba76e51"
+    ],
+    "ludwig_wittgenstein": [
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "rene_descartes": [
+      "news_64fa7f19dff3",
+      "news_8592ab5b8b06",
+      "news_1423b7d86862"
+    ],
+    "max_weber": [
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "rene_girard": [
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "michel_foucault": [
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "confucius": [
+      "news_8b8560e11635",
+      "news_1423b7d86862",
+      "news_e4c63ff116d9"
+    ],
+    "john_locke": [
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "hannah_arendt": [
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "clifford_geertz": [
+      "news_ed5c6b1c80df"
+    ],
+    "laozi": [
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
+    "aristotle": [
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "karl_marx": [
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "simone_weil": [
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "karl_popper": [
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "gilles_deleuze": [
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "marcus_aurelius": [
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
     "thomas_hobbes": [
       "news_1416b84769b4",
       "news_f424e1cf7230",
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
     ],
-    "margaret_mead": [
-      "news_9cf552e23663",
-      "news_c6d02b705737"
-    ],
-    "friedrich_nietzsche": [
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
-    ],
-    "simone_weil": [
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
-    ],
-    "hannah_arendt": [
-      "news_e4e0c536b220"
-    ],
-    "john_locke": [
-      "news_e4e0c536b220"
-    ],
     "john_rawls": [
       "news_9b646e5d89c7"
-    ],
-    "bronislaw_malinowski": [
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
-    "laozi": [
-      "news_333039a998e2",
-      "news_3026155f49ff"
     ],
     "john_stuart_mill": [
       "news_b9a9ce8e0689",
@@ -155,6 +197,156 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_373c6fb08155",
+      "title": "Most UK utilities yet to start critical cyber defence work",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/46b416bf-d005-4b75-82b4-b4402f62abb1",
+      "publishedAt": "2026-12-14T05:00:10.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "The UK has set a deadline of 2028 for companies to fully map out their entire operations, January 2031 to move critical systems over to post-quantum encryption and 2035 to complete the migration. The ...",
+      "category": "World",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "bronislaw_malinowski",
+        "david_hume"
+      ]
+    },
+    {
+      "id": "news_debeca363ed9",
+      "title": "U.N. Outlines A.I.’s Potential for Child Harm in New Report",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/13/technology/un-ai-children.html",
+      "publishedAt": "2026-12-14T00:00:05.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "The panel’s report intends to provide guidance on how A.I. affects children and their rights according to the U.N. and other bodies. A.I. should deliver “meaningful benefits for children, not just ...",
+      "category": "Tech",
+      "thinkerIds": [
+        "immanuel_kant",
+        "margaret_mead",
+        "friedrich_nietzsche"
+      ]
+    },
+    {
+      "id": "news_79fecba76e51",
+      "title": "Is Gen X the forgotten middle child of US politics?",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/c56c6460-17d8-45c9-a390-a3afa9c7a34d",
+      "publishedAt": "2026-12-13T05:00:17.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "Millennials could well leapfrog their immediate elders for the presidency in 2028, just as baby boomers leapfrogged the ‘silent generation’ before them ...",
+      "category": "Society",
+      "thinkerIds": [
+        "margaret_mead",
+        "ibn_khaldun",
+        "frantz_fanon"
+      ]
+    },
+    {
+      "id": "news_64fa7f19dff3",
+      "title": "Anthropic boss says 'we don't know how' AI models work",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-14T04:45:19.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS.",
+      "category": "Economy",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "ludwig_wittgenstein",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_8592ab5b8b06",
+      "title": "Briefing Chat: Live from the world’s biggest AI conference",
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04071-2",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "We hear about the topics being discussed at NeurIPS 2026, and delegates’ hopes and fears for the future of AI research.",
+      "category": "Tech",
+      "thinkerIds": [
+        "max_weber",
+        "rene_girard",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_8b8560e11635",
+      "title": "How Trump’s Move Against Bar Association Accreditation Could Affect Law Education",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/us/american-bar-association-accreditation-trump-administration.html",
+      "publishedAt": "2026-12-11T17:18:24.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "The proposed ban on the American Bar Association’s accreditation of law schools was a warning to the profession that could eventually have broad repercussions.",
+      "category": "Society",
+      "thinkerIds": [
+        "michel_foucault",
+        "confucius",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_ed5c6b1c80df",
+      "title": "Burnham will call out Putin if he joins G20 via video",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-14T08:13:56.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
+      "category": "World",
+      "thinkerIds": [
+        "hannah_arendt",
+        "clifford_geertz",
+        "laozi"
+      ]
+    },
+    {
+      "id": "news_1423b7d86862",
+      "title": "How to spot a sham scientific society — and protect your reputation",
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-03758-w",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "As artificial-intelligence tools make it easy to create fraudulent academies overnight, research-integrity sleuths and university officials share how scientists can avoid being misled.",
+      "category": "Tech",
+      "thinkerIds": [
+        "confucius",
+        "rene_descartes",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_5b8b9855a214",
+      "title": "The Workers Teaching AI How to Run a Factory",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/tech/ai/the-workers-teaching-ai-how-to-run-a-factory-faa7bc46?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-14T02:00:00.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "New tools are preserving and harnessing employee knowledge. It’s helping create efficiencies that were unthinkable just a decade ago.",
+      "category": "Economy",
+      "thinkerIds": [
+        "karl_marx",
+        "simone_weil",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_80c73472b5e0",
+      "title": "ECB And BOE Expected to Match Fed’s Hike, But Not Its Guidance",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/pro/central-banking/ecb-and-boe-expected-to-match-feds-hike-but-not-its-guidance-d0a2c83e?mod=rss_worldnews",
+      "publishedAt": "2026-12-14T07:20:00.000Z",
+      "addedAt": "2026-12-14T08:14:43.774Z",
+      "snippet": "The ECB and the BOE are expected to raise key interest rates Thursday, matching the Fed, but are unlikely to signal further increases in 2027.",
+      "category": "World",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "max_weber",
+        "karl_popper"
+      ]
+    },
     {
       "id": "news_bb2459fb926e",
       "title": "The AI Avalanche Continues to Sweep Over Math",

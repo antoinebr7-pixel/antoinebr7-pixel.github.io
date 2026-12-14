@@ -1,0 +1,278 @@
+{
+  "story": {
+    "id": "news_5b8b9855a214",
+    "title": "The Workers Teaching AI How to Run a Factory",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/tech/ai/the-workers-teaching-ai-how-to-run-a-factory-faa7bc46?mod=pls_whats_news_us_business_f",
+    "publishedAt": "2026-12-14T02:00:00.000Z",
+    "addedAt": "2026-12-14T08:14:43.774Z",
+    "snippet": "New tools are preserving and harnessing employee knowledge. It’s helping create efficiencies that were unthinkable just a decade ago.",
+    "category": "Economy",
+    "thinkerIds": [
+      "karl_marx",
+      "simone_weil",
+      "aristotle"
+    ]
+  },
+  "selection": {
+    "newsSummary": "Beyond the efficiency hype, this represents the literal extraction of tacit human skill into digital capital, forcing workers to provide the training data for their own eventual displacement.",
+    "articleQuote": {
+      "text": "Accumulation of wealth at one pole is, therefore, at the same time accumulation of misery, agony of toil, slavery, ignorance, brutality, mental degradation, at the opposite pole.",
+      "source": "Capital Vol. I, Ch. 25 (1867)",
+      "thinkerId": "karl_marx",
+      "thinkerName": "Karl Marx"
+    },
+    "recommended": [
+      {
+        "thinkerId": "karl_marx",
+        "name": "Karl Marx",
+        "lifespan": "1818–1883",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/karl_marx.png",
+        "quote": {
+          "text": "Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.",
+          "source": "The Eighteenth Brumaire of Louis Bonaparte (1852)"
+        },
+        "conceptTriggered": "Organic Composition of Capital & Reserve Army",
+        "whySelected": "Marx identifies how capital uses technology to absorb 'living labor' into 'dead labor' (machinery), effectively using the worker's own expertise to render them redundant."
+      },
+      {
+        "thinkerId": "simone_weil",
+        "name": "Simone Weil",
+        "lifespan": "1909–1943",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_weil.jpg",
+        "quote": {
+          "text": "To be rooted is perhaps the most important and least recognized need of the human soul.",
+          "source": "The Need for Roots (1949)"
+        },
+        "conceptTriggered": "Force Turning Subjects Into Things",
+        "whySelected": "Weil recognizes how managerial systems reduce the human being to a mechanical object, where even the worker’s physical gestures are treated as raw material for industrial optimization."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "aristotle",
+      "name": "Aristotle",
+      "lifespan": "384–322 BCE",
+      "discipline": "Philosophy",
+      "country": "Ancient Greece",
+      "school": "Classical & Ancient Ethics",
+      "isPolymath": true,
+      "isGiant": true,
+      "portrait": "/portraits/aristotle.jpg",
+      "quote": {
+        "text": "Man is by nature a political animal.",
+        "source": "Politics I.2"
+      },
+      "conceptChallenged": "Practical Wisdom (Phronesis)",
+      "whyBlindsided": "Aristotle viewed practical mastery as a non-transferable quality of the human soul developed through habit, not a set of coordinates that can be recorded and uploaded to a machine."
+    },
+    "groundingMode": "companion-search",
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "cached": false
+  },
+  "readings": {
+    "news_5b8b9855a214:karl_marx": {
+      "thinkerId": "karl_marx",
+      "role": "recommended",
+      "headline": "The Digital Enclosure of Human Skill and Labor",
+      "keyConcepts": [
+        "Capital Vol. I, Ch. 15: Substitution of fixed capital for living labor",
+        "Capital Vol. I, Ch. 1.4: Commodity fetishism of algorithmic efficiency",
+        "Capital Vol. I, Ch. 25: The creation of a precarious reserve army"
+      ],
+      "textsReferenced": [
+        "Capital Vol. I, Ch. 15",
+        "Capital Vol. I, Ch. 25"
+      ],
+      "quoteIndex": 1,
+      "quote": {
+        "text": "Accumulation of wealth at one pole is, therefore, at the same time accumulation of misery, agony of toil, slavery, ignorance, brutality, mental degradation, at the opposite pole.",
+        "source": "Capital Vol. I, Ch. 25 (1867)"
+      },
+      "reading": [
+        "The deployment of wearable cameras and AI-driven earpieces in manufacturing represents the latest phase in the transformation of living labor into dead labor. By recording the granular movements of textile workers to train robotic systems, the firm effectively extracts the worker's tacit knowledge—the 'living' component of their skill—and crystallizes it into a fixed, automated asset. This process, as described in Capital Vol. I, Chapter 15, does not merely supplement the worker; it renders the worker’s expertise a redundant object, now owned and operated by the machinery itself.",
+        "Conventional analysis frames this as a neutral pursuit of 'efficiency' or 'onboarding,' a classic instance of commodity fetishism. The social relation—the exploitation of the worker’s history of movement to facilitate their own obsolescence—is masked by the technical veneer of the algorithm. By converting human experience into data, the institution creates a feedback loop where the worker is forced to participate in the construction of their own replacement, thereby expanding the reserve army of labor and exerting downward pressure on the bargaining power of those who remain.",
+        "The broader consequence is the total subordination of the human subject to the requirements of the machine. When the factory floor becomes an environment where every gesture is monitored and codified, the worker ceases to be an autonomous agent of production and becomes a mere appendage to the system. This structural realignment ensures that the gains in productivity are captured entirely by the owners of the 'fixed capital,' while the labor force is left to navigate a landscape where their only remaining value is the speed at which they can train their digital successors."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Karl Marx's lens falls short",
+        "text": "Marx’s framework assumes that the displacement of labor by technology leads inevitably to a crisis of realization or a unified proletarian response. However, this analysis struggles to account for the 'gamification' of labor and the potential for decentralized, high-skill niche manufacturing where AI tools might empower individual workers to operate as micro-entrepreneurs, potentially bypassing the traditional factory hierarchy that Marx viewed as the primary site of class antagonism."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Karl Marx's analysis",
+        "points": [
+          "Audit the ownership of 'knowledge assets' generated on the factory floor to determine if workers are being compensated for the intellectual property they are forced to surrender to training algorithms.",
+          "Distinguish between AI tools that genuinely augment human capacity and those designed exclusively to capture and replicate human motion for the purpose of labor substitution."
+        ]
+      },
+      "thinker": {
+        "id": "karl_marx",
+        "name": "Karl Marx",
+        "lifespan": "1818–1883",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "originDetail": "Trier / London",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Transformed political economy, sociology, and historical analysis by tracing how capital accumulation and class coalitions reshape institutions.",
+        "portrait": "/portraits/karl_marx.png",
+        "majorWorks": [
+          "Capital (Das Kapital)",
+          "The Eighteenth Brumaire of Louis Bonaparte",
+          "The German Ideology"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.",
+          "source": "The Eighteenth Brumaire of Louis Bonaparte (1852)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_5b8b9855a214:simone_weil": {
+      "thinkerId": "simone_weil",
+      "role": "recommended",
+      "headline": "The Mechanical Reduction of Human Gesture in Industrial AI",
+      "keyConcepts": [
+        "Oppression and Liberty",
+        "The Need for Roots I–II"
+      ],
+      "textsReferenced": [
+        "Oppression and Liberty",
+        "The Need for Roots"
+      ],
+      "quoteIndex": 1,
+      "quote": {
+        "text": "Force is as pitiless to the man who possesses it, or thinks he does, as to its victims; the second it crushes, the first it intoxicates.",
+        "source": "The Iliad, or the Poem of Force (1940)"
+      },
+      "reading": [
+        "The integration of AI into manufacturing, specifically the recording of worker movements to train robotic replacements, represents the ultimate realization of the mechanical reduction described in 'Oppression and Liberty.' When a worker’s physical gestures are captured, digitized, and offloaded to a machine, the worker is no longer a participant in a craft or a vocation; they are reduced to a source of raw data for their own eventual obsolescence. This process strips the act of labor of its human specificity, transforming the worker into a mere object of industrial optimization.",
+        "Measured against the framework of 'The Need for Roots,' this shift exacerbates the condition of uprootedness. By replacing the transmission of vocational skill—which requires human mentorship and a shared historical context—with algorithmic guidance or robotic replication, the factory environment severs the worker from the dignity of their own competence. The use of AI-driven earpieces to dictate real-time movements treats the human agent as a mechanical component, effectively dismantling the psychological necessity for a worker to possess a meaningful, internal connection to their professional environment.",
+        "The broader consequence of this transition is the consolidation of managerial command, where the technical apparatus gains total control over the rhythm of human life. As corporations utilize these tools to streamline production, they reinforce a structure where the human being is entirely subordinate to the technical system. This creates a cycle of dependency where the worker must cooperate in the construction of their own irrelevance, leaving the population increasingly disoriented and vulnerable to the whims of centralized, automated administrative power."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Simone Weil's lens falls short",
+        "text": "Weil’s analysis struggles to account for the potential of AI to reduce the physical drudgery of dangerous or repetitive labor, which might theoretically provide workers with more time for non-industrial pursuits. Her framework assumes that the technical system is inherently and exclusively a tool of domination, failing to consider that some workers may view the removal of physically taxing, low-skill tasks as a form of liberation from the very mechanical monotony she critiques."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Simone Weil's analysis",
+        "points": [
+          "Audit the implementation of AI tools to distinguish between technologies that augment human agency and those that merely extract and replicate human gestures for the purpose of replacement.",
+          "Establish legal and institutional protections that ensure workers retain ownership of their vocational knowledge, preventing the forced extraction of their unique skill sets into proprietary corporate algorithms."
+        ]
+      },
+      "thinker": {
+        "id": "simone_weil",
+        "name": "Simone Weil",
+        "lifespan": "1909–1943",
+        "discipline": "Philosophy",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/simone_weil.jpg",
+        "majorWorks": [
+          "The Need for Roots",
+          "Oppression and Liberty",
+          "The Iliad, or the Poem of Force"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "To be rooted is perhaps the most important and least recognized need of the human soul.",
+          "source": "The Need for Roots (1949)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_5b8b9855a214:aristotle": {
+      "thinkerId": "aristotle",
+      "role": "blindsided",
+      "headline": "The Extraction of Phronesis: AI and the Erosion of Habituated Excellence",
+      "keyConcepts": [
+        "Hexis and Phronesis",
+        "Praxis vs. Poiesis",
+        "Logos in Human Association"
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics II & VI",
+        "Politics I",
+        "Politics III-IV"
+      ],
+      "quoteIndex": 1,
+      "quote": {
+        "text": "It is the mark of an educated man to look for precision in each class of things just so far as the nature of the subject admits.",
+        "source": "Nicomachean Ethics I.3"
+      },
+      "reading": [
+        "The effort to record the hand gestures of Indian textile workers to train AI robots represents a fundamental category error regarding the nature of human excellence. Through the lens of Nicomachean Ethics II and VI, Aristotle argues that skill and virtue are not merely a sequence of physical outputs but the result of 'hexis'—a stable disposition of character developed through habituated practice. By attempting to strip the external movement from the internal 'phronesis' (practical wisdom) that guides it, these manufacturers treat the worker's craft as a dead data set rather than a living capacity for situational discernment. This process reduces 'praxis' (purposeful action) to 'poiesis' (mere production), ignoring the reality that true mastery involves a soul-level adjustment to the particulars of the material that a machine cannot possess.",
+        "The implementation of AI-driven earpieces at Scout Motors, which provide real-time instructions to human workers, further degrades the 'logos' essential to human association as defined in Politics I. Aristotle posits that the human capacity for speech and reason is intended for shared deliberation over the advantageous and the just. When a worker is relegated to a passive recipient of step-by-step algorithmic commands, the deliberative faculty is bypassed. This transforms the factory floor from a site of collaborative 'oikonomia' (household/economic management) into a system of automated obedience, where the worker's role as a 'political animal' is suppressed in favor of becoming a biological component in a mechanical circuit.",
+        "From a constitutional perspective, this technological shift threatens the stability of the 'politeia' described in Politics III-IV. Aristotle argues that a stable state relies on a robust middle class capable of mediating between the extremes of oligarchic wealth and democratic numbers. If AI tools are used to hollow out the skilled labor class—replacing their unique practical judgment with replicable robotic movements—the civic foundation of the state is weakened. The resulting polarization between those who own the algorithms and a deskilled, instruction-dependent workforce removes the very 'middle' that Aristotle identifies as the necessary anchor for civic arbitration and social peace."
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides Aristotle",
+        "text": "Aristotle is blindsided by the technological decoupling of practical wisdom from the human soul. His entire ethical framework rests on the premise that 'phronesis' is an internal, non-transferable state of the agent that can only be cultivated through lived experience and habit. The reality that a machine can 'learn' to mimic the external results of this wisdom—without possessing the internal disposition or the capacity for 'logos'—shatters his assumption that human excellence is uniquely tied to the biological and rational nature of the 'political animal.' He did not anticipate a world where the 'what' of a craft could be perfectly replicated while the 'who' and the 'why' are rendered economically obsolete."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Aristotle's analysis",
+        "points": [
+          "Distinguish between 'augmentative' tools that enhance a worker's situational discernment and 'extractive' tools that merely harvest their movements for replacement.",
+          "Audit factory floor protocols to ensure they preserve a space for 'logos,' allowing workers to deliberate on process improvements rather than acting as mere conduits for algorithmic instructions.",
+          "Evaluate the long-term constitutional risk of deskilling the workforce, recognizing that a citizenry stripped of practical mastery loses the habit of judgment necessary for self-governance."
+        ]
+      },
+      "thinker": {
+        "id": "aristotle",
+        "name": "Aristotle",
+        "lifespan": "384–322 BCE",
+        "discipline": "Philosophy",
+        "country": "Ancient Greece",
+        "originDetail": "Stagira / Athens",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Built formal logic, empirical classification, and constitutional political science—remaining a foundational benchmark across ethics, science, and statecraft.",
+        "portrait": "/portraits/aristotle.jpg",
+        "majorWorks": [
+          "Nicomachean Ethics",
+          "Politics",
+          "Rhetoric"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Created formal logic (syllogism), virtue ethics, and empirical observation methods.",
+          "politicalAnthropological": "Classified 158 Greek city-state constitutions; studied humans as \"political animals\" shaped by habit and civic community."
+        },
+        "quote": {
+          "text": "Man is by nature a political animal.",
+          "source": "Politics I.2"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    }
+  }
+}
