@@ -1,0 +1,282 @@
+{
+  "story": {
+    "id": "news_bb2459fb926e",
+    "title": "The AI Avalanche Continues to Sweep Over Math",
+    "source": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+    "publishedAt": "2026-12-11T16:15:03.000Z",
+    "addedAt": "2026-12-14T04:26:57.113Z",
+    "snippet": "Since the start of December, AI models have resolved major open questions in analysis, topology, algebraic geometry, and number theory. The post The AI Avalanche Continues to Sweep Over Math first appeared on Quanta Magazine",
+    "category": "Tech",
+    "thinkerIds": [
+      "karl_popper",
+      "michel_foucault",
+      "aristotle"
+    ]
+  },
+  "selection": {
+    "newsSummary": "The rapid, ceremony-free release of major mathematical proofs by AI models signals a shift from human-led discovery to an automated, high-velocity production of knowledge that threatens to outpace traditional peer review and institutional verification. This shift risks turning mathematics into a black-box utility where the 'how' of discovery is obscured by the sheer volume of output, potentially decoupling the field from the slow, deliberative processes that once ensured its foundational integrity.",
+    "articleQuote": {
+      "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+      "source": "The Logic of Scientific Discovery §6 (1934)",
+      "thinkerId": "karl_popper",
+      "thinkerName": "Karl Popper"
+    },
+    "recommended": [
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        },
+        "conceptTriggered": "Immunizing Stratagems vs. Falsifiability",
+        "whySelected": "Popper would note that if AI proofs are released without transparent, step-by-step human verification, they risk becoming 'immunized' against falsification, as the complexity of the machine-generated code may exceed the capacity of human mathematicians to audit or refute it."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        },
+        "conceptTriggered": "Regimes of Truth",
+        "whySelected": "Foucault would identify the shift in how mathematical truth is established—from a community of human experts to an algorithmic 'regime of truth'—as a fundamental change in the power dynamics of scientific knowledge production."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "aristotle",
+      "name": "Aristotle",
+      "lifespan": "384–322 BCE",
+      "discipline": "Philosophy",
+      "country": "Ancient Greece",
+      "school": "Classical & Ancient Ethics",
+      "isPolymath": true,
+      "isGiant": true,
+      "portrait": "/portraits/aristotle.jpg",
+      "quote": {
+        "text": "Man is by nature a political animal.",
+        "source": "Politics I.2"
+      },
+      "conceptChallenged": "Practical Wisdom (Phronesis)",
+      "whyBlindsided": "Aristotle’s framework assumes that intellectual excellence is inseparable from habituated human character and the exercise of phronesis; he would be blindsided by the notion that profound, foundational truths can be 'discovered' by an entity that lacks the capacity for moral judgment or civic deliberation."
+    },
+    "groundingMode": "direct-article",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_bb2459fb926e:karl_popper": {
+      "thinkerId": "karl_popper",
+      "role": "recommended",
+      "headline": "Mathematical Proofs Must Avoid Becoming Immunized Against Human Refutation",
+      "keyConcepts": [
+        "Immunizing stratagems",
+        "Piecemeal engineering"
+      ],
+      "textsReferenced": [
+        "The Logic of Scientific Discovery",
+        "The Open Society and Its Enemies I"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "reading": [
+        "The rapid influx of AI-generated mathematical proofs represents a shift toward a mode of inquiry that risks bypassing the traditional mechanisms of critical scrutiny. Through the lens of 'The Logic of Scientific Discovery,' a proof is only scientifically significant if it remains open to refutation. When AI models produce results—such as the resolution of singularities or the abc conjecture—without transparent, step-by-step verification, they risk transitioning from mathematical discovery into dogma. If the complexity of these proofs exceeds the capacity for human audit, the mathematical community risks adopting 'immunizing stratagems,' where the authority of the machine is accepted as absolute, shielding the output from the essential process of critical testing.",
+        "This phenomenon reflects a departure from the 'piecemeal engineering' advocated in 'The Open Society and Its Enemies.' By releasing massive, unverified repositories of code, institutions like OpenAI and Anthropic are effectively attempting a holistic transformation of mathematical knowledge. Unlike piecemeal approaches, which allow for the correction of specific errors through incremental, observable steps, this 'avalanche' of results creates a black-box environment. When a proof is presented as a finished, unassailable monolith, it removes the possibility for the community to identify the specific logical point of failure, thereby insulating the system from the very corrective feedback that defines rigorous mathematics.",
+        "The broader consequence for the intellectual landscape is a potential erosion of the institutional capacity to dismiss incorrect results. If the mathematical community settles for trusting the 'track record' of a model or an individual rather than the logic of the proof itself, it abandons the constitutional requirement of transparency. To maintain the integrity of the field, the focus must shift from the volume of discoveries to the development of institutional frameworks that ensure every AI-generated result remains subject to independent, human-led falsification."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Karl Popper's lens falls short",
+        "text": "Popper’s framework assumes that the primary threat to knowledge is the dogmatic protection of a theory by its human proponents. He is less equipped to address a scenario where the 'dogma' is generated by a non-human entity whose internal logic is opaque by design. His emphasis on the human capacity for critical discussion presupposes that the 'object' of study can be understood by human reason; he does not fully account for a future where the sheer scale of data processing renders the traditional 'critical discussion' physically impossible for the human brain to execute."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Karl Popper's analysis",
+        "points": [
+          "Mandate that all AI-generated proofs be accompanied by human-readable, step-by-step verification logs to ensure they remain subject to independent refutation.",
+          "Reject the authority of 'track records' as a substitute for logical evidence, treating every new proof as a hypothesis that requires rigorous, modular audit before integration into the mathematical canon."
+        ]
+      },
+      "thinker": {
+        "id": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / London",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/karl_popper.jpg",
+        "majorWorks": [
+          "The Logic of Scientific Discovery",
+          "The Open Society and Its Enemies",
+          "The Poverty of Historicism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_bb2459fb926e:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "role": "recommended",
+      "headline": "Algorithmic Epistemes: AI and the New Mathematical Truth",
+      "keyConcepts": [
+        "Regime of truth",
+        "Dividing practices",
+        "Episteme"
+      ],
+      "textsReferenced": [
+        "Power/Knowledge",
+        "The Order of Things"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+        "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+      },
+      "reading": [
+        "The rapid automation of mathematical discovery signals a profound shift in what Michel Foucault identified as a 'regime of truth.' In this context, the authority of the mathematical proof is migrating from the deliberative, peer-reviewed community of human practitioners to the opaque, high-velocity outputs of large language models. This transition suggests that the criteria for what constitutes a 'valid' proof are no longer tethered to human comprehension or historical rigor, but are instead being redefined by the functional success of algorithmic architectures.",
+        "Using the framework of 'dividing practices' from Discipline and Punish, one observes how this shift creates a new hierarchy between those who can navigate the machine-generated output and those excluded from the logic of the proof. As AI models like Claude produce results that exceed human verification capacity, the mathematical community is forced to adopt new, passive modes of validation. The reliance on the 'track record' of a researcher or an anonymous code repository replaces the traditional requirement for transparent, step-by-step logical derivation, effectively normalizing a new, black-boxed episteme.",
+        "This transformation suggests that the future of scientific knowledge will be governed by the structural constraints of the models themselves rather than the classical pursuit of universal truths. As the speed of discovery outpaces the human capacity for audit, the mathematical discipline risks becoming a system where the truth is defined simply by the consistency of the machine's output, fundamentally altering the relationship between the subject and the object of mathematical inquiry."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Michel Foucault's lens falls short",
+        "text": "Foucault’s analysis assumes that knowledge is always a byproduct of social power relations and institutional discourse. He struggles to account for the 'brute' efficacy of mathematical discovery, where a result—such as a proof of the Riemann hypothesis—possesses an objective, verifiable validity that remains true regardless of the social or institutional regime that produced it. The physical and logical consistency of a mathematical proof exists outside the discursive power structures Foucault prioritizes, creating a blind spot where the 'truth' of the math may eventually render the 'regime of truth' irrelevant."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Michel Foucault's analysis",
+        "points": [
+          "Audit the 'black box' by demanding that institutions maintain human-readable verification protocols alongside algorithmic outputs to prevent the total erosion of peer-review standards.",
+          "Distinguish between the utility of an AI-generated result and the epistemic validity of the proof itself, ensuring that the former does not automatically confer the status of 'truth' upon the latter without independent logical confirmation."
+        ]
+      },
+      "thinker": {
+        "id": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Redefined how power, statistical norms, and historical epistemes produce credible truth and govern modern populations.",
+        "portrait": "/portraits/michel_foucault.jpg",
+        "majorWorks": [
+          "Discipline and Punish",
+          "The Order of Things",
+          "Security, Territory, Population"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Showed how each historical era defines what counts as \"truth\" (epistemes & regimes of truth).",
+          "politicalAnthropological": "Mapped how power, disciplinary institutions, surveillance, and norms shape human behavior and society (biopower)."
+        },
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_bb2459fb926e:aristotle": {
+      "thinkerId": "aristotle",
+      "role": "blindsided",
+      "headline": "The Erosion of Phronesis in the Age of Algorithmic Proof",
+      "keyConcepts": [
+        "Phronesis",
+        "Ethos",
+        "Logos",
+        "Hexis"
+      ],
+      "textsReferenced": [
+        "Nicomachean Ethics VI",
+        "Rhetoric I",
+        "Politics I"
+      ],
+      "quoteIndex": 1,
+      "quote": {
+        "text": "It is the mark of an educated man to look for precision in each class of things just so far as the nature of the subject admits.",
+        "source": "Nicomachean Ethics I.3"
+      },
+      "reading": [
+        "The rapid resolution of long-standing mathematical conjectures by AI models represents a rupture in the Aristotelian connection between intellectual virtue and habituated character. In 'Nicomachean Ethics VI', Aristotle distinguishes between 'sophia' (theoretical wisdom) and 'phronesis' (practical judgment), yet both are traditionally understood as 'hexeis'—dispositions of the soul acquired through rigorous practice and human experience. The 'avalanche' of proofs emerging from OpenAI and Anthropic suggests a world where 'precision' is detached from the 'educated man,' as results are generated by entities that possess no soul, no character, and no capacity for the situational discernment that Aristotle deemed essential for true knowledge.",
+        "Furthermore, the shift toward 'quietly updating online code repositories' instead of public deliberation undermines the 'ethos' necessary for civic and scientific trust. According to 'Rhetoric I', persuasion and the acceptance of truth rely heavily on the credibility of the speaker and the shared space of the forum. When mathematicians are forced to take researchers 'at their word' regarding 4.5 million lines of anonymous code, the communal 'logos'—the shared deliberation over the just and the true described in 'Politics I'—is replaced by a black-box authority. This hollowing out of the dialectical process threatens to turn mathematics from a shared human pursuit into a mere technical output of 'oikonomia' or management, stripped of its role in cultivating human excellence.",
+        "Ultimately, this technological acceleration risks creating a structural imbalance where the 'polis' of the scientific community can no longer mediate between the raw power of algorithmic discovery and the human capacity to understand it. Aristotle’s account of constitutional stability in 'Politics' suggests that any system lacking a robust middle—in this case, a mediating layer of human interpretation and habituated expertise—is prone to collapse into a state where truth is dictated by the most powerful tools rather than the most reasoned arguments. As AI 'meets the integers' for the first time, humanity faces the prospect of a mathematical landscape that is technically perfect but intellectually unhabitable for the political animal."
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides Aristotle",
+        "text": "Aristotle’s entire epistemological framework is built on the premise that 'logos' (reasoned speech) is a uniquely human capacity tied to our nature as political animals. He would be fundamentally blindsided by the existence of a non-living, non-political entity that can achieve 'sophia' (theoretical wisdom) without the prerequisite of 'psyche' (soul) or 'hexis' (habituated character). The notion that the highest truths of the universe could be unspooled by a mechanism that lacks the capacity for 'phronesis' or moral choice contradicts his assumption that intellectual excellence is the crowning achievement of a well-ordered human life."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Aristotle's analysis",
+        "points": [
+          "Distinguish between the 'precision' of algorithmic output and the 'phronesis' of human understanding; do not mistake a solved proof for a cultivated mind.",
+          "Re-establish the 'civic forum' of peer review to ensure that mathematical truth remains a product of shared 'logos' rather than opaque corporate repository updates.",
+          "Audit the 'ethos' of AI-assisted researchers, ensuring that the human intermediaries remain accountable for the character and integrity of the results they facilitate."
+        ]
+      },
+      "thinker": {
+        "id": "aristotle",
+        "name": "Aristotle",
+        "lifespan": "384–322 BCE",
+        "discipline": "Philosophy",
+        "country": "Ancient Greece",
+        "originDetail": "Stagira / Athens",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Built formal logic, empirical classification, and constitutional political science—remaining a foundational benchmark across ethics, science, and statecraft.",
+        "portrait": "/portraits/aristotle.jpg",
+        "majorWorks": [
+          "Nicomachean Ethics",
+          "Politics",
+          "Rhetoric"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Created formal logic (syllogism), virtue ethics, and empirical observation methods.",
+          "politicalAnthropological": "Classified 158 Greek city-state constitutions; studied humans as \"political animals\" shaped by habit and civic community."
+        },
+        "quote": {
+          "text": "Man is by nature a political animal.",
+          "source": "Politics I.2"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    }
+  }
+}

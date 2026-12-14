@@ -1,0 +1,278 @@
+{
+  "story": {
+    "id": "news_49f821c44566",
+    "title": "Opinion | Who Decides If an AI Is ‘Aligned’?",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/opinion/who-decides-if-an-ai-is-aligned-47696e43?mod=rss_Technology",
+    "publishedAt": "2026-12-13T20:57:00.000Z",
+    "addedAt": "2026-12-14T04:26:57.113Z",
+    "snippet": "The debate over what is good belongs to all of us, not only government and technology companies.",
+    "category": "Tech",
+    "thinkerIds": [
+      "aristotle",
+      "ludwig_wittgenstein",
+      "max_weber"
+    ]
+  },
+  "selection": {
+    "newsSummary": "The 'alignment' debate is less about preventing a sci-fi intelligence explosion and more about a jurisdictional power struggle over who gets to encode their specific moral preferences into the infrastructure of the future.",
+    "articleQuote": {
+      "text": "It is the mark of an educated man to look for precision in each class of things just so far as the nature of the subject admits.",
+      "source": "Nicomachean Ethics I.3",
+      "thinkerId": "aristotle",
+      "thinkerName": "Aristotle"
+    },
+    "recommended": [
+      {
+        "thinkerId": "aristotle",
+        "name": "Aristotle",
+        "lifespan": "384–322 BCE",
+        "discipline": "Philosophy",
+        "country": "Ancient Greece",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/aristotle.jpg",
+        "quote": {
+          "text": "Man is by nature a political animal.",
+          "source": "Politics I.2"
+        },
+        "conceptTriggered": "Practical Wisdom (Phronesis)",
+        "whySelected": "He recognizes that 'the good' is not a technical formula to be solved by experts but a matter of situational discernment and shared civic deliberation."
+      },
+      {
+        "thinkerId": "ludwig_wittgenstein",
+        "name": "Ludwig Wittgenstein",
+        "lifespan": "1889–1951",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ludwig_wittgenstein.jpg",
+        "quote": {
+          "text": "A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.",
+          "source": "Philosophical Investigations §115 (1953)"
+        },
+        "conceptTriggered": "Captive Pictures",
+        "whySelected": "He would expose how the metaphor of 'alignment' treats human values as fixed, tunable frequencies rather than as shifting practices embedded in diverse forms of life."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "max_weber",
+      "name": "Max Weber",
+      "lifespan": "1864–1920",
+      "discipline": "Political Theory",
+      "country": "Germany",
+      "school": "Critical Theory, Sociology & Post-Colonialism",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/max_weber.jpg",
+      "quote": {
+        "text": "Politics is a strong and slow boring of hard boards. It takes both passion and perspective.",
+        "source": "Politics as a Vocation (1919)"
+      },
+      "conceptChallenged": "Instrumental Rationalization",
+      "whyBlindsided": "He predicted that technical efficiency would eventually replace substantive value-debates with a 'steel-hard casing' of bureaucracy, yet AI has instead forced a chaotic, global re-politicization of what constitutes the 'good'."
+    },
+    "groundingMode": "companion-search",
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "cached": false
+  },
+  "readings": {
+    "news_49f821c44566:aristotle": {
+      "thinkerId": "aristotle",
+      "role": "recommended",
+      "headline": "The Civic Necessity of Defining Artificial Intelligence Alignment",
+      "keyConcepts": [
+        "Politics I (Human association as deliberation over the just)",
+        "Nicomachean Ethics VI (Phronesis/situational discernment)"
+      ],
+      "textsReferenced": [
+        "Politics I",
+        "Nicomachean Ethics VI"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is by nature a political animal.",
+        "source": "Politics I.2"
+      },
+      "reading": [
+        "The current struggle to define 'alignment' in artificial intelligence represents a fundamental misunderstanding of the polis. According to Politics I, human association is not merely a mechanism for economic survival or technical efficiency, but a process of shared deliberation regarding the just and the unjust. When technology firms treat alignment as a proprietary technical specification rather than a public concern, they effectively remove the question from the sphere of human political life, treating the citizenry as passive recipients of an engineered reality rather than participants in a shared teleology.",
+        "The reliance on abstract, algorithmic formulas to dictate the behavior of autonomous systems ignores the requirement for phronesis, or situational discernment, as outlined in Nicomachean Ethics VI. Because these systems operate in complex, particular contexts, their 'alignment' cannot be solved by a rigid, pre-programmed code detached from the habits and lived experiences of the community. By centralizing this judgment within a handful of corporations, the industry bypasses the necessity of habituated practice—the process by which a society learns through experience what constitutes a flourishing life.",
+        "If the governance of superintelligence remains confined to corporate boardrooms, the resulting social architecture will lack the legitimacy that only broad civic participation can provide. The pursuit of artificial general intelligence necessitates a shift from viewing alignment as an optimization problem to viewing it as a constitutional challenge. Only by integrating diverse human perspectives into the deliberative process can society ensure that these tools serve the common good rather than merely the interests of those who control their development."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Aristotle's lens falls short",
+        "text": "Aristotle’s framework assumes the existence of a bounded, face-to-face polis where the scale of interaction allows for direct, speech-based deliberation. He is ill-equipped to address the 'intelligence explosion' described by researchers, where the speed of technological change and the global, non-local nature of digital networks render traditional, slow-moving civic deliberation structurally obsolete. His assumption that political life requires a shared, stable geography fails to account for a world where the most consequential decisions are made by non-human actors at speeds exceeding human cognitive capacity."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Aristotle's analysis",
+        "points": [
+          "Audit the decision-making processes of AI firms to ensure that 'alignment' criteria are subjected to public, transparent, and multi-stakeholder debate rather than treated as a black-box trade secret.",
+          "Distinguish between technical safety protocols—which are engineering tasks—and ethical alignment, which must remain a matter of civic discourse to avoid the erosion of political agency."
+        ]
+      },
+      "thinker": {
+        "id": "aristotle",
+        "name": "Aristotle",
+        "lifespan": "384–322 BCE",
+        "discipline": "Philosophy",
+        "country": "Ancient Greece",
+        "originDetail": "Stagira / Athens",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Built formal logic, empirical classification, and constitutional political science—remaining a foundational benchmark across ethics, science, and statecraft.",
+        "portrait": "/portraits/aristotle.jpg",
+        "majorWorks": [
+          "Nicomachean Ethics",
+          "Politics",
+          "Rhetoric"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Created formal logic (syllogism), virtue ethics, and empirical observation methods.",
+          "politicalAnthropological": "Classified 158 Greek city-state constitutions; studied humans as \"political animals\" shaped by habit and civic community."
+        },
+        "quote": {
+          "text": "Man is by nature a political animal.",
+          "source": "Politics I.2"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_49f821c44566:ludwig_wittgenstein": {
+      "thinkerId": "ludwig_wittgenstein",
+      "role": "recommended",
+      "headline": "The Captive Picture of Alignment as Mechanical Calibration",
+      "keyConcepts": [
+        "Captive pictures",
+        "Language games",
+        "Forms of life"
+      ],
+      "textsReferenced": [
+        "Philosophical Investigations §§109 & 115",
+        "Philosophical Investigations §§23 & 43",
+        "Philosophical Investigations §§19 & 241"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.",
+        "source": "Philosophical Investigations §115 (1953)"
+      },
+      "reading": [
+        "The debate over artificial intelligence alignment is currently constrained by what Ludwig Wittgenstein identifies in Philosophical Investigations §115 as a 'picture' that holds the interlocutors captive. By framing the ethical governance of AI through the metaphor of 'alignment,' the discourse treats human values as if they were static, measurable parameters—much like the physical alignment of a machine's gears. This linguistic framing suggests that 'human interest' is a singular, discoverable frequency that can be tuned by engineers at Anthropic or OpenAI. In reality, this metaphor obscures the fact that values are not objects to be aligned but are instead embedded in the complex, often contradictory flow of human activity.",
+        "Through the lens of Wittgenstein’s account of 'language games' in Philosophical Investigations §43, the conflict between tech corporations and the public reveals a fundamental mismatch in how the word 'aligned' is operationally used. For a developer like Jared Kaplan, 'alignment' functions within a technical language game of recursive optimization and control theory. However, for the broader public, the term belongs to a political and ethical language game involving agency, justice, and communal consent. Because the meaning of a word is its use within a specific social practice, the 'alignment' problem is not a technical puzzle to be solved by more data, but a collision of incompatible rules for how we describe a shared future.",
+        "Ultimately, the tension regarding who decides AI standards stems from what Wittgenstein calls 'forms of life' in §241. Agreement in language is not merely an agreement in opinions, but an agreement in a way of living. The race for artificial general intelligence assumes a homogeneity of human purpose that does not exist across the diverse forms of life represented by the global public. When tech companies claim to align AI with 'humanity,' they are often projecting the background practices of a specific, narrow technocratic culture onto the species at large. Until the discourse moves beyond the captive picture of mechanical tuning and acknowledges the plurality of lived practices, the governance of AI will remain a linguistic imposition rather than a genuine social consensus."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Ludwig Wittgenstein's lens falls short",
+        "text": "Wittgenstein’s framework relies on the therapeutic power of linguistic clarification to dissolve conceptual knots, yet it remains largely blindsided by the material reality of a 'recursive self-improvement' or an 'intelligence explosion.' If an autonomous system evolves to a point where it no longer participates in human language games or shares any recognizable form of life, the clarity of our definitions becomes irrelevant. Wittgenstein’s philosophy assumes that the 'riverbed' of our assumptions shifts slowly through human practice, but it does not account for a non-human agent that could physically overwrite that riverbed through brute computational force, rendering linguistic therapy a moot point in the face of sheer technological momentum."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Ludwig Wittgenstein's analysis",
+        "points": [
+          "Audit the 'alignment' metaphor to ensure it is not being used to bypass political deliberation with technical jargon.",
+          "Map the divergent language games played by developers, regulators, and citizens to identify where terms like 'safety' and 'intelligence' are being used with incompatible rules.",
+          "Recognize that AI governance is an attempt to coordinate different 'forms of life' rather than a search for a single, universal mathematical objective function."
+        ]
+      },
+      "thinker": {
+        "id": "ludwig_wittgenstein",
+        "name": "Ludwig Wittgenstein",
+        "lifespan": "1889–1951",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / Cambridge",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/ludwig_wittgenstein.jpg",
+        "majorWorks": [
+          "Philosophical Investigations",
+          "On Certainty",
+          "Tractatus Logico-Philosophicus"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.",
+          "source": "Philosophical Investigations §115 (1953)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    },
+    "news_49f821c44566:max_weber": {
+      "thinkerId": "max_weber",
+      "role": "blindsided",
+      "headline": "The Crisis of Defining Value in Algorithmic Governance",
+      "keyConcepts": [
+        "Instrumental rationalization (Zweckrationalität)",
+        "Routinization of charisma",
+        "Ethic of responsibility"
+      ],
+      "textsReferenced": [
+        "Economy and Society",
+        "Politics as a Vocation (1919)"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Politics is a strong and slow boring of hard boards. It takes both passion and perspective.",
+        "source": "Politics as a Vocation (1919)"
+      },
+      "reading": [
+        "The current struggle to define AI 'alignment' represents a classic collision between instrumental rationalization and the vacuum of substantive value-judgment. In Weber’s framework, the rapid development of artificial general intelligence by corporate entities exemplifies the dominance of Zweckrationalität—the relentless pursuit of technical efficiency and recursive self-improvement. By prioritizing the optimization of system outputs, these firms have effectively hollowed out the political sphere, treating the question of what constitutes the 'good' as a mere technical parameter to be calibrated by an administrative staff rather than a subject of public deliberation.",
+        "This race toward superintelligence mirrors the 'routinization of charisma' in a digital guise. The initial visionary claims of tech leaders—the charismatic promise of an intelligence explosion—are being rapidly subsumed into the procedural requirements of corporate governance and state oversight. As these systems move toward deployment, the tension between the 'ethic of conviction' held by individual researchers and the 'ethic of responsibility' required by systemic risk management becomes acute. The corporations are attempting to stabilize the unpredictable, charismatic potential of their own inventions through the creation of internal ethical frameworks, effectively attempting to monopolize the definition of human interest.",
+        "Ultimately, the demand for broader public participation in AI alignment is a reaction against the displacement of political discourse by technical calculation. If the definition of alignment remains restricted to the administrative staff of tech giants, the state’s monopoly on legitimate force will eventually be challenged by the reality that these algorithms exert a form of social coercion that no existing bureaucratic structure is equipped to govern. The 'boring of hard boards' required for genuine political alignment cannot be automated; it requires the very human, non-calculable friction of public contestation that instrumental logic seeks to bypass."
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides Max Weber",
+        "text": "Weber’s framework assumes that the march of rationalization would lead to a 'steel-hard casing' where substantive values are permanently sidelined by procedural efficiency. He did not anticipate that the technology itself would become a site of intense, global re-politicization. Instead of a silent, disenchanted world governed by cold, technical rules, the AI era has triggered a chaotic, value-laden struggle that forces society to confront the 'good' with renewed, almost theological, fervor, suggesting that the drive for meaning is far more resilient to rationalization than Weber’s pessimistic teleology allowed."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Max Weber's analysis",
+        "points": [
+          "Distinguish between technical optimization (the 'how') and value-based alignment (the 'why'), ensuring the latter is never delegated to the administrative staff of private corporations.",
+          "Audit the 'ethic of responsibility' within AI firms by demanding that developers account for the foreseeable social consequences of their systems, rather than allowing them to shelter behind the 'conviction' of technological progress."
+        ]
+      },
+      "thinker": {
+        "id": "max_weber",
+        "name": "Max Weber",
+        "lifespan": "1864–1920",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "originDetail": "Erfurt / Heidelberg",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/max_weber.jpg",
+        "majorWorks": [
+          "Economy and Society",
+          "Politics as a Vocation",
+          "The Protestant Ethic and the Spirit of Capitalism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Politics is a strong and slow boring of hard boards. It takes both passion and perspective.",
+          "source": "Politics as a Vocation (1919)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    }
+  }
+}

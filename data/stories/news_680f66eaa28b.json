@@ -1,0 +1,276 @@
+{
+  "story": {
+    "id": "news_680f66eaa28b",
+    "title": "When will AI start improving itself recursively?",
+    "source": "The Economist",
+    "url": "https://www.economist.com/science-and-technology/2026/12/13/when-will-ai-start-improving-itself-recursively",
+    "publishedAt": "2026-12-13T15:50:43.000Z",
+    "addedAt": "2026-12-13T19:16:52.324Z",
+    "snippet": "At this year’s conference official discussions of RSI were scant—in part because AI research has become much more secretive, and in part because papers submitted in advance of the meeting lag the ...",
+    "category": "Tech",
+    "thinkerIds": [
+      "bronislaw_malinowski",
+      "rene_girard",
+      "karl_popper"
+    ]
+  },
+  "selection": {
+    "newsSummary": "Recursive self-improvement remains a speculative horizon rather than a present reality, as current AI models lack the creative persistence required to escape their initial training constraints. The secrecy surrounding frontier labs and the lag in academic publishing have obscured the actual progress, masking the durable structural tension between the desire for autonomous growth and the reality of persistent technical bottlenecks.",
+    "articleQuote": {
+      "text": "Magic is to be expected and generally to be found whenever man comes to an unbridgeable gap, a hiatus in his knowledge or in his powers of practical control.",
+      "source": "Magic, Science and Religion (1948)",
+      "thinkerId": "bronislaw_malinowski",
+      "thinkerName": "Bronisław Malinowski"
+    },
+    "recommended": [
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "quote": {
+          "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+          "source": "Argonauts of the Western Pacific (1922)"
+        },
+        "conceptTriggered": "Magic at the edge of control",
+        "whySelected": "Malinowski observes that when technical mastery fails to produce results, institutions turn to ritualized secrecy and speculative hype to bridge the gap between their ambitions and their actual capabilities."
+      },
+      {
+        "thinkerId": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        },
+        "conceptTriggered": "Triangular mimetic desire",
+        "whySelected": "The AI race is driven by mimetic rivalry where firms desire recursive self-improvement not merely for its utility, but because their competitors do, leading to a cycle of secrecy and escalating claims."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_popper",
+      "name": "Karl Popper",
+      "lifespan": "1902–1994",
+      "discipline": "Epistemology",
+      "country": "Austria",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/karl_popper.jpg",
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "conceptChallenged": "Immunizing Stratagems vs. Falsifiability",
+      "whyBlindsided": "Popper would be surprised that a field claiming to be on the verge of a total, transformative breakthrough (RSI) is simultaneously retreating into extreme secrecy, which prevents the very falsifiability and public audit required for scientific progress."
+    },
+    "groundingMode": "companion-search",
+    "enrichedSnippet": "At this year’s conference official discussions of RSI were scant—in part because AI research has become much more secretive, and in part because papers submitted in advance of the meeting lag the ...",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": true
+  },
+  "readings": {
+    "news_680f66eaa28b:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "role": "recommended",
+      "headline": "Recursive AI Ambition as a Ritualized Response to Uncertainty",
+      "keyConcepts": [
+        "Magic as a response to unbridgeable gaps in control",
+        "Imponderabilia of actual life vs. normative charts",
+        "Functional necessity of ritual in the face of technical failure"
+      ],
+      "textsReferenced": [
+        "Magic, Science and Religion (1948)",
+        "Argonauts of the Western Pacific (1922)"
+      ],
+      "quoteIndex": 1,
+      "quote": {
+        "text": "Magic is to be expected and generally to be found whenever man comes to an unbridgeable gap, a hiatus in his knowledge or in his powers of practical control.",
+        "source": "Magic, Science and Religion (1948)"
+      },
+      "reading": [
+        "Through the lens of Bronisław Malinowski’s analysis in 'Magic, Science and Religion,' the current industry obsession with recursive self-improvement (RSI) functions less as a technical roadmap and more as a ritualized response to the 'unbridgeable gap' between current model limitations and the desired outcome of autonomous development. When empirical testing—such as the benchmarks provided by Scale AI—reveals that models lack the creativity to initiate self-improvement, the industry does not abandon the goal. Instead, it pivots toward increased secrecy and speculative discourse, effectively creating a 'magical' space where the inability to control the outcome is masked by the intensity of the pursuit.",
+        "Measured against the 'imponderabilia of actual life' described in the introduction to 'Argonauts of the Western Pacific,' the official silence at conferences like NeurIPS regarding RSI reveals a profound divergence between institutional norms and operational reality. While academic papers and public disclosures represent the 'normative chart' of AI progress, the actual work of frontier laboratories is governed by informal, secretive feedback loops designed to maintain prestige and investor confidence. This secrecy serves a functional role: it protects the institutional credibility of firms that cannot yet demonstrate the technical reality of recursive improvement, substituting the appearance of proprietary progress for the absence of verifiable breakthroughs.",
+        "The broader consequence of this dynamic is the transformation of technical development into an ideological ritual. By treating RSI as an imminent threshold rather than a currently unattainable technical feat, industry leaders satisfy a psychological and institutional need for certainty in an environment of radical technological unpredictability. This ritualization ensures that the demand for computing hardware remains high, effectively using the 'magic' of future recursive capabilities to bridge the current hiatus in practical control, thereby sustaining the industry’s momentum even in the absence of the claimed technical milestones."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Bronisław Malinowski's lens falls short",
+        "text": "Malinowski’s framework assumes that ritualized behaviors serve to stabilize a community by addressing concrete psychological or social needs. However, his analysis may misread the AI sector by overestimating the 'functional' stability of this secrecy. If the industry’s reliance on speculative hype leads to a catastrophic misallocation of capital or a collapse in public trust, the ritual does not merely bridge a gap in knowledge—it actively exacerbates the systemic risk, suggesting that some institutional behaviors are not adaptive rituals but rather destructive feedback loops that Malinowski’s functionalist perspective is ill-equipped to diagnose."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Bronisław Malinowski's analysis",
+        "points": [
+          "Distinguish between technical benchmarks—which represent empirical control—and industry rhetoric, which functions as a ritualized response to uncertainty.",
+          "Audit the 'secrecy' of frontier laboratories to determine whether it protects genuine innovation or merely masks the lack of progress toward recursive self-improvement."
+        ]
+      },
+      "thinker": {
+        "id": "bronislaw_malinowski",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "originDetail": "Polish-British",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "majorWorks": [
+          "Argonauts of the Western Pacific",
+          "Magic, Science and Religion",
+          "A Scientific Theory of Culture"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+          "source": "Argonauts of the Western Pacific (1922)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_680f66eaa28b:rene_girard": {
+      "thinkerId": "rene_girard",
+      "role": "recommended",
+      "headline": "Recursive Self-Improvement as a Mimetic Arms Race of Desire",
+      "keyConcepts": [
+        "Triangular desire",
+        "Crisis of undifferentiation",
+        "Mimetic reciprocity"
+      ],
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel",
+        "Violence and the Sacred"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+        "source": "Generative Scapegoating (in Violent Origins, 1987)"
+      },
+      "reading": [
+        "The intense secrecy surrounding recursive self-improvement (RSI) in AI development reflects the mechanism of triangular desire articulated in 'Deceit, Desire, and the Novel'. Frontier laboratories do not pursue RSI solely for its objective utility, but because the perceived prestige of the 'threshold' makes it the ultimate object of desire for their rivals. By treating the capability for autonomous improvement as a sign of technological supremacy, firms transform their competitors into models whose own pursuit of the same goal validates the necessity of the race, regardless of the actual technical feasibility.",
+        "This competitive dynamic creates a 'crisis of undifferentiation' as described in 'Violence and the Sacred'. As firms converge on identical benchmarks and secret development cycles, the distinctions between them vanish, replaced by a mirror-image rivalry. When institutions like NeurIPS see official discourse collapse into silence, it signifies that the actors have entered a state where the rivalry itself—the struggle to be the first to achieve RSI—supersedes the rational assessment of the technology's current limitations, such as the lack of creativity identified by Scale AI.",
+        "The broader consequence is an escalation that threatens to bypass rational oversight. When traditional academic venues fail to provide a forum for shared truth, the industry risks entering a cycle of mimetic reciprocity where the fear of being left behind drives an acceleration of development. This creates a feedback loop where the 'demand' for hardware and capability is not driven by market necessity, but by the need to maintain parity with a rival who is perceived to be on the verge of a breakthrough, even if that breakthrough remains technically elusive."
+      ],
+      "blindsidedNote": {
+        "heading": "Where René Girard's lens falls short",
+        "text": "Girard's framework struggles to account for the role of mundane, non-rivalrous technical bottlenecks. The article notes that current models fail due to a lack of creativity and persistence—material constraints that exist independently of human desire. Girard’s theory assumes that the 'obstacle' is always another human subject, potentially misreading a purely engineering-based failure as a manifestation of social rivalry, thereby ignoring the possibility that the 'race' is hitting a hard ceiling of physical or algorithmic reality."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from René Girard's analysis",
+        "points": [
+          "Audit internal research goals to distinguish between features that provide genuine operational utility and those pursued solely because they are identified as 'frontier' objectives by competitors.",
+          "Establish neutral, non-competitive forums for technical verification to break the cycle of secrecy that fuels mimetic escalation and prevents accurate assessment of current AI capabilities."
+        ]
+      },
+      "thinker": {
+        "id": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "originDetail": "Avignon / Stanford",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/rene_girard.jpg",
+        "majorWorks": [
+          "Deceit, Desire, and the Novel",
+          "Violence and the Sacred",
+          "The Scapegoat",
+          "Battling to the End"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_680f66eaa28b:karl_popper": {
+      "thinkerId": "karl_popper",
+      "role": "blindsided",
+      "headline": "Recursive AI Secrecy Obstructs Necessary Institutional Audits and Refutation",
+      "keyConcepts": [
+        "Immunizing stratagems",
+        "Piecemeal engineering",
+        "Institutional accountability"
+      ],
+      "textsReferenced": [
+        "The Logic of Scientific Discovery Ch. 1 & 4",
+        "The Open Society and Its Enemies I, Ch. 9"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "reading": [
+        "The current shift toward extreme secrecy in frontier AI research functions as a classic 'immunizing stratagem' described in The Logic of Scientific Discovery. By shielding internal development processes from external peer review, laboratories effectively insulate their claims regarding recursive self-improvement (RSI) from empirical refutation. When a system is designed to operate behind a veil of proprietary secrecy, it ceases to be a subject of scientific inquiry and instead becomes a protected dogma, where failures are obscured and success is asserted without the possibility of independent verification.",
+        "Measured against the framework of 'piecemeal engineering' in The Open Society and Its Enemies, the transition toward opaque, high-stakes AI development represents a dangerous departure from manageable, incremental progress. Holistic engineering—the attempt to force a total technological transformation—requires the suppression of dissent and the avoidance of public audit to maintain its momentum. By retreating from academic transparency, these institutions bypass the necessary feedback loops that allow for the detection of unintended consequences, effectively replacing rigorous, modular testing with a black-box approach that precludes the possibility of correction.",
+        "The broader consequence of this trend is the erosion of the institutional mechanisms required for democratic oversight. If the development of RSI remains shielded from public discourse, the ability of society to dismiss or regulate incompetent or dangerous technological trajectories is nullified. A society that cannot audit the progress of its most transformative tools loses the capacity to ensure that those tools remain subservient to human security and freedom, as the lack of transparent data makes the identification of failure impossible until the system has already surpassed the point of remediation."
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides Karl Popper",
+        "text": "Popper’s framework assumes that the scientific community functions as a self-correcting, open network where the drive for prestige and truth-seeking incentivizes transparency. He is blindsided by a scenario where the economic and existential incentives for 'winning' the AI race are so extreme that they prioritize the total suppression of information over the scientific necessity of falsification, effectively turning the scientific method against itself by commodifying secrecy."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Karl Popper's analysis",
+        "points": [
+          "Demand the establishment of independent, third-party audit protocols that mandate the disclosure of failure rates and reasoning bottlenecks in frontier models, treating secrecy as a prima facie indicator of unverified claims.",
+          "Shift regulatory focus away from predicting the 'inevitable' arrival of RSI and toward the creation of reversible, modular safety constraints that allow for the immediate termination of autonomous feedback loops."
+        ]
+      },
+      "thinker": {
+        "id": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / London",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/karl_popper.jpg",
+        "majorWorks": [
+          "The Logic of Scientific Discovery",
+          "The Open Society and Its Enemies",
+          "The Poverty of Historicism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": true
+    }
+  }
+}

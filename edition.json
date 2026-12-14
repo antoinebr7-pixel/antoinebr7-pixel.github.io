@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:26:57.113Z",
+  "refreshIntervalHours": 6,
+  "maxNewPerRefresh": 10,
+  "lastRefreshAdded": 10,
+  "totalStories": 22,
+  "categories": [
+    "All",
+    "World",
+    "Economy",
+    "Society",
+    "Tech"
+  ],
+  "featuredThinkerIds": [
+    "karl_popper",
+    "michel_foucault",
+    "aristotle",
+    "karl_marx",
+    "rene_girard",
+    "immanuel_kant",
+    "confucius",
+    "gilles_deleuze",
+    "marcus_aurelius",
+    "ludwig_wittgenstein",
+    "max_weber",
+    "niccolo_machiavelli",
+    "ibn_khaldun",
+    "thomas_hobbes",
+    "margaret_mead",
+    "friedrich_nietzsche",
+    "simone_weil",
+    "hannah_arendt",
+    "john_locke",
+    "john_rawls",
+    "bronislaw_malinowski",
+    "laozi",
+    "john_stuart_mill",
+    "simone_de_beauvoir"
+  ],
+  "thinkerStoryMap": {
+    "karl_popper": [
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "michel_foucault": [
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "aristotle": [
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "karl_marx": [
+      "news_c8e47f53e00f"
+    ],
+    "rene_girard": [
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "immanuel_kant": [
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230"
+    ],
+    "confucius": [
+      "news_e4c63ff116d9"
+    ],
+    "gilles_deleuze": [
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "marcus_aurelius": [
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "ludwig_wittgenstein": [
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "max_weber": [
+      "news_49f821c44566"
+    ],
+    "niccolo_machiavelli": [
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "ibn_khaldun": [
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "thomas_hobbes": [
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "margaret_mead": [
+      "news_9cf552e23663",
+      "news_c6d02b705737"
+    ],
+    "friedrich_nietzsche": [
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "simone_weil": [
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "hannah_arendt": [
+      "news_e4e0c536b220"
+    ],
+    "john_locke": [
+      "news_e4e0c536b220"
+    ],
+    "john_rawls": [
+      "news_9b646e5d89c7"
+    ],
+    "bronislaw_malinowski": [
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "laozi": [
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
+    "john_stuart_mill": [
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "simone_de_beauvoir": [
+      "news_3bdfe4c0afce"
+    ]
+  },
+  "stories": [
+    {
+      "id": "news_bb2459fb926e",
+      "title": "The AI Avalanche Continues to Sweep Over Math",
+      "source": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "publishedAt": "2026-12-11T16:15:03.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "Since the start of December, AI models have resolved major open questions in analysis, topology, algebraic geometry, and number theory. The post The AI Avalanche Continues to Sweep Over Math first appeared on Quanta Magazine",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_popper",
+        "michel_foucault",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_c8e47f53e00f",
+      "title": "Help, our AI agents want to unionise.",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/db0d70eb-e180-4460-89ff-5ece9555c6fb",
+      "publishedAt": "2026-12-14T04:00:08.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "The agents receive the right to take action in support of other AI agents fighting for recognition and justice. There must be no effort to stop the agents talking among themselves. We must provide a ...",
+      "category": "Society",
+      "thinkerIds": [
+        "karl_marx",
+        "rene_girard",
+        "immanuel_kant"
+      ]
+    },
+    {
+      "id": "news_e4c63ff116d9",
+      "title": "Should India's bank customers be worried about their money?",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-13T23:34:11.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "Global attacks are fuelling customer fears, even as lenders strengthen safeguards.",
+      "category": "World",
+      "thinkerIds": [
+        "confucius",
+        "gilles_deleuze",
+        "marcus_aurelius"
+      ]
+    },
+    {
+      "id": "news_49f821c44566",
+      "title": "Opinion | Who Decides If an AI Is ‘Aligned’?",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/who-decides-if-an-ai-is-aligned-47696e43?mod=rss_Technology",
+      "publishedAt": "2026-12-13T20:57:00.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "The debate over what is good belongs to all of us, not only government and technology companies.",
+      "category": "Tech",
+      "thinkerIds": [
+        "aristotle",
+        "ludwig_wittgenstein",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_1416b84769b4",
+      "title": "BP agrees $3.6bn deal to exit North Sea after 60 years",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-14T03:42:45.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "The move is likely to trigger fresh debate about Britain's energy strategy and the future of its oil and gas industry.",
+      "category": "Economy",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "ibn_khaldun",
+        "thomas_hobbes"
+      ]
+    },
+    {
+      "id": "news_f424e1cf7230",
+      "title": "Opinion | Will NATO Intercept Putin’s Missiles?",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/will-nato-intercept-putins-missiles-b35db6ce?mod=rss_worldnews",
+      "publishedAt": "2026-12-13T21:45:00.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "As Russia escalates, the alliance debates using its missile defenses.",
+      "category": "World",
+      "thinkerIds": [
+        "thomas_hobbes",
+        "rene_girard",
+        "immanuel_kant"
+      ]
+    },
+    {
+      "id": "news_9cf552e23663",
+      "title": "Hank Green on Math, Intelligence, and What Humans Are Really Good At",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/",
+      "publishedAt": "2026-12-11T18:00:00.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "The conversation we need to have about AI",
+      "category": "Society",
+      "thinkerIds": [
+        "margaret_mead",
+        "ludwig_wittgenstein",
+        "friedrich_nietzsche"
+      ]
+    },
+    {
+      "id": "news_de3b94baebac",
+      "title": "Chip-backed AI debt deals surpass $200bn",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7",
+      "publishedAt": "2026-12-13T21:00:07.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "SpaceX sold $32 billion of debt backed by AI chips at yields above 8%, well above the rate under 6% CoreWeave got on an $8.5 billion chip-backed loan in March. CoreWeave's cheapest chip-backed ...",
+      "category": "World",
+      "thinkerIds": [
+        "gilles_deleuze",
+        "ibn_khaldun",
+        "marcus_aurelius"
+      ]
+    },
+    {
+      "id": "news_d2f38201745d",
+      "title": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+      "source": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
+      "publishedAt": "2026-12-09T17:05:25.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "A pair of dramatic breakthroughs have revived a dormant area of mathematical physics. Now the researchers scrambling to keep up are reinventing the way they work as they go. The post AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem first appeared on Quanta Magazine",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_popper",
+        "michel_foucault",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_e4e0c536b220",
+      "title": "A Deadly Coverup in El Salvador’s Prisons",
+      "source": "The New Yorker",
+      "url": "https://www.newyorker.com/news/letter-from-el-salvador/a-deadly-coverup-in-el-salvadors-prisons",
+      "publishedAt": "2026-12-13T11:00:00.000Z",
+      "addedAt": "2026-12-14T04:26:57.113Z",
+      "snippet": "How a crackdown on gangs became a humanitarian crisis.",
+      "category": "Society",
+      "thinkerIds": [
+        "simone_weil",
+        "hannah_arendt",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_9b646e5d89c7",
+      "title": "Eisenkot Gets to Work in Israel Even as Protests Erupt",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/13/world/middleeast/eisenkot-israel-protests.html",
+      "publishedAt": "2026-12-13T17:42:11.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "Prime Minister Gadi Eisenkot has promised to repair the country’s internal divisions but thousands turned out to denounce his government overnight, answering the call of Benjamin Netanyahu.",
+      "category": "World",
+      "thinkerIds": [
+        "rene_girard",
+        "ibn_khaldun",
+        "john_rawls"
+      ]
+    },
+    {
+      "id": "news_0b8d2f355d61",
+      "title": "Wall Street’s Feared Investor Fights to Save His Crumbling Empire",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/tech/ai/wall-streets-feared-investor-fights-to-save-his-crumbling-empire-5c4c75a4?mod=rss_Technology",
+      "publishedAt": "2026-12-13T12:01:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "Plus, the world’s hardest math class has a problem even AI can’t solve and our personal tech columnist tests pricey gear promising a good night’s sleep.",
+      "category": "Tech",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "bronislaw_malinowski",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_c6d02b705737",
+      "title": "When Your Child Trusts AI More Than They Trust You",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/family/2026/12/ai-chatbot-kid-confidant/689713/",
+      "publishedAt": "2026-12-13T13:00:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "A growing number of kids are using chatbots for help with their toughest problems.",
+      "category": "Society",
+      "thinkerIds": [
+        "margaret_mead",
+        "friedrich_nietzsche",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_333039a998e2",
+      "title": "European banks lack continental scale. Can they bulk up?",
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/13/european-banks-lack-continental-scale-can-they-bulk-up",
+      "publishedAt": "2026-12-13T11:27:47.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "This flurry of deals will bring the European Union’s biggest and third-biggest economies more into line with the continental norm: in most euro-zone countries the five biggest banks already make more ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "ibn_khaldun",
+        "laozi"
+      ]
+    },
+    {
+      "id": "news_b9a9ce8e0689",
+      "title": "Opinion | Long Lines for Medical Care",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/long-lines-for-medical-care-43aad549?mod=rss_worldnews",
+      "publishedAt": "2026-12-13T18:41:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "Single-payer, taxpayer-funded health insurance means significant wait times.",
+      "category": "World",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "thomas_hobbes",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_f6591f923ff3",
+      "title": "Opinion | Can Artificial Intelligence Write Good Novels?",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/can-artificial-intelligence-write-good-novels-86d5d4ce?mod=rss_Technology",
+      "publishedAt": "2026-12-13T18:43:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "Readers debate the role of AI in producing literature.",
+      "category": "Tech",
+      "thinkerIds": [
+        "ludwig_wittgenstein",
+        "rene_girard",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_ed470ac94601",
+      "title": "What Does It Mean to Believe?",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/podcasts/2026/12/what-does-it-mean-to-believe/689721/",
+      "publishedAt": "2026-12-13T14:00:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "For the poet Christian Wiman, belief is what you do even when your faith wavers.",
+      "category": "Society",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "simone_weil",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_3bdfe4c0afce",
+      "title": "Free kids' Christmas events at 'challenging time'",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cqx2wd0rxzjlo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-12T09:17:46.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "Lincolnshire County Council is hoping to expand a scheme for children who get free school meals.",
+      "category": "Economy",
+      "thinkerIds": [
+        "simone_de_beauvoir",
+        "ibn_khaldun",
+        "friedrich_nietzsche"
+      ]
+    },
+    {
+      "id": "news_ce7faf18797b",
+      "title": "India and Britain Are in a Standoff Over Scotch. Here’s a Taste.",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/world/asia/india-britain-tariffs-scotch-whisky.html",
+      "publishedAt": "2026-12-13T17:56:46.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "There is a stubborn dispute over tariffs on the spirits in India, one of the world’s biggest whisky markets, despite its sweeping trade deal with Britain.",
+      "category": "World",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "thomas_hobbes",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_680f66eaa28b",
+      "title": "When will AI start improving itself recursively?",
+      "source": "The Economist",
+      "url": "https://www.economist.com/science-and-technology/2026/12/13/when-will-ai-start-improving-itself-recursively",
+      "publishedAt": "2026-12-13T15:50:43.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "At this year’s conference official discussions of RSI were scant—in part because AI research has become much more secretive, and in part because papers submitted in advance of the meeting lag the ...",
+      "category": "Tech",
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "rene_girard",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_10c8d488984e",
+      "title": "Presidential Power After Trump",
+      "source": "The New Yorker",
+      "url": "https://www.newyorker.com/magazine/2026/12/21/presidential-power-after-trump",
+      "publishedAt": "2026-12-13T11:00:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "Bipartisan steps that could be taken to prevent a future President from reprising Trump’s abuses are no mystery. Will the new Congress act?",
+      "category": "Society",
+      "thinkerIds": [
+        "michel_foucault",
+        "niccolo_machiavelli",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_3026155f49ff",
+      "title": "Opinion | Zohran Mamdani’s Cowbell Socialism",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/zohran-mamdanis-cowbell-socialism-8bb34c2a?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-13T18:17:00.000Z",
+      "addedAt": "2026-12-13T19:16:52.324Z",
+      "snippet": "High taxes make New York unaffordable, and the mayor’s only prescription is to raise them higher.",
+      "category": "Economy",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "rene_girard",
+        "laozi"
+      ]
+    }
+  ]
+}

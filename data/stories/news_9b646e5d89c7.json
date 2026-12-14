@@ -1,0 +1,277 @@
+{
+  "story": {
+    "id": "news_9b646e5d89c7",
+    "title": "Eisenkot Gets to Work in Israel Even as Protests Erupt",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/13/world/middleeast/eisenkot-israel-protests.html",
+    "publishedAt": "2026-12-13T17:42:11.000Z",
+    "addedAt": "2026-12-13T19:16:52.324Z",
+    "snippet": "Prime Minister Gadi Eisenkot has promised to repair the country’s internal divisions but thousands turned out to denounce his government overnight, answering the call of Benjamin Netanyahu.",
+    "category": "World",
+    "thinkerIds": [
+      "rene_girard",
+      "ibn_khaldun",
+      "john_rawls"
+    ]
+  },
+  "selection": {
+    "newsSummary": "The transition of power from Netanyahu to Eisenkot represents a fragile institutional pivot, where the new government's attempt at stabilization is immediately challenged by the residual mimetic rivalry of the outgoing leader. The protests are less a spontaneous democratic expression than a calculated mobilization of status-anxious supporters, signaling that the structural tension lies in the erosion of shared civic arbitration.",
+    "articleQuote": {
+      "text": "Violence is not to be denied, but it can be diverted to another object, something it can sink its teeth into.",
+      "source": "Violence and the Sacred (1972)",
+      "thinkerId": "rene_girard",
+      "thinkerName": "René Girard"
+    },
+    "recommended": [
+      {
+        "thinkerId": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        },
+        "conceptTriggered": "Escalation to Extremes",
+        "whySelected": "The protest movement led by Netanyahu demonstrates how rival political figures become mirror images, escalating their conflict to the point where the stability of the state is sacrificed to maintain the intensity of their rivalry."
+      },
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        },
+        "conceptTriggered": "Asabiyyah and Urban Erosion",
+        "whySelected": "Eisenkot's fragile coalition reflects the decay of the foundational group solidarity (asabiyyah) that once unified the state, as the political center fractures under the weight of competing elite factions."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "john_rawls",
+      "name": "John Rawls",
+      "lifespan": "1921–2002",
+      "discipline": "Political Theory",
+      "country": "United States",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/john_rawls.jpg",
+      "quote": {
+        "text": "Justice is the first virtue of social institutions, as truth is of systems of thought.",
+        "source": "A Theory of Justice Ch. 1 (1971)"
+      },
+      "conceptChallenged": "Public Reason Overlapping Consensus",
+      "whyBlindsided": "Rawls assumes that constitutional transitions are mediated by a shared 'public reason' where actors agree on the basic structure of justice, but this event shows that the outgoing leader actively weaponizes public sentiment to undermine the legitimacy of the new administration."
+    },
+    "groundingMode": "companion-search",
+    "enrichedSnippet": "Prime Minister Gadi Eisenkot has promised to repair the country’s internal divisions but thousands turned out to denounce his government overnight, answering the call of Benjamin Netanyahu.",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": true
+  },
+  "readings": {
+    "news_9b646e5d89c7:rene_girard": {
+      "thinkerId": "rene_girard",
+      "role": "recommended",
+      "headline": "The Mimetic Mirror: Eisenkot and Netanyahu’s Escalating Political Rivalry",
+      "keyConcepts": [
+        "Crisis of undifferentiation",
+        "Triangular desire",
+        "Mimetic reciprocity"
+      ],
+      "textsReferenced": [
+        "Violence and the Sacred (1972)",
+        "Deceit, Desire, and the Novel (1961)"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+        "source": "Generative Scapegoating (in Violent Origins, 1987)"
+      },
+      "reading": [
+        "The transition of power from Benjamin Netanyahu to Gadi Eisenkot illustrates the mechanism of triangular desire, where the political office—the object of power—is sought not merely for its utility, but because it serves as the primary site of prestige defined by the other. As Eisenkot assumes the premiership, he does not merely inherit a government; he steps into a mimetic trap where his legitimacy is constantly mediated by the presence of his predecessor. The intensity of the protests organized by Netanyahu confirms that the struggle is no longer about distinct policy outcomes, but about the possession of the 'model' role that both men claim as their own.",
+        "Measured against the framework of 'Violence and the Sacred,' the current instability in Israel represents a classic crisis of undifferentiation. As the political boundaries between the former leader and the new prime minister blur, their supporters become mirror images of one another, each side convinced that the other is the sole source of the nation's fragmentation. This convergence of rivals, where each seeks to define the state through the exclusion of the other, accelerates the conflict beyond rational debate. The protest movement functions as a mechanism to externalize this internal rivalry, projecting the instability of the coalition onto the figure of the 'other' as the source of national crisis.",
+        "The broader consequence for the Israeli state is a descent into mimetic reciprocity, where the escalation of protests and counter-protests threatens to exhaust the institutional capacity for governance. When political actors engage in this cycle, the object of desire—the state itself—is increasingly sacrificed to maintain the intensity of the rivalry. As the conflict escalates, the participants lose sight of the initial political goals, becoming locked in a struggle where the annihilation or total delegitimization of the opponent becomes the only remaining metric of success."
+      ],
+      "blindsidedNote": {
+        "heading": "Where René Girard's lens falls short",
+        "text": "Girard’s framework struggles to account for the role of the parliamentary coalition mechanism itself, which operates on formal, non-mimetic procedural rules. By focusing exclusively on the psychological and anthropological dimensions of rivalry, the analysis risks ignoring the mundane, technical constraints of a fragile minority coalition that may necessitate genuine, non-sacrificial cooperation to prevent total state collapse."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from René Girard's analysis",
+        "points": [
+          "Identify the 'mimetic double': Recognize that the intensity of the current protests is driven by the structural similarity of the rivals rather than fundamental ideological differences, and seek to decouple the government's legitimacy from the validation of the predecessor.",
+          "Interrupt the cycle of escalation: Institutional actors should prioritize procedural transparency and de-escalation of rhetoric to break the cycle of reciprocity, as any further 'all against one' scapegoating will only deepen the crisis of undifferentiation."
+        ]
+      },
+      "thinker": {
+        "id": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "originDetail": "Avignon / Stanford",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/rene_girard.jpg",
+        "majorWorks": [
+          "Deceit, Desire, and the Novel",
+          "Violence and the Sacred",
+          "The Scapegoat",
+          "Battling to the End"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_9b646e5d89c7:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "role": "recommended",
+      "headline": "Fragmented Solidarity and the Limits of Institutional Transition",
+      "keyConcepts": [
+        "Asabiyyah (group solidarity)",
+        "Generational transition of political authority",
+        "Institutional decay vs. foundational discipline"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah Book III",
+        "The Muqaddimah III.12–15"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+        "source": "The Muqaddimah III.38 (1377)"
+      },
+      "reading": [
+        "The transition from Benjamin Netanyahu to Gadi Eisenkot illustrates the volatile dissolution of asabiyyah—the foundational group solidarity that Ibn Khaldun identifies as the prerequisite for state stability. In The Muqaddimah, the shift from a long-standing, singular leadership to a fragile, contested coalition represents the stage where the original, unifying purpose of the state has fractured into competing elite factions, each asserting its own claim to the center.",
+        "Measured against the framework of Book III, the immediate protests following Eisenkot’s inauguration are not merely political dissent but symptoms of a deeper structural decay. When the memory of the hardships that forged a state’s foundational identity fades, as described in sections III.12–15, political institutions transition from instruments of collective survival into arenas for symbolic, ritualized conflict. The reliance on parliamentary maneuvering to sustain a minority coalition suggests that the state’s cohesion is no longer derived from a shared, organic social bond, but from the precarious management of disparate, conflicting interests.",
+        "The broader consequence for the Israeli state is a shift toward institutional exhaustion. As the government attempts to address internal divisions through administrative decrees and security cabinets, it risks further alienating the segments of society that view the new leadership as a departure from the established order. Without a genuine renewal of the underlying social contract, the state risks becoming a shell where the mechanics of governance continue to function while the vital energy of the citizenry—the asabiyyah—remains directed toward the destruction of the current institutional hierarchy."
+      ],
+      "blindsidedNote": {
+        "heading": "Where Ibn Khaldun's lens falls short",
+        "text": "Ibn Khaldun’s framework assumes that state stability is primarily contingent upon the cohesion of a dominant, unified group. He is largely unprepared for the resilience of modern, pluralistic democratic systems where institutional legitimacy is derived from procedural transfers of power rather than the singular, tribal-like solidarity of a ruling elite. His model struggles to account for how a state can survive intense internal fragmentation without collapsing into the total anarchy or dynastic replacement he posits as inevitable."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from Ibn Khaldun's analysis",
+        "points": [
+          "Audit the state’s reliance on coercive or administrative measures to maintain order, recognizing that such tools cannot replace the erosion of genuine social consensus.",
+          "Distinguish between superficial, ritualized political protest and the fundamental loss of public trust in the state's foundational purpose, as the latter signals a terminal decline in institutional longevity."
+        ]
+      },
+      "thinker": {
+        "id": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "originDetail": "Tunis / North Africa",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Pioneered historical sociology, fiscal-cycle economics, and social cohesion theory (Asabiyyah) four centuries before European sociology.",
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "majorWorks": [
+          "The Muqaddimah (Prolegomena)"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Developed a critical, empirical method for verifying historical truth against social possibility.",
+          "politicalAnthropological": "Pioneered historiography, sociology, fiscal-imperial cycles, and social cohesion theory (Asabiyyah)."
+        },
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_9b646e5d89c7:john_rawls": {
+      "thinkerId": "john_rawls",
+      "role": "blindsided",
+      "headline": "Institutional Stability and the Erosion of Public Reason in Israel",
+      "keyConcepts": [
+        "Public Reason",
+        "Basic Structure",
+        "Overlapping Consensus"
+      ],
+      "textsReferenced": [
+        "Political Liberalism IV & VI",
+        "A Theory of Justice Ch. 1"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Justice is the first virtue of social institutions, as truth is of systems of thought.",
+        "source": "A Theory of Justice Ch. 1 (1971)"
+      },
+      "reading": [
+        "The transition of power from Benjamin Netanyahu to Gadi Eisenkot in Israel serves as a stark illustration of the fragility of the 'basic structure' when the foundational rules of political succession are contested by the outgoing leadership. Through the lens of John Rawls, the stability of a constitutional democracy relies on the public recognition of institutional legitimacy, where the transfer of authority is accepted as a procedural necessity rather than a zero-sum battle for dominance. When a former leader mobilizes public sentiment to delegitimize a successor, the basic structure—the primary subject of justice—is undermined, as the rules governing the political process cease to function as a neutral framework for social cooperation.",
+        "Rawlsian 'public reason' requires that political actors justify their actions using arguments accessible to all citizens, irrespective of their specific religious or ideological commitments. The current protests, orchestrated by Netanyahu, represent a rejection of this consensus. By prioritizing the preservation of a specific factional interest over the continuity of the state's institutional integrity, the opposition abandons the 'overlapping consensus' necessary for a stable society. In this view, the conflict is not merely a disagreement over policy, but a breakdown in the shared understanding of what constitutes a valid exercise of political power.",
+        "The broader consequence for the Israeli state is a potential descent into a state of permanent instability where the basic structure is perpetually under siege. Without a commitment to the procedural norms that Rawls identifies as the first virtue of social institutions, the government’s ability to address internal divisions or regional security becomes secondary to the survival of the democratic process itself. The institutional health of the state is thus compromised not by the policy choices of the new administration, but by the refusal of the previous administration to acknowledge the moral authority of the constitutional transition."
+      ],
+      "blindsidedNote": {
+        "heading": "Why this blindsides John Rawls",
+        "text": "Rawls's framework assumes that political actors operate within a shared commitment to the constitutional essentials, treating the 'basic structure' as a neutral arbiter. He is fundamentally unprepared for a scenario where a political actor explicitly weaponizes the public to dismantle the very procedural legitimacy that allowed them to hold power in the first place. Rawls lacks a mechanism for addressing 'bad faith' actors who reject the premise of public reason entirely, as his theory presumes a baseline of rational cooperation that is absent in hyper-polarized, personality-driven political transitions."
+      },
+      "advice": {
+        "isProbant": true,
+        "title": "Practical orientation from John Rawls's analysis",
+        "points": [
+          "Audit the institutional mechanisms of power transfer to identify where procedural norms can be insulated from direct partisan manipulation.",
+          "Prioritize the articulation of 'public reason' in all government communications to distinguish between factional policy goals and the shared constitutional responsibilities of the state."
+        ]
+      },
+      "thinker": {
+        "id": "john_rawls",
+        "name": "John Rawls",
+        "lifespan": "1921–2002",
+        "discipline": "Political Theory",
+        "country": "United States",
+        "originDetail": "Baltimore / Harvard",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/john_rawls.jpg",
+        "majorWorks": [
+          "A Theory of Justice",
+          "Political Liberalism",
+          "Justice as Fairness"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Justice is the first virtue of social institutions, as truth is of systems of thought.",
+          "source": "A Theory of Justice Ch. 1 (1971)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    }
+  }
+}
