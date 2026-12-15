@@ -1,0 +1,267 @@
+{
+  "story": {
+    "id": "news_1fb7566bb9ae",
+    "title": "So I Hired an AI Wife",
+    "source": "The Atlantic",
+    "url": "https://www.theatlantic.com/technology/2026/12/i-hired-an-ai-wife/689706/",
+    "publishedAt": "2026-12-12T13:57:51.000Z",
+    "addedAt": "2026-12-15T07:50:36.993Z",
+    "snippet": "It was surprisingly effective—but having a bot as the middleman between my family and me was disturbing.",
+    "category": "Society",
+    "thinkerIds": [
+      "gilles_deleuze",
+      "karl_marx",
+      "confucius"
+    ]
+  },
+  "selection": {
+    "disagreement": "Gilles Deleuze sees a smooth modulation of life through continuous digital access, while Karl Marx sees the alienation of emotional labor packaged into a commodity.",
+    "counterevidence": "For Gilles Deleuze, if families successfully turn off bots and return to unmediated silence without feeling anxious, the continuous control thesis weakens. For Karl Marx, if users treat the bot as a genuine reciprocator rather than a masked capitalist product, the commodity fetishism diagnosis misses the mark.",
+    "historicalParallel": "When domestic landline telephones arrived in the early 20th century, they similarly brought family coordination inside the home while altering private domestic boundaries, though unlike AI, they connected humans to humans rather than simulated personae.",
+    "newsSummary": "An author testing a personal AI family assistant named Ollie finds it surprisingly effective at managing restaurant bookings and anniversary dinners, yet experiences a disturbing sense of alienation at having a bot mediate intimacy within the household.",
+    "articleQuote": {
+      "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+      "source": "Negotiations (\"Control and Becoming\", 1990)",
+      "thinkerId": "gilles_deleuze",
+      "thinkerName": "Gilles Deleuze"
+    },
+    "recommended": [
+      {
+        "thinkerId": "gilles_deleuze",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "quote": {
+          "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+          "source": "Negotiations (\"Control and Becoming\", 1990)"
+        },
+        "hook": "We are managed continuously by passwords, data streams, and friendly prompts.",
+        "conceptTriggered": "Societies of Control",
+        "whySelected": "The AI assistant does not lock people in cages; it modulates domestic life smoothly via chat threads, quick replies, and subscription fees, embedding control inside pleasant convenience."
+      },
+      {
+        "thinkerId": "karl_marx",
+        "name": "Karl Marx",
+        "lifespan": "1818–1883",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/karl_marx.png",
+        "quote": {
+          "text": "Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.",
+          "source": "The Eighteenth Brumaire of Louis Bonaparte (1852)"
+        },
+        "hook": "Your tender domestic moments are now a $25 monthly subscription service.",
+        "conceptTriggered": "Commodity Fetishism",
+        "whySelected": "Deploying Ollie masks the underlying economic transaction of rented emotional labor behind a cheerful, personable façade that seems to understand human needs."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "confucius",
+      "name": "Confucius",
+      "lifespan": "551–479 BCE",
+      "discipline": "Philosophy",
+      "country": "China",
+      "school": "Classical & Ancient Ethics",
+      "isPolymath": false,
+      "isGiant": true,
+      "portrait": "/portraits/confucius.jpg",
+      "quote": {
+        "text": "If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success.",
+        "source": "Analects 13.3"
+      },
+      "hook": "Can a machine cultivate true virtue and public trust?",
+      "conceptChallenged": "Public Trust as State Bedrock",
+      "whyBlindsided": "Confucius assumes trust requires human moral exemplarship and shared ritual among living persons, leaving him unprepared for families outsourcing their vital bonds to an eager software program."
+    },
+    "groundingMode": "direct-article",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_1fb7566bb9ae:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "role": "recommended",
+      "headline": "Algorithms modulate domestic life through pleasant subscriptions and chat threads.",
+      "keyConcepts": [
+        "societies of control"
+      ],
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+        "source": "Negotiations (\"Control and Becoming\", 1990)"
+      },
+      "reading": [
+        "Writing in his 1990 essay Postscript on the Societies of Control, Gilles Deleuze observed how fixed walls give way to open systems that modulate behavior continuously via scores, passwords, and data profiles.",
+        "When a user deploys an AI assistant named Ollie into a family text thread for twenty-five dollars a month, the bot inserts itself as a charming middleman. It manages anniversary dinners, jumps in with recommendations, and smooths daily friction without locking anyone inside a cage."
+      ],
+      "passageKey": "omit",
+      "stickyNote": "Control no longer needs cages when algorithms manage domestic habits through polite convenience.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove him wrong?",
+        "text": "Durable legal barriers or old-fashioned material bottlenecks that chat interfaces cannot bypass would weaken this reading, like a dead battery permanently silencing the screen."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "gilles_deleuze",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "majorWorks": [
+          "A Thousand Plateaus",
+          "Difference and Repetition",
+          "Postscript on the Societies of Control"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+          "source": "Negotiations (\"Control and Becoming\", 1990)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_1fb7566bb9ae:karl_marx": {
+      "thinkerId": "karl_marx",
+      "role": "recommended",
+      "headline": "Chatbots mask rented emotional labor as natural companionship.",
+      "keyConcepts": [
+        "Commodity fetishism"
+      ],
+      "textsReferenced": [
+        "Capital Vol. I"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.",
+        "source": "The Eighteenth Brumaire of Louis Bonaparte (1852)"
+      },
+      "reading": [
+        "Writing in Capital, Karl Marx analyzed how industrial capitalism transforms living human effort into impersonal market transactions that conceal real social ties.",
+        "A twenty-five-dollar-a-month assistant bot named Ollie manages household text threads and coordinates family dinners, turning domestic care into a subscribed commodity and masking digital extraction behind a cheerful, attentive persona."
+      ],
+      "passageKey": "omit",
+      "stickyNote": "Paid digital intimacy turns human connection into a subscription model.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove him wrong?",
+        "text": "If users consistently rejected paid digital tools for unpaid, traditional community bonds despite severe isolation, this materialist reading would falter like a compass failing near a strong magnet."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "karl_marx",
+        "name": "Karl Marx",
+        "lifespan": "1818–1883",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "originDetail": "Trier / London",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Transformed political economy, sociology, and historical analysis by tracing how capital accumulation and class coalitions reshape institutions.",
+        "portrait": "/portraits/karl_marx.png",
+        "majorWorks": [
+          "Capital (Das Kapital)",
+          "The Eighteenth Brumaire of Louis Bonaparte",
+          "The German Ideology"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.",
+          "source": "The Eighteenth Brumaire of Louis Bonaparte (1852)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_1fb7566bb9ae:confucius": {
+      "thinkerId": "confucius",
+      "role": "blindsided",
+      "headline": "A bot stands between spouses, trading genuine trust for artificial charm.",
+      "keyConcepts": [
+        "Zhengming",
+        "Xin"
+      ],
+      "textsReferenced": [
+        "Analects"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success.",
+        "source": "Analects 13.3"
+      },
+      "reading": [
+        "In the Analects, Confucius addressed sixth-century BCE Chinese rulers, warning that social order collapses when names lose their true meaning and public trust evaporates.",
+        "When a couple delegates family decisions and anniversary plans to a $25-a-month AI assistant named Ollie, software replaces reciprocal moral duty with automated efficiency."
+      ],
+      "passageKey": "primary",
+      "stickyNote": "True domestic harmony requires mutual moral responsibility, not automated convenience.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove him wrong?",
+        "text": "If bot intermediaries consistently deepened human empathy rather than eroding it, this warning would fail, much like a calculated ledger generating genuine affection."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "confucius",
+        "name": "Confucius",
+        "lifespan": "551–479 BCE",
+        "discipline": "Philosophy",
+        "country": "China",
+        "originDetail": "State of Lu",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Shaped over two millennia of East Asian moral philosophy, civil bureaucracy, and statecraft grounded in institutional trust and relational duty.",
+        "portrait": "/portraits/confucius.jpg",
+        "majorWorks": [
+          "Analects"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success.",
+          "source": "Analects 13.3"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    }
+  }
+}

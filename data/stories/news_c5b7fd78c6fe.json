@@ -1,0 +1,277 @@
+{
+  "story": {
+    "id": "news_c5b7fd78c6fe",
+    "title": "South Korea takes on ChatGPT with its own free AI service",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/afccdd30-4dc7-4f22-91e4-2749d60fc13e",
+    "publishedAt": "2026-12-15T07:06:43.000Z",
+    "addedAt": "2026-12-15T07:50:36.993Z",
+    "snippet": "Set to launch on December 15, this government-backed program involves partnerships with major companies such as SK Telecom, KT, and Kakao, offering AI tools through various channels to assist users ...",
+    "category": "World",
+    "thinkerIds": [
+      "michel_foucault",
+      "max_weber",
+      "john_locke"
+    ]
+  },
+  "selection": {
+    "disagreement": "Marx sees a state-coordinated tech push capturing surplus labor, while Foucault sees a biopolitical apparatus normalizing citizen behavior through domestic data capture.",
+    "counterevidence": "Marx's diagnosis fails if local firms and citizens capture the economic value and see wages rise. Foucault's diagnosis weakens if citizens easily opt out of the state platform without losing public services.",
+    "historicalParallel": "In 1970, France launched the Plan Calcul to build a sovereign computer industry and resist American technological dominance; like South Korea's initiative, it successfully mobilized national engineering talent but struggled to match the commercial scale of foreign competitors.",
+    "newsSummary": "South Korea's science ministry is launching 'AI for All' on December 15, partnering with firms like SK Telecom and KT to offer free domestic chatbots. The state-backed utility aims to provide accessible AI tools and keep citizen data within national borders.",
+    "articleQuote": {
+      "text": "Visibility is a trap.",
+      "source": "Discipline and Punish (1975)",
+      "thinkerId": "michel_foucault",
+      "thinkerName": "Michel Foucault"
+    },
+    "recommended": [
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        },
+        "hook": "State-run data tools softly train citizens inside a national glasshouse.",
+        "conceptTriggered": "Biopolitical Governmentality",
+        "whySelected": "By routing everyday citizen queries through domestic portals like Dr. TalkTalk and Eeum Cube, the state gently standardizes communication norms and gathers population data under the banner of public utility."
+      },
+      {
+        "thinkerId": "max_weber",
+        "name": "Max Weber",
+        "lifespan": "1864–1920",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/max_weber.jpg",
+        "quote": {
+          "text": "Politics is a strong and slow boring of hard boards. It takes both passion and perspective.",
+          "source": "Politics as a Vocation (1919)"
+        },
+        "hook": "Bureaucrats step in where private tech monopolies fail to tread.",
+        "conceptTriggered": "Instrumental Rationalization",
+        "whySelected": "The science ministry steps past market friction by organizing telecom giants into a unified administrative machine, substituting state-directed efficiency for foreign commercial dominance."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "john_locke",
+      "name": "John Locke",
+      "lifespan": "1632–1704",
+      "discipline": "Epistemology",
+      "country": "United Kingdom",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/john_locke.jpg",
+      "quote": {
+        "text": "The end of law is not to abolish or restrain, but to preserve and enlarge freedom.",
+        "source": "Second Treatise of Government §57 (1689)"
+      },
+      "hook": "Can a government be trusted as a neutral custodian of our private words?",
+      "conceptChallenged": "Fiduciary State Accountability",
+      "whyBlindsided": "Locke assumes political power exists merely to protect independent property and voluntary exchange without inspecting private thoughts. He would be surprised to see citizens happily hand their personal prompts to a state-orchestrated intelligence service in exchange for convenience."
+    },
+    "groundingMode": "companion-search",
+    "enrichedSnippet": "Set to launch on December 15, this government-backed program involves partnerships with major companies such as SK Telecom, KT, and Kakao, offering AI tools through various channels to assist users ...",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_c5b7fd78c6fe:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "role": "recommended",
+      "headline": "State-backed chatbots softly shape public thought through everyday portals.",
+      "keyConcepts": [
+        "Biopower",
+        "Normalizing surveillance",
+        "State-backed categorization"
+      ],
+      "textsReferenced": [
+        "Security, Territory, Population"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+        "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+      },
+      "reading": [
+        "Writing in Security, Territory, Population, the French historian Michel Foucault analyzed how modern states manage populations not by raw coercion, but by steering aggregate habits, public risk curves, and institutional norms.",
+        "Seoul's launch of the free public AI service pairs government backing with domestic firms like SK Telecom and Kakao. By routing daily citizen inquiries through portal tools like Dr. TalkTalk, the state gently standardizes communication norms under the banner of public utility."
+      ],
+      "passageKey": "omit",
+      "stickyNote": "Public utilities do more than assist; they quietly train citizens how to speak.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove him wrong?",
+        "text": "If citizens routinely abandon official AI portals for unregulated foreign tools, rendering state categories toothless, like building a toll road that everyone bypasses on foot."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Redefined how power, statistical norms, and historical epistemes produce credible truth and govern modern populations.",
+        "portrait": "/portraits/michel_foucault.jpg",
+        "majorWorks": [
+          "Discipline and Punish",
+          "The Order of Things",
+          "Security, Territory, Population"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Showed how each historical era defines what counts as \"truth\" (epistemes & regimes of truth).",
+          "politicalAnthropological": "Mapped how power, disciplinary institutions, surveillance, and norms shape human behavior and society (biopower)."
+        },
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_c5b7fd78c6fe:max_weber": {
+      "thinkerId": "max_weber",
+      "role": "recommended",
+      "headline": "Seoul builds a steel cage of homegrown artificial intelligence.",
+      "keyConcepts": [
+        "Instrumental rationalization",
+        "Bureaucratic administration"
+      ],
+      "textsReferenced": [
+        "Economy and Society"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Politics is a strong and slow boring of hard boards. It takes both passion and perspective.",
+        "source": "Politics as a Vocation (1919)"
+      },
+      "reading": [
+        "Writing in Economy and Society, German sociologist Max Weber examined how legal-rational administration replaces substantive human ends with hyper-efficient bureaucratic calculation and standardized rules.",
+        "The science ministry in Seoul organizes firms like SK Telecom, KT, and Kakao into a unified administrative machine, deploying domestic chatbot tools like Eeum Cube and Dr. TalkTalk to secure state-managed digital efficiency."
+      ],
+      "passageKey": "omit",
+      "stickyNote": "When the state builds the machinery of thought, public utility becomes a cage of administrative calculation.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove him wrong?",
+        "text": "If spontaneous grassroots adoption bypasses state-engineered channels entirely, like weeds cracking a paved highway."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "max_weber",
+        "name": "Max Weber",
+        "lifespan": "1864–1920",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "originDetail": "Erfurt / Heidelberg",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/max_weber.jpg",
+        "majorWorks": [
+          "Economy and Society",
+          "Politics as a Vocation",
+          "The Protestant Ethic and the Spirit of Capitalism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Politics is a strong and slow boring of hard boards. It takes both passion and perspective.",
+          "source": "Politics as a Vocation (1919)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-flash-lite-latest",
+      "cached": false
+    },
+    "news_c5b7fd78c6fe:john_locke": {
+      "thinkerId": "john_locke",
+      "role": "blindsided",
+      "headline": "State-backed chatbots invite citizens to surrender their intellectual independence.",
+      "keyConcepts": [
+        "Conditional trust",
+        "Unexamined association"
+      ],
+      "textsReferenced": [
+        "Second Treatise of Government",
+        "An Essay Concerning Human Understanding"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The end of law is not to abolish or restrain, but to preserve and enlarge freedom.",
+        "source": "Second Treatise of Government §57 (1689)"
+      },
+      "reading": [
+        "Writing his Second Treatise of Government in seventeenth-century England, John Locke argued that political authority is a conditional trust bound to protect property and liberty from arbitrary intrusion.",
+        "When Seoul launches its free AI for All service partnering with firms like SK Telecom and Kakao, Locke would warn that citizens eagerly trading private data for free subscriptions risk binding their judgments to state-sanctioned algorithms, substituting unexamined algorithmic associations for genuine reason."
+      ],
+      "passageKey": "primary",
+      "stickyNote": "Free state utilities often exact a toll in unexamined habits.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove him wrong?",
+        "text": "Proof that users rigorously inspect and rewrite every machine-generated output like trained auditors would weaken this reading, akin to a homeowner thoroughly vetting every brick in a rented wall."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "john_locke",
+        "name": "John Locke",
+        "lifespan": "1632–1704",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "originDetail": "England",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/john_locke.jpg",
+        "majorWorks": [
+          "An Essay Concerning Human Understanding",
+          "Two Treatises of Government",
+          "A Letter Concerning Toleration"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The end of law is not to abolish or restrain, but to preserve and enlarge freedom.",
+          "source": "Second Treatise of Government §57 (1689)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T05:24:19.927Z",
+  "generatedAt": "2026-12-15T07:50:36.993Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
-  "lastRefreshAdded": 10,
-  "totalStories": 81,
+  "lastRefreshAdded": 4,
+  "totalStories": 85,
   "categories": [
     "All",
     "World",
@@ -13,15 +13,21 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "michel_foucault",
+    "max_weber",
+    "john_locke",
+    "gilles_deleuze",
+    "karl_marx",
+    "confucius",
+    "ibn_khaldun",
+    "aristotle",
+    "simone_de_beauvoir",
     "karl_popper",
     "ludwig_wittgenstein",
     "rene_descartes",
     "hannah_arendt",
     "niccolo_machiavelli",
-    "karl_marx",
-    "john_locke",
     "clifford_geertz",
-    "confucius",
     "friedrich_nietzsche",
     "david_hume",
     "immanuel_kant",
@@ -29,17 +35,11 @@
     "thomas_hobbes",
     "john_stuart_mill",
     "frantz_fanon",
-    "ibn_khaldun",
-    "aristotle",
     "rene_girard",
-    "michel_foucault",
     "edgar_morin",
-    "simone_de_beauvoir",
-    "max_weber",
     "john_rawls",
     "bronislaw_malinowski",
     "baruch_spinoza",
-    "gilles_deleuze",
     "laozi",
     "margaret_mead",
     "franz_boas",
@@ -50,6 +50,122 @@
     "claude_levi_strauss"
   ],
   "thinkerStoryMap": {
+    "michel_foucault": [
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "max_weber": [
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "john_locke": [
+      "news_c5b7fd78c6fe",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "gilles_deleuze": [
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "karl_marx": [
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "confucius": [
+      "news_1fb7566bb9ae",
+      "news_1f6c9809066b",
+      "news_a4c195369a3e",
+      "news_9187c1829f93",
+      "news_2027b80d6555",
+      "news_5dc4af01cf11",
+      "news_8b8560e11635",
+      "news_1423b7d86862",
+      "news_e4c63ff116d9"
+    ],
+    "ibn_khaldun": [
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "aristotle": [
+      "news_81166b41557d",
+      "news_6f436c663a19",
+      "news_fb3aa901ee9f",
+      "news_ee3d09541a0a",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "simone_de_beauvoir": [
+      "news_1f6c9809066b",
+      "news_fd71f9023329",
+      "news_3bdfe4c0afce"
+    ],
     "karl_popper": [
       "news_f064e58ee124",
       "news_30490b16fbf3",
@@ -102,31 +218,6 @@
       "news_333039a998e2",
       "news_10c8d488984e"
     ],
-    "karl_marx": [
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
-    ],
-    "john_locke": [
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
-    ],
     "clifford_geertz": [
       "news_30490b16fbf3",
       "news_6c4df83b7c1f",
@@ -134,15 +225,6 @@
       "news_8aa2c56dfd89",
       "news_cca57dc957f0",
       "news_ed5c6b1c80df"
-    ],
-    "confucius": [
-      "news_a4c195369a3e",
-      "news_9187c1829f93",
-      "news_2027b80d6555",
-      "news_5dc4af01cf11",
-      "news_8b8560e11635",
-      "news_1423b7d86862",
-      "news_e4c63ff116d9"
     ],
     "friedrich_nietzsche": [
       "news_7b19124d3a38",
@@ -207,43 +289,6 @@
       "news_e5923a404bad",
       "news_79fecba76e51"
     ],
-    "ibn_khaldun": [
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
-    ],
-    "aristotle": [
-      "news_6f436c663a19",
-      "news_fb3aa901ee9f",
-      "news_ee3d09541a0a",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_a3729b63a68a",
-      "news_380f45a304a0",
-      "news_0f39d9b20719",
-      "news_0f1c0c12bca8",
-      "news_5895115c4745",
-      "news_421a357d538a",
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
     "rene_girard": [
       "news_9187c1829f93",
       "news_c2ef8a6d19b9",
@@ -259,34 +304,8 @@
       "news_680f66eaa28b",
       "news_3026155f49ff"
     ],
-    "michel_foucault": [
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
     "edgar_morin": [
       "news_082113cd4f5f"
-    ],
-    "simone_de_beauvoir": [
-      "news_fd71f9023329",
-      "news_3bdfe4c0afce"
-    ],
-    "max_weber": [
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "john_rawls": [
       "news_fd71f9023329",
@@ -314,13 +333,6 @@
     "baruch_spinoza": [
       "news_ee3d09541a0a",
       "news_1ae395fb05ad"
-    ],
-    "gilles_deleuze": [
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
     ],
     "laozi": [
       "news_993fe8d63ef2",
@@ -365,6 +377,66 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_c5b7fd78c6fe",
+      "title": "South Korea takes on ChatGPT with its own free AI service",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/afccdd30-4dc7-4f22-91e4-2749d60fc13e",
+      "publishedAt": "2026-12-15T07:06:43.000Z",
+      "addedAt": "2026-12-15T07:50:36.993Z",
+      "snippet": "Set to launch on December 15, this government-backed program involves partnerships with major companies such as SK Telecom, KT, and Kakao, offering AI tools through various channels to assist users ...",
+      "category": "World",
+      "thinkerIds": [
+        "michel_foucault",
+        "max_weber",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_1fb7566bb9ae",
+      "title": "So I Hired an AI Wife",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/technology/2026/12/i-hired-an-ai-wife/689706/",
+      "publishedAt": "2026-12-12T13:57:51.000Z",
+      "addedAt": "2026-12-15T07:50:36.993Z",
+      "snippet": "It was surprisingly effective—but having a bot as the middleman between my family and me was disturbing.",
+      "category": "Society",
+      "thinkerIds": [
+        "gilles_deleuze",
+        "karl_marx",
+        "confucius"
+      ]
+    },
+    {
+      "id": "news_81166b41557d",
+      "title": "Do High Interest Rates Actually Bring Down Prices?",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/10/business/economy/high-interest-rates-lower-prices.html",
+      "publishedAt": "2026-12-10T10:43:20.000Z",
+      "addedAt": "2026-12-15T07:50:36.993Z",
+      "snippet": "Interest Rates The fed makes a major mistake today predicting even more rate increases. Peter Navarro is right that rate increases in response to... RealClearPolitics aims to provide balanced, ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "karl_marx",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_1f6c9809066b",
+      "title": "Europe’s new migration bargain: work here, grow old elsewhere",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/dde9d24d-f2a4-4a68-9def-f0be8dc48d1f",
+      "publishedAt": "2026-12-15T05:00:10.000Z",
+      "addedAt": "2026-12-15T07:50:36.993Z",
+      "snippet": "The last leader in the EU who openly championed immigration, Spain’s prime minister Pedro Sánchez, was voted out last month. Now the bloc’s three remaining centre-left leaders — in Denmark, Lithuania ...",
+      "category": "World",
+      "thinkerIds": [
+        "simone_de_beauvoir",
+        "ibn_khaldun",
+        "confucius"
+      ]
+    },
     {
       "id": "news_f064e58ee124",
       "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
