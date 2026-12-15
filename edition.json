@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T19:17:27.282Z",
+  "generatedAt": "2026-12-15T19:52:27.575Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
-  "lastRefreshAdded": 8,
-  "totalStories": 97,
+  "lastRefreshAdded": 4,
+  "totalStories": 101,
   "categories": [
     "All",
     "World",
@@ -14,46 +14,164 @@
   ],
   "featuredThinkerIds": [
     "peter_sloterdijk",
+    "simone_weil",
+    "aristotle",
+    "frantz_fanon",
+    "hannah_arendt",
+    "franz_boas",
+    "thomas_hobbes",
+    "karl_popper",
+    "gilles_deleuze",
+    "bronislaw_malinowski",
     "rene_girard",
     "john_stuart_mill",
     "plato",
     "niccolo_machiavelli",
-    "aristotle",
-    "bronislaw_malinowski",
     "karl_marx",
     "max_weber",
     "laozi",
     "ibn_khaldun",
-    "karl_popper",
     "david_hume",
     "rene_descartes",
     "confucius",
     "marcus_aurelius",
-    "frantz_fanon",
     "john_rawls",
     "ludwig_wittgenstein",
-    "simone_weil",
     "claude_levi_strauss",
     "michel_foucault",
     "john_locke",
-    "gilles_deleuze",
     "simone_de_beauvoir",
-    "hannah_arendt",
     "clifford_geertz",
     "friedrich_nietzsche",
     "immanuel_kant",
-    "thomas_hobbes",
     "edgar_morin",
     "baruch_spinoza",
     "margaret_mead",
-    "franz_boas",
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
     "peter_sloterdijk": [
+      "news_b50b506ce6da",
       "news_e2fba54385df",
       "news_60e65a36dd50",
       "news_7ec9ad69672d"
+    ],
+    "simone_weil": [
+      "news_b50b506ce6da",
+      "news_d51bca0e9a9a",
+      "news_fc81df095e11",
+      "news_8067c6c3f340",
+      "news_8aa2c56dfd89",
+      "news_edaf76629e27",
+      "news_d154244b7f1e",
+      "news_cca57dc957f0",
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "aristotle": [
+      "news_b50b506ce6da",
+      "news_7b7997fc05b5",
+      "news_f0e1c23f0868",
+      "news_8ec4b80c545f",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_6f436c663a19",
+      "news_fb3aa901ee9f",
+      "news_ee3d09541a0a",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "frantz_fanon": [
+      "news_7b7997fc05b5",
+      "news_6de7c5a19744",
+      "news_f0d73489c9f7",
+      "news_6f436c663a19",
+      "news_6c4df83b7c1f",
+      "news_e5923a404bad",
+      "news_79fecba76e51"
+    ],
+    "hannah_arendt": [
+      "news_7b7997fc05b5",
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "franz_boas": [
+      "news_6de7c5a19744",
+      "news_18b5a17372f2"
+    ],
+    "thomas_hobbes": [
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "karl_popper": [
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "gilles_deleuze": [
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "bronislaw_malinowski": [
+      "news_f99227bea280",
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
     ],
     "rene_girard": [
       "news_e2fba54385df",
@@ -105,50 +223,6 @@
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
-    ],
-    "aristotle": [
-      "news_f0e1c23f0868",
-      "news_8ec4b80c545f",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_6f436c663a19",
-      "news_fb3aa901ee9f",
-      "news_ee3d09541a0a",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_a3729b63a68a",
-      "news_380f45a304a0",
-      "news_0f39d9b20719",
-      "news_0f1c0c12bca8",
-      "news_5895115c4745",
-      "news_421a357d538a",
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
-    "bronislaw_malinowski": [
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "karl_marx": [
       "news_a756711a9ee4",
@@ -215,20 +289,6 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
-    "karl_popper": [
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "david_hume": [
       "news_f60ff2d7d437",
       "news_565b8ed323a7",
@@ -271,13 +331,6 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "frantz_fanon": [
-      "news_f0d73489c9f7",
-      "news_6f436c663a19",
-      "news_6c4df83b7c1f",
-      "news_e5923a404bad",
-      "news_79fecba76e51"
-    ],
     "john_rawls": [
       "news_a02ab9a738d3",
       "news_60e65a36dd50",
@@ -294,18 +347,6 @@
       "news_49f821c44566",
       "news_9cf552e23663",
       "news_f6591f923ff3"
-    ],
-    "simone_weil": [
-      "news_d51bca0e9a9a",
-      "news_fc81df095e11",
-      "news_8067c6c3f340",
-      "news_8aa2c56dfd89",
-      "news_edaf76629e27",
-      "news_d154244b7f1e",
-      "news_cca57dc957f0",
-      "news_5b8b9855a214",
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
     ],
     "claude_levi_strauss": [
       "news_d51bca0e9a9a",
@@ -331,24 +372,10 @@
       "news_8b8560e11635",
       "news_e4e0c536b220"
     ],
-    "gilles_deleuze": [
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "simone_de_beauvoir": [
       "news_1f6c9809066b",
       "news_fd71f9023329",
       "news_3bdfe4c0afce"
-    ],
-    "hannah_arendt": [
-      "news_d5fb3d828a56",
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
     ],
     "clifford_geertz": [
       "news_30490b16fbf3",
@@ -378,18 +405,6 @@
       "news_c8e47f53e00f",
       "news_f424e1cf7230"
     ],
-    "thomas_hobbes": [
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "edgar_morin": [
       "news_082113cd4f5f"
     ],
@@ -405,14 +420,71 @@
       "news_9cf552e23663",
       "news_c6d02b705737"
     ],
-    "franz_boas": [
-      "news_18b5a17372f2"
-    ],
     "jean_jacques_rousseau": [
       "news_9860c284886b"
     ]
   },
   "stories": [
+    {
+      "id": "news_b50b506ce6da",
+      "title": "Argentine ‘WWIII refuge’ owners buy one of country’s largest estates",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/89d4acd9-e09f-41d9-8bc7-6ae5b8d41123",
+      "publishedAt": "2026-12-15T18:25:12.000Z",
+      "addedAt": "2026-12-15T19:52:27.575Z",
+      "snippet": "Acquisition creates an area the size of Mallorca for a group of investors as debate grows over rural land use",
+      "category": "World",
+      "thinkerIds": [
+        "peter_sloterdijk",
+        "simone_weil",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_7b7997fc05b5",
+      "title": "UN decries Haiti raids that killed nearly 300 people",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-15T17:32:27.000Z",
+      "addedAt": "2026-12-15T19:52:27.575Z",
+      "snippet": "The UN's human rights chief condemns the country's powerful gangs but calls for an investigation into the tactics used to combat them.",
+      "category": "World",
+      "thinkerIds": [
+        "frantz_fanon",
+        "hannah_arendt",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_6de7c5a19744",
+      "title": "South Africa's poet laureate Wally Serote dies aged 82",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cq8j4z9w13myo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-15T11:19:06.000Z",
+      "addedAt": "2026-12-15T19:52:27.575Z",
+      "snippet": "Serote, 82, won numerous awards locally and internationally for his work, and also campaigned against apartheid.",
+      "category": "World",
+      "thinkerIds": [
+        "frantz_fanon",
+        "franz_boas",
+        "thomas_hobbes"
+      ]
+    },
+    {
+      "id": "news_f99227bea280",
+      "title": "What will AI do in 2027? Model collapse, cybersecurity hacks and physics revolution",
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04069-w",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "addedAt": "2026-12-15T19:52:27.575Z",
+      "snippet": "We asked scientists at the world’s biggest AI research conference for their predictions.",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_popper",
+        "gilles_deleuze",
+        "bronislaw_malinowski"
+      ]
+    },
     {
       "id": "news_e2fba54385df",
       "title": "Whoever masters AI phobia will succeed Trump",

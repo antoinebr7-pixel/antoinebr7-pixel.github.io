@@ -1,0 +1,288 @@
+{
+  "story": {
+    "id": "news_f99227bea280",
+    "title": "What will AI do in 2027? Model collapse, cybersecurity hacks and physics revolution",
+    "source": "Nature",
+    "url": "https://www.nature.com/articles/d41586-026-04069-w",
+    "publishedAt": "2026-12-15T00:00:00.000Z",
+    "addedAt": "2026-12-15T19:52:27.575Z",
+    "snippet": "We asked scientists at the world’s biggest AI research conference for their predictions.",
+    "category": "Tech",
+    "thinkerIds": [
+      "karl_popper",
+      "gilles_deleuze",
+      "bronislaw_malinowski"
+    ]
+  },
+  "selection": {
+    "disagreement": "Popper celebrates AI as a tool for empirical refutation, but Deleuze sees it as a mechanism for totalizing environmental control.",
+    "counterevidence": "Popper is undermined if AI solutions are effective but logically opaque. Deleuze is undermined if robotics remains confined to specific, non-networked industrial tasks.",
+    "historicalParallel": "",
+    "newsSummary": "Researchers at NeurIPS predict AI will jump from chatbots to robotics and physics by 2027, potentially solving Navier-Stokes equations. This pivot toward verifiable physical rewards follows a year of cybersecurity failures, suggesting a shift from linguistic hype to hard-science utility.",
+    "articleQuote": {
+      "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+      "source": "The Logic of Scientific Discovery §6 (1934)",
+      "thinkerId": "karl_popper",
+      "thinkerName": "Karl Popper"
+    },
+    "recommended": [
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        },
+        "hook": "Trial and error is the only way to find truth.",
+        "conceptTriggered": "Falsifiability and Trial-and-error",
+        "whySelected": "The article highlights AI's success in fields with objective measures and verifiable rewards. Popper’s focus on error-correction through experience matches the prediction that AI will conquer physics via constant testing."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "quote": {
+          "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+          "source": "Negotiations (\"Control and Becoming\", 1990)"
+        },
+        "hook": "We are moving from software boxes to physical control.",
+        "conceptTriggered": "Societies of Control",
+        "whySelected": "As AI moves into robots and physical infrastructure, it shifts from software enclosures to environmental modulation. Deleuze predicted power would move from distinct sites into a continuous, networked physical presence."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "bronislaw_malinowski",
+      "name": "Bronisław Malinowski",
+      "lifespan": "1884–1942",
+      "discipline": "Anthropology",
+      "country": "Poland",
+      "school": "Anthropology & Mimetic Theory",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/bronislaw_malinowski.jpg",
+      "quote": {
+        "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+        "source": "Argonauts of the Western Pacific (1922)"
+      },
+      "hook": "Where did the mystery and the magic go?",
+      "conceptChallenged": "Ritual at the Edge of Control",
+      "whyBlindsided": "He argued that humans use ritual and myth to bridge gaps in practical power. If AI solves unsolvable physics like Navier-Stokes, the unbridgeable gaps that once required human ritual simply vanish into calculation."
+    },
+    "groundingMode": "direct-article",
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "cached": false
+  },
+  "readings": {
+    "news_f99227bea280:karl_popper": {
+      "thinkerId": "karl_popper",
+      "role": "recommended",
+      "headline": "AI succeeds only where errors can be clearly measured",
+      "keyConcepts": [
+        "Immunizing stratagems",
+        "Piecemeal social engineering"
+      ],
+      "textsReferenced": [
+        "The Logic of Scientific Discovery",
+        "The Open Society and Its Enemies"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "reading": [
+        "Popper, writing while fleeing the rise of totalitarian ideologies in 1938, warned against *immunizing stratagems*—the tendency to protect theories from refutation by inventing excuses that absorb all counter-evidence as confirmation. He championed *piecemeal social engineering*, the practice of solving specific, identifiable problems through small, reversible reforms that allow for objective correction.",
+        "He famously illustrated this with the contrast between a scientist who risks their theory against harsh experimental data and a pseudoscientist who interprets every possible event as proof of their doctrine, much like an astrologer who finds meaning in every planetary alignment regardless of the outcome.",
+        "AI thrives in physics because equations like Navier-Stokes provide a rigid, objective arena for failure. When an AI solves a math proof, it is not claiming historical destiny; it is submitting to a test that can definitively kill a wrong answer, much like a scientist discarding a hypothesis that fails to match the physical world."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Oracle Problem",
+        "text": "Modern research into 'AI alignment' mirrors Popper’s fears: when models become 'black boxes,' they develop internal logic that humans cannot audit or refute. We are moving toward a state where we treat AI outputs like oracles, losing the ability to distinguish between a genuine scientific breakthrough and a sophisticated, un-falsifiable hallucination."
+      },
+      "stickyNote": "Before trusting a system, ask: what specific evidence would convince me that this entire model is wrong?",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Popper fails if AI models become so complex that their 'errors' are indistinguishable from 'features,' rendering falsification impossible. He is like a judge who insists on a trial, only to find the defendant has rewritten the law books mid-test."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / London",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/karl_popper.jpg",
+        "majorWorks": [
+          "The Logic of Scientific Discovery",
+          "The Open Society and Its Enemies",
+          "The Poverty of Historicism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_f99227bea280:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "role": "recommended",
+      "headline": "AI transforms the physical world into a programmable, fluid control zone.",
+      "keyConcepts": [
+        "Societies of Control",
+        "Dividual"
+      ],
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+        "source": "Negotiations (\"Control and Becoming\", 1990)"
+      },
+      "reading": [
+        "Writing as the rigid, walled institutions of the 20th century dissolved into digital networks, Gilles Deleuze identified the *Societies of Control*—a state where power modulates behavior through continuous, real-time data access—and the *Dividual*, the reduction of a person to a set of passwords, credit scores, and data points.",
+        "He illustrated this shift by contrasting the old 'individual' confined within the factory or school with the new 'dividual' who is never finished with anything, constantly tracked by the shifting, open-ended codes of a corporate network.",
+        "As AI moves from chatbots to physical robotics and solves complex physics proofs, it completes this transition. By treating the physical environment as a series of 'verifiable rewards' and data inputs, AI turns the material world into a programmable interface, replacing slow human deliberation with high-speed, algorithmic modulation that treats every physical movement as a trackable, adjustable data point."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "Algorithmic Environmentalism",
+        "text": "Recent research in 'embodied AI' shows robots learning physics through sensory feedback loops rather than symbolic logic. This mirrors the shift from static, top-down blueprints to adaptive, self-correcting systems, proving that power is no longer just controlling the worker, but actively configuring the physical space in which the worker operates."
+      },
+      "stickyNote": "When a system becomes faster and more 'natural,' ask who is setting the parameters of the environment it inhabits.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "The persistence of physical, non-digitizable bottlenecks—like the sheer scarcity of energy or raw materials—could halt this expansion. Power is not just information; it is the heavy, unyielding weight of a mountain that no algorithm can simply compute away."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "gilles_deleuze",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "majorWorks": [
+          "A Thousand Plateaus",
+          "Difference and Repetition",
+          "Postscript on the Societies of Control"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "We're moving toward control societies that no longer operate by confining people but through continuous control and instant communication.",
+          "source": "Negotiations (\"Control and Becoming\", 1990)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_f99227bea280:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "role": "blindsided",
+      "headline": "Calculated certainty replaces the rituals we use for the unknown",
+      "keyConcepts": [
+        "Empirical Technique vs. Ritual",
+        "Imponderabilia of Actual Life"
+      ],
+      "textsReferenced": [
+        "Magic, Science and Religion",
+        "Argonauts of the Western Pacific"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+        "source": "Argonauts of the Western Pacific (1922)"
+      },
+      "reading": [
+        "Malinowski developed his theories while stranded in the Trobriand Islands during World War I, observing how humans use *empirical technique*—practical, logic-based skill—for predictable tasks, but resort to *ritual* to manage anxiety when facing radical uncertainty.",
+        "He famously contrasted lagoon fishing, where the water was calm and required only simple labor, with the high-stakes danger of open-sea fishing, where fishermen performed elaborate magic to manage the terror of the unpredictable deep.",
+        "As AI moves from chatbots to solving complex physics problems like the Navier–Stokes equations, it converts the 'open sea' of scientific mystery into a predictable lagoon. When the *imponderabilia of actual life*—the informal, messy workarounds of human intuition—are replaced by verifiable machine rewards, the sacred gap where human ritual once lived is paved over by pure calculation."
+      ],
+      "passageKey": "primary",
+      "modernTwist": {
+        "title": "The Placebo Button Effect",
+        "text": "Research into algorithm aversion shows that people often reject perfect mathematical solutions in favor of flawed human judgment when stakes are high. Even as AI masters physics, we maintain 'placebo buttons'—like non-functional elevator close-door buttons—to preserve a psychological sense of agency in an increasingly automated world."
+      },
+      "stickyNote": "We invent rituals to feel in control of things we cannot calculate.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Malinowski is wrong if humans continue performing intellectual rituals even after AI provides perfect answers. If we treat the machine as an inexplicable deity rather than a tool, our need for ritual persists like a ghost in the machine."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "bronislaw_malinowski",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "originDetail": "Polish-British",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "majorWorks": [
+          "Argonauts of the Western Pacific",
+          "Magic, Science and Religion",
+          "A Scientific Theory of Culture"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+          "source": "Argonauts of the Western Pacific (1922)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    }
+  }
+}
