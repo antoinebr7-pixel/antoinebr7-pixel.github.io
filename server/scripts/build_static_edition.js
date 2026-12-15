@@ -423,12 +423,12 @@ async function run() {
 
     const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
     let selection = await selectThinkersForNews({ news: story, recentStories });
-    await sleep(500);
+    await sleep(1200);
     if (!selection || selection.provider === 'fallback') {
-      console.log('[build_static_edition]   Retrying selection after 2s...');
-      await sleep(2000);
+      console.log('[build_static_edition]   Retrying selection after 4s...');
+      await sleep(4000);
       selection = await selectThinkersForNews({ news: story, recentStories, forceRefresh: true });
-      await sleep(500);
+      await sleep(1200);
     }
 
     if (!selection || selection.provider === 'fallback') {
@@ -463,11 +463,11 @@ async function run() {
         selectionReason: pick.selectionReason,
         forceRefresh: false,
       });
-      await sleep(500);
+      await sleep(1200);
 
       if (!reading || reading.provider === 'fallback') {
-        console.log(`[build_static_edition]   Retrying reading for ${pick.thinkerId} after 2s...`);
-        await sleep(2000);
+        console.log(`[build_static_edition]   Retrying reading for ${pick.thinkerId} after 4s...`);
+        await sleep(4000);
         reading = await generateThinkerReading({
           news: story,
           thinkerId: pick.thinkerId,
@@ -475,7 +475,7 @@ async function run() {
           selectionReason: pick.selectionReason,
           forceRefresh: true,
         });
-        await sleep(500);
+        await sleep(1200);
       }
 
       if (!reading || reading.provider === 'fallback') {
@@ -513,8 +513,10 @@ async function run() {
   }
 
   const combinedStories = [...newlyAdded, ...archivedStories];
+  const effectiveGeneratedAt =
+    newlyAdded.length > 0 || !prevGeneratedAt ? batchTimestamp : prevGeneratedAt;
   const indexPayload = buildArchiveIndexPayload(combinedStories, {
-    generatedAt: batchTimestamp,
+    generatedAt: effectiveGeneratedAt,
     lastRefreshAdded: newlyAdded.length,
   });
 

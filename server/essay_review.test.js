@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { reviewEssay } from './services/essay_review.js';
+import { editorialStandard, goldStandard, reviewEssay } from './services/essay_review.js';
 import { passageFor } from '../client/src/passages.js';
 
 const thinker = { id: 'friedrich_nietzsche', name: 'Friedrich Nietzsche' };
@@ -36,6 +36,15 @@ const review = data => reviewEssay({
   },
 });
 
+test('goldStandard matches the exact specification without example bias', () => {
+  assert.equal(editorialStandard, goldStandard);
+  assert.match(goldStandard, /## Role & Aesthetic/);
+  assert.match(goldStandard, /## Core Writing Rules/);
+  assert.match(goldStandard, /## Banned Jargon & AI Clichés/);
+  assert.match(goldStandard, /## Output Structure \(Single Philosopher View\)/);
+  assert.doesNotMatch(goldStandard, /goodhart/i);
+});
+
 test('only a complete edited essay is returned', async () => {
   assert.deepEqual((await review(response)).data, essay);
   assert.equal(await review({ ...response, verdict: 'withhold' }), null);
@@ -57,6 +66,15 @@ test('leading Sticky note prefix and outer asterisks are stripped and unknown qu
   });
   assert.equal(stripped.data.stickyNote, 'Easy comfort can dull sharp hunger.');
   assert.equal(stripped.data.modernTwist.title, 'Clean Title');
+
+  const italicStripped = await review({
+    ...response,
+    essay: {
+      ...essay,
+      stickyNote: '*Sticky note:* Watch what trades speed for depth.',
+    },
+  });
+  assert.equal(italicStripped.data.stickyNote, 'Watch what trades speed for depth.');
 
   const result = await review({ ...response, essay: { ...essay, passageKey: 'invented' } });
   assert.equal(result.data.passageKey, 'omit');
@@ -86,7 +104,7 @@ for (const [id, context, claim] of [
 const BANNED_JARGON_RX = /\b(pervasive|highlights the|highlights how|underscores|reveals underlying limits|complex feedback loops|intermediary signals|structural rigidities|moral exemplarship|applying this lens|through this framework|brings into sharp relief)\b/i;
 const countWords = text => String(text || '').trim().split(/\s+/).filter(Boolean).length;
 
-test('story_revisions.json satisfies v11 balanced philosophical format for all 14 latest stories', () => {
+test('story_revisions.json satisfies balanced philosophical gold standard for all 14 latest stories', () => {
   const revisions = JSON.parse(
     readFileSync(new URL('./config/story_revisions.json', import.meta.url), 'utf8')
   );
@@ -94,6 +112,8 @@ test('story_revisions.json satisfies v11 balanced philosophical format for all 1
   assert.equal(ids.length, 14, `Expected 14 revised stories, found ${ids.length}`);
   assert.ok(revisions.news_a4c195369a3e, 'Expected China November story news_a4c195369a3e');
   assert.ok(revisions.news_c5b7fd78c6fe, 'Expected newest South Korea AI story news_c5b7fd78c6fe');
+
+  const twistCounts = new Map();
 
   for (const [id, entry] of Object.entries(revisions)) {
     assert.equal(new Set(entry.thinkers).size, 3, `${id} must have 3 distinct thinkers`);
@@ -125,6 +145,15 @@ test('story_revisions.json satisfies v11 balanced philosophical format for all 1
       assert.ok(!/^sticky\s*note:/i.test(e.stickyNote.trim()), `${key} stickyNote must omit prefix`);
       assert.ok(Array.isArray(e.textsReferenced) && e.textsReferenced.length >= 1, `${key} textsReferenced`);
 
+      const normalizedTwist = e.modernTwist.title.trim().toLowerCase();
+      twistCounts.set(normalizedTwist, (twistCounts.get(normalizedTwist) || 0) + 1);
+
+      const ideaWords = countWords(`${e.reading[0]} ${e.reading[1]}`);
+      assert.ok(ideaWords <= 105, `${key} Idea & Setting word count ${ideaWords} > 105`);
+      assert.ok(countWords(e.reading[2]) <= 65, `${key} Through Their Eyes > 65`);
+      assert.ok(countWords(e.blindsidedNote.text) <= 45, `${key} blindsidedNote > 45`);
+      assert.ok(countWords(e.modernTwist.text) <= 65, `${key} modernTwist > 65`);
+
       const totalWords = countWords(
         [
           e.headline,
@@ -146,5 +175,9 @@ test('story_revisions.json satisfies v11 balanced philosophical format for all 1
       assert.ok(!fullText.includes('**'), `${key} contains markdown bold markers`);
       assert.ok(!/\.,[A-Za-z]/.test(fullText), `${key} contains malformed array join`);
     }
+  }
+
+  for (const [twistTitle, count] of twistCounts.entries()) {
+    assert.ok(count <= 2, `Modern twist "${twistTitle}" repeated ${count} times (> 2)`);
   }
 });
