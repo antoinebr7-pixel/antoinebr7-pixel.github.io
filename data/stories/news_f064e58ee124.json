@@ -1,0 +1,274 @@
+{
+  "story": {
+    "id": "news_f064e58ee124",
+    "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+    "source": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+    "publishedAt": "2026-12-14T14:50:19.000Z",
+    "addedAt": "2026-12-15T05:24:19.927Z",
+    "snippet": "Mohammed AlQuraishi lived through the AI apocalypse in structural biology. He shares his thoughts on interpretability, the frontier, and what it means to do science in this new world. The post A Protein-Folding Expert Would Like a Word With Mathematicians first appeared on Quanta Magazine",
+    "category": "Tech",
+    "thinkerIds": [
+      "karl_popper",
+      "ludwig_wittgenstein",
+      "rene_descartes"
+    ]
+  },
+  "selection": {
+    "disagreement": "Karl Popper and Ludwig Wittgenstein explain the disruption differently. Popper views the AI's success as a falsification of the previous human-centric model, forcing a shift in scientific methodology. Wittgenstein would argue that the 'protein-folding problem' was a language game that changed when the operational rules of the field shifted, making the previous experts' expertise functionally irrelevant rather than logically refuted.",
+    "counterevidence": "For Popper, one could test if the AI system produces predictions that are genuinely falsifiable through new experimental data, rather than just matching existing patterns. For Wittgenstein, one could observe whether the community of biologists continues to use the same terminology while the underlying practices have fundamentally diverged, indicating a shift in the 'form of life' rather than a simple improvement in technique.",
+    "historicalParallel": "The 19th-century transition from manual calculation to mechanical computation in astronomy, where human 'computers' were replaced by early analytical engines. Both events share the displacement of skilled human labor by automated systems, but differ in that AI now generates novel scientific insights rather than merely executing pre-defined algorithms.",
+    "newsSummary": "Mohammed AlQuraishi, once a leader in computational protein folding, saw his field rendered obsolete by AI. As mathematicians now face similar disruption, how do we distinguish between a temporary tool and a fundamental shift in how scientific truth is discovered?",
+    "articleQuote": {
+      "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+      "source": "The Logic of Scientific Discovery §6 (1934)",
+      "thinkerId": "karl_popper",
+      "thinkerName": "Karl Popper"
+    },
+    "recommended": [
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        },
+        "conceptTriggered": "Falsifiability of scientific systems",
+        "whySelected": "He highlights how the sudden obsolescence of human-led research demonstrates that scientific progress often requires the harsh refutation of established, yet limited, methodologies."
+      },
+      {
+        "thinkerId": "ludwig_wittgenstein",
+        "name": "Ludwig Wittgenstein",
+        "lifespan": "1889–1951",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ludwig_wittgenstein.jpg",
+        "quote": {
+          "text": "A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.",
+          "source": "Philosophical Investigations §115 (1953)"
+        },
+        "conceptTriggered": "Language games and use",
+        "whySelected": "He identifies that the crisis in biology is not just about data, but about how the 'language game' of science changed when AI redefined what it means to 'know' a protein's structure."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "rene_descartes",
+      "name": "René Descartes",
+      "lifespan": "1596–1650",
+      "discipline": "Epistemology",
+      "country": "France",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/rene_descartes.jpg",
+      "quote": {
+        "text": "It is never prudent to trust completely those who have deceived us even once.",
+        "source": "Meditations on First Philosophy I (1641)"
+      },
+      "conceptChallenged": "Analytic decomposition of problems",
+      "whyBlindsided": "He assumes that complex problems can be solved by breaking them into smaller, human-verifiable parts, whereas AI solves the protein-folding problem through opaque, holistic patterns that defy such decomposition."
+    },
+    "groundingMode": "direct-article",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_f064e58ee124:karl_popper": {
+      "thinkerId": "karl_popper",
+      "role": "recommended",
+      "headline": "When Algorithms Outpace Expertise: The Crisis of Scientific Obsolescence",
+      "keyConcepts": [
+        "Immunizing stratagems",
+        "Refutability",
+        "Methodological obsolescence"
+      ],
+      "textsReferenced": [
+        "The Logic of Scientific Discovery"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "reading": [
+        "When DeepMind’s AlphaFold achieved near-perfect accuracy in protein folding, it did more than solve a biological puzzle; it rendered the specialized, incremental labor of researchers like Mohammed AlQuraishi effectively obsolete. This transition forces a question: what happens to a scientific field when its core methodology is bypassed by a black-box system that provides results without explaining the underlying process?",
+        "Karl Popper, in The Logic of Scientific Discovery, explored how scientific theories survive by either inviting refutation or constructing 'immunizing stratagems'—ad hoc adjustments that protect a doctrine from being proven wrong. Popper was concerned with the integrity of science, arguing that a theory is only scientific if it is vulnerable to being falsified. He sought to distinguish between genuine progress and the defensive maneuvers that allow a field to persist even when its foundational assumptions have been undermined.",
+        "Applying Popper’s lens to the current disruption in mathematics and biology, we see a risk that research communities might treat AI-generated results as 'proof' of their own continued relevance, rather than acknowledging the collapse of their traditional methods. A rival interpretation suggests that this is merely a standard paradigm shift, where the 'science' remains intact even as the tools change. This view would be supported if researchers successfully integrate AI to generate new, testable hypotheses rather than merely using it to automate existing workflows.",
+        "This perspective reveals that the true danger of rapid automation is not just the loss of jobs, but the potential for fields to become dogmatic, clinging to the prestige of their old methods while the actual work of discovery moves elsewhere. The challenge for these institutions is to remain open to refutation, even when the 'refuter' is an algorithm that cannot be debated."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "Can a research community maintain its commitment to falsifiable science when its most powerful tools are no longer transparent enough to be challenged?",
+      "blindsidedNote": {
+        "heading": "Cumulative drift vs. rapid automation",
+        "text": "The argument assumes that AI fundamentally replaces the scientific method. If, however, AI proves to be a tool that accelerates traditional hypothesis testing rather than replacing it, the threat of 'immunizing stratagems' diminishes, as the field remains grounded in empirical, human-verifiable outcomes."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / London",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/karl_popper.jpg",
+        "majorWorks": [
+          "The Logic of Scientific Discovery",
+          "The Open Society and Its Enemies",
+          "The Poverty of Historicism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_f064e58ee124:ludwig_wittgenstein": {
+      "thinkerId": "ludwig_wittgenstein",
+      "role": "recommended",
+      "headline": "A Protein-Folding Expert Wants a Word With the Rules",
+      "keyConcepts": [
+        "Language games",
+        "Forms of life",
+        "Hinge propositions"
+      ],
+      "textsReferenced": [
+        "Philosophical Investigations",
+        "On Certainty"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.",
+        "source": "Philosophical Investigations §115 (1953)"
+      },
+      "reading": [
+        "When structural biology expert Mohammed AlQuraishi observed that researchers who spent careers trying to obsolete crystallographers were suddenly worried about getting obsoleted themselves by DeepMind's AlphaFold, what actually changed in the scientific enterprise? The disruption was not merely computational; it exposed a clash in how researchers define the very game they are playing.",
+        "In the Philosophical Investigations, Ludwig Wittgenstein argued that words acquire their meaning through concrete operational use inside social 'language games,' and that deep disagreements often stem from incompatible background practices or 'forms of life.' For traditional structural biologists, solving a biological structure meant incremental modeling anchored in physical mechanics. For an engineering team backed by massive compute, 'solving' a problem meant generating robust pattern-matching predictions that bypass traditional explanatory steps altogether.",
+        "The tension arises because both communities use terms like 'solution' and 'progress' while operating under fundamentally different rules. A rival interpretation suggests that the foundational 'hinge propositions' of science—as explored in On Certainty—have always prioritized predictive utility over mechanism. This view would be favored if empirical drug discovery accelerates identically regardless of whether human scientists grasp the underlying folding logic.",
+        "This perspective helps us notice that AlQuraishi's unease is less about job security and more about a shift in the riverbed of scientific certainty. When an outsider tool rewrites the benchmark for success, it forces a community to confront whether its traditional practices were eternal truths or merely local rules of a specific language game."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "When an AI system resolves a decades-old scientific problem using methods humans cannot interpret, does the definition of 'solving' a problem belong to the creators of the tool or the community that inherited its consequences?",
+      "blindsidedNote": {
+        "heading": "The Materiality of Protein Structures",
+        "text": "This interpretation assumes that scientific crises are primarily linguistic or conceptual. The analysis would be weakened if brute physical outcomes—such as tangible molecules synthesized directly from AI predictions—render the philosophical debate over 'understanding' entirely inert to practicing researchers."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "ludwig_wittgenstein",
+        "name": "Ludwig Wittgenstein",
+        "lifespan": "1889–1951",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / Cambridge",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/ludwig_wittgenstein.jpg",
+        "majorWorks": [
+          "Philosophical Investigations",
+          "On Certainty",
+          "Tractatus Logico-Philosophicus"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably.",
+          "source": "Philosophical Investigations §115 (1953)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_f064e58ee124:rene_descartes": {
+      "thinkerId": "rene_descartes",
+      "role": "blindsided",
+      "headline": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+      "keyConcepts": [
+        "Epistemic error",
+        "Opaque authority",
+        "Intellectual verification"
+      ],
+      "textsReferenced": [
+        "Meditations on First Philosophy IV"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It is never prudent to trust completely those who have deceived us even once.",
+        "source": "Meditations on First Philosophy I (1641)"
+      },
+      "reading": [
+        "When structural biologist Mohammed AlQuraishi watched artificial intelligence render decades of incremental protein-folding research nearly obsolete, he confronted a structural shift where traditional verification methods could no longer keep pace with raw predictive results. Long before software bypassed human-verifiable steps, René Descartes examined this exact vulnerability in his Meditations on First Philosophy IV, investigating how epistemic error arises when the human will rushes to affirm or act far beyond what the intellect has clearly verified. Writing amid the scientific and theological disputes of seventeenth-century Europe, Descartes sought a method to anchor knowledge against systematic doubt, arguing that intellectual judgment falters whenever our capacity to assent outruns our clear understanding.",
+        "Yet AlphaFold solved protein-folding not by decomposing the biological problem into human-verifiable sub-parts, but through holistic, opaque pattern recognition that defies traditional reduction. This challenges the Cartesian assumption that valid knowledge requires transparent, step-by-step deduction. A rival interpretation from the same framework suggests that opaque AI models are merely complex intermediaries masking underlying mathematical laws, and that rigorous empirical testing of their outputs will eventually yield the clear and distinct principles Descartes demanded. Evidence favoring this view would involve researchers successfully reverse-engineering the internal attention weights of protein-folding networks into clean, deductive biochemical rules.",
+        "Examining this transition through Descartes's lens reveals a tension between predictive utility and intelligible understanding, showing how scientific institutions now face a crisis of assent when practical success outstrips intellectual verification. This framework helps us notice when communities accept computational outputs simply because they work, bypassing the slow work of proof. Yet it remains unproven whether insisting on human-verifiable decomposition is a timeless requirement for genuine science or merely a historical prejudice of an era limited to mechanical computation."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How will scientific communities evaluate breakthroughs when their validity can be measured only by outcomes rather than understood through proofs?",
+      "blindsidedNote": {
+        "heading": "Holistic Pattern Recognition vs. Algorithmic Decomposition",
+        "text": "The interpretation assumes that all valid knowledge must be broken into elementary parts. Observing that complex biological systems function through irreducible, holistic networks where decomposition destroys the phenomenon would weaken this claim."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "rene_descartes",
+        "name": "René Descartes",
+        "lifespan": "1596–1650",
+        "discipline": "Epistemology",
+        "country": "France",
+        "originDetail": "La Haye / Dutch Republic",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/rene_descartes.jpg",
+        "majorWorks": [
+          "Meditations on First Philosophy",
+          "Discourse on the Method",
+          "Principles of Philosophy"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It is never prudent to trust completely those who have deceived us even once.",
+          "source": "Meditations on First Philosophy I (1641)"
+        }
+      },
+      "groundingMode": "direct-article",
+      "provider": "gemini",
+      "model": "gemini-flash-lite-latest",
+      "cached": false
+    }
+  }
+}

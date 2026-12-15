@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T01:31:47.763Z",
+  "generatedAt": "2026-12-15T05:24:19.927Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
   "lastRefreshAdded": 10,
-  "totalStories": 71,
+  "totalStories": 81,
   "categories": [
     "All",
     "World",
@@ -13,43 +13,252 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "karl_popper",
+    "ludwig_wittgenstein",
+    "rene_descartes",
+    "hannah_arendt",
+    "niccolo_machiavelli",
+    "karl_marx",
+    "john_locke",
+    "clifford_geertz",
+    "confucius",
+    "friedrich_nietzsche",
+    "david_hume",
+    "immanuel_kant",
+    "simone_weil",
+    "thomas_hobbes",
+    "john_stuart_mill",
+    "frantz_fanon",
+    "ibn_khaldun",
+    "aristotle",
+    "rene_girard",
     "michel_foucault",
     "edgar_morin",
-    "john_stuart_mill",
     "simone_de_beauvoir",
     "max_weber",
     "john_rawls",
-    "niccolo_machiavelli",
     "bronislaw_malinowski",
-    "immanuel_kant",
     "baruch_spinoza",
-    "thomas_hobbes",
-    "aristotle",
-    "karl_marx",
-    "frantz_fanon",
-    "clifford_geertz",
-    "john_locke",
-    "david_hume",
     "gilles_deleuze",
-    "hannah_arendt",
     "laozi",
     "margaret_mead",
-    "rene_girard",
-    "simone_weil",
-    "friedrich_nietzsche",
     "franz_boas",
-    "confucius",
     "plato",
     "jean_jacques_rousseau",
     "marcus_aurelius",
-    "karl_popper",
-    "ludwig_wittgenstein",
-    "ibn_khaldun",
     "peter_sloterdijk",
-    "rene_descartes",
     "claude_levi_strauss"
   ],
   "thinkerStoryMap": {
+    "karl_popper": [
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "ludwig_wittgenstein": [
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "rene_descartes": [
+      "news_f064e58ee124",
+      "news_a4c195369a3e",
+      "news_d154244b7f1e",
+      "news_0f39d9b20719",
+      "news_64fa7f19dff3",
+      "news_8592ab5b8b06",
+      "news_1423b7d86862"
+    ],
+    "hannah_arendt": [
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "niccolo_machiavelli": [
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "karl_marx": [
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "john_locke": [
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "clifford_geertz": [
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "confucius": [
+      "news_a4c195369a3e",
+      "news_9187c1829f93",
+      "news_2027b80d6555",
+      "news_5dc4af01cf11",
+      "news_8b8560e11635",
+      "news_1423b7d86862",
+      "news_e4c63ff116d9"
+    ],
+    "friedrich_nietzsche": [
+      "news_7b19124d3a38",
+      "news_8aa2c56dfd89",
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "david_hume": [
+      "news_565b8ed323a7",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_373c6fb08155"
+    ],
+    "immanuel_kant": [
+      "news_565b8ed323a7",
+      "news_cc60a6523967",
+      "news_3805da82242f",
+      "news_7ec9ad69672d",
+      "news_01c31f7951dc",
+      "news_debeca363ed9",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230"
+    ],
+    "simone_weil": [
+      "news_8067c6c3f340",
+      "news_8aa2c56dfd89",
+      "news_edaf76629e27",
+      "news_d154244b7f1e",
+      "news_cca57dc957f0",
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "thomas_hobbes": [
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "john_stuart_mill": [
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "frantz_fanon": [
+      "news_6f436c663a19",
+      "news_6c4df83b7c1f",
+      "news_e5923a404bad",
+      "news_79fecba76e51"
+    ],
+    "ibn_khaldun": [
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "aristotle": [
+      "news_6f436c663a19",
+      "news_fb3aa901ee9f",
+      "news_ee3d09541a0a",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "rene_girard": [
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
     "michel_foucault": [
       "news_082113cd4f5f",
       "news_eaebce610c0e",
@@ -61,13 +270,6 @@
     ],
     "edgar_morin": [
       "news_082113cd4f5f"
-    ],
-    "john_stuart_mill": [
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "simone_de_beauvoir": [
       "news_fd71f9023329",
@@ -92,19 +294,6 @@
       "news_e4266384f927",
       "news_9b646e5d89c7"
     ],
-    "niccolo_machiavelli": [
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
-    ],
     "bronislaw_malinowski": [
       "news_cc60a6523967",
       "news_993fe8d63ef2",
@@ -122,85 +311,9 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "immanuel_kant": [
-      "news_cc60a6523967",
-      "news_3805da82242f",
-      "news_7ec9ad69672d",
-      "news_01c31f7951dc",
-      "news_debeca363ed9",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230"
-    ],
     "baruch_spinoza": [
       "news_ee3d09541a0a",
       "news_1ae395fb05ad"
-    ],
-    "thomas_hobbes": [
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
-    "aristotle": [
-      "news_ee3d09541a0a",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_a3729b63a68a",
-      "news_380f45a304a0",
-      "news_0f39d9b20719",
-      "news_0f1c0c12bca8",
-      "news_5895115c4745",
-      "news_421a357d538a",
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
-    "karl_marx": [
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
-    ],
-    "frantz_fanon": [
-      "news_6c4df83b7c1f",
-      "news_e5923a404bad",
-      "news_79fecba76e51"
-    ],
-    "clifford_geertz": [
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
-    ],
-    "john_locke": [
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
-    ],
-    "david_hume": [
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_373c6fb08155"
     ],
     "gilles_deleuze": [
       "news_9dc83024d562",
@@ -208,11 +321,6 @@
       "news_421a357d538a",
       "news_e4c63ff116d9",
       "news_de3b94baebac"
-    ],
-    "hannah_arendt": [
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
     ],
     "laozi": [
       "news_993fe8d63ef2",
@@ -230,47 +338,8 @@
       "news_9cf552e23663",
       "news_c6d02b705737"
     ],
-    "rene_girard": [
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
-    "simone_weil": [
-      "news_8aa2c56dfd89",
-      "news_edaf76629e27",
-      "news_d154244b7f1e",
-      "news_cca57dc957f0",
-      "news_5b8b9855a214",
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
-    ],
-    "friedrich_nietzsche": [
-      "news_8aa2c56dfd89",
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
-    ],
     "franz_boas": [
       "news_18b5a17372f2"
-    ],
-    "confucius": [
-      "news_2027b80d6555",
-      "news_5dc4af01cf11",
-      "news_8b8560e11635",
-      "news_1423b7d86862",
-      "news_e4c63ff116d9"
     ],
     "plato": [
       "news_ff1e0c3261ee",
@@ -288,53 +357,164 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "karl_popper": [
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
-    "ludwig_wittgenstein": [
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
-    ],
-    "ibn_khaldun": [
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
-    ],
     "peter_sloterdijk": [
       "news_7ec9ad69672d"
-    ],
-    "rene_descartes": [
-      "news_d154244b7f1e",
-      "news_0f39d9b20719",
-      "news_64fa7f19dff3",
-      "news_8592ab5b8b06",
-      "news_1423b7d86862"
     ],
     "claude_levi_strauss": [
       "news_2ba05b27d445"
     ]
   },
   "stories": [
+    {
+      "id": "news_f064e58ee124",
+      "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+      "source": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+      "publishedAt": "2026-12-14T14:50:19.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "Mohammed AlQuraishi lived through the AI apocalypse in structural biology. He shares his thoughts on interpretability, the frontier, and what it means to do science in this new world. The post A Protein-Folding Expert Would Like a Word With Mathematicians first appeared on Quanta Magazine",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_popper",
+        "ludwig_wittgenstein",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_d5fb3d828a56",
+      "title": "Westminster’s renovation debate is an unholy mess",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/6bdd1028-e80d-47cd-80bb-2c6d2d996441",
+      "publishedAt": "2026-12-15T05:00:28.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "If there is an upside to the long and inconclusive debate over renovating the Houses of Parliament, it is that nobody can fairly accuse British lawmakers of being motivated by self-interest.",
+      "category": "World",
+      "thinkerIds": [
+        "hannah_arendt",
+        "niccolo_machiavelli",
+        "karl_marx"
+      ]
+    },
+    {
+      "id": "news_30490b16fbf3",
+      "title": "Justices Let Stand Laws Requiring Ten Commandments in Schools",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/briefing/supreme-court-ten-commandments.html",
+      "publishedAt": "2026-12-14T22:48:13.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "The Supreme Court declined to intervene and review lower-court rulings upholding laws in Texas and Louisiana requiring public schools to display the commandments in classrooms.",
+      "category": "Society",
+      "thinkerIds": [
+        "john_locke",
+        "clifford_geertz",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_a4c195369a3e",
+      "title": "China’s economic activity falters in November",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/a3722faf-93b0-4776-8f44-1104a675df3d",
+      "publishedAt": "2026-12-15T04:15:18.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "China’s economic indicators slumped last month, with industrial output slowing and an investment decline deepening towards a record for the year as the world’s largest economy’s reliance on exports to ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "confucius",
+        "karl_marx",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_7b19124d3a38",
+      "title": "Supreme Court Declines Challenge to Laws Requiring Ten Commandments in Classrooms",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
+      "publishedAt": "2026-12-14T19:18:57.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "The Supreme Court declined to intervene and review lower-court rulings upholding laws in Texas and Louisiana requiring public schools to display the commandments in classrooms.",
+      "category": "Society",
+      "thinkerIds": [
+        "friedrich_nietzsche",
+        "john_locke",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_565b8ed323a7",
+      "title": "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/economy/trade/u-s-and-india-sign-trade-deal-with-tariff-details-still-unclear-6c647b45?mod=rss_socialeconomyfeed",
+      "publishedAt": "2026-12-15T05:18:00.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "US President Donald Trump signed a bilateral trade deal with India on Monday that he said was worth \"at least $500 billion,\" including Indian purchases of new Boeing aircraft, but ‌some details ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "david_hume",
+        "immanuel_kant"
+      ]
+    },
+    {
+      "id": "news_8067c6c3f340",
+      "title": "The 12 Hours of Terror Aboard a Tanker Attacked Twice by Iran",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/world/middle-east/the-12-hours-of-terror-aboard-a-tanker-attacked-twice-by-iran-ee44d9a3?mod=rss_worldnews",
+      "publishedAt": "2026-12-15T02:00:00.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "Missile strikes on the Tara Gas lay bare the human cost of keeping oil and gas flowing from Gulf waters.",
+      "category": "World",
+      "thinkerIds": [
+        "simone_weil",
+        "thomas_hobbes",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_6f436c663a19",
+      "title": "How India became the world's 'protest capital'",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c90k6mnyd54yo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-15T00:31:52.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "India recorded more protests than any country in 2026, driven by economic woes, political grievances and a new generation of activists.",
+      "category": "World",
+      "thinkerIds": [
+        "frantz_fanon",
+        "ibn_khaldun",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_fb3aa901ee9f",
+      "title": "Masa Son’s AI stress test",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/28a8f10a-e0d0-45af-b111-14c6f3314020",
+      "publishedAt": "2026-12-15T05:00:28.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "One scoop to start: Jefferies chief executive Rich Handler, who famously ordered his traders to unwind exposure to a failing hedge fund while he ordered a spicy margarita, is investing in a New York ...",
+      "category": "World",
+      "thinkerIds": [
+        "karl_marx",
+        "niccolo_machiavelli",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_9187c1829f93",
+      "title": "From Perfume to Meth: How Traffickers Are Using Chemicals Too Common to Ban",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/world/asia/thailand-drugs-precursors.html",
+      "publishedAt": "2026-12-15T03:00:19.000Z",
+      "addedAt": "2026-12-15T05:24:19.927Z",
+      "snippet": "Illegal drug makers, cut off from some of the ingredients needed to produce their deadly wares, have come up with a solution: manufacturing their own.",
+      "category": "World",
+      "thinkerIds": [
+        "karl_marx",
+        "rene_girard",
+        "confucius"
+      ]
+    },
     {
       "id": "news_082113cd4f5f",
       "title": "The Universities Coming Out Ahead Under Trump",

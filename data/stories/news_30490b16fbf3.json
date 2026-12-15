@@ -1,0 +1,275 @@
+{
+  "story": {
+    "id": "news_30490b16fbf3",
+    "title": "Justices Let Stand Laws Requiring Ten Commandments in Schools",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/14/briefing/supreme-court-ten-commandments.html",
+    "publishedAt": "2026-12-14T22:48:13.000Z",
+    "addedAt": "2026-12-15T05:24:19.927Z",
+    "snippet": "The Supreme Court declined to intervene and review lower-court rulings upholding laws in Texas and Louisiana requiring public schools to display the commandments in classrooms.",
+    "category": "Society",
+    "thinkerIds": [
+      "john_locke",
+      "clifford_geertz",
+      "karl_popper"
+    ]
+  },
+  "selection": {
+    "disagreement": "John Locke argues that civil authorities overstep when they coerce matters of conscience, breeding hypocrisy rather than genuine belief. Conversely, Clifford Geertz would read the classroom displays not as doctrinal coercion, but as theatrical public pageantry where symbolic markers actively constitute group authority and cultural boundaries.",
+    "counterevidence": "For Locke, evidence that students readily internalize the posted text with genuine spiritual conviction would weaken the claim that state mandates inevitably produce hypocrisy. For Geertz, evidence that the displays are treated by local actors as dead administrative wallpaper rather than resonant status markers would challenge the theater-state reading.",
+    "historicalParallel": "",
+    "newsSummary": "The Supreme Court declined to review lower-court rulings allowing public schools in Texas and Louisiana to display the Ten Commandments in classrooms. How do historical displays operate when they enter compulsory student spaces?",
+    "articleQuote": {
+      "text": "We should have a great many fewer disputes in the world if words were taken for what they are, the signs of our ideas only, and not for things themselves.",
+      "source": "An Essay Concerning Human Understanding III.10.15 (1689)",
+      "thinkerId": "john_locke",
+      "thinkerName": "John Locke"
+    },
+    "recommended": [
+      {
+        "thinkerId": "john_locke",
+        "name": "John Locke",
+        "lifespan": "1632–1704",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_locke.jpg",
+        "quote": {
+          "text": "The end of law is not to abolish or restrain, but to preserve and enlarge freedom.",
+          "source": "Second Treatise of Government §57 (1689)"
+        },
+        "conceptTriggered": "Jurisdictional Toleration",
+        "whySelected": "Locke analyzes how state-backed moral codes in public institutions cross the boundary between civic order and the coercion of conscience."
+      },
+      {
+        "thinkerId": "clifford_geertz",
+        "name": "Clifford Geertz",
+        "lifespan": "1926–2006",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/clifford_geertz.jpg",
+        "quote": {
+          "text": "Man is an animal suspended in webs of significance he himself has spun; I take culture to be those webs.",
+          "source": "The Interpretation of Cultures Ch. 1 (1973)"
+        },
+        "conceptTriggered": "The Theatre State",
+        "whySelected": "Geertz recognizes that such displays function as local symbolic pageantry where public authorities stake out cultural dominance rather than merely transmitting text."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_popper",
+      "name": "Karl Popper",
+      "lifespan": "1902–1994",
+      "discipline": "Epistemology",
+      "country": "Austria",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/karl_popper.jpg",
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "conceptChallenged": "Piecemeal Institutional Rationality",
+      "whyBlindsided": "Popper assumes institutional conflicts resolve through critical debate over falsifiable harms, leaving him unprepared for symbolic battles over sacred texts that resist empirical review."
+    },
+    "groundingMode": "companion-search",
+    "enrichedSnippet": "The Supreme Court declined to intervene and review lower-court rulings upholding laws in Texas and Louisiana requiring public schools to display the commandments in classrooms.",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_30490b16fbf3:john_locke": {
+      "thinkerId": "john_locke",
+      "role": "recommended",
+      "headline": "Supreme Court Lets Stand State Laws Requiring Ten Commandments Displays in Public Schools",
+      "keyConcepts": [
+        "Fiduciary Trust",
+        "Coercion of Conscience"
+      ],
+      "textsReferenced": [
+        "A Letter Concerning Toleration",
+        "An Essay Concerning Human Understanding"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The end of law is not to abolish or restrain, but to preserve and enlarge freedom.",
+        "source": "Second Treatise of Government §57 (1689)"
+      },
+      "reading": [
+        "When the Supreme Court declined to review lower-court rulings upholding state laws in Texas and Louisiana that require public schools to display the Ten Commandments in classrooms, it left families and state officials navigating a persistent boundary between civic instruction and state-backed moral codes without establishing a nationwide precedent.",
+        "In 1689, amid intense religious and political strife in England, John Locke published A Letter Concerning Toleration to address the proper limits of civil governance. Observing how magistrates routinely used state power to enforce specific religious doctrines, Locke argued that civil authority extends only to external peace and civil property, while inward belief remains entirely beyond government reach. He contended that state coercion over matters of conscience fails to produce genuine persuasion and instead breeds hypocrisy and faction.",
+        "Reading this news through Locke's Letter highlights the tension between a state's stated educational goals and the risk of compelling compliance with sectarian codes. If civil magistrates possess authority solely over external civic order, mandating prominent religious displays in compulsory public institutions can be seen as overstepping fiduciary boundaries. Furthermore, as Locke cautioned in An Essay Concerning Human Understanding regarding unexamined associations of ideas, habitual exposure in formative environments risks fusing unrelated concepts, making it difficult for citizens to proportion their beliefs strictly to evidence.",
+        "A rival interpretation, advanced by the defending states, holds that these displays carry recognized historical and legal significance rather than serving as instruments of spiritual coercion, provided teachers are not compelled to instruct from them. Evidence that favored this view would show that students treat the displays as civic artifacts rather than authoritative religious directives.",
+        "This Lockean lens reveals how leaving lower-court rulings intact places ongoing pressure on the accountability of public institutions. It demonstrates that the dispute is not merely about decorative policy, but about whether state authority can legitimately anchor public education in specific moral texts without straining the conditional trust between citizens and governing bodies."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How will school districts in Texas and Louisiana balance state display mandates with the diverse religious and non-religious convictions of their student bodies?",
+      "blindsidedNote": {
+        "heading": "Limits of the Toleration Framework",
+        "text": "This interpretation depends on treating classroom displays as a form of ideological or spiritual coercion that directly influences inward belief. If students consistently perceive the plaques as inert historical furniture rather than moral directives, the Lockean concern regarding the violation of conscience loses its empirical grounding."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "john_locke",
+        "name": "John Locke",
+        "lifespan": "1632–1704",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "originDetail": "England",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/john_locke.jpg",
+        "majorWorks": [
+          "An Essay Concerning Human Understanding",
+          "Two Treatises of Government",
+          "A Letter Concerning Toleration"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The end of law is not to abolish or restrain, but to preserve and enlarge freedom.",
+          "source": "Second Treatise of Government §57 (1689)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_30490b16fbf3:clifford_geertz": {
+      "thinkerId": "clifford_geertz",
+      "role": "recommended",
+      "headline": "When the Classroom Wall Becomes an Arena for Symbolic Dominance",
+      "keyConcepts": [
+        "Thick description",
+        "Symbolic hierarchy"
+      ],
+      "textsReferenced": [
+        "The Interpretation of Cultures"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is an animal suspended in webs of significance he himself has spun; I take culture to be those webs.",
+        "source": "The Interpretation of Cultures Ch. 1 (1973)"
+      },
+      "reading": [
+        "When the Supreme Court declined to review lower-court rulings upholding laws in Texas and Louisiana that require public school classrooms to display the Ten Commandments, the inaction left state mandates operational without establishing a nationwide precedent. Families challenged the requirements under the First Amendment, while state defenders argued the texts possess historical significance. Critics condemned the outcome, and state attorneys general applauded it, leaving the immediate physical and legal reality of the classrooms to local interpretation.",
+        "Clifford Geertz pursued the question of how public signs operate in society in his foundational collection The Interpretation of Cultures. Addressing the problem of how social actions carry layered local meanings rather than flat mechanical functions, his work examined how ritual objects and public texts communicate authority within specific communities. Rather than treating public symbols as transparent messages, the framework investigates how visible markers construct institutional standing for the participants involved.",
+        "Applying this lens to the courtroom inaction and state mandates helps illuminate a tension often missed by standard legal reporting. The classroom displays function less as neutral historical markers and more as public assertions of cultural dominance where state authorities stake out symbolic territory. Actors risk high social standing over these visible boundaries because public placement defines local hierarchies. A rival interpretation might suggest these mandates operate strictly as administrative compliance measures rather than symbolic battlegrounds. Evidence favoring this alternative would show schools treating the displays as routine bureaucratic notices without local enforcement or social friction.",
+        "Examining the event through this framework reveals how legal refusals to intervene allow local authorities to solidify symbolic dominance through physical placement in public institutions. This matters because it shifts attention from abstract constitutional debate to the immediate arena where communities contest cultural authority through visible institutional markers."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How will local school districts balance the mandated symbolic displays against existing curricular priorities and community resistance?",
+      "blindsidedNote": {
+        "heading": "Material Insolvency and Enforcement Limits",
+        "text": "The interpretation weakens if physical infrastructure or budgetary constraints prevent schools from procuring or maintaining the displays, rendering the symbolic mandate unenforceable regardless of legal standing."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "clifford_geertz",
+        "name": "Clifford Geertz",
+        "lifespan": "1926–2006",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "originDetail": "San Francisco / Princeton",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/clifford_geertz.jpg",
+        "majorWorks": [
+          "The Interpretation of Cultures",
+          "Negara: The Theatre State",
+          "Local Knowledge"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Man is an animal suspended in webs of significance he himself has spun; I take culture to be those webs.",
+          "source": "The Interpretation of Cultures Ch. 1 (1973)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_30490b16fbf3:karl_popper": {
+      "thinkerId": "karl_popper",
+      "role": "blindsided",
+      "headline": "Justices Let Stand Laws Requiring Ten Commandments in Schools",
+      "keyConcepts": [
+        "Immunizing stratagems",
+        "Falsifiability"
+      ],
+      "textsReferenced": [
+        "The Logic of Scientific Discovery"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "reading": [
+        "When the Supreme Court declined to review lower-court rulings, it left standing state laws in Texas and Louisiana requiring public schools to display the Ten Commandments in classrooms. Families challenged these mandates as violations of the First Amendment, while state defenders argued the texts possess historical significance independent of sectarian worship, and noted that teachers are not mandated to use them in lessons.",
+        "In 'The Logic of Scientific Discovery', Karl Popper explored how theoretical systems protect themselves against refutation through ad hoc adjustments. Writing amidst intense debates over the boundaries of empirical science, Popper examined how doctrines survive encounters with contradictory data by absorbing exceptions rather than risking exposure to falsification.",
+        "This perspective exposes how redefining a religious text as a secular historical anchor operates as an immunizing maneuver. By redescribing the mandate, defenders shield the display from constitutional critique, interpreting objections not as valid challenges, but as a failure to appreciate heritage.",
+        "A rival interpretation suggests that these displays function less as insulated dogmas and more as contested cultural symbols whose meaning shifts across communities. Evidence of genuine local debate and varied civic engagement would support this alternative view.",
+        "Noticing this defensive strategy reveals how institutional justifications can preemptively neutralize contradictory evidence. Whether this rhetorical insulation alters the actual constitutional boundary or merely codifies mixed motives remains uncertain."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How will local school districts in Texas and Louisiana evaluate whether the displays serve an educational role or a sectarian one when the legal defense itself resists empirical measurement?",
+      "blindsidedNote": {
+        "heading": "Cultural Heritage vs. Doctrinal Shield",
+        "text": "The interpretation weakens if the classroom displays are treated by local communities as passive historical artifacts rather than active behavioral rules. When a symbol is detached from enforcement, the framework of an immunizing stratagm misreads a broad cultural compromise for an unassailable doctrine."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / London",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/karl_popper.jpg",
+        "majorWorks": [
+          "The Logic of Scientific Discovery",
+          "The Open Society and Its Enemies",
+          "The Poverty of Historicism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    }
+  }
+}
