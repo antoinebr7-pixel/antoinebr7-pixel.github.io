@@ -21,6 +21,10 @@ const GEMINI_MODELS = [
 
 const GEMINI_NATIVE_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let groundedSearchCooldownUntil = 0;
+const modelCooldownUntil = new Map();
+
 export function resolveKeys(runtimeKeys = {}) {
   return {
     gemini: String(runtimeKeys.geminiApiKey || process.env.GEMINI_API_KEY || '').trim(),
@@ -149,7 +153,7 @@ async function callAnthropic({
 /**
  * Calls Gemini's native generateContent endpoint with Google Search grounding enabled.
  * Fast-breaks on 400 API_KEY_INVALID / 401 / 403 (e.g., Bearer-only proxy environments)
- * so callers can immediately fall back to companion-news search grounding.
+ * and cools down when all search models hit 429 quota limits so callers can fall back cleanly.
  * Returns { text, sources, provider, model } or null.
  */
 export async function callGeminiGroundedSearch({
@@ -162,8 +166,12 @@ export async function callGeminiGroundedSearch({
 }) {
   const keys = resolveKeys(runtimeKeys);
   if (!keys.gemini || !userPrompt) return null;
+  if (Date.now() < groundedSearchCooldownUntil) {
+    return null;
+  }
 
   const errors = [];
+  let sawQuotaOrAuthBlock = false;
   for (const model of GEMINI_MODELS) {
     const endpoint = `${GEMINI_NATIVE_BASE}/${encodeURIComponent(model)}:generateContent`;
     const payload = {
@@ -192,12 +200,16 @@ export async function callGeminiGroundedSearch({
       if (!res.ok) {
         const errText = await res.text().catch(() => '');
         errors.push(`gemini-search/${model}: HTTP ${res.status}`);
+        if (res.status === 429) {
+          sawQuotaOrAuthBlock = true;
+        }
         // Fast-break when the API key/auth header itself is rejected (e.g. Bearer-only proxy)
         if (
           res.status === 401 ||
           res.status === 403 ||
           (res.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errText))
         ) {
+          sawQuotaOrAuthBlock = true;
           break;
         }
         continue;
@@ -239,6 +251,10 @@ export async function callGeminiGroundedSearch({
     }
   }
 
+  if (sawQuotaOrAuthBlock) {
+    groundedSearchCooldownUntil = Date.now() + 10 * 60 * 1000;
+  }
+
   if (errors.length > 0) {
     console.warn('[llm_client] Grounded search unavailable:', errors.join(' | '));
   }
@@ -260,26 +276,48 @@ export async function callLlmJson({
   const errors = [];
 
   if (keys.gemini) {
-    for (const model of GEMINI_MODELS) {
-      try {
-        const raw = await callOpenAiCompat({
-          url: GEMINI_OPENAI_URL,
-          apiKey: keys.gemini,
-          model,
-          systemPrompt,
-          userPrompt,
-          temperature,
-          maxTokens,
-          jsonMode: true,
-        });
-        const parsed = extractJsonObject(raw);
-        if (parsed && typeof parsed === 'object') {
-          return { data: parsed, provider: 'gemini', model };
+    for (let pass = 0; pass < 2; pass++) {
+      let sawRetryable = false;
+      const now = Date.now();
+      const activeModels = GEMINI_MODELS.filter((m) => (modelCooldownUntil.get(m) || 0) <= now);
+
+      for (const model of activeModels) {
+        try {
+          const raw = await callOpenAiCompat({
+            url: GEMINI_OPENAI_URL,
+            apiKey: keys.gemini,
+            model,
+            systemPrompt,
+            userPrompt,
+            temperature,
+            maxTokens,
+            jsonMode: true,
+          });
+          const parsed = extractJsonObject(raw);
+          if (parsed && typeof parsed === 'object') {
+            return { data: parsed, provider: 'gemini', model };
+          }
+          errors.push(`gemini/${model}: invalid JSON output`);
+        } catch (err) {
+          const msg = String(err?.message || '');
+          errors.push(`gemini/${model}: ${msg}`);
+          if (/HTTP 429/i.test(msg)) {
+            if (/exceeded your current quota|PerDay|daily/i.test(msg)) {
+              modelCooldownUntil.set(model, Date.now() + 10 * 60 * 1000);
+            } else {
+              modelCooldownUntil.set(model, Date.now() + 45 * 1000);
+            }
+          } else if (/HTTP 503|timed? out|TimeoutError|aborted/i.test(msg)) {
+            sawRetryable = true;
+          }
         }
-        errors.push(`gemini/${model}: invalid JSON output`);
-      } catch (err) {
-        errors.push(`gemini/${model}: ${err.message}`);
       }
+
+      if (pass === 0 && sawRetryable) {
+        await sleep(4500);
+        continue;
+      }
+      break;
     }
   }
 

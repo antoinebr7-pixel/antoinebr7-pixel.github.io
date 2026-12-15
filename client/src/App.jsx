@@ -96,14 +96,24 @@ function publicationTime(story) {
   return Number.isFinite(published) ? published : Date.parse(story.addedAt);
 }
 
-function sortStories(stories, order = 'newest') {
-  const direction = order === 'newest' ? -1 : 1;
+function addedTime(story) {
+  const added = Date.parse(story.addedAt);
+  return Number.isFinite(added) ? added : Date.parse(story.publishedAt);
+}
+
+function sortStories(stories, mode = 'added') {
   return [...stories].sort((a, b) => {
-    const first = publicationTime(a);
-    const second = publicationTime(b);
-    if (Number.isNaN(first)) return Number.isNaN(second) ? 0 : 1;
-    if (Number.isNaN(second)) return -1;
-    return direction * (first - second);
+    const primaryA = mode === 'published' ? publicationTime(a) : addedTime(a);
+    const primaryB = mode === 'published' ? publicationTime(b) : addedTime(b);
+    if (Number.isNaN(primaryA)) return Number.isNaN(primaryB) ? 0 : 1;
+    if (Number.isNaN(primaryB)) return -1;
+    if (primaryB !== primaryA) return primaryB - primaryA;
+    const tieA = mode === 'published' ? addedTime(a) : publicationTime(a);
+    const tieB = mode === 'published' ? addedTime(b) : publicationTime(b);
+    if (Number.isFinite(tieA) && Number.isFinite(tieB) && tieB !== tieA) {
+      return tieB - tieA;
+    }
+    return 0;
   });
 }
 
@@ -129,7 +139,7 @@ export default function App() {
   const [thinkers, setThinkers] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [sortOrder, setSortOrder] = useState('newest');
+  const [sortOrder, setSortOrder] = useState('added');
   const [stories, setStories] = useState([]);
   const [customStories, setCustomStories] = useState([]);
   const [newsUpdatedAt, setNewsUpdatedAt] = useState('');
@@ -328,7 +338,7 @@ export default function App() {
             const eData = await editionRes.json();
             staticEditionRef.current = eData;
             setStaticEdition(eData);
-            const fetchedStories = sortStories(eData.stories || []);
+            const fetchedStories = sortStories(eData.stories || [], 'added');
             setCategories(eData.categories || DEFAULT_CATEGORIES);
             setStories(fetchedStories);
             if (eData.generatedAt) setNewsUpdatedAt(eData.generatedAt);
@@ -696,7 +706,7 @@ export default function App() {
         <main className={`workspace ${readingStory ? 'show-story' : 'show-headlines'}`}>
           <button className="mobile-back text-btn" onClick={showHeadlines}>← Headlines</button>
           <NewsSidebar
-            stories={IS_STATIC_EDITION ? sortStories(visibleStories, sortOrder) : visibleStories}
+            stories={sortStories(visibleStories, sortOrder)}
             sortOrder={sortOrder}
             onSortChange={setSortOrder}
             categories={categories}

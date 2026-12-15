@@ -45,8 +45,8 @@
           "text": "The theory fails if citizens use these tools to bypass state bureaucracy or organize autonomous, unmonitored networks. It is like assuming a map dictates the terrain, ignoring that hikers often carve their own paths through the woods."
         },
         "modernTwist": {
-          "title": "Goodhart’s Law",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. As South Korea optimizes its population through these AI tools, the data collected will reflect the system’s own design parameters, creating a loop where citizens perform 'correct' behaviors to gain efficiency, masking genuine human needs behind algorithmic compliance."
+          "title": "Default-Effect Architecture",
+          "text": "Richard Thaler and Cass Sunstein's behavioral research on default effects shows people rarely opt out of pre-selected institutional settings. Embedding public tools into everyday messaging apps like Kakao turns default convenience into gentle behavioral steering without writing a single coercive law."
         },
         "stickyNote": "When a service is free, identify which specific behaviors you are being trained to perform for the system to function.",
         "passageKey": "omit"
@@ -149,8 +149,8 @@
           "text": "If human empathy remains fundamentally unquantifiable and immune to algorithmic simulation, the control circuit collapses. It would be like trying to capture the taste of water by measuring the shape of a glass."
         },
         "modernTwist": {
-          "title": "Goodhart's Law in Relationships",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. By optimizing family interactions through AI, the user hits performance metrics but loses the underlying quality of the relationship, much like how focusing solely on test scores in education often destroys the actual process of learning."
+          "title": "Parasocial Attachment Loops",
+          "text": "Media scholars Donald Horton and Richard Wohl identified parasocial interaction as one-sided emotional bonding with distant personas. Modern companion chatbots industrialize that loop, tuning simulated warmth and delayed replies to monetize human attachment like an endlessly calibrated slot machine."
         },
         "stickyNote": "When you outsource your communication to a tool, you stop interacting with the person and start interacting with your own efficiency.",
         "passageKey": "omit"
@@ -252,8 +252,8 @@
           "text": "If technological innovation creates massive productivity gains that outpace the drag of high interest rates, the cycle of exhaustion could be broken. This would be like a ship that gains speed despite the anchor dragging behind it."
         },
         "modernTwist": {
-          "title": "Goodhart’s Law",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. By focusing solely on interest rates to control inflation, central banks may ignore the underlying health of the economy, much like a driver who stares only at the speedometer while ignoring the smoke rising from the engine."
+          "title": "Fiscal Dominance",
+          "text": "Economists Thomas Sargent and Neil Wallace warned in *Some Unpleasant Monetarist Arithmetic* that high public debt flips monetary tightening upside down. Higher rates force governments to pay larger interest bills to bondholders, pumping fresh cash into an economy the central bank tried to cool."
         },
         "stickyNote": "Assess the long-term cost of a policy by asking if it encourages creators to build or forces them to protect what they already have.",
         "passageKey": "primary"
@@ -350,8 +350,8 @@
           "The Ethics of Ambiguity"
         ],
         "reading": [
-          "Writing in the wake of mid-century upheaval, Simone de Beauvoir defined the *Other* as the process of casting marginalized groups as secondary to a dominant norm, and the *Serious Man* as one who treats contingent institutional rules as absolute, unchangeable laws. She argued that these frameworks deny the inherent freedom of individuals by reducing them to mere objects.",
-          "She illustrated the *Serious Man* through the example of a bureaucrat who subordinates his own moral agency to the rigid requirements of his office, treating the institution's mandates as if they were divine commands. By doing so, he escapes the burden of choosing his own values, instead letting the system dictate his reality.",
+          "Writing after World War II, Simone de Beauvoir defined the *Other* as casting marginalized groups as secondary to a dominant norm, and the *Serious Man* as someone who treats human-made rules as unchangeable natural laws.",
+          "She illustrated the *Serious Man* with a rigid official who hides behind his office mandates as if they were fate, dodging the responsibility of choosing values so the institution dictates human worth.",
           "Europe’s pivot toward temporary labor migration mirrors this evasion. By prioritizing economic utility over the migrant's capacity to project a future, the EU reduces human beings to functional tools. Like the bureaucrat, policymakers treat market demand as an absolute law, stripping migrants of their status as autonomous subjects and denying them the right to belong."
         ],
         "blindsidedNote": {
@@ -359,8 +359,8 @@
           "text": "If temporary labor schemes consistently provided migrants with significant capital and skills that empowered them to thrive elsewhere, her claim of dehumanization would fail. It is like calling a temporary training program a prison when it is actually a springboard."
         },
         "modernTwist": {
-          "title": "Goodhart's Law in Policy",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. By using economic output as the sole metric for migration success, European states ignore the social externalities of their policies. This creates a feedback loop where human value is distorted to fit narrow statistical goals, effectively dehumanizing the population being measured."
+          "title": "The Guest-Worker Paradox",
+          "text": "Swiss playwright Max Frisch captured Europe’s postwar *Gastarbeiter* era in one line: \"We wanted a labor force, but human beings came.\" Historical sociology shows temporary work permits rarely stay temporary once real people form families, friendships, and neighborhood roots."
         },
         "stickyNote": "Recognize when an institution claims its current rules are unchangeable laws of nature rather than human choices that can be rewritten.",
         "passageKey": "omit"
@@ -463,8 +463,8 @@
           "text": "If the black box consistently predicts phenomena that are impossible to derive from first principles, the demand for falsifiable logic becomes an obstacle to discovery. It is like refusing to use a map because you cannot explain how the ink was printed."
         },
         "modernTwist": {
-          "title": "Goodhart's Law",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. By optimizing solely for predictive accuracy in protein folding, AI systems may satisfy the metric while failing to provide the causal understanding required for genuine scientific advancement, effectively turning the model into a high-tech oracle rather than a tool for inquiry."
+          "title": "Black-Box Folding Prediction",
+          "text": "DeepMind’s AlphaFold mapped over 200 million protein structures before biologists could explain the physical folding path from first principles. It inverted Popper’s textbook sequence—delivering reliable engineering predictions decades ahead of any falsifiable causal theory."
         },
         "stickyNote": "Distinguish between a system that is useful for its results and a theory that is true because it explains the underlying mechanics.",
         "passageKey": "omit"
@@ -617,8 +617,8 @@
           "text": "If the renovation delay is caused by a transparent, democratic consensus on fiscal austerity rather than institutional paralysis, Marx’s theory of executive detachment fails. It is like accusing a driver of being a ghost when they are simply out of gas."
         },
         "modernTwist": {
-          "title": "Goodhart's Law",
-          "text": "When a measure becomes a target, it ceases to be a good measure. By prioritizing procedural metrics over the actual restoration of the building, lawmakers have turned the legislative process into a performance. The goal is no longer to fix the structure, but to satisfy the bureaucratic indicators of 'due process,' ensuring the project remains perpetually unfinished."
+          "title": "Megaproject Optimism Bias",
+          "text": "Oxford scholar Bent Flyvbjerg’s global dataset of public megaprojects shows major civic restorations chronically overrun early budgets and timelines. Underestimating repair costs keeps committees stuck in debate while physical stone decay compounds every passing year."
         },
         "stickyNote": "When a group claims a problem is too complex to solve, ask who gains the most from the current state of inaction.",
         "passageKey": "primary"
@@ -914,7 +914,7 @@
       "karl_popper": {
         "headline": "Courts shield classroom mandates from the test of refutation",
         "keyConcepts": [
-          "*Immunizing stratagems*"
+          "Immunizing stratagems"
         ],
         "textsReferenced": [
           "The Logic of Scientific Discovery"
@@ -929,8 +929,8 @@
           "text": "Popper fails if the law functions not as a scientific hypothesis, but as a social ritual where the intent is to signal identity rather than claim truth. It is like criticizing a decorative statue for failing to perform the labor of a real worker."
         },
         "modernTwist": {
-          "title": "Goodhart's Law in Institutions",
-          "text": "Goodhart's Law states that when a measure becomes a target, it ceases to be a good measure. By narrowing the legal definition of religious instruction to exclude historical displays, institutions protect the policy from audit, ensuring that no evidence of student indoctrination can ever be formally registered by the court."
+          "title": "Psychological Reactance",
+          "text": "Psychologist Jack Brehm’s *reactance theory* shows that when an authority forces a belief or visible display onto people, listeners protect their autonomy by resisting it. Mandatory classroom plaques often trigger quiet skepticism or pushback rather than sincere conviction."
         },
         "stickyNote": "Ask yourself if your core beliefs are open to being proven wrong, or if you have built a logic trap that explains away every contradiction.",
         "passageKey": "omit"
@@ -974,17 +974,17 @@
           "The Prince"
         ],
         "reading": [
-          "Writing during the volatile power shifts of Renaissance Italy, Niccolò Machiavelli demanded leaders focus on the *verità effettuale*, or the effectual truth, which prioritizes how actors actually behave over how they claim they ought to act. He warned that relying on *armi mercenarie*, or mercenary forces, inevitably leaves a ruler vulnerable because such allies are ambitious, disunited, and lack loyalty to the state.",
-          "Machiavelli illustrated this danger through the historical example of the Carthaginians, who were nearly ruined by their own hired soldiers after the first war with Rome. By outsourcing their defense to those with no stake in the outcome, the Carthaginians surrendered their sovereign leverage to the very people they paid to protect them.",
+          "Writing during the power shifts of Renaissance Italy, Machiavelli urged leaders to study *verità effettuale*, how actors truly behave over ideals, and warned against relying on *armi mercenarie*, outside forces loyal only to pay rather than the state.",
+          "He pointed to ancient Carthage, nearly ruined after its first war with Rome by the very hired troops it paid to defend itself because those allies lacked a stake in Carthage’s survival.",
           "The U.S.-India trade agreement, signed with $500 billion in projected purchases but missing final tariff details, mirrors this reliance on external, unverified commitments. By prioritizing the public spectacle of a G20 signing over the concrete, finalized mechanics of trade, the leaders treat the deal as a performance rather than a binding, sovereign instrument of statecraft."
         ],
         "blindsidedNote": {
           "heading": "What would prove him wrong?",
-          "text": "If the deal succeeds through sheer momentum and bureaucratic inertia despite the initial lack of detail, his skepticism of 'paper' agreements is misplaced. It is like claiming a house will collapse because the blueprints are missing, only to find the structure stands perfectly on its own."
+          "text": "If bureaucratic inertia locks in trade flows even without early details, his skepticism of paper pacts misses the mark—like betting a bridge will collapse while commuters already cross it safely."
         },
         "modernTwist": {
-          "title": "Goodhart's Law",
-          "text": "When a measure becomes a target, it ceases to be a good measure. By focusing on the $500 billion headline figure, the leaders create a metric that is easily manipulated for political optics, potentially distracting from the actual, complex tariff negotiations required to sustain long-term economic health."
+          "title": "Constructive Ambiguity",
+          "text": "Twentieth-century diplomacy popularized *constructive ambiguity*—leaving sensitive terms like exact tariff schedules deliberately vague so rival leaders can sign a headline pact today while burying the distributional fights inside months of technical follow-up talks."
         },
         "stickyNote": "Judge a deal by the binding mechanisms that hold it together, not by the size of the numbers announced for the cameras.",
         "passageKey": "primary"
@@ -1025,8 +1025,8 @@
           "What Is Enlightenment?"
         ],
         "reading": [
-          "Writing during the Prussian Enlightenment, Immanuel Kant proposed the *Formula of Humanity*, the requirement to treat every person as an end in themselves rather than a tool, and the *Public Use of Reason*, the duty to subject all laws to open, critical scrutiny. He insisted that any policy which requires secrecy to succeed is inherently unjust.",
-          "Kant famously described the state of immaturity as a guardian keeping subjects like cattle in a pen, terrified of the risk of stepping outside their enclosure. He argued that true civic progress occurs only when individuals are free to publicly challenge the logic of their rulers.",
+          "Writing during the Prussian Enlightenment, Kant required leaders to honor the *Formula of Humanity*, treating people as ends never mere tools, and the *Public Use of Reason*, subjecting every law to open citizen scrutiny.",
+          "He likened civic immaturity to a guardian penning subjects like timid livestock afraid to step outside; genuine progress begins only when people are trusted with plain facts to judge rules for themselves.",
           "The U.S.-India trade deal, signed at the G20 with a $500 billion purchase target but missing final tariff rates, treats citizens as passive instruments of state policy. By withholding specific terms, the agreement denies the public the capacity to evaluate whether these commitments serve their interests or merely function as political theater."
         ],
         "blindsidedNote": {
@@ -1121,8 +1121,8 @@
       "john_stuart_mill": {
         "headline": "Freedom of the seas requires physical protection, not just open debate",
         "keyConcepts": [
-          "*Harm Principle*",
-          "*Tyranny of the Majority*"
+          "Harm Principle",
+          "Tyranny of the Majority"
         ],
         "textsReferenced": [
           "On Liberty"
@@ -1182,8 +1182,8 @@
           "The Wretched of the Earth"
         ],
         "reading": [
-          "Writing during the Algerian struggle for independence, Frantz Fanon analyzed the *compartmentalized world*, a spatial and social order where the state maintains a protected zone for the elite while relegating the masses to a zone of raw policing. This structure persists long after formal independence, as the new administration inherits the colonial machinery of control.",
-          "Fanon illustrated this through the metaphor of the settler's town and the native's town, two worlds separated by barracks and police stations. The former is a well-lit, paved space of luxury, while the latter is a place of hunger and darkness, where the only interaction is the threat of force.",
+          "Writing during the Algerian independence war, Frantz Fanon described the *compartmentalized world*, a split social order guarding elite zones with comfort while managing impoverished districts through constant policing long after colonial rule formally ends.",
+          "He contrasted the settler’s well-lit paved town with the native quarter of hunger and checkpoints, where citizens meet the state primarily through barracks, barricades, and force.",
           "India’s 23,709 demonstrations reflect this spatial tension. When exam leaks and fuel shortages trigger thousands of localized protests, the state responds with detention rather than integration. This reliance on policing to manage economic grievances confirms that the administrative apparatus remains a tool for containment, keeping the populace at a distance from the levers of actual power."
         ],
         "blindsidedNote": {
@@ -1191,8 +1191,8 @@
           "text": "If the state successfully integrated these protesters into the decision-making process through transparent institutional reform, the theory of permanent compartmentalization would fail. It is like assuming a wall is permanent when it is actually a gate that can be opened."
         },
         "modernTwist": {
-          "title": "Goodhart's Law in Governance",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. By prioritizing narrow metrics like exam scores or inflation targets, governments often ignore the lived reality of their citizens, turning public administration into a game of statistical manipulation that eventually triggers the very street-level volatility seen in these protest counts."
+          "title": "Networked Protest Fragility",
+          "text": "Sociologist Zeynep Tufekci’s *Twitter and Tear Gas* shows modern smartphone-coordinated demonstrations can mobilize crowds rapidly across hundreds of towns yet struggle afterward because fast digital coordination skips building durable bargaining institutions."
         },
         "stickyNote": "Observe whether your leaders prioritize the stability of the system's borders or the actual well-being of the people living within them.",
         "passageKey": "omit"
@@ -1212,7 +1212,7 @@
         ],
         "blindsidedNote": {
           "heading": "What would prove him wrong?",
-          "text": "If a state could maintain high levels of public trust and order despite extreme economic inequality and administrative centralization, his theory of inevitable decay would fail. It is like claiming a car must stop simply because it has traveled many miles, ignoring that the engine is being constantly rebuilt."
+          "text": "If a state keeps strong public trust despite high inequality and centralized administration, inevitable decay fails—like assuming a car must break down simply from high mileage while its engine is steadily rebuilt."
         },
         "modernTwist": {
           "title": "Elite Overproduction",
@@ -1238,7 +1238,7 @@
         ],
         "blindsidedNote": {
           "heading": "What would prove him wrong?",
-          "text": "If these thousands of fragmented protests successfully forced the government to adopt long-term, stable policy reforms, it would prove that street disruption functions as a valid substitute for institutional deliberation. This would be like a chaotic storm actually building a house rather than tearing it down."
+          "text": "If thousands of fragmented street protests force lasting policy reforms, disruption itself works as civic deliberation—like a wild storm somehow framing a stronger house instead of tearing its roof off."
         },
         "modernTwist": {
           "title": "Exit, Voice, and Loyalty",
@@ -1296,8 +1296,8 @@
           "text": "If AI infrastructure generates a genuine, non-speculative surplus that fundamentally lowers the cost of living, the 'farce' becomes a revolution. A successful bet is like a seed that grows into a tree, rather than a mask that eventually falls off."
         },
         "modernTwist": {
-          "title": "Goodhart's Law in AI",
-          "text": "Goodhart’s Law states that when a measure becomes a target, it ceases to be a good measure. By chasing valuations and safety benchmarks as proxies for progress, firms like OpenAI risk optimizing for metrics that satisfy investors rather than creating actual utility, mirroring how financial speculation often detaches from the tangible reality of production."
+          "title": "Hyperscaler Arms-Race Capex",
+          "text": "Game theory captures the cloud infrastructure buildout as a coordination trap: rival tech giants pour tens of billions into servers ahead of verified profits because pausing while competitors spend feels indistinguishable from forfeiting the next platform era."
         },
         "stickyNote": "When a leader or firm relies heavily on the prestige of the past to justify a risky future, look for the debt they are trying to hide.",
         "passageKey": "primary"
@@ -1419,8 +1419,8 @@
           "Violence and the Sacred"
         ],
         "reading": [
-          "Writing during the mid-twentieth century, René Girard identified *mimetic desire*, the tendency to covet objects because others do, and the *crisis of undifferentiation*, where social distinctions vanish as rivals mirror one another. He argued that human conflict arises not from inherent differences, but from the shared pursuit of the same scarce goals.",
-          "Girard illustrated this through the literary characters of Stendhal and Proust, who abandon their own authentic goals to chase the prestige of a rival, eventually turning their former heroes into hated obstacles. The rival becomes a model, and the model becomes a rival, locking both in a cycle of escalating hostility.",
+          "Writing in the mid-twentieth century, René Girard traced *mimetic desire*, wanting things because others pursue them, and the *crisis of undifferentiation*, where social guardrails dissolve as rivals copy one another’s extremes.",
+          "In novels by Stendhal and Dostoevsky, he showed followers imitating a prestigious model until admiration turns into bitter rivalry—the teacher becomes a competitor, locking everyone into escalating mutual imitation.",
           "In the Western Province, the 'Power Drug' has become a focal point for this cycle. As prices plummeted from $3,000 to $100, the drug ceased to be a luxury and became a common, destructive obsession. By repurposing perfume bottles to smoke the substance, users mirror the traffickers' ingenuity, creating a tragic, undifferentiated loop where the community consumes its own ruin."
         ],
         "blindsidedNote": {
@@ -1453,8 +1453,8 @@
           "text": "If a society maintained perfect order through purely mechanical surveillance and rigid penalties despite a total lack of moral leadership, his theory would fail. It is like a clock that keeps perfect time while the gears are rusted shut."
         },
         "modernTwist": {
-          "title": "Goodhart's Law",
-          "text": "When a measure becomes a target, it ceases to be a good measure. By focusing on restricting specific precursor chemicals, authorities incentivized traffickers to innovate. This regulatory pressure forced the illicit market to decentralize and manufacture its own ingredients, proving that targeting symptoms rather than systemic integrity often accelerates the very problem it seeks to solve."
+          "title": "Dual-Use Chemical Diffusion",
+          "text": "Modern supply-chain enforcement studies show banning specific drug ingredients often triggers *substitution displacement*: underground chemists switch to everyday industrial solvents and household fragrances that governments cannot ban without halting legal commerce."
         },
         "stickyNote": "Ensure your actions match your stated role, for when titles and duties diverge, trust inevitably follows.",
         "passageKey": "primary"

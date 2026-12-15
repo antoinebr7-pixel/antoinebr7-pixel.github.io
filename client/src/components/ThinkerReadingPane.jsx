@@ -264,11 +264,13 @@ export default function ThinkerReadingPane({
 
         {reading && !reading.reviewUnavailable && !loadingReading && (
           <article>
-            <span className="micro-label">
-              {isHighRetention && reading.textsReferenced?.length
-                ? `Deep dive · ${reading.textsReferenced.join(' · ')}`
-                : 'AI interpretation'}
-            </span>
+            {!hasModernTwist && (
+              <span className="micro-label">
+                {isHighRetention && reading.textsReferenced?.length
+                  ? `Deep dive · ${reading.textsReferenced.join(' · ')}`
+                  : 'AI interpretation'}
+              </span>
+            )}
             <h2 className="essay-headline">{renderInlineItalics(reading.headline)}</h2>
             {!isHighRetention && reading.textsReferenced?.length > 0 && (
               <p className="texts-referenced-line">
@@ -325,8 +327,10 @@ export default function ThinkerReadingPane({
 
             {reading.stickyNote ? (
               <p className="sticky-note">
-                <strong>Sticky note:</strong>{' '}
-                {renderInlineItalics(reading.stickyNote.replace(/^sticky\s*note:\s*/i, ''))}
+                <strong><em>Sticky note:</em></strong>{' '}
+                {renderInlineItalics(
+                  reading.stickyNote.replace(/^\*?\s*sticky\s*note\s*:?\s*\*?\s*:?\s*/i, '')
+                )}
               </p>
             ) : (
               reading.closingQuestion && (

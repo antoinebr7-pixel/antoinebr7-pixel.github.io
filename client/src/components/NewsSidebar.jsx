@@ -160,13 +160,15 @@ export default function NewsSidebar({
         {isStaticEdition
           ? `${totalArchiveCount ?? stories.length} stories · Updated ${editionLabel}`
           : `Edition · ${editionLabel}`}
-        {isStaticEdition && (
-          <select aria-label="Sort by publication date" value={sortOrder}
-            onChange={event => onSortChange(event.target.value)}>
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-          </select>
-        )}
+        <select
+          id="select-story-sort"
+          aria-label="Rank headlines by"
+          value={sortOrder}
+          onChange={(event) => onSortChange(event.target.value)}
+        >
+          <option value="added">Recently added</option>
+          <option value="published">Published date</option>
+        </select>
       </div>
 
       <div className="news-list" ref={listRef}>
@@ -190,7 +192,10 @@ export default function NewsSidebar({
           <>
             {displayedStories.map((story) => {
               const isActive = story.id === selectedStoryId;
-              const rel = formatRelativeTime(story.publishedAt || story.addedAt);
+              const rel =
+                sortOrder === 'added'
+                  ? formatRelativeTime(story.addedAt || story.publishedAt)
+                  : formatRelativeTime(story.publishedAt || story.addedAt);
               return (
                 <button
                   key={story.id}
