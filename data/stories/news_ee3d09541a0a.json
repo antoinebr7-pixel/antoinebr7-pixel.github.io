@@ -1,0 +1,277 @@
+{
+  "story": {
+    "id": "news_ee3d09541a0a",
+    "title": "Where globalisation is still alive and well",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/657eaceb-9323-43a6-9e97-bd1751f9f22f",
+    "publishedAt": "2026-12-14T18:10:26.000Z",
+    "addedAt": "2026-12-15T01:31:47.763Z",
+    "snippet": "Indeed, over the past 12 months the language of economic sovereignty has spread beyond the US and China, and now extends across industrial and military capabilities, and the tech stack. Reflecting ...",
+    "category": "Society",
+    "thinkerIds": [
+      "baruch_spinoza",
+      "thomas_hobbes",
+      "aristotle"
+    ]
+  },
+  "selection": {
+    "disagreement": "Adam Smith would argue that market actors naturally pursue mutual advantage across borders through specialized division of labor despite political noise, whereas Thomas Hobbes would insist that cross-border economic flows ultimately depend on overarching sovereign security guarantees and enforcement to survive sustained conflict.",
+    "counterevidence": "For Adam Smith, observable evidence of market integration persisting during minor trade disputes is sufficient to prove commercial self-interest outlives policy, but this view would be weakened if trade collapsed instantly following the withdrawal of naval security guarantees. For Thomas Hobbes, evidence that economic interdependence persists without a unified global sovereign would challenge the view that international trade requires a single coercive arbiter.",
+    "historicalParallel": "",
+    "newsSummary": "Global trade and cross-border banking continue to adapt and expand across industrial and military domains despite trade wars and geopolitical friction. How can economic integration endure and even flourish when formal geopolitical relationships and supply routes are actively disrupted?",
+    "articleQuote": {
+      "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+      "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)",
+      "thinkerId": "baruch_spinoza",
+      "thinkerName": "Baruch Spinoza"
+    },
+    "recommended": [
+      {
+        "thinkerId": "baruch_spinoza",
+        "name": "Baruch Spinoza",
+        "lifespan": "1632–1677",
+        "discipline": "Epistemology",
+        "country": "Netherlands",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/baruch_spinoza.jpg",
+        "quote": {
+          "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+          "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+        },
+        "conceptTriggered": "Conatus and Persistence",
+        "whySelected": "Spinoza identifies the fundamental drive of commercial networks to persist in their own being and continuously reorganize around obstacles."
+      },
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "quote": {
+          "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+          "source": "Leviathan Ch. XVII (1651)"
+        },
+        "conceptTriggered": "Three Causes of Quarrel (Competition, Diffidence, Glory)",
+        "whySelected": "Thomas Hobbes's focus on three causes of quarrel (competition, diffidence, glory) directly illuminates the tensions in this story."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "aristotle",
+      "name": "Aristotle",
+      "lifespan": "384–322 BCE",
+      "discipline": "Philosophy",
+      "country": "Ancient Greece",
+      "school": "Classical & Ancient Ethics",
+      "isPolymath": true,
+      "isGiant": true,
+      "portrait": "/portraits/aristotle.jpg",
+      "quote": {
+        "text": "Man is by nature a political animal.",
+        "source": "Politics I.2"
+      },
+      "conceptChallenged": "Covenants Without the Sword",
+      "whyBlindsided": "Hobbes assumes that complex cross-border trade and economic cooperation inevitably disintegrate without a unified sovereign authority enforcing agreements."
+    },
+    "groundingMode": "companion-search",
+    "enrichedSnippet": "Indeed, over the past 12 months the language of economic sovereignty has spread beyond the US and China, and now extends across industrial and military capabilities, and the tech stack. Reflecting ...",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_ee3d09541a0a:baruch_spinoza": {
+      "thinkerId": "baruch_spinoza",
+      "role": "recommended",
+      "headline": "Where globalisation is still alive and well",
+      "keyConcepts": [
+        "Economic sovereignty",
+        "Institutional adaptation",
+        "Affective contagion"
+      ],
+      "textsReferenced": [
+        "Ethics"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+        "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+      },
+      "reading": [
+        "As the language of economic sovereignty spreads across industrial capabilities, military assets, and the tech stack, trade wars and geopolitical volatility prompt a pressing question: is globalization retreating, or is it merely mutating? Recent reports show Standard Chartered's cross-border banking income flourishing despite disrupted shipping routes, while DHL Supply Chain chief executive Hendrik Venter notes that global trade is adapting rather than disappearing. This resilience reveals a gap between protectionist rhetoric and the adaptive mechanics of commercial networks.",
+        "In the Ethics, Baruch Spinoza examined how every entity strives to persist in its own being, continuously reorganizing its structures around obstacles to maintain its existence. Writing during an era marked by intense commercial competition, Dutch mercantile expansion, and shifting European alliances, Spinoza analyzed how shared pressures shape what communities and trade networks can do together. He treated institutions not as static laws, but as dynamic expressions of collective striving against external limits.",
+        "Spinoza's mechanics suggest that commercial networks do not simply dissolve under geopolitical friction; their foundational drive to persist compels them to find new conduits. When executives and banks navigate tariffs by reshaping operations, they exhibit this exact structural persistence. This lens reveals that protectionist declarations and flourishing cross-border flows are not contradictions, but twin symptoms of a sprawling network reorganizing its boundaries under pressure.",
+        "A rival interpretation might argue that these adaptive maneuvers mask a fundamental fragmentation of global trust. If economic sovereignty breeds deep institutional distrust or widespread hypocrisy as actors bypass official trade barriers, the system's persistence might be hollowed out from within. Evidence showing a permanent decline in cooperative multi-state treaties alongside rising transaction friction would support this more pessimistic reading.",
+        "Ultimately, viewing economic adaptation through this framework highlights how commercial systems absorb political hostility while mutating beneath the surface. This matters because it shifts our attention away from binary narratives of death or survival toward the specific mechanisms of structural transformation. Yet, reporting remains sparse on how smaller domestic enterprises experience these macro-level adaptations compared to multinational giants."
+      ],
+      "passageKey": "primary",
+      "closingQuestion": "How do mid-sized regional enterprises navigate the expanding demands of economic sovereignty when they lack the adaptive scale of multinational banks and global logistics giants?",
+      "blindsidedNote": {
+        "heading": "Divergent National Responses to Trade Friction",
+        "text": "If industrial capabilities and tech stacks in different nations respond to identical geopolitical pressures with opposite degrees of openness, the assumption that commercial networks universally default to adaptation is weakened. Observing whether varying local regulatory environments produce systemic divergence rather than uniform evolution would test this boundary."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "baruch_spinoza",
+        "name": "Baruch Spinoza",
+        "lifespan": "1632–1677",
+        "discipline": "Epistemology",
+        "country": "Netherlands",
+        "originDetail": "Dutch Republic",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/baruch_spinoza.jpg",
+        "majorWorks": [
+          "Ethics",
+          "Theological-Political Treatise",
+          "Political Treatise"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+          "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_ee3d09541a0a:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "role": "recommended",
+      "headline": "Trade Adapts While Sovereign Distrust Deepens",
+      "keyConcepts": [
+        "Diffidence and Preemptive Defense",
+        "Covenants Without the Sword"
+      ],
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+        "source": "Leviathan Ch. XVII (1651)"
+      },
+      "reading": [
+        "As multinational firms reroute supply chains and banks post rising cross-border income, the vocabulary of economic sovereignty is rapidly expanding across military capabilities, industrial manufacturing, and critical technology stacks. Global trade is clearly not disappearing, yet governments worldwide increasingly demand domestic command over vital commercial networks.",
+        "Writing during the brutal factionalism of the English Civil War, Thomas Hobbes investigated how human relations collapse into mutual suspicion even in the absence of active malice. In Leviathan (1651), he maintained that rational actors must adopt preemptive defense because no overarching global authority exists to guarantee safety. In an anarchic environment, shared commercial reliance transforms from a bridge of cooperation into an intolerable vulnerability.",
+        "This perspective suggests that the spread of economic sovereignty doctrines is an unavoidable product of international diffidence. Without a supreme arbiter to punish opportunistic defection, governments cannot afford to leave microchips or shipping lanes exposed to foreign leverage, regardless of how profitably private firms currently trade.",
+        "Conversely, the resilience of cross-border corporate revenues points toward an alternative interpretation: commercial self-interest may sometimes outpace strategic paranoia. If businesses continue to settle accounts and bypass friction across multiple jurisdictions without state enforcement, it indicates that interdependent markets possess a stabilizing momentum of their own, raising the question of whether sovereign posturing remains largely rhetorical."
+      ],
+      "passageKey": "primary",
+      "closingQuestion": "How will industrial policy sustain domestic resilience if the commercial revenues funding state security depend entirely on the very cross-border trade relationships governments are now rushing to control?",
+      "blindsidedNote": {
+        "heading": "The Limits of Enforced Order",
+        "text": "The interpretation assumes that economic networks require sovereign protection to endure. If private logistics and financial clearinghouses manage to sustain global commerce through prolonged geopolitical friction without relying on a supreme enforcer, that resilience would weaken the claim that strategic distrust inevitably overrides commercial interdependence."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "originDetail": "England",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "majorWorks": [
+          "Leviathan",
+          "De Cive"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+          "source": "Leviathan Ch. XVII (1651)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_ee3d09541a0a:aristotle": {
+      "thinkerId": "aristotle",
+      "role": "blindsided",
+      "headline": "Adapting Global Commerce Amid Economic Sovereignty",
+      "keyConcepts": [
+        "Constitutional balance",
+        "Civic deliberation"
+      ],
+      "textsReferenced": [
+        "Politics"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is by nature a political animal.",
+        "source": "Politics I.2"
+      },
+      "reading": [
+        "As the language of economic sovereignty spreads across industrial capabilities, military tech stacks, and cross-border banking income, observers debate whether this adaptation signals a durable reconfiguration of global trade or a fragmented retreat. Rather than disappearing entirely, international commerce persists through transformed supply chains and resilient financial networks, even as tariffs and geopolitical volatility disrupt traditional economic relationships.",
+        "In Politics III–IV, Aristotle examined how institutional survival depends on managing tensions between competing factions rather than assuming that trade or exchange alone guarantees stable cooperation. Writing against the backdrop of shifting city-state alliances and Mediterranean trade dependencies, he argued that human association requires shared deliberation over justice rather than mere economic interdependence.",
+        "Reading the current adaptation of global supply chains through this framework reveals an overlooked tension: as firms navigate geopolitical volatility, the expansion of economic sovereignty into military and technological sectors shifts commerce from a shared civic bond into a hardened instrument of state security. The mechanisms of trade no longer merely facilitate exchange; they become arenas where competing sovereign entities contest authority through logistical resilience.",
+        "A rival interpretation might suggest that these cross-border banking gains and supply chain adaptations represent a purely commercial optimization entirely separate from state sovereignty, driven by market imperatives rather than political strategy. Evidence favoring this view would consist of private firms bypassing geopolitical directives whenever profit margins incentivize cross-border integration.",
+        "This lens highlights how the evolution of globalization is not merely a technical adjustment of shipping routes, but a structural realignment of power that alters the habits of those who manage international trade, raising questions about whether fragmented economic sovereignty can sustain long-term cooperation."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How do corporate leaders and state actors deliberate over shared economic rules when their operational networks cross national jurisdictions without a unified sovereign arbiter?",
+      "blindsidedNote": {
+        "heading": "Limits of Polis-Scale Mediation in Globalized Tech Stacks",
+        "text": "The interpretation weakens if hyper-accelerated digital networks and algorithmic supply chains operate entirely outside the physical, face-to-face civic boundaries where Aristotelian deliberation and habituated judgment take place."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "aristotle",
+        "name": "Aristotle",
+        "lifespan": "384–322 BCE",
+        "discipline": "Philosophy",
+        "country": "Ancient Greece",
+        "originDetail": "Stagira / Athens",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Built formal logic, empirical classification, and constitutional political science—remaining a foundational benchmark across ethics, science, and statecraft.",
+        "portrait": "/portraits/aristotle.jpg",
+        "majorWorks": [
+          "Nicomachean Ethics",
+          "Politics",
+          "Rhetoric"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Created formal logic (syllogism), virtue ethics, and empirical observation methods.",
+          "politicalAnthropological": "Classified 158 Greek city-state constitutions; studied humans as \"political animals\" shaped by habit and civic community."
+        },
+        "quote": {
+          "text": "Man is by nature a political animal.",
+          "source": "Politics I.2"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    }
+  }
+}

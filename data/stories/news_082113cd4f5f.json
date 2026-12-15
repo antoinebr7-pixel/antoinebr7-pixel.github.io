@@ -1,0 +1,276 @@
+{
+  "story": {
+    "id": "news_082113cd4f5f",
+    "title": "The Universities Coming Out Ahead Under Trump",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/14/us/the-universities-coming-out-ahead-under-trump.html",
+    "publishedAt": "2026-12-15T01:00:11.000Z",
+    "addedAt": "2026-12-15T01:31:47.763Z",
+    "snippet": "The Trump administration has slashed research funding at a wide set of universities. But some others are raking in research dollars related to the president’s priorities.",
+    "category": "Society",
+    "thinkerIds": [
+      "michel_foucault",
+      "edgar_morin",
+      "john_stuart_mill"
+    ]
+  },
+  "selection": {
+    "disagreement": "Michel Foucault would argue that the reallocation of research funding operates as a disciplinary technology that normalizes compliance and sorts institutions into permissible and deviant categories. Karl Marx would counter that this administrative struggle masks the underlying competition for material resources and state-managed capital extraction among elite institutions.",
+    "counterevidence": "For Foucault, observable evidence would require showing that universities universally internalize these funding priorities without internal resistance or subversion. For Marx, evidence would require demonstrating that these funding shifts are driven purely by capital accumulation rather than ideological statecraft.",
+    "historicalParallel": "",
+    "newsSummary": "The Trump administration has slashed federal research funding across many universities while redirecting support to institutions aligning with its policy priorities, drawing legal battles and prompts for international academic recruitment. How do targeted federal disbursements reshape academic inquiry into ideological compliance?",
+    "articleQuote": {
+      "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+      "source": "Power/Knowledge (\"Truth and Power\", 1977)",
+      "thinkerId": "michel_foucault",
+      "thinkerName": "Michel Foucault"
+    },
+    "recommended": [
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        },
+        "conceptTriggered": "Regimes of Truth",
+        "whySelected": "Foucault sees the administration's funding cuts and targeted grants not merely as fiscal policy, but as a disciplinary mechanism that normalizes approved discourses and penalizes institutional deviance."
+      },
+      {
+        "thinkerId": "edgar_morin",
+        "name": "Edgar Morin",
+        "lifespan": "1921–2026",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/edgar_morin.jpg",
+        "quote": {
+          "text": "We should learn to navigate on a sea of uncertainties, sailing in and around islands of certainty.",
+          "source": "Seven Complex Lessons in Education for the Future (1999)"
+        },
+        "conceptTriggered": "Blind Intelligence",
+        "whySelected": "Morin notices how slashing complex research ecosystems in favor of short-term political priorities creates a siloed blind intelligence that damages overall institutional adaptability."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "john_stuart_mill",
+      "name": "John Stuart Mill",
+      "lifespan": "1806–1873",
+      "discipline": "Philosophy",
+      "country": "United Kingdom",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/john_stuart_mill.jpg",
+      "quote": {
+        "text": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.",
+        "source": "On Liberty Ch. 1 (1859)"
+      },
+      "conceptChallenged": "Epistemic Fallibilism",
+      "whyBlindsided": "Mill assumes that open institutional competition of ideas will naturally correct narrow partisanship, making the deliberate political steering of university research an unexpected shock to the marketplace of inquiry."
+    },
+    "groundingMode": "companion-search",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_082113cd4f5f:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "role": "recommended",
+      "headline": "The Universities Coming Out Ahead Under Trump",
+      "keyConcepts": [
+        "Biopower",
+        "Dividing Practices"
+      ],
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+        "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+      },
+      "reading": [
+        "When the Trump administration slashes federal research dollars across a broad swath of American universities while steering grants toward favored presidential priorities, what happens to academic independence? Even as courts block certain grant cancellations and Canada recruits displaced scholars with new funding, the selective redirection of money redraws the boundaries of what research feels safe to pursue.",
+        "In his 1975 work Discipline and Punish, Michel Foucault examined how institutions use administrative mechanisms not just to prohibit actions, but to train subjects and normalize behavior. Writing against the backdrop of 1970s penal reforms and the rise of bureaucratic management, Foucault analyzed how continuous auditing, scoring, and targeted resource allocation replace overt coercion with self-regulation, reshaping the populations they claim merely to measure.",
+        "Viewing current funding shifts through this lens reveals how financial incentives function as dividing practices. Rather than relying on outright censorship, the selective distribution of research dollars establishes risk curves and statistical norms that institutions must navigate, effectively encouraging universities to police their own academic outputs to remain viable.",
+        "A rival interpretation might argue that these funding shifts represent conventional partisan patronage and fiscal reallocation rather than a systemic disciplinary technique. Evidence favoring this view would include the blunt, erratic nature of the cuts and active legal resistance, suggesting a fragmented political battle rather than a cohesive normalization of academic behavior.",
+        "Ultimately, this perspective highlights how financial architecture quietly defines credible inquiry within higher education. It matters because the restructuring of research dollars may alter what questions universities pursue long after individual political administrations depart, without requiring a single explicit decree."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How will university leadership distinguish between necessary adaptation to economic reality and the quiet erosion of independent inquiry?",
+      "blindsidedNote": {
+        "heading": "When Brute Scarcity Overrides Subtle Norms",
+        "text": "This interpretation assumes universities have enough operational margin to adapt and calculate their risks. A sudden, catastrophic withdrawal of basic operational capital that forces widespread institutional closures regardless of ideological alignment would weaken the claim, as raw fiscal survival would eclipse the subtle disciplinary power of targeted grants."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Redefined how power, statistical norms, and historical epistemes produce credible truth and govern modern populations.",
+        "portrait": "/portraits/michel_foucault.jpg",
+        "majorWorks": [
+          "Discipline and Punish",
+          "The Order of Things",
+          "Security, Territory, Population"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Showed how each historical era defines what counts as \"truth\" (epistemes & regimes of truth).",
+          "politicalAnthropological": "Mapped how power, disciplinary institutions, surveillance, and norms shape human behavior and society (biopower)."
+        },
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_082113cd4f5f:edgar_morin": {
+      "thinkerId": "edgar_morin",
+      "role": "recommended",
+      "headline": "When Federal Funding Cuts Force Universities to Chose Between Compliance and Collapse",
+      "keyConcepts": [
+        "Blind Intelligence",
+        "Dialogic Principle",
+        "Recursive Feedback"
+      ],
+      "textsReferenced": [
+        "Introduction to Complex Thought"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "We should learn to navigate on a sea of uncertainties, sailing in and around islands of certainty.",
+        "source": "Seven Complex Lessons in Education for the Future (1999)"
+      },
+      "reading": [
+        "When a government slashes research grants across broad fields while rewarding institutions aligned with executive priorities, what happens to the intellectual integrity of the university? The Trump administration has targeted numerous campuses, cancelling federal grants and prompting legal battles—such as the Supreme Court's refusal to revive grant cancellations against University of California researchers—while simultaneously routing dollars to favored programs. Meanwhile, Canadian institutions are actively recruiting displaced American academics with substantial funding.",
+        "Edgar Morin explored this exact institutional vulnerability in 'Introduction to Complex Thought.' Writing against the backdrop of mid-to-late 20th-century technocratic planning, Morin argued that 'blind intelligence' takes root when specialized systems isolate single variables from their living context. He developed the dialogic and recursive principles to show how systems survive only when antagonistic tendencies—such as state direction and academic autonomy—feed into one another rather than destroying each other's feedback loops.",
+        "Through Morin’s lens, the current funding divergence is not merely a budget reallocation; it is an assault on the university's systemic metabolism. By attempting to starve non-compliant departments while feeding favored ones, the administration risks severing the recursive loops that allow universities to catch unforeseen blind spots. Yet, a rival interpretation contends that this friction forces necessary accountability, purging insulated academic bureaucracy. Evidence of rapid, high-impact innovations emerging from the newly favored research centers would support this efficiency claim.",
+        "Ultimately, Morin's framework highlights a hidden tension: a university system optimized entirely for executive compliance loses its capacity for self-correction. As funding shifts and scholars migrate northward, the American research landscape risks fracturing into isolated outposts incapable of processing complex, national-scale crises."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "How can targeted research institutions maintain critical independence when their financial survival depends entirely on executive alignment?",
+      "blindsidedNote": {
+        "heading": "The Scale of International Recruitment",
+        "text": "This analysis assumes that Canadian and foreign recruitment poses a systemic threat to U.S. research. If the departing academics represent a small fraction of the broader talent pool or if domestic replacements quickly fill their ranks, the prediction of systemic decline is weakened."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "edgar_morin",
+        "name": "Edgar Morin",
+        "lifespan": "1921–2026",
+        "discipline": "Epistemology",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/edgar_morin.jpg",
+        "majorWorks": [
+          "Introduction to Complex Thought",
+          "Method (La Méthode)",
+          "Homeland Earth"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "We should learn to navigate on a sea of uncertainties, sailing in and around islands of certainty.",
+          "source": "Seven Complex Lessons in Education for the Future (1999)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    },
+    "news_082113cd4f5f:john_stuart_mill": {
+      "thinkerId": "john_stuart_mill",
+      "role": "blindsided",
+      "headline": "The Divergent Funding of American Research",
+      "keyConcepts": [
+        "Fallibilist contestation",
+        "Tyranny of prevailing opinion"
+      ],
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.",
+        "source": "On Liberty Ch. 1 (1859)"
+      },
+      "reading": [
+        "As the Trump administration slashes federal research funding at many American universities and targets elite institutions, other colleges are actively securing new dollars tied directly to the president's priorities. Meanwhile, courts have blocked attempts to cancel grants over diversity initiatives, and foreign competitors like Canada are recruiting displaced academics with significant funding, fracturing the national landscape of scientific inquiry.",
+        "John Stuart Mill examined this fragile equilibrium in *On Liberty*, investigating how intellectual conformity solidifies when access to resources depends on ideological alignment. Writing amid Victorian debates over state education and the limits of centralized authority, Mill confronted the problem of how a society can maintain independent thought when the predominant powers control the means of institutional survival.",
+        "This dynamic reveals a tension between administrative priorities and the health of inquiry: when funding follows political compliance, surviving research risks turning into rigid dogma rather than tested truth. Without exposure to competing challenges, favored institutions lose the friction necessary to keep their conclusions sharp, substituting state-backed certainty for rigorous debate.",
+        "A rival interpretation holds that the executive branch, as a steward of public funds, has a mandate to align national research spending with democratic electoral mandates. This view would find support if the redirected grants demonstrably accelerate critical technological breakthroughs that previous, insular funding streams ignored."
+      ],
+      "passageKey": "omit",
+      "closingQuestion": "When research dollars flow exclusively toward executive priorities, how can universities maintain the independence required to challenge those very priorities?",
+      "blindsidedNote": {
+        "heading": "The Limit of Institutional Competition",
+        "text": "This reading assumes that external funding pressures are the primary driver of conformity within higher education. This interpretation would be weakened if it were demonstrated that academic departments had already achieved internal ideological uniformity, meaning state intervention merely mirrors an existing intellectual monopoly rather than creating one."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "john_stuart_mill",
+        "name": "John Stuart Mill",
+        "lifespan": "1806–1873",
+        "discipline": "Philosophy",
+        "country": "United Kingdom",
+        "originDetail": "England",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/john_stuart_mill.jpg",
+        "majorWorks": [
+          "On Liberty",
+          "Utilitarianism",
+          "Considerations on Representative Government"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.",
+          "source": "On Liberty Ch. 1 (1859)"
+        }
+      },
+      "groundingMode": "companion-search",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cached": false
+    }
+  }
+}

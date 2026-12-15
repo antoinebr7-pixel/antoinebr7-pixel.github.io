@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T01:11:19.920Z",
+  "generatedAt": "2026-12-15T01:31:47.763Z",
   "refreshIntervalHours": 6,
   "maxNewPerRefresh": 10,
   "lastRefreshAdded": 10,
-  "totalStories": 61,
+  "totalStories": 71,
   "categories": [
     "All",
     "World",
@@ -13,47 +13,100 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "hannah_arendt",
-    "bronislaw_malinowski",
-    "laozi",
-    "karl_marx",
-    "niccolo_machiavelli",
-    "john_rawls",
-    "clifford_geertz",
-    "margaret_mead",
-    "thomas_hobbes",
-    "rene_girard",
+    "michel_foucault",
+    "edgar_morin",
+    "john_stuart_mill",
+    "simone_de_beauvoir",
     "max_weber",
+    "john_rawls",
+    "niccolo_machiavelli",
+    "bronislaw_malinowski",
+    "immanuel_kant",
+    "baruch_spinoza",
+    "thomas_hobbes",
+    "aristotle",
+    "karl_marx",
+    "frantz_fanon",
+    "clifford_geertz",
+    "john_locke",
+    "david_hume",
+    "gilles_deleuze",
+    "hannah_arendt",
+    "laozi",
+    "margaret_mead",
+    "rene_girard",
     "simone_weil",
     "friedrich_nietzsche",
     "franz_boas",
     "confucius",
     "plato",
-    "aristotle",
-    "david_hume",
     "jean_jacques_rousseau",
-    "john_locke",
     "marcus_aurelius",
     "karl_popper",
     "ludwig_wittgenstein",
     "ibn_khaldun",
     "peter_sloterdijk",
-    "immanuel_kant",
     "rene_descartes",
-    "frantz_fanon",
-    "gilles_deleuze",
-    "john_stuart_mill",
-    "claude_levi_strauss",
-    "michel_foucault",
-    "simone_de_beauvoir"
+    "claude_levi_strauss"
   ],
   "thinkerStoryMap": {
-    "hannah_arendt": [
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
+    "michel_foucault": [
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "edgar_morin": [
+      "news_082113cd4f5f"
+    ],
+    "john_stuart_mill": [
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "simone_de_beauvoir": [
+      "news_fd71f9023329",
+      "news_3bdfe4c0afce"
+    ],
+    "max_weber": [
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "john_rawls": [
+      "news_fd71f9023329",
+      "news_7d4f04b336b0",
+      "news_e4266384f927",
+      "news_9b646e5d89c7"
+    ],
+    "niccolo_machiavelli": [
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
     ],
     "bronislaw_malinowski": [
+      "news_cc60a6523967",
       "news_993fe8d63ef2",
       "news_d154244b7f1e",
       "news_01c31f7951dc",
@@ -69,15 +122,53 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "laozi": [
-      "news_993fe8d63ef2",
-      "news_18b5a17372f2",
-      "news_d55007c7ea03",
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
+    "immanuel_kant": [
+      "news_cc60a6523967",
+      "news_3805da82242f",
+      "news_7ec9ad69672d",
+      "news_01c31f7951dc",
+      "news_debeca363ed9",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230"
+    ],
+    "baruch_spinoza": [
+      "news_ee3d09541a0a",
+      "news_1ae395fb05ad"
+    ],
+    "thomas_hobbes": [
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "aristotle": [
+      "news_ee3d09541a0a",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
     ],
     "karl_marx": [
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
       "news_7d4f04b336b0",
       "news_18b5a17372f2",
       "news_ff1e0c3261ee",
@@ -86,28 +177,50 @@
       "news_5b8b9855a214",
       "news_c8e47f53e00f"
     ],
-    "niccolo_machiavelli": [
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
-    ],
-    "john_rawls": [
-      "news_7d4f04b336b0",
-      "news_e4266384f927",
-      "news_9b646e5d89c7"
+    "frantz_fanon": [
+      "news_6c4df83b7c1f",
+      "news_e5923a404bad",
+      "news_79fecba76e51"
     ],
     "clifford_geertz": [
+      "news_6c4df83b7c1f",
       "news_7524857b0741",
       "news_8aa2c56dfd89",
       "news_cca57dc957f0",
       "news_ed5c6b1c80df"
+    ],
+    "john_locke": [
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "david_hume": [
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_373c6fb08155"
+    ],
+    "gilles_deleuze": [
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "hannah_arendt": [
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "laozi": [
+      "news_993fe8d63ef2",
+      "news_18b5a17372f2",
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
     ],
     "margaret_mead": [
       "news_7524857b0741",
@@ -116,15 +229,6 @@
       "news_79fecba76e51",
       "news_9cf552e23663",
       "news_c6d02b705737"
-    ],
-    "thomas_hobbes": [
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "rene_girard": [
       "news_c2ef8a6d19b9",
@@ -139,15 +243,6 @@
       "news_f6591f923ff3",
       "news_680f66eaa28b",
       "news_3026155f49ff"
-    ],
-    "max_weber": [
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "simone_weil": [
       "news_8aa2c56dfd89",
@@ -181,35 +276,8 @@
       "news_ff1e0c3261ee",
       "news_cc0925ff7d5b"
     ],
-    "aristotle": [
-      "news_cc0925ff7d5b",
-      "news_a3729b63a68a",
-      "news_380f45a304a0",
-      "news_0f39d9b20719",
-      "news_0f1c0c12bca8",
-      "news_5895115c4745",
-      "news_421a357d538a",
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
-    "david_hume": [
-      "news_cc0925ff7d5b",
-      "news_373c6fb08155"
-    ],
     "jean_jacques_rousseau": [
       "news_9860c284886b"
-    ],
-    "john_locke": [
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
     ],
     "marcus_aurelius": [
       "news_9860c284886b",
@@ -255,13 +323,6 @@
     "peter_sloterdijk": [
       "news_7ec9ad69672d"
     ],
-    "immanuel_kant": [
-      "news_7ec9ad69672d",
-      "news_01c31f7951dc",
-      "news_debeca363ed9",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230"
-    ],
     "rene_descartes": [
       "news_d154244b7f1e",
       "news_0f39d9b20719",
@@ -269,36 +330,161 @@
       "news_8592ab5b8b06",
       "news_1423b7d86862"
     ],
-    "frantz_fanon": [
-      "news_e5923a404bad",
-      "news_79fecba76e51"
-    ],
-    "gilles_deleuze": [
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "john_stuart_mill": [
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "claude_levi_strauss": [
       "news_2ba05b27d445"
-    ],
-    "michel_foucault": [
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
-    "simone_de_beauvoir": [
-      "news_3bdfe4c0afce"
     ]
   },
   "stories": [
+    {
+      "id": "news_082113cd4f5f",
+      "title": "The Universities Coming Out Ahead Under Trump",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/us/the-universities-coming-out-ahead-under-trump.html",
+      "publishedAt": "2026-12-15T01:00:11.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "The Trump administration has slashed research funding at a wide set of universities. But some others are raking in research dollars related to the president’s priorities.",
+      "category": "Society",
+      "thinkerIds": [
+        "michel_foucault",
+        "edgar_morin",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_fd71f9023329",
+      "title": "Billionaire Warren Buffett leaves millions for longtime employees",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-14T23:27:58.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "The legendary philanthropist's wife gets $100m and each of his three children will inherit $20m - less than 1% of his estimated wealth.",
+      "category": "Economy",
+      "thinkerIds": [
+        "simone_de_beauvoir",
+        "max_weber",
+        "john_rawls"
+      ]
+    },
+    {
+      "id": "news_cc60a6523967",
+      "title": "2 White House Aides Played Role in Helping Trump Reassure Nvidia About Huang",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html",
+      "publishedAt": "2026-12-14T23:24:35.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "Jay Clayton, the director of national intelligence, and Cliff Sims, JD Vance’s national security adviser, spoke with a lawyer who was advising Nvidia’s board, people with knowledge of the conversations said.",
+      "category": "Tech",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "bronislaw_malinowski",
+        "immanuel_kant"
+      ]
+    },
+    {
+      "id": "news_ee3d09541a0a",
+      "title": "Where globalisation is still alive and well",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/657eaceb-9323-43a6-9e97-bd1751f9f22f",
+      "publishedAt": "2026-12-14T18:10:26.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "Indeed, over the past 12 months the language of economic sovereignty has spread beyond the US and China, and now extends across industrial and military capabilities, and the tech stack. Reflecting ...",
+      "category": "Society",
+      "thinkerIds": [
+        "baruch_spinoza",
+        "thomas_hobbes",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_1ae395fb05ad",
+      "title": "In Buffett’s Will, Friends, Family—and a CNBC Anchor",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/business/buffetts-will-leaves-millions-to-friends-familyand-a-cnbc-anchor-f26b9bc1?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-14T23:16:00.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "Some of the biggest individual gifts will be given to his wife and children as well as select Berkshire colleagues.",
+      "category": "Economy",
+      "thinkerIds": [
+        "john_stuart_mill",
+        "baruch_spinoza",
+        "karl_marx"
+      ]
+    },
+    {
+      "id": "news_6c4df83b7c1f",
+      "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+      "publishedAt": "2026-12-14T19:04:49.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "Chief Raoni Metuktire became a global symbol of the fight to protect the Amazon and Indigenous rights over decades of advocacy.",
+      "category": "Tech",
+      "thinkerIds": [
+        "frantz_fanon",
+        "clifford_geertz",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_eaebce610c0e",
+      "title": "Trump administration strips ABA's authority to accredit law schools",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6071683/trump-administration-strips-abas-authority-to-accredit-law-schools",
+      "publishedAt": "2026-12-10T16:24:06.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "The U.S. Department of Education claims the American Bar Association lacks independence and has failed to comply with federal law.",
+      "category": "Society",
+      "thinkerIds": [
+        "max_weber",
+        "michel_foucault",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_3805da82242f",
+      "title": "Who Ended Up in Warren Buffett’s Will?",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/business/who-ended-up-in-warren-buffetts-will-670e1caa?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-14T22:56:00.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "This is an edition of the What’s News newsletter, which helps you catch up on the headlines and understand the news, free in your inbox daily. If you’re not subscribed, sign up here.",
+      "category": "Economy",
+      "thinkerIds": [
+        "immanuel_kant",
+        "david_hume",
+        "karl_marx"
+      ]
+    },
+    {
+      "id": "news_2f14c1ac64c2",
+      "title": "US stocks sink as ‘Santa rally’ fades",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/aa064e99-6c4b-4173-bdac-d3c1f9fa7070",
+      "publishedAt": "2026-12-14T21:26:05.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "Wall Street’s major indexes opened lower on Tuesday as AI-linked stocks pulled back from a rally driven by Nvidia, while investors awaited key inflation data due later this week for further clues on ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "david_hume",
+        "karl_marx",
+        "aristotle"
+      ]
+    },
+    {
+      "id": "news_9dc83024d562",
+      "title": "Maryland Declares Emergency Amid Cyberattack on Unemployment Systems",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html",
+      "publishedAt": "2026-12-11T22:01:55.000Z",
+      "addedAt": "2026-12-15T01:31:47.763Z",
+      "snippet": "Maryland became the first state to declare a state of emergency after a suspected AI-involved attack took several states’ unemployment websites offline, unfolding so quickly that officials believe it ...",
+      "category": "Economy",
+      "thinkerIds": [
+        "max_weber",
+        "gilles_deleuze",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_993fe8d63ef2",
       "title": "UK PM warns world ‘possibly weeks away’ from dangerous AI incident",
