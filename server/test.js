@@ -341,13 +341,14 @@ async function runTests() {
     ),
     'recReading.quote must match a verified quote verbatim from THINKER_MAP'
   );
-  assert.ok(Array.isArray(recReading.reading) && recReading.reading.length >= 2, 'Expected multi-paragraph prose');
+  assert.ok(Array.isArray(recReading.reading) && recReading.reading.length === 3, 'Expected 3-paragraph prose');
   const joinedEssay = recReading.reading.join('\n');
   assert.ok(
     !/^(I |In my view,|As [A-Z][a-z]+, I )/i.test(joinedEssay.trim()),
     'Essay must be third-person analytical prose, not first-person roleplay'
   );
   assert.ok(recReading.blindsidedNote?.text?.length > 20, 'Expected blind spot note');
+  assert.ok(recReading.modernTwist?.title && recReading.modernTwist?.text?.length > 20, 'Expected modernTwist');
   assert.ok(recReading.stickyNote && recReading.stickyNote.length > 10, 'Expected stickyNote');
   assert.equal(typeof recReading.advice?.isProbant, 'boolean', 'Expected boolean advice.isProbant');
 
@@ -366,8 +367,9 @@ async function runTests() {
     'blindReading.quote must match a verified quote verbatim from THINKER_MAP'
   );
   assert.ok(blindReading.blindsidedNote.heading?.trim().length > 5, 'Expected blindsided heading');
+  assert.ok(blindReading.modernTwist?.title && blindReading.modernTwist?.text?.length > 20, 'Expected modernTwist for blindsided reading');
   assert.ok(blindReading.stickyNote && blindReading.stickyNote.length > 10, 'Expected stickyNote for blindsided reading');
-  assert.ok(blindReading.reading.length >= 2, 'Expected multi-paragraph blindsided reading');
+  assert.equal(blindReading.reading.length, 3, 'Expected 3-paragraph blindsided reading');
 
   const recReadingCached = await generateThinkerReading({
     news: customStory,

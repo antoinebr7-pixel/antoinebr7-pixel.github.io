@@ -10,12 +10,17 @@ const essay = {
   keyConcepts: ['Last Man'],
   textsReferenced: ['The Gay Science, §370'],
   reading: [
-    'In nineteenth-century Europe, Nietzsche worried that modern comfort was replacing risk with polite fatigue.',
-    'A listener feels quick relief from an easy tune, settles into warm approval, and stops reaching for harder music.',
+    'In nineteenth-century Europe, Nietzsche warned against the *Last Man*, the comfortable modern citizen who avoids danger, strong feeling, and effort just to stay calm.',
+    'In *Thus Spoke Zarathustra*, the Last Man blinks happily and asks what love, creation, and longing are—preferring small daily sedation over anything risky enough to hurt.',
+    'A listener feels quick relief from an easy algorithm-picked tune, settles into warm approval, and stops reaching for harder music worth playing.',
   ],
   blindsidedNote: {
     heading: 'What would prove him wrong?',
     text: 'If quiet rest actually helps tired musicians return with sharper ideas, comfort is fuel, not decay—like catching your breath before a climb.',
+  },
+  modernTwist: {
+    title: 'Frictionless feeds and creative decay',
+    text: 'Behavioral economist Barry Schwartz documented in *The Paradox of Choice* how endless low-effort options breed complacency rather than satisfaction—validating Nietzsche’s worry that frictionless ease dulls real ambition.',
   },
   stickyNote: 'Notice when easy relief hides the slow death of ambition.',
   passageKey: 'lastMan',
@@ -36,16 +41,22 @@ test('only a complete edited essay is returned', async () => {
   assert.equal(await review({ ...response, verdict: 'withhold' }), null);
   assert.equal(await review({ ...response, essay: { ...essay, stickyNote: '' } }), null);
   assert.equal(await review({ ...response, essay: { ...essay, stickyNote: 'Sticky note:   ' } }), null);
-  assert.equal(await review({ ...response, essay: { ...essay, reading: ['Only one paragraph.'] } }), null);
+  assert.equal(await review({ ...response, essay: { ...essay, reading: ['Only one paragraph.', 'Only two paragraphs.'] } }), null);
+  assert.equal(await review({ ...response, essay: { ...essay, modernTwist: { title: 'Short', text: '' } } }), null);
   assert.equal(await review(null), null);
 });
 
-test('leading Sticky note prefix is stripped and unknown quotation is suppressed', async () => {
+test('leading Sticky note prefix and outer asterisks are stripped and unknown quotation is suppressed', async () => {
   const stripped = await review({
     ...response,
-    essay: { ...essay, stickyNote: 'Sticky note: Easy comfort can dull sharp hunger.' },
+    essay: {
+      ...essay,
+      stickyNote: 'Sticky note: Easy comfort can dull sharp hunger.',
+      modernTwist: { title: '*Clean Title*', text: essay.modernTwist.text },
+    },
   });
   assert.equal(stripped.data.stickyNote, 'Easy comfort can dull sharp hunger.');
+  assert.equal(stripped.data.modernTwist.title, 'Clean Title');
 
   const result = await review({ ...response, essay: { ...essay, passageKey: 'invented' } });
   assert.equal(result.data.passageKey, 'omit');
@@ -72,16 +83,17 @@ for (const [id, context, claim] of [
   });
 }
 
-const BANNED_JARGON_RX = /\b(epistemic|overaccumulation|realization crisis|intermediary signals|structural rigidities|moral exemplarship|complex feedback loops)\b/i;
+const BANNED_JARGON_RX = /\b(pervasive|highlights the|highlights how|underscores|reveals underlying limits|complex feedback loops|intermediary signals|structural rigidities|moral exemplarship|applying this lens|through this framework|brings into sharp relief)\b/i;
 const countWords = text => String(text || '').trim().split(/\s+/).filter(Boolean).length;
 
-test('story_revisions.json satisfies high-retention format for all 10 latest stories', () => {
+test('story_revisions.json satisfies v11 balanced philosophical format for all 14 latest stories', () => {
   const revisions = JSON.parse(
     readFileSync(new URL('./config/story_revisions.json', import.meta.url), 'utf8')
   );
   const ids = Object.keys(revisions);
-  assert.equal(ids.length, 10, `Expected 10 revised stories, found ${ids.length}`);
+  assert.equal(ids.length, 14, `Expected 14 revised stories, found ${ids.length}`);
   assert.ok(revisions.news_a4c195369a3e, 'Expected China November story news_a4c195369a3e');
+  assert.ok(revisions.news_c5b7fd78c6fe, 'Expected newest South Korea AI story news_c5b7fd78c6fe');
 
   for (const [id, entry] of Object.entries(revisions)) {
     assert.equal(new Set(entry.thinkers).size, 3, `${id} must have 3 distinct thinkers`);
@@ -102,18 +114,28 @@ test('story_revisions.json satisfies high-retention format for all 10 latest sto
       const key = `${id}:${thinkerId}`;
       assert.ok(e, `Missing essay for ${key}`);
       assert.ok(typeof e.headline === 'string' && e.headline.trim(), `${key} headline`);
-      assert.equal(e.reading?.length, 2, `${key} reading must have 2 paragraphs`);
+      assert.equal(e.reading?.length, 3, `${key} reading must have 3 paragraphs`);
       assert.ok(e.reading.every(p => typeof p === 'string' && p.trim()), `${key} reading non-empty`);
       assert.ok(typeof e.blindsidedNote?.heading === 'string' && e.blindsidedNote.heading.trim(), `${key} blindsidedNote heading`);
       assert.ok(typeof e.blindsidedNote?.text === 'string' && e.blindsidedNote.text.trim(), `${key} blindsidedNote text`);
+      assert.ok(typeof e.modernTwist?.title === 'string' && e.modernTwist.title.trim(), `${key} modernTwist title`);
+      assert.ok(!/^\*|\*$/.test(e.modernTwist.title.trim()), `${key} modernTwist title must not have outer asterisks`);
+      assert.ok(typeof e.modernTwist?.text === 'string' && e.modernTwist.text.trim(), `${key} modernTwist text`);
       assert.ok(typeof e.stickyNote === 'string' && e.stickyNote.trim(), `${key} stickyNote`);
       assert.ok(!/^sticky\s*note:/i.test(e.stickyNote.trim()), `${key} stickyNote must omit prefix`);
       assert.ok(Array.isArray(e.textsReferenced) && e.textsReferenced.length >= 1, `${key} textsReferenced`);
 
       const totalWords = countWords(
-        [e.headline, ...e.reading, e.blindsidedNote.text, e.stickyNote].join(' ')
+        [
+          e.headline,
+          ...e.reading,
+          e.blindsidedNote.text,
+          e.modernTwist.title,
+          e.modernTwist.text,
+          e.stickyNote,
+        ].join(' ')
       );
-      assert.ok(totalWords <= 180, `${key} exceeded 180 words (${totalWords})`);
+      assert.ok(totalWords >= 120 && totalWords <= 300, `${key} word count ${totalWords} outside [120, 300]`);
 
       if (e.passageKey && e.passageKey !== 'omit') {
         assert.ok(passageFor(thinkerId, e.passageKey), `${key} invalid passageKey ${e.passageKey}`);
