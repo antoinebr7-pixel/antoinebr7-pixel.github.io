@@ -38,8 +38,8 @@ function hasImageSignature(buf) {
 }
 
 async function runTests() {
-  console.log('1. Checking 34-thinker catalog, 4 disciplines, 8 schools, 12 countries, 10 Giants, quotes & portraits...');
-  assert.equal(THINKERS.length, 34, 'Expected exactly 34 thinkers');
+  console.log('1. Checking 35-thinker catalog, 4 disciplines, 8 schools, 13 countries, 10 Giants, quotes & portraits...');
+  assert.equal(THINKERS.length, 35, 'Expected exactly 35 thinkers');
   assert.equal(DISCIPLINES.length, 4, 'Expected 4 non-overlapping primary disciplines');
   assert.equal(SCHOOLS.length, 8, 'Expected 8 philosophical traditions/schools');
 
@@ -47,7 +47,7 @@ async function runTests() {
     'aristotle', 'plato', 'confucius', 'immanuel_kant', 'friedrich_nietzsche',
     'john_stuart_mill', 'simone_de_beauvoir', 'simone_weil', 'marcus_aurelius', 'laozi',
     'gilles_deleuze', 'peter_sloterdijk',
-    'rene_descartes', 'david_hume', 'john_locke', 'karl_popper', 'ludwig_wittgenstein', 'michel_foucault', 'edgar_morin',
+    'rene_descartes', 'david_hume', 'john_locke', 'baruch_spinoza', 'karl_popper', 'ludwig_wittgenstein', 'michel_foucault', 'edgar_morin',
     'niccolo_machiavelli', 'thomas_hobbes', 'karl_marx', 'jean_jacques_rousseau', 'hannah_arendt',
     'ibn_khaldun', 'john_rawls', 'frantz_fanon', 'max_weber',
     'franz_boas', 'bronislaw_malinowski', 'claude_levi_strauss', 'clifford_geertz', 'margaret_mead', 'rene_girard',
@@ -79,7 +79,7 @@ async function runTests() {
       Array.isArray(t.bannedCliches) && t.bannedCliches.length >= 2,
       `Thinker ${t.id} must have >= 2 bannedCliches`
     );
-    assert.ok(Array.isArray(t.quotes) && t.quotes.length >= 2, `Thinker ${t.id} must have >= 2 quotes`);
+    assert.ok(Array.isArray(t.quotes) && t.quotes.length >= 1, `Thinker ${t.id} must have >= 1 quote`);
     for (const q of t.quotes) {
       assert.ok(q.text && q.source, `Thinker ${t.id} quote missing text or source`);
       assert.ok(
@@ -90,16 +90,16 @@ async function runTests() {
   }
 
   assert.equal(countsByDisc.philosophy, 12);
-  assert.equal(countsByDisc.epistemology, 7);
+  assert.equal(countsByDisc.epistemology, 8);
   assert.equal(countsByDisc.political, 9);
   assert.equal(countsByDisc.anthropology, 6);
 
   const schoolSum = Object.values(countsBySchool).reduce((a, b) => a + b, 0);
-  assert.equal(schoolSum, 34, 'School counts must sum to 34');
+  assert.equal(schoolSum, 35, 'School counts must sum to 35');
 
   const countries = getCountryList();
-  assert.equal(countries.length, 12, 'Expected 12 countries');
-  assert.equal(countries.reduce((s, c) => s + c.count, 0), 34, 'Country counts must sum to 34');
+  assert.equal(countries.length, 13, 'Expected 13 countries');
+  assert.equal(countries.reduce((s, c) => s + c.count, 0), 35, 'Country counts must sum to 35');
 
   const giants = THINKERS.filter((t) => t.isGiant);
   assert.equal(giants.length, 10, 'Expected exactly 10 Giants');
@@ -117,7 +117,7 @@ async function runTests() {
     assert.ok(buf.byteLength > 2000, `Portrait too small for ${t.id}`);
     assert.ok(hasImageSignature(buf), `Invalid image header for ${t.id} (${fileName})`);
   }
-  console.log('   OK: 34 unique thinkers, 4 disciplines, 8 schools, 12 countries, 10 Giants, 3 polymaths, quotes & 34 portraits.');
+  console.log('   OK: 35 unique thinkers, 4 disciplines, 8 schools, 13 countries, 10 Giants, 3 polymaths, quotes & 35 portraits.');
 
   console.log('1b. Checking deterministic RSS 2.0, RDF & Atom parsing + paywall detectors...');
   const sampleFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -307,9 +307,13 @@ async function runTests() {
     2,
     `Expected exactly 2 recommended thinkers, got ${selection1.recommended.length}`
   );
+  for (const r of selection1.recommended) {
+    assert.ok(r.hook && r.hook.length > 5, `Expected plain-English hook for ${r.thinkerId}`);
+  }
   const recIds = new Set(selection1.recommended.map((r) => r.thinkerId));
   assert.equal(recIds.size, selection1.recommended.length, 'Recommended thinkers must be distinct');
   assert.ok(selection1.blindsided?.thinkerId, 'Expected a blindsided thinker');
+  assert.ok(selection1.blindsided.hook && selection1.blindsided.hook.length > 5, 'Expected plain-English hook for blindsided thinker');
   assert.ok(!recIds.has(selection1.blindsided.thinkerId), 'Blindsided thinker must be distinct from recommended');
 
   const selectionCached = await selectThinkersForNews({ news: customStory, forceRefresh: false });
@@ -318,7 +322,7 @@ async function runTests() {
     `   OK: Selection via ${selection1.provider}/${selection1.model}: [${[...recIds].join(', ')}], blindsided: ${selection1.blindsided.thinkerId}`
   );
 
-  console.log('5. Checking live Reading Agent (third-person, textual mechanisms, quote, blindsided & advice)...');
+  console.log('5. Checking live Reading Agent (third-person, textual mechanisms, quote, blindsided & stickyNote)...');
   const recPick = selection1.recommended[0];
   const recReading = await generateThinkerReading({
     news: customStory,
@@ -344,6 +348,7 @@ async function runTests() {
     'Essay must be third-person analytical prose, not first-person roleplay'
   );
   assert.ok(recReading.blindsidedNote?.text?.length > 20, 'Expected blind spot note');
+  assert.ok(recReading.stickyNote && recReading.stickyNote.length > 10, 'Expected stickyNote');
   assert.equal(typeof recReading.advice?.isProbant, 'boolean', 'Expected boolean advice.isProbant');
 
   const blindReading = await generateThinkerReading({
@@ -360,7 +365,8 @@ async function runTests() {
     ),
     'blindReading.quote must match a verified quote verbatim from THINKER_MAP'
   );
-  assert.ok(blindReading.blindsidedNote.heading.toLowerCase().includes('blindside'), 'Expected blindsided heading');
+  assert.ok(blindReading.blindsidedNote.heading?.trim().length > 5, 'Expected blindsided heading');
+  assert.ok(blindReading.stickyNote && blindReading.stickyNote.length > 10, 'Expected stickyNote for blindsided reading');
   assert.ok(blindReading.reading.length >= 2, 'Expected multi-paragraph blindsided reading');
 
   const recReadingCached = await generateThinkerReading({

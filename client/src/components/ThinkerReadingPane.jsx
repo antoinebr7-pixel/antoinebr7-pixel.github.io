@@ -74,6 +74,7 @@ export default function ThinkerReadingPane({
   }
 
   const isBlindsided = activeRole === 'blindsided';
+  const isHighRetention = Boolean(reading?.stickyNote);
   const latestStep = readingSteps[readingSteps.length - 1];
 
   return (
@@ -150,12 +151,19 @@ export default function ThinkerReadingPane({
               </div>
               <p className="thinker-hero-meta">
                 {activeThinker.lifespan}
-                {activeThinker.country ? ` · ${activeThinker.country}` : ''} ·{' '}
-                {activeThinker.discipline}
-                {activeThinker.school ? ` · ${activeThinker.school}` : ''}
-                {activeThinker.majorWorks?.length
-                  ? ` · ${activeThinker.majorWorks.slice(0, 2).join(', ')}`
-                  : ''}
+                {activeThinker.country ? ` · ${activeThinker.country}` : ''}
+                {isHighRetention && reading?.textsReferenced?.length ? (
+                  ` · ${reading.textsReferenced.join(', ')}`
+                ) : (
+                  <>
+                    {' · '}
+                    {activeThinker.discipline}
+                    {activeThinker.school ? ` · ${activeThinker.school}` : ''}
+                    {activeThinker.majorWorks?.length
+                      ? ` · ${activeThinker.majorWorks.slice(0, 2).join(', ')}`
+                      : ''}
+                  </>
+                )}
               </p>
 
               {(reading?.keyConcepts || activeThinker.keyConcepts) && (
@@ -168,7 +176,7 @@ export default function ThinkerReadingPane({
                 </div>
               )}
 
-              {activeThinker.polymathNote && (
+              {!isHighRetention && activeThinker.polymathNote && (
                 <div className="polymath-box">
                   <strong>Polymath reach:</strong> {activeThinker.polymathNote.philosophicalEpistemological}{' '}
                   {activeThinker.polymathNote.politicalAnthropological}
@@ -218,9 +226,13 @@ export default function ThinkerReadingPane({
 
         {reading && !reading.reviewUnavailable && !loadingReading && (
           <article>
-            <span className="micro-label">AI interpretation</span>
+            <span className="micro-label">
+              {isHighRetention && reading.textsReferenced?.length
+                ? `Deep dive · ${reading.textsReferenced.join(' · ')}`
+                : 'AI interpretation'}
+            </span>
             <h2 className="essay-headline">{reading.headline}</h2>
-            {reading.textsReferenced?.length > 0 && (
+            {!isHighRetention && reading.textsReferenced?.length > 0 && (
               <p className="texts-referenced-line">
                 Works discussed · {reading.textsReferenced.join(' · ')}
               </p>
@@ -241,8 +253,15 @@ export default function ThinkerReadingPane({
               </div>
             )}
 
-            {reading.closingQuestion && (
-              <p className="closing-question">{reading.closingQuestion}</p>
+            {reading.stickyNote ? (
+              <p className="sticky-note">
+                <strong>Sticky note:</strong>{' '}
+                {reading.stickyNote.replace(/^sticky\s*note:\s*/i, '')}
+              </p>
+            ) : (
+              reading.closingQuestion && (
+                <p className="closing-question">{reading.closingQuestion}</p>
+              )
             )}
 
             {!isStaticEdition && (

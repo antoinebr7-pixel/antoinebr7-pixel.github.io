@@ -136,7 +136,9 @@ export default function ThinkerSelectionPane({
                         {pick.country ? ` · ${pick.country}` : ''} · {pick.discipline}
                       </span>
                     </div>
-                    <p className="thinker-concept">{pick.conceptTriggered}</p>
+                    <p className={pick.hook ? 'thinker-hook' : 'thinker-concept'}>
+                      {pick.hook || pick.conceptTriggered}
+                    </p>
                     <p className="thinker-reason">{pick.whySelected}</p>
                   </div>
                 </button>
@@ -180,7 +182,9 @@ export default function ThinkerSelectionPane({
                         {selection.blindsided.discipline}
                       </span>
                     </div>
-                    <p className="thinker-concept">{selection.blindsided.conceptChallenged}</p>
+                    <p className={selection.blindsided.hook ? 'thinker-hook' : 'thinker-concept'}>
+                      {selection.blindsided.hook || selection.blindsided.conceptChallenged}
+                    </p>
                     <p className="thinker-reason">{selection.blindsided.whyBlindsided}</p>
                   </div>
                 </button>

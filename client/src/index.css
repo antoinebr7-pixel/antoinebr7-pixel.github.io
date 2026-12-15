@@ -1226,3 +1226,31 @@ a {
   .topbar-actions { width: 100%; justify-content: space-between; }
   .schools-page { margin-top: 12px; }
 }
+
+.thinker-hook {
+  font: 700 17px/1.35 Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  margin: 2px 0 6px;
+}
+
+.thinker-card.blindsided .thinker-hook {
+  color: var(--blind-ink);
+}
+
+.sticky-note {
+  margin: 26px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font: 17.5px/1.55 Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+}
+
+.sticky-note strong {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--blind-ink);
+  margin-right: 8px;
+}
