@@ -251,7 +251,20 @@ a {
   border-bottom-color: var(--ink);
 }
 
+.news-sync-status select {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
 .news-sync-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
   padding: 8px 20px;
   font-size: 11.5px;
   color: var(--ink-muted);

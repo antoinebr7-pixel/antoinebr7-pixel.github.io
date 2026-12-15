@@ -91,6 +91,22 @@ async function streamAgentReading({ body, signal, onStep }) {
   return finalResult;
 }
 
+function publicationTime(story) {
+  const published = Date.parse(story.publishedAt);
+  return Number.isFinite(published) ? published : Date.parse(story.addedAt);
+}
+
+function sortStories(stories, order = 'newest') {
+  const direction = order === 'newest' ? -1 : 1;
+  return [...stories].sort((a, b) => {
+    const first = publicationTime(a);
+    const second = publicationTime(b);
+    if (Number.isNaN(first)) return Number.isNaN(second) ? 0 : 1;
+    if (Number.isNaN(second)) return -1;
+    return direction * (first - second);
+  });
+}
+
 export default function App() {
   const [activeView, setActiveView] = useState('news');
   const [readingStory, setReadingStory] = useState(false);
@@ -113,6 +129,7 @@ export default function App() {
   const [thinkers, setThinkers] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [activeCategory, setActiveCategory] = useState('All');
+  const [sortOrder, setSortOrder] = useState('newest');
   const [stories, setStories] = useState([]);
   const [customStories, setCustomStories] = useState([]);
   const [newsUpdatedAt, setNewsUpdatedAt] = useState('');
@@ -311,7 +328,7 @@ export default function App() {
             const eData = await editionRes.json();
             staticEditionRef.current = eData;
             setStaticEdition(eData);
-            const fetchedStories = eData.stories || [];
+            const fetchedStories = sortStories(eData.stories || []);
             setCategories(eData.categories || DEFAULT_CATEGORIES);
             setStories(fetchedStories);
             if (eData.generatedAt) setNewsUpdatedAt(eData.generatedAt);
@@ -679,7 +696,9 @@ export default function App() {
         <main className={`workspace ${readingStory ? 'show-story' : 'show-headlines'}`}>
           <button className="mobile-back text-btn" onClick={showHeadlines}>← Headlines</button>
           <NewsSidebar
-            stories={visibleStories}
+            stories={IS_STATIC_EDITION ? sortStories(visibleStories, sortOrder) : visibleStories}
+            sortOrder={sortOrder}
+            onSortChange={setSortOrder}
             categories={categories}
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}

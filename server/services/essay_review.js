@@ -11,6 +11,11 @@ Never assume motives, legal effects, audience reactions or success. Flag gaps in
 Find a tension the reader might miss. Look for a surprising consequence, a second audience or a
 principle that cuts both ways. Never manufacture a paradox. Explain how one idea from a named
 work leads to that insight. Avoid reducing a tradition to a slogan.
+After the opening, give the reader a short paragraph on why this thinker pursued the question.
+Name the work and the problem it addressed. When reliably established, describe one relevant
+event, debate or institution of the period and explain how it shaped the argument. Distinguish
+the original problem from today's application. Avoid invented motives, dates or causal links.
+When historical details are uncertain, explain the intellectual debate within the work instead.
 Give the strongest rival interpretation available from the same idea. Identify what evidence
 would favor it. Vary the structure with the story instead of following a paragraph template.
 Use the last body paragraph to draw a conclusion. State what this lens helps us notice about
@@ -35,7 +40,7 @@ the argument or "omit". Do not supply quotations in prose or invent a source.
 Return a single JSON object with verdict "revise" and a complete edited "essay", or verdict "withhold"
 if the facts or textual basis cannot sustain an essay. Include a brief "objection" naming the main issue.
 The essay must include headline, keyConcepts, textsReferenced, reading (3–5 short paragraphs,
-about 200–250 words total), blindsidedNote (heading and text explaining a specific limit),
+about 230–300 words total), blindsidedNote (heading and text explaining a specific limit),
 closingQuestion (one open question tied to the story), and passageKey. Use vivid everyday English.
 No advice, first-person impersonation, or claims of certainty about the thinker's reaction.`;
 

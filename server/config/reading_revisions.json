@@ -1,0 +1,19 @@
+{
+  "news_d55007c7ea03:karl_popper": {
+    "headline": "If the chip deal goes wrong, who will be able to say so?",
+    "keyConcepts": ["Piecemeal reform", "Open criticism"],
+    "textsReferenced": ["The Open Society and Its Enemies, vol. I, chapter 9 (1945)"],
+    "reading": [
+      "The proposed $11 billion acquisition of JSR by Mitsui Chemicals raises a question for Japan’s chip industry. If two research teams disagree about the most promising technology, will both still get a chance to prove their case?",
+      "Karl Popper came to this question of dissent through politics. In 1938, Nazi Germany annexed his native Austria. Popper was teaching in New Zealand. The annexation helped turn his attention to the appeal of authoritarian rule. During the Second World War he wrote The Open Society and Its Enemies, published in 1945.",
+      "In chapter 9, Popper takes issue with Plato’s ambition to design an ideal state. What happens when people suffer under a plan whose benefits lie far in the future? Its architects can always ask for more time. Popper preferred to start with a specific harm, try a remedy and give the people affected a chance to challenge it. He called this piecemeal engineering.",
+      "A merger is a long way from a political constitution. But suppose a combined research division backs one approach to making the light-sensitive materials used in chip production. An early setback might call for patience. It might also be the first sign that a rival team had a better idea. How would management find out if it had already closed that team’s lab?",
+      "The decision with the greatest consequences for innovation may come well after the deal is signed, when someone decides whether to keep funding the experiment that could prove the company wrong."
+    ],
+    "blindsidedNote": {
+      "heading": "What if the merger makes disagreement affordable?",
+      "text": "Two independent firms might each struggle to fund even one costly experiment. If a combined company could sustain competing teams and let independent reviewers compare their results, consolidation could give dissenting researchers more room to work. Popper’s argument alone cannot tell us which arrangement would fund those trials."
+    },
+    "closingQuestion": "What evidence should persuade JSR’s research directors to give a discarded idea another year of funding?"
+  }
+}

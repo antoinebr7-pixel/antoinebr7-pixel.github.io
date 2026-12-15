@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 function formatRelativeTime(iso) {
   if (!iso) return '';
@@ -36,6 +36,8 @@ function formatEditionDateTime(iso) {
 
 export default function NewsSidebar({
   stories,
+  sortOrder,
+  onSortChange,
   categories,
   activeCategory,
   onSelectCategory,
@@ -52,11 +54,13 @@ export default function NewsSidebar({
 }) {
   const [customInput, setCustomInput] = useState('');
   const [archiveQuery, setArchiveQuery] = useState('');
+  const listRef = useRef(null);
   const [visibleCount, setVisibleCount] = useState(30);
 
   useEffect(() => {
     setVisibleCount(30);
-  }, [activeCategory, archiveQuery]);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [activeCategory, archiveQuery, sortOrder]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -154,11 +158,18 @@ export default function NewsSidebar({
 
       <div id="news-edition-bar" className="news-sync-status">
         {isStaticEdition
-          ? `Archive · ${totalArchiveCount ?? stories.length} stories · Updated ${editionLabel}`
+          ? `${totalArchiveCount ?? stories.length} stories · Updated ${editionLabel}`
           : `Edition · ${editionLabel}`}
+        {isStaticEdition && (
+          <select aria-label="Sort by publication date" value={sortOrder}
+            onChange={event => onSortChange(event.target.value)}>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        )}
       </div>
 
-      <div className="news-list">
+      <div className="news-list" ref={listRef}>
         {loadingNews && stories.length === 0 ? (
           <div style={{ padding: '20px' }}>
             {[0, 1, 2, 3, 4].map((idx) => (
@@ -218,7 +229,7 @@ export default function NewsSidebar({
                   className="text-btn"
                   onClick={() => setVisibleCount((prev) => prev + 30)}
                 >
-                  Show older stories ({remainingCount} remaining)
+                  Show more stories ({remainingCount} remaining)
                 </button>
               </div>
             )}

@@ -1022,7 +1022,7 @@ const RAW_THINKERS = [
       {
         text: 'The Open Society and Its Enemies I, Ch. 9',
         mechanism:
-          'Utopian "holistic engineering" attempts total redesign at once and must suppress dissent when unintended effects emerge; "piecemeal engineering" stays small enough to audit and reverse.',
+          'After Nazi Germany annexed Austria in 1938, Popper turned to political philosophy in New Zealand. In this wartime work published in 1945, he contrasts remaking society according to an ideal with tackling identifiable harms through reforms people can criticize and correct. Size alone does not settle the distinction.',
       },
       {
         text: 'The Open Society and Its Enemies I, Ch. 7',

@@ -4,6 +4,7 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 const root = new URL('../../client/dist/', import.meta.url);
 const read = async url => JSON.parse(await readFile(url, 'utf8'));
 const notes = await read(new URL('../config/edition_notes.json', import.meta.url));
+const revisions = await read(new URL('../config/reading_revisions.json', import.meta.url));
 const internal = new Set(['editVersion', 'archiveEdits', 'advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
   'articleExcerpt', 'factBrief', 'rawGroundingResponse']);
 const publish = (url, data) => writeFile(url, JSON.stringify(data,
@@ -35,6 +36,9 @@ for (const file of await readdir(stories)) {
   const bundle = await read(url);
   const id = file.slice(0, -5);
   applyNotes(id, bundle);
+  for (const [key, reading] of Object.entries(bundle.readings || {})) {
+    if (revisions[key]) Object.assign(reading, revisions[key]);
+  }
   const reviewed = Object.values(bundle.readings || {}).filter(item => item.passageKey);
   if (bundle.selection && reviewed.length) {
     bundle.selection.reviewedPassages = Object.fromEntries(
