@@ -1,6 +1,13 @@
 import { SourcePassage } from './Editorial.jsx';
 import React, { useState, useEffect } from 'react';
 
+function renderInlineItalics(text) {
+  if (typeof text !== 'string' || !text.includes('*')) return text;
+  const cleaned = text.replace(/\*\*([^*]+)\*\*/g, '*$1*');
+  const parts = cleaned.split(/\*([^*\n]+)\*/g);
+  return parts.map((part, i) => (i % 2 === 1 ? <em key={i}>{part}</em> : part));
+}
+
 export default function ThinkerReadingPane({
   story,
   selection,
@@ -75,6 +82,7 @@ export default function ThinkerReadingPane({
 
   const isBlindsided = activeRole === 'blindsided';
   const isHighRetention = Boolean(reading?.stickyNote);
+  const hasModernTwist = Boolean(reading?.modernTwist?.text);
   const latestStep = readingSteps[readingSteps.length - 1];
 
   return (
@@ -126,9 +134,30 @@ export default function ThinkerReadingPane({
           )}
         </div>
 
-        <p className="reading-story-context">
-          Reading story: <strong>{story.title}</strong> ({story.source})
-        </p>
+        <div className="reading-news-header">
+          <div className="story-meta-line">
+            <span className="story-meta-cat">{story.category}</span>
+            <span>·</span>
+            <span>{story.source}</span>
+            {story.url && (
+              <>
+                <span>·</span>
+                <a
+                  href={story.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="story-source-link"
+                >
+                  Source
+                </a>
+              </>
+            )}
+          </div>
+          <h2 className="reading-news-title">{story.title}</h2>
+          {(selection?.newsSummary || story.snippet) && (
+            <p className="reading-news-summary">{selection?.newsSummary || story.snippet}</p>
+          )}
+        </div>
 
         {activeThinker && (
           <header className="thinker-hero">
@@ -139,11 +168,17 @@ export default function ThinkerReadingPane({
             />
             <div>
               <p className={`thinker-hero-role ${isBlindsided ? 'blindsided' : ''}`}>
-                {isBlindsided
-                  ? 'Blindsided by this event'
-                  : activeRole === 'directory'
-                  ? 'Selected from explorer'
-                  : 'Selected by agent'}
+                {isHighRetention
+                  ? isBlindsided
+                    ? 'Active lens · Blindsided by this event'
+                    : activeRole === 'directory'
+                      ? 'Active lens · Selected from explorer'
+                      : 'Active lens'
+                  : isBlindsided
+                    ? 'Blindsided by this event'
+                    : activeRole === 'directory'
+                      ? 'Selected from explorer'
+                      : 'Selected by agent'}
               </p>
               <div className="directory-name-row" style={{ marginBottom: 4 }}>
                 <h1 className="thinker-hero-name" style={{ margin: 0 }}>{activeThinker.name}</h1>
@@ -153,7 +188,10 @@ export default function ThinkerReadingPane({
                 {activeThinker.lifespan}
                 {activeThinker.country ? ` · ${activeThinker.country}` : ''}
                 {isHighRetention && reading?.textsReferenced?.length ? (
-                  ` · ${reading.textsReferenced.join(', ')}`
+                  <>
+                    {' · '}
+                    <em>{reading.textsReferenced.join(', ')}</em>
+                  </>
                 ) : (
                   <>
                     {' · '}
@@ -231,7 +269,7 @@ export default function ThinkerReadingPane({
                 ? `Deep dive · ${reading.textsReferenced.join(' · ')}`
                 : 'AI interpretation'}
             </span>
-            <h2 className="essay-headline">{reading.headline}</h2>
+            <h2 className="essay-headline">{renderInlineItalics(reading.headline)}</h2>
             {!isHighRetention && reading.textsReferenced?.length > 0 && (
               <p className="texts-referenced-line">
                 Works discussed · {reading.textsReferenced.join(' · ')}
@@ -240,23 +278,55 @@ export default function ThinkerReadingPane({
 
             <SourcePassage thinker={activeThinker} passageKey={reading.passageKey} />
 
-            <div className="essay-body">
-              {(reading.reading || []).map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
+            {hasModernTwist && (reading.reading || []).length >= 3 ? (
+              <>
+                <h3 className="reading-section-label">The idea &amp; its setting</h3>
+                <div className="essay-body">
+                  {reading.reading.slice(0, 2).map((para, idx) => (
+                    <p key={idx}>{renderInlineItalics(para)}</p>
+                  ))}
+                </div>
+                <h3 className="reading-section-label">Through their eyes</h3>
+                <div className="essay-body">
+                  {reading.reading.slice(2).map((para, idx) => (
+                    <p key={idx + 2}>{renderInlineItalics(para)}</p>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="essay-body">
+                {(reading.reading || []).map((para, idx) => (
+                  <p key={idx}>{renderInlineItalics(para)}</p>
+                ))}
+              </div>
+            )}
 
             {reading.blindsidedNote?.text && (
               <div className={`blindspot-callout ${isBlindsided ? 'blindsided' : ''}`}>
                 <h3 className="blindspot-heading">{reading.blindsidedNote.heading}</h3>
-                <p className="blindspot-text">{reading.blindsidedNote.text}</p>
+                <p className="blindspot-text">{renderInlineItalics(reading.blindsidedNote.text)}</p>
               </div>
+            )}
+
+            {hasModernTwist && (
+              <section className="modern-twist">
+                <h3 className="modern-twist-heading">
+                  Modern twist
+                  {reading.modernTwist.title && (
+                    <>
+                      {' · '}
+                      <em>{reading.modernTwist.title.replace(/^\*+|\*+$/g, '')}</em>
+                    </>
+                  )}
+                </h3>
+                <p className="modern-twist-text">{renderInlineItalics(reading.modernTwist.text)}</p>
+              </section>
             )}
 
             {reading.stickyNote ? (
               <p className="sticky-note">
                 <strong>Sticky note:</strong>{' '}
-                {reading.stickyNote.replace(/^sticky\s*note:\s*/i, '')}
+                {renderInlineItalics(reading.stickyNote.replace(/^sticky\s*note:\s*/i, ''))}
               </p>
             ) : (
               reading.closingQuestion && (
