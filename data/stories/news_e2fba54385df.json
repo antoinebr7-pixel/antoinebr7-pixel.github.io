@@ -1,0 +1,290 @@
+{
+  "story": {
+    "id": "news_e2fba54385df",
+    "title": "Whoever masters AI phobia will succeed Trump",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/2bc5c5c0-c12e-4c1e-934d-6b792bec5f3c",
+    "publishedAt": "2026-12-15T12:03:27.000Z",
+    "addedAt": "2026-12-15T19:17:27.282Z",
+    "snippet": "No one in US politics has yet found a vocabulary to channel the public’s anxieties about the technology",
+    "category": "Society",
+    "thinkerIds": [
+      "peter_sloterdijk",
+      "rene_girard",
+      "john_stuart_mill"
+    ]
+  },
+  "selection": {
+    "disagreement": "Sloterdijk views public fear as unbanked rage awaiting a collector, while Girard sees it as a crisis requiring a sacrificial target.",
+    "counterevidence": "Sloterdijk is weakened if voters prioritize technical tax reform over emotional narratives. Girard is weakened if public anxiety remains fragmented across many small issues.",
+    "historicalParallel": "",
+    "newsSummary": "Reporting from December 2026 identifies a political vacuum where US voters fear AI’s impact on jobs. The 2028 election may favor whoever masters this phobia, treating public anxiety as a strategic resource rather than a problem to be solved.",
+    "articleQuote": {
+      "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+      "source": "Generative Scapegoating (in Violent Origins, 1987)",
+      "thinkerId": "rene_girard",
+      "thinkerName": "René Girard"
+    },
+    "recommended": [
+      {
+        "thinkerId": "peter_sloterdijk",
+        "name": "Peter Sloterdijk",
+        "lifespan": "born 1947",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/peter_sloterdijk.jpg",
+        "quote": {
+          "text": "Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.",
+          "source": "Critique of Cynical Reason (1983)"
+        },
+        "hook": "Uncollected rage is a bank account waiting for an owner.",
+        "conceptTriggered": "Thymotic Banking",
+        "whySelected": "He tracks how public indignation becomes a resource. When institutions fail to validate people's fear, a political entrepreneur arrives to bank that energy. The vocabulary mentioned is the ledger for this new account."
+      },
+      {
+        "thinkerId": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        },
+        "hook": "A crowd in a panic always looks for a face.",
+        "conceptTriggered": "Scapegoat Mechanism",
+        "whySelected": "He explains how a vocabulary of fear works by focusing many rival anxieties onto one object. If AI becomes the target, the politician who points the finger first gains the power to unify the fragmented public."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "john_stuart_mill",
+      "name": "John Stuart Mill",
+      "lifespan": "1806–1873",
+      "discipline": "Philosophy",
+      "country": "United Kingdom",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/john_stuart_mill.jpg",
+      "quote": {
+        "text": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.",
+        "source": "On Liberty Ch. 1 (1859)"
+      },
+      "hook": "Rational debate should drain the swamp of public panic.",
+      "conceptChallenged": "Epistemic Fallibilism",
+      "whyBlindsided": "Mill assumes that open contestation and evidence eventually dissolve irrational public panics. He is blindsided by a political strategy that treats fear as a durable resource to be harnessed rather than a mistake to be corrected."
+    },
+    "groundingMode": "gemini-search",
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "cached": false
+  },
+  "readings": {
+    "news_e2fba54385df:peter_sloterdijk": {
+      "thinkerId": "peter_sloterdijk",
+      "role": "recommended",
+      "headline": "Political power belongs to the architect of collective anxiety",
+      "keyConcepts": [
+        "Thymos",
+        "Foams"
+      ],
+      "textsReferenced": [
+        "Rage and Time",
+        "Spheres III: Foams"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.",
+        "source": "Critique of Cynical Reason (1983)"
+      },
+      "reading": [
+        "The 2028 election is a race to consolidate these *foams* of AI anxiety. While citizens currently live in isolated bubbles of fear regarding job security, they lack a shared narrative. The winner will not be the best technocrat, but the leader who provides a vocabulary to aggregate these millions of private, fragile fears into a single, powerful political asset.",
+        "He describes modern society as *foams*, a collection of millions of co-isolated bubbles sharing fragile, thin walls, rather than a single, unified protective sphere.",
+        "The 2028 election is a race to consolidate these *foams* of AI anxiety. While citizens currently live in isolated bubbles of fear regarding job security, they lack a shared narrative. The winner will not be the best technocrat, but the leader who provides a vocabulary to aggregate these millions of private, fragile fears into a single, powerful political asset."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Outrage Algorithm",
+        "text": "Research in Nature Human Behaviour confirms that posts expressing moral outrage receive significantly higher engagement, effectively acting as a digital thymotic bank. Algorithms have already mastered the vocabulary of phobia that politicians are only now beginning to learn, turning private anxieties into a measurable, high-frequency political currency."
+      },
+      "stickyNote": "Treat your indignation as a currency that political actors are actively trying to borrow.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "If AI integration becomes as mundane as domestic plumbing, the expected explosion of rage may simply evaporate into a quiet, bureaucratic shrug. The theory fails if the public treats technology like a tool rather than a threat to their dignity, like a hammer that is ignored until it breaks."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "peter_sloterdijk",
+        "name": "Peter Sloterdijk",
+        "lifespan": "born 1947",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "originDetail": "Karlsruhe",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/peter_sloterdijk.jpg",
+        "majorWorks": [
+          "Critique of Cynical Reason",
+          "Spheres III: Foams",
+          "Rage and Time",
+          "You Must Change Your Life"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Cynicism is enlightened false consciousness. It is that modernized, unhappy consciousness, on which enlightenment has labored both successfully and in vain.",
+          "source": "Critique of Cynical Reason (1983)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_e2fba54385df:rene_girard": {
+      "thinkerId": "rene_girard",
+      "role": "recommended",
+      "headline": "Power belongs to the politician who names the next sacrificial victim.",
+      "keyConcepts": [
+        "Mimetic Desire",
+        "Scapegoat Mechanism"
+      ],
+      "textsReferenced": [
+        "The Scapegoat",
+        "Violence and the Sacred"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+        "source": "Generative Scapegoating (in Violent Origins, 1987)"
+      },
+      "reading": [
+        "Writing during the 20th-century erosion of traditional social hierarchies, Girard identified *Mimetic Desire*—the way we want things only because others want them—and the *Scapegoat Mechanism*, the process where a community restores peace by blaming one outsider for its internal chaos.",
+        "He used the *Plague* in literature as a metaphor for social breakdown: when everyone becomes a mirror image of their rival, the resulting 'undifferentiation' creates a violent panic that only a single, visible victim can resolve.",
+        "As the 2028 election nears, AI acts as the modern 'plague,' blurring the lines between job security and geopolitical ruin. The politician who 'masters' this phobia isn't solving a technical problem; they are performing a ritual. By focusing public anxiety onto a single technological 'monster,' they provide the vocabulary to turn a fragmented crowd into a unified movement."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Mimetic Trap",
+        "text": "Billionaire Peter Thiel, a student of Girard, argues that modern competition is often a 'mimetic trap' where companies copy each other into profitless rivalry. He suggests the most successful actors avoid the crowd entirely, yet the FT report shows that in politics, the crowd’s shared imitation of fear remains the ultimate source of leverage."
+      },
+      "stickyNote": "Before joining a crowd’s outrage, check if you actually hate the target or if you are just imitating the person next to you.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "If voters demand boring, technical safety standards instead of a dramatic villain, Girard’s ritual fails. Some fires are just mechanical failures, not the work of a witch who must be burned to stop the smoke."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "originDetail": "Avignon / Stanford",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/rene_girard.jpg",
+        "majorWorks": [
+          "Deceit, Desire, and the Novel",
+          "Violence and the Sacred",
+          "The Scapegoat",
+          "Battling to the End"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    },
+    "news_e2fba54385df:john_stuart_mill": {
+      "thinkerId": "john_stuart_mill",
+      "role": "blindsided",
+      "headline": "Political power now flows from curating fear rather than curing it",
+      "keyConcepts": [
+        "Harm Principle",
+        "Dead Dogma"
+      ],
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.",
+        "source": "On Liberty Ch. 1 (1859)"
+      },
+      "reading": [
+        "Mill wrote during the Victorian era's stifling social conformity. He defined the *Harm Principle*, which restricts state power to preventing tangible injury to others, and warned against *Dead Dogma*, or truths that become useless because they are never challenged.",
+        "He illustrated this with a person crossing a broken bridge: a bystander may warn them of the danger, but cannot forcibly stop them unless the person is unaware of the risk or about to fall.",
+        "Mill would see 'mastering AI phobia' as a perversion of the bridge warning. Instead of clarifying the *Harm Principle* to protect jobs or safety, politicians are treating public anxiety as a resource to be 'harnessed' for the 2028 election. They aren't pointing out the broken bridge to save the traveler; they are keeping it broken to ensure the traveler needs a guide."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Amygdala Election",
+        "text": "Political psychology research, such as John Hibbing’s *Predisposed*, shows that voters with high physiological sensitivity to threats are more likely to support protective, authoritarian policies. This suggests that AI phobia isn't a debate to be won with Mill’s logic, but a biological lever that bypasses the marketplace of ideas entirely."
+      },
+      "stickyNote": "Treat every public fear as a product someone is trying to sell you.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Mill assumes that 'living contestation' eventually exposes irrational panics. He is blindsided by a political landscape where fear isn't a bug to be debugged, but a feature to be optimized—like a fire kept burning just to sell blankets."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "john_stuart_mill",
+        "name": "John Stuart Mill",
+        "lifespan": "1806–1873",
+        "discipline": "Philosophy",
+        "country": "United Kingdom",
+        "originDetail": "England",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/john_stuart_mill.jpg",
+        "majorWorks": [
+          "On Liberty",
+          "Utilitarianism",
+          "Considerations on Representative Government"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others.",
+          "source": "On Liberty Ch. 1 (1859)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "story": {
+    "id": "news_f0d73489c9f7",
+    "title": "How Africa could grow faster",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/46fd1786-fe39-4d01-a3e2-d5081d69dc32",
+    "publishedAt": "2026-12-15T18:17:39.000Z",
+    "addedAt": "2026-12-15T19:17:27.282Z",
+    "snippet": "The continent has weathered shocks to expand at 4.6 per cent this year, but must do better",
+    "category": "Economy",
+    "thinkerIds": [
+      "ibn_khaldun",
+      "frantz_fanon",
+      "marcus_aurelius"
+    ]
+  },
+  "selection": {
+    "disagreement": "While Ibn Khaldun focuses on the fiscal exhaustion of sedentary elites, Frantz Fanon emphasizes the structural entrapment of comprador intermediaries.",
+    "counterevidence": "Ibn Khaldun’s model would be weakened if technological productivity gains decoupled growth from traditional tax-base exhaustion. Frantz Fanon’s theory would be weakened if local elites successfully leveraged foreign capital to build autonomous, non-extractive domestic industries.",
+    "historicalParallel": "",
+    "newsSummary": "Africa’s economy grew by 4.6 per cent in 2026 despite global shocks, yet the continent faces pressure to accelerate development. The core tension lies in balancing resilient growth against the need for more robust, sustainable structural transformation.",
+    "articleQuote": {
+      "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+      "source": "The Muqaddimah III.38 (1377)",
+      "thinkerId": "ibn_khaldun",
+      "thinkerName": "Ibn Khaldun"
+    },
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        },
+        "hook": "Growth requires solid foundations, not just the appearance of wealth.",
+        "conceptTriggered": "Fiscal-Revenue Curve",
+        "whySelected": "The continent’s 4.6 per cent growth is a fragile baseline that risks stagnation if elites prioritize short-term extraction over broad enterprise. Sustainable expansion depends on whether these gains foster genuine internal cohesion or merely inflate the costs of governing."
+      },
+      {
+        "thinkerId": "frantz_fanon",
+        "name": "Frantz Fanon",
+        "lifespan": "1925–1961",
+        "discipline": "Political Theory",
+        "country": "Martinique",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/frantz_fanon.webp",
+        "quote": {
+          "text": "Each generation must, out of relative obscurity, discover its mission, fulfill it, or betray it.",
+          "source": "The Wretched of the Earth Ch. 4 (1961)"
+        },
+        "hook": "True growth requires breaking the cycle of the middleman.",
+        "conceptTriggered": "Comprador Elites",
+        "whySelected": "African economic acceleration is often throttled by domestic elites who act as intermediaries for foreign capital rather than building local productive capacity. Real progress demands moving beyond this role to forge a mission that serves the continent's own future."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "marcus_aurelius",
+      "name": "Marcus Aurelius",
+      "lifespan": "121–180 CE",
+      "discipline": "Philosophy",
+      "country": "Italy",
+      "school": "Classical & Ancient Ethics",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/marcus_aurelius.jpg",
+      "quote": {
+        "text": "That which is not good for the bee-hive, cannot be good for the bee.",
+        "source": "Meditations, Book VI, §49 in Project Gutenberg 2680"
+      },
+      "hook": "Why obsess over growth when the hive is already struggling?",
+      "conceptChallenged": "Civic Sympatheia",
+      "whyBlindsided": "He assumes that a leader’s primary duty is maintaining the health of the existing hive through steady stewardship rather than chasing external growth metrics. He would be surprised that the focus is on accelerating speed rather than securing the community against inevitable volatility."
+    },
+    "groundingMode": "gemini-search",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_f0d73489c9f7:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "role": "recommended",
+      "headline": "Shared sacrifice builds nations; luxury and high taxes destroy them.",
+      "keyConcepts": [
+        "Asabiyyah",
+        "Umran"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah (Prolegomena)"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+        "source": "The Muqaddimah III.38 (1377)"
+      },
+      "reading": [
+        "Writing after the Black Death decimated North Africa’s population, Ibn Khaldun developed *asabiyyah*, the group solidarity born of shared struggle, and *umran*, the structural laws governing how civilizations grow and decay.",
+        "He famously compared the life of a state to a human life, noting how the desert nomad’s toughness dissolves into the city dweller’s soft entitlement over three generations.",
+        "Africa’s 4.6% growth is a fragile metric if it lacks the *asabiyyah* to bind citizens to a common purpose. When states impose heavy fiscal burdens to fund urban elites, they stifle the very enterprise needed to sustain that growth. Without the discipline of the \"desert,\" wealth becomes a ritual of power rather than a foundation for the future."
+      ],
+      "passageKey": "primary",
+      "modernTwist": {
+        "title": "The Resource Curse",
+        "text": "The \"Resource Curse\" mirrors Khaldun’s warning about easy wealth. Research on extractive economies shows that when revenue comes from oil or minerals rather than broad-based productivity, the social bonds required for stable growth never form, leaving the state vulnerable to the same decay Khaldun observed in 14th-century dynasties."
+      },
+      "stickyNote": "Judge a society by its willingness to sacrifice today for a shared tomorrow.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Khaldun’s cyclical view ignores how digital infrastructure can bypass physical geography. Globalized capital might sustain a state even after its social glue has dried, like a skyscraper held up by external scaffolding after its foundation has cracked."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "originDetail": "Tunis / North Africa",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Pioneered historical sociology, fiscal-cycle economics, and social cohesion theory (Asabiyyah) four centuries before European sociology.",
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "majorWorks": [
+          "The Muqaddimah (Prolegomena)"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Developed a critical, empirical method for verifying historical truth against social possibility.",
+          "politicalAnthropological": "Pioneered historiography, sociology, fiscal-imperial cycles, and social cohesion theory (Asabiyyah)."
+        },
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    },
+    "news_f0d73489c9f7:frantz_fanon": {
+      "thinkerId": "frantz_fanon",
+      "role": "recommended",
+      "headline": "Growth without structural change is merely a change of masters.",
+      "keyConcepts": [
+        "Comprador Bourgeoisie",
+        "Compartmentalization"
+      ],
+      "textsReferenced": [
+        "The Wretched of the Earth"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Each generation must, out of relative obscurity, discover its mission, fulfill it, or betray it.",
+        "source": "The Wretched of the Earth Ch. 4 (1961)"
+      },
+      "reading": [
+        "Writing during the Algerian War of Independence, Fanon identified the *comprador bourgeoisie*—a local elite acting as middlemen for foreign capital—and *compartmentalization*, the spatial and legal division between protected zones of wealth and marginalized zones of raw police control.",
+        "He famously described the colonial town as a world of bright lights and paved streets, sharply contrasted against the native quarter, a cramped, starving space where the state’s only language is the policeman’s baton.",
+        "Fanon would view the reported 4.6% growth as a hollow metric if it remains trapped within elite financial hubs. If this expansion relies on exporting raw materials managed by a small domestic class, it merely updates the *comprador* role. True acceleration requires dismantling the divide between the paved city and the neglected periphery to serve local needs rather than foreign ledgers."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "Digital Leapfrogging",
+        "text": "World Bank data on elite capture confirms that economic windfalls are frequently absorbed by the top 1% of the political class. However, the rise of mobile banking in Africa disrupts Fanon’s spatial divide, allowing the marginalized to access capital directly without waiting for the elite to build the roads."
+      },
+      "stickyNote": "Distinguish between a nation building its own tools and one merely renting them.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Fanon ignores how technical central-banking reforms or multi-ethnic trade blocs can foster stability without total systemic rupture. He treats the global economy as a zero-sum battlefield, missing the quiet utility of a well-managed ledger, like a surgeon ignoring the patient's health to focus only on the scalpel."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "frantz_fanon",
+        "name": "Frantz Fanon",
+        "lifespan": "1925–1961",
+        "discipline": "Political Theory",
+        "country": "Martinique",
+        "originDetail": "Martinique / Algeria",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/frantz_fanon.webp",
+        "majorWorks": [
+          "The Wretched of the Earth",
+          "Black Skin, White Masks"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Each generation must, out of relative obscurity, discover its mission, fulfill it, or betray it.",
+          "source": "The Wretched of the Earth Ch. 4 (1961)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_f0d73489c9f7:marcus_aurelius": {
+      "thinkerId": "marcus_aurelius",
+      "role": "blindsided",
+      "headline": "Growth is a vanity; only the health of the hive matters.",
+      "keyConcepts": [
+        "Phantasiai",
+        "Prohairesis"
+      ],
+      "textsReferenced": [
+        "Meditations"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "That which is not good for the bee-hive, cannot be good for the bee.",
+        "source": "Meditations, Book VI, §49 in Project Gutenberg 2680"
+      },
+      "reading": [
+        "Aurelius wrote while the Antonine Plague and Germanic wars threatened Rome, practicing *Phantasiai*—stripping away emotional labels to see events as bare facts—and *Prohairesis*, the discipline of separating one’s own reasoned choices from external shocks.",
+        "He famously observed that what is not good for the swarm cannot be good for the bee, viewing the individual as a limb of a single living body that must function in harmony.",
+        "A 4.6% growth rate is a bare physical fact, but the urge to grow 'faster' is an added judgment that risks the hive’s stability. If leaders chase percentages by overextending social duty, they harm the collective. Like a bee hoarding honey at the cost of the swarm's health, reckless acceleration ignores the duty of steady, reasoned stewardship."
+      ],
+      "passageKey": "primary",
+      "modernTwist": {
+        "title": "The Easterlin Paradox",
+        "text": "This economic theory suggests that beyond a certain point, increased national wealth does not correlate with increased happiness. It validates Aurelius’s skepticism of 'more,' suggesting that once the hive is fed, chasing faster growth is a ritual of status rather than a benefit to the swarm."
+      },
+      "stickyNote": "Strip away the adjectives to see the data for what it actually is.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Aurelius assumes the hive’s structure is inherently worth preserving. If the current system is a cage rather than a home, his focus on duty becomes a tool for stagnation, like polishing the brass on a sinking ship."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "marcus_aurelius",
+        "name": "Marcus Aurelius",
+        "lifespan": "121–180 CE",
+        "discipline": "Philosophy",
+        "country": "Italy",
+        "originDetail": "Roman Empire",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/marcus_aurelius.jpg",
+        "majorWorks": [
+          "Meditations"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "That which is not good for the bee-hive, cannot be good for the bee.",
+          "source": "Meditations, Book VI, §49 in Project Gutenberg 2680"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    }
+  }
+}

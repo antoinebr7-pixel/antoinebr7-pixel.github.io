@@ -1,0 +1,289 @@
+{
+  "story": {
+    "id": "news_c231dc40c468",
+    "title": "If the AI boom is going to unravel, now would be a good time",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/cbe4e120-977d-48a1-b307-1ff53b30118a",
+    "publishedAt": "2026-12-15T18:05:11.000Z",
+    "addedAt": "2026-12-15T19:17:27.282Z",
+    "snippet": "Given the trillions of dollars yet to be spent, an early reckoning is the lesser evil",
+    "category": "World",
+    "thinkerIds": [
+      "ibn_khaldun",
+      "karl_popper",
+      "rene_girard"
+    ]
+  },
+  "selection": {
+    "disagreement": "While Ibn Khaldun warns that speculative excess signals the inevitable decay of a dynasty, Karl Popper argues that piecemeal reform can correct such errors without systemic collapse.",
+    "counterevidence": "Ibn Khaldun's theory would be weakened if AI infrastructure yields non-cyclical productivity gains that lower costs for the entire population. Karl Popper's approach would be tested if the scale of AI infrastructure is so interconnected that no single component can be safely removed without triggering a total system failure.",
+    "historicalParallel": "The 1990s fiber-optic bubble saw massive over-investment in undersea cables based on speculative demand, mirroring current data center build-outs; however, the 1990s build-out eventually provided the physical foundation for the modern internet, whereas AI's long-term utility remains unproven.",
+    "newsSummary": "The Financial Times warns that a current AI market correction is preferable to the potential waste of $50 trillion in cumulative capital expenditure by 2050. Texas utility data reveals that two-thirds of grid connection requests currently lack signed tenants, signaling speculative infrastructure overbuild.",
+    "articleQuote": {
+      "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+      "source": "The Muqaddimah III.38 (1377)",
+      "thinkerId": "ibn_khaldun",
+      "thinkerName": "Ibn Khaldun"
+    },
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        },
+        "hook": "Massive spending on empty shells is the classic sign of decay.",
+        "conceptTriggered": "Fiscal-Revenue Curve",
+        "whySelected": "The rush to build data centers for non-existent tenants mirrors the late-stage dynastic tendency to prioritize grand, hollow projects over sustainable production. When the tax base or capital pool is exhausted by vanity infrastructure, the entire system becomes brittle."
+      },
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        },
+        "hook": "Fix the specific mistakes now before they become permanent disasters.",
+        "conceptTriggered": "Piecemeal Social Engineering",
+        "whySelected": "Popper would advocate for immediate, small-scale corrections to grid-connection policies rather than waiting for a catastrophic market-wide crash. He views the ability to identify and prune failed infrastructure as the primary strength of an open, self-correcting society."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "rene_girard",
+      "name": "René Girard",
+      "lifespan": "1923–2015",
+      "discipline": "Anthropology",
+      "country": "France",
+      "school": "Anthropology & Mimetic Theory",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/rene_girard.jpg",
+      "quote": {
+        "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+        "source": "Generative Scapegoating (in Violent Origins, 1987)"
+      },
+      "hook": "They think this is a math problem, not a status war.",
+      "conceptChallenged": "Triangular Mimetic Desire",
+      "whyBlindsided": "Girard assumes the AI boom is driven by mimetic rivalry where firms copy each other to gain prestige, making a rational 'reckoning' impossible. He would be surprised that these actors might voluntarily stop their competitive escalation before reaching the point of total mutual destruction."
+    },
+    "groundingMode": "gemini-search",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_c231dc40c468:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "role": "recommended",
+      "headline": "Late-stage empires build monuments for ghosts to hide their exhaustion.",
+      "keyConcepts": [
+        "Asabiyyah",
+        "Umran"
+      ],
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+        "source": "The Muqaddimah III.38 (1377)"
+      },
+      "reading": [
+        "Ibn Khaldun wrote during the 14th-century collapse of North African dynasties. He identified *asabiyyah*, the raw group solidarity forged in shared hardship, and *umran*, the structural laws of social and material possibility that dictate how civilizations grow and rot.",
+        "He observed that while the first generation of a dynasty is frugal and tough, the third generation loses its discipline, spending the treasury on \"monuments and large buildings\" to project a power they no longer possess.",
+        "The $50 trillion AI capex projection represents this late-stage shift from utility to vanity. When Texas regulators report that two-thirds of grid requests lack actual tenants, they describe Khaldunian \"monuments for ghosts.\" Like a sultan hiring mercenaries he cannot afford, firms risk spending $2 trillion on compute before proving the social solidarity of a paying market."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Sunk Cost of Splendor",
+        "text": "In behavioral economics, the sunk cost fallacy explains why we throw good money after bad. Khaldun saw this at a civilizational scale: once an elite commits to a massive infrastructure project, they would rather bankrupt the state than admit the monument is useless, prioritizing the appearance of dominance over the reality of a functioning tax base."
+      },
+      "stickyNote": "Watch for when a project’s physical scale outpaces its actual social utility.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "A sudden leap in AI-driven energy efficiency could break the cycle of resource exhaustion. This would make Khaldun’s theory look like a map of a desert that has since been turned into a lush garden."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "originDetail": "Tunis / North Africa",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Pioneered historical sociology, fiscal-cycle economics, and social cohesion theory (Asabiyyah) four centuries before European sociology.",
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "majorWorks": [
+          "The Muqaddimah (Prolegomena)"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Developed a critical, empirical method for verifying historical truth against social possibility.",
+          "politicalAnthropological": "Pioneered historiography, sociology, fiscal-imperial cycles, and social cohesion theory (Asabiyyah)."
+        },
+        "quote": {
+          "text": "At the beginning of a dynasty, taxation yields a large revenue from small assessments. At the end of a dynasty, taxation yields a small revenue from large assessments.",
+          "source": "The Muqaddimah III.38 (1377)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    },
+    "news_c231dc40c468:karl_popper": {
+      "thinkerId": "karl_popper",
+      "role": "recommended",
+      "headline": "Better to fail small today than collapse under fifty trillion later",
+      "keyConcepts": [
+        "Piecemeal Social Engineering",
+        "Immunizing Stratagems"
+      ],
+      "textsReferenced": [
+        "The Open Society and Its Enemies"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+        "source": "The Logic of Scientific Discovery §6 (1934)"
+      },
+      "reading": [
+        "Writing after the rise of totalitarianism, Popper championed *Piecemeal Social Engineering*, the practice of making small, reversible reforms to address specific harms, and warned against *Immunizing Stratagems*, logical loopholes used to shield failing theories from refutation.",
+        "Popper contrasted the 'Utopian Engineer,' who forces society into a rigid, grand design, with the 'Piecemeal Engineer,' who treats every policy as a testable experiment. He famously used the metaphor of a ship at sea, which must be repaired plank by plank while afloat, rather than being dismantled and rebuilt from scratch in the middle of the ocean.",
+        "The $50 trillion AI projection functions as a Utopian blueprint, ignoring the reality that 66% of Texas grid requests lack tenants. By treating this speculative build-out as an inevitable destiny, firms use *Immunizing Stratagems* to dismiss empty data centers as mere 'growing pains.' An early unraveling is the only way to test the theory before the sunk costs become irreversible."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Megaproject Paradox",
+        "text": "Behavioral economics confirms this via the 'Sunk Cost Fallacy,' where investors irrationally double down on failing projects to avoid admitting error. Research by Bent Flyvbjerg on 'megaprojects' shows that grand infrastructure often fails due to 'strategic misrepresentation.' Popper’s call for early failure is a structural defense against the human tendency to lie about progress to protect a failing investment."
+      },
+      "stickyNote": "Judge a project’s strength by how cheaply it can be canceled.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Popper’s gradualism fails if AI development triggers a 'hard takeoff'—a sudden, exponential leap that outpaces human ability to audit or correct it. His method is a cautious scalpel in a scenario that might require a rapid, total structural overhaul."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "originDetail": "Vienna / London",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/karl_popper.jpg",
+        "majorWorks": [
+          "The Logic of Scientific Discovery",
+          "The Open Society and Its Enemies",
+          "The Poverty of Historicism"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It must be possible for an empirical scientific system to be refuted by experience.",
+          "source": "The Logic of Scientific Discovery §6 (1934)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_c231dc40c468:rene_girard": {
+      "thinkerId": "rene_girard",
+      "role": "blindsided",
+      "headline": "Rivals would rather burn trillions than let a competitor lead",
+      "keyConcepts": [
+        "Mimetic Desire",
+        "Crisis of Undifferentiation"
+      ],
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel",
+        "Violence and the Sacred"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+        "source": "Generative Scapegoating (in Violent Origins, 1987)"
+      },
+      "reading": [
+        "Writing during the Cold War’s nuclear brinkmanship, Girard argued that conflict stems from sameness rather than difference. He identified *Mimetic Desire* as the tendency to covet objects only because a rival does, leading to a *Crisis of Undifferentiation* where competitors become identical, obsessed mirror images of one another.",
+        "Girard illustrated this through the 'triangular' desire of Don Quixote, who ignores the actual world to imitate the chivalric deeds of a fictional knight. The model—not the object—becomes the true focus of the subject's life.",
+        "The $50 trillion AI investment projection is a mimetic race where the technology matters less than the rival's position. When Texas regulators report that two-thirds of grid requests lack tenants, they reveal a speculative void; firms are building 42-gigawatt monuments not for customers, but to avoid being the only one without a seat at the table."
+      ],
+      "passageKey": "primary",
+      "modernTwist": {
+        "title": "The Prestige Trap",
+        "text": "Evolutionary psychology confirms that humans use 'prestige-biased transmission' to copy high-status peers even when the behavior is maladaptive. In the AI boom, the social status of being a 'frontier lab' overrides traditional profit-and-loss metrics, turning billions in sunk costs into a badge of belonging rather than a financial strategy."
+      },
+      "stickyNote": "If you only want it because they have it, you are a mirror, not a master.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "The theory would fail if firms independently abandoned the race based on objective, non-rivalrous data, such as a sudden, universal shift toward austerity. This would be like a school of fish suddenly turning in unison away from a lure, ignoring the movement of the lead fish."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "originDetail": "Avignon / Stanford",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/rene_girard.jpg",
+        "majorWorks": [
+          "Deceit, Desire, and the Novel",
+          "Violence and the Sacred",
+          "The Scapegoat",
+          "Battling to the End"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Man is the creature who does not know what to desire, and he turns to others in order to make up his mind.",
+          "source": "Generative Scapegoating (in Violent Origins, 1987)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    }
+  }
+}
