@@ -97,3 +97,18 @@ test('comparison retries reuse approved readings and stop after three attempts',
     assert.ok(!JSON.stringify(logs).includes(draft.application));
   }
 });
+test('repair missing role before drafting or withhold without spending on essays',async()=>{
+  for(const repair of [true,false]) {
+    const stages=[];
+    const result=await compose(news,[],async(stage,x)=>{
+      stages.push(stage);
+      if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,3)};
+      if(stage==='writer') return {...draft,work:x.profile.works[0]};
+      if(stage==='critic') return review;
+      return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    });
+    assert.equal(!!result,repair);
+    assert.deepEqual(stages.slice(0,2),['route','route']);
+    if(!repair) assert.equal(stages.length,2);
+  }
+});

@@ -38,12 +38,22 @@ function audit(r,draft) {
 }
 export function decision(r,draft) { return audit(r,draft).verdict; }
 
-function shortlist(candidates,recent) {
+function shortlist(candidates,recent,trace) {
   const history = recent.flatMap(s=>s.thinkerIds || []);
-  return candidates.filter(c=>c && Object.hasOwn(profiles,c.id) && clean(c.reason) && clean(c.hook) &&
-    [c.mechanism,c.specificity,c.originality,c.contrast].every(score) &&
-    c.mechanism>=70 && c.specificity>=70 && c.contrast>=50).map(c=>{
-      const count = history.filter(id=>id===c.id).length;
+  return candidates.filter(c=>{
+    let reason;
+    if (!c || !Object.hasOwn(profiles,c.id)) reason='unknown_profile';
+    else if (!['recommended','blindsided'].includes(c.role)) reason='invalid_role';
+    else if (!clean(c.reason) || !clean(c.hook)) reason='invalid_copy';
+    else if (![c.mechanism,c.specificity,c.originality,c.contrast].every(score)) reason='invalid_scores';
+    else if (c.mechanism<70) reason='mechanism';
+    else if (c.specificity<70) reason='specificity';
+    else if (c.contrast<50) reason='contrast';
+    if (reason) trace({stage:'candidate',reason,id:Object.hasOwn(profiles,c?.id)?c.id:undefined,
+      role:['recommended','blindsided'].includes(c?.role)?c.role:undefined});
+    return !reason;
+  }).map(c=>{
+    const count = history.filter(id=>id===c.id).length;
       const rank = .4*c.mechanism+.25*c.specificity+.15*c.originality+.1*c.contrast+10/(1+count);
       return {...c,rank:rank+Math.random()*1.5};
     }).sort((a,b)=>b.rank-a.rank);
@@ -114,18 +124,36 @@ export async function compose(news,recent,ask,trace=()=>{}) {
   const refs=[];
   if (articleExcerpt && /^https:\/\//.test(url) && URL.canParse(url)) refs.push({sourceId:0,url,excerpt:articleExcerpt});
   const source={title,articleExcerpt,factBrief,snippet,refs};
-  const route=await ask('route',{...source,directory});
-  if (!clean(route?.newsSummary) || !Array.isArray(route.candidates)) return stop('route','invalid_summary_or_candidates');
-  const pool=shortlist(route.candidates,recent);
-  trace({stage:'route',proposed:route.candidates.length,eligible:pool.length,
-    recommended:pool.filter(c=>c.role==='recommended').length,blindsided:pool.filter(c=>c.role==='blindsided').length});
+  let route,pool=[],feedback;
+  const distinct=(a,b)=>a.id!==b.id && a.hook.trim().toLowerCase()!==b.hook.trim().toLowerCase();
+  const canLead=(a,items)=>a.role==='recommended' &&
+    items.some(b=>b.role==='recommended' && distinct(a,b) &&
+      items.some(c=>c.role==='blindsided' && distinct(a,c) && distinct(b,c)));
+  for(let attempt=1;attempt<=2;attempt++) {
+    const batch=await ask('route',{...source,directory,feedback});
+    if(!clean(batch?.newsSummary) || !Array.isArray(batch.candidates))
+      return stop('route','invalid_summary_or_candidates');
+    route ??= batch;
+    pool=pool.concat(shortlist(batch.candidates,recent,trace)).sort((a,b)=>b.rank-a.rank);
+    const recommended=pool.filter(c=>c.role==='recommended').length;
+    const blindsided=pool.filter(c=>c.role==='blindsided').length;
+    trace({stage:'route',attempt,proposed:batch.candidates.length,eligible:pool.length,recommended,blindsided});
+    if(pool.some(a=>canLead(a,pool))) break;
+    if(attempt===2) return stop('route','incomplete_trio');
+    feedback={newsSummary:route.newsSummary,excludeIds:pool.map(c=>c.id),
+      needed:!blindsided?'blindsided':recommended<2?'recommended':'distinct thinkers and concepts'};
+  }
   const selection={editorialVersion:'v2',newsSummary:route.newsSummary,recommended:[]};
   const readings={},used=new Set(),essays=[];
   for(const role of ['recommended','recommended','blindsided']) {
     let accepted=false;
     for(let n=0;n<2;n++) {
-      const pick=pool.find(p=>p.role===role && !used.has(p.id) &&
-        !selection.recommended.some(x=>x.hook.toLowerCase()===p.hook.toLowerCase()));
+      const available=pool.filter(p=>!used.has(p.id) &&
+        selection.recommended.every(x=>distinct(p,{id:x.thinkerId,hook:x.hook})));
+      const pick=available.find(p=>p.role===role && (role==='blindsided' ||
+        (selection.recommended.length===0
+          ? canLead(p,available)
+          : available.some(q=>q.role==='blindsided' && distinct(p,q)))));
       if (!pick) return stop('route','no_distinct_candidate',{role,completed:essays.length});
       used.add(pick.id);
       const reading=await write(pick,{...source,newsSummary:route.newsSummary},ask,trace);
@@ -142,9 +170,9 @@ export async function compose(news,recent,ask,trace=()=>{}) {
     if(!accepted) return stop('writer','replacement_exhausted',{role,completed:essays.length});
   }
   // Reuse the three approved essays. Only the comparison gets regenerated.
-  let c,feedback;
+  let c,comparisonFeedback;
   for(let attempt=1;attempt<=3;attempt++) {
-    c=await ask('comparison',{title,essays,feedback});
+    c=await ask('comparison',{title,essays,feedback:comparisonFeedback});
     const invalid=[];
     if (!['competing','complementary','levels','limitation'].includes(c?.relationship)) invalid.push('relationship');
     if (!clean(c?.disagreement)) invalid.push('disagreement');
@@ -156,7 +184,7 @@ export async function compose(news,recent,ask,trace=()=>{}) {
     if(!invalid.length) break;
     trace({stage:'comparison',attempt,reason:'invalid_fields',invalid});
     if(attempt===3) return stop('comparison','retries_exhausted');
-    feedback={invalid,instruction:'Regenerate the comparison. Copy exact continuous excerpts from reading[1] for each thinkerId.'};
+    comparisonFeedback={invalid,instruction:'Regenerate the comparison. Copy exact continuous excerpts from reading[1] for each thinkerId.'};
   }
   selection.relationship=c.relationship;
   selection.disagreement=c.disagreement;
