@@ -27,6 +27,7 @@ export const DISCIPLINES = [
 ];
 
 export const SCHOOLS = [
+  { id: "religious_ethics", label: "Religious Ethics", subtitle: "Duty, desire, law and the common good" },
   { id: 'strategy', label: 'Strategic Thought', subtitle: 'Bargaining, conflict and coordination' },
   { id: 'population', label: 'Population & Development', subtitle: 'Scarcity, innovation and land use' },
   { id: 'behavior', label: 'Psychological Inquiry', subtitle: 'Motivation, authority and decision-making' },

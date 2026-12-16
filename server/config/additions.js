@@ -805,3 +805,49 @@ export const additions = [
     ]
   }
 ];
+
+// Titles are identifiers for paraphrases. No unverified quotations.
+for (const [id,name,lifespan,country,wikiSlug,tradition,work,concepts,ideas,blindSpotTriggers] of [
+  ['gautama_buddha','Siddhartha Gautama (The Buddha)','c. 5th century BCE','India','The_Buddha','Buddhism','Connected Discourses',
+   'Craving (taṇhā)|Impermanence|Clinging',
+   ['In the first discourse, craving sustains dissatisfaction as each gain becomes a new demand.',
+    'Treating changing conditions as permanent makes security fragile.',
+    'Clinging to an identity can turn a change in rank into a threat to the self.'],
+   'Separate craving for status from the pursuit of subsistence and from wholesome aspiration.'],
+  ['thomas_aquinas','Thomas Aquinas','1225–1274','Italy','Thomas_Aquinas','Christianity','Summa Theologiae',
+   'Natural law|Just price|Usury',
+   ['Law directs practical reason toward a common good, which constrains private advantage.',
+    'II–II, question 77 examines exchange where one party knows of a hidden defect.',
+    'Question 78 distinguishes charging twice for a consumable loan from sharing the risk of a venture.'],
+   'Distinguish medieval loans from modern risk sharing before applying the account of usury.'],
+  ['al_ghazali','Al-Ghazali','1058–1111','Iran','Al-Ghazali','Islam','The Revival of the Religious Sciences',
+   'Intention|Moral accountability|Habit',
+   ['A charitable act can train vanity when praise becomes its purpose.',
+    'Repeated actions cultivate dispositions that shape subsequent choices.',
+    'Knowing a moral rule leaves open whether the agent has disciplined the desires that resist it.'],
+   'An observer cannot read intention from conduct. Limits of demonstration do not imply hostility to reason.'],
+  ['ibn_rushd','Ibn Rushd (Averroes)','1126–1198','Spain','Averroes','Islam','The Decisive Treatise',
+   'Demonstration|Interpretation|Law',
+   ['Inquiry into creation can itself fulfill a religious obligation for those qualified to undertake it.',
+    'An apparent conflict with demonstration can warrant a figurative interpretation of scripture.',
+    'Different audiences can reach assent through demonstration, dialectic or rhetoric.'],
+   'Medieval interpretive authority differs from modern democratic consent.'],
+  ['maimonides','Maimonides','1138–1204','Spain','Maimonides','Judaism','Mishneh Torah',
+   'Eight levels of giving|Practical law|The middle path',
+   ['A partnership or a job can prevent dependence before a person needs alms.',
+    'Giving anonymously can protect dignity by changing the relationship between recipient and donor.',
+    'Correcting an entrenched extreme can require temporary practice toward the opposite disposition.'],
+   'Immediate relief may be indispensable even when independence is the longer goal.'],
+  ['vyasa','Vyasa (Bhagavad Gita)','Traditional attribution · text c. 2nd century BCE–2nd century CE','India','Vyasa','Hinduism','Bhagavad Gita',
+   'Dharma|Action without attachment|Sustaining the world',
+   ['Krishna asks Arjuna to examine the duties of his role when personal ties make action painful.',
+    'Attachment to the fruits of work can distort judgment about which action is right.',
+    'The example set by prominent people shapes the conduct that others consider acceptable.'],
+   'Distinguish Krishna from the traditional compiler. Detachment still requires attention to consequences.']
+]) {
+  const keyConcepts = concepts.split('|');
+  additions.push({id,name,lifespan,country,wikiSlug,disciplineId:'philosophy',schoolId:'religious_ethics',
+    majorWorks:[work],keyConcepts:[tradition,...keyConcepts],blindSpotTriggers,
+    textualMechanisms:ideas.map(mechanism=>({text:work,mechanism})),
+    fallbackKeywords:keyConcepts.map(x=>x.toLowerCase())});
+}

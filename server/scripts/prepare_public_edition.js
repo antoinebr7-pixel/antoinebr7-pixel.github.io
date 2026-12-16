@@ -1,3 +1,4 @@
+import { checkHistory } from '../services/archive_guard.js';
 // Apply reviewed copy after Pages restores the rolling archive. Never edit the archive itself.
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 
@@ -6,7 +7,7 @@ const read = async url => JSON.parse(await readFile(url, 'utf8'));
 const notes = await read(new URL('../config/edition_notes.json', import.meta.url));
 const storyRevisions = await read(new URL('../config/story_revisions.json', import.meta.url));
 const revisions = await read(new URL('../config/reading_revisions.json', import.meta.url));
-const internal = new Set(['editVersion', 'archiveEdits', 'advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
+const internal = new Set(['scores', 'criticalFailures', 'claims', 'objections', 'corrections', 'editVersion', 'archiveEdits', 'advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
   'articleExcerpt', 'factBrief', 'rawGroundingResponse', 'skippedStoryIds']);
 const publish = (url, data) => writeFile(url, JSON.stringify(data,
   (key, value) => internal.has(key) ? undefined : value, 2) + '\n');
@@ -55,4 +56,5 @@ for (const file of await readdir(stories)) {
   if (byId.has(id)) byId.get(id).snippet = summary;
   await publish(url, bundle);
 }
+await checkHistory(root, edition);
 await publish(index, edition);

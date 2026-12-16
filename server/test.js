@@ -40,12 +40,12 @@ function hasImageSignature(buf) {
 }
 
 async function runTests() {
-  console.log('1. Checking 55-thinker catalog, 7 disciplines, 11 schools, 17 countries, 10 Giants, quotes & portraits...');
-  assert.equal(THINKERS.length, 55, 'Expected exactly 55 thinkers');
+  console.log('1. Checking 61-thinker catalog, 7 disciplines, 12 schools, 19 countries, 10 Giants, quotes & portraits...');
+  assert.equal(THINKERS.length, 61, 'Expected exactly 61 thinkers');
   assert.equal(DISCIPLINES.length, 7, 'Expected 7 non-overlapping primary disciplines');
-  assert.equal(SCHOOLS.length, 11, 'Expected 11 philosophical traditions/schools');
+  assert.equal(SCHOOLS.length, 12, 'Expected 12 philosophical traditions/schools');
 
-  assert.equal(new Set(THINKERS.map(t => t.id)).size, 55);
+  assert.equal(new Set(THINKERS.map(t => t.id)).size, 61);
   assert.equal(passageFor('aristotle', 'primary', ['Politics']), null);
   assert.equal(passageFor('aristotle', undefined, ['Poetics']), null);
   assert.equal(passageFor('aristotle', 'omit', ['Poetics']), null);
@@ -97,17 +97,17 @@ async function runTests() {
     }
   }
 
-  assert.equal(countsByDisc.philosophy, 15);
+  assert.equal(countsByDisc.philosophy, 21);
   assert.equal(countsByDisc.epistemology, 8);
   assert.equal(countsByDisc.political, 13);
   assert.equal(countsByDisc.anthropology, 9);
 
   const schoolSum = Object.values(countsBySchool).reduce((a, b) => a + b, 0);
-  assert.equal(schoolSum, 55, 'School counts must sum to 55');
+  assert.equal(schoolSum, 61, 'School counts must sum to 61');
 
   const countries = getCountryList();
-  assert.equal(countries.length, 17, 'Expected 17 countries');
-  assert.equal(countries.reduce((s, c) => s + c.count, 0), 55, 'Country counts must sum to 55');
+  assert.equal(countries.length, 19, 'Expected 19 countries');
+  assert.equal(countries.reduce((s, c) => s + c.count, 0), 61, 'Country counts must sum to 61');
 
   const giants = THINKERS.filter((t) => t.isGiant);
   assert.equal(giants.length, 10, 'Expected exactly 10 Giants');
@@ -129,7 +129,7 @@ async function runTests() {
     assert.ok(buf.byteLength > 2000, `Portrait too small for ${t.id}`);
     assert.ok(hasImageSignature(buf), `Invalid image header for ${t.id} (${fileName})`);
   }
-  console.log('   OK: 55 unique thinkers, 7 disciplines, 11 schools, 17 countries, 10 Giants, 3 polymaths, quotes & portraits.');
+  console.log('   OK: 61 unique thinkers, 7 disciplines, 12 schools, 19 countries, 10 Giants, 3 polymaths, quotes & portraits.');
 
   console.log('1b. Checking deterministic RSS 2.0, RDF & Atom parsing + paywall detectors...');
   const sampleFeedXml = `<?xml version="1.0" encoding="UTF-8"?>

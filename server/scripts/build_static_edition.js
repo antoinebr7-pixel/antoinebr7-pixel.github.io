@@ -1,3 +1,4 @@
+import { version, generateStory } from '../services/editorial_pipeline_v2.js';
 /**
  * Builds and updates a persistent split-file archive for GitHub Pages:
  *   - client/public/thinkers.json
@@ -37,10 +38,10 @@ const IF_CONFIGURED = args.includes('--if-configured');
 const maxAgeIdx = args.indexOf('--max-age-hours');
 const MAX_AGE_HOURS =
   maxAgeIdx !== -1 && args[maxAgeIdx + 1] ? Number(args[maxAgeIdx + 1]) : null;
-const MAX_NEW_STORIES = Math.max(
+const MAX_NEW_STORIES = Math.min(5, Math.max(
   1,
-  Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 5)
-);
+  Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 5) || 5
+));
 const REFRESH_INTERVAL_HOURS = 12;
 
 const DEDUPE_STOP_WORDS = new Set([
@@ -245,7 +246,15 @@ async function loadAndMigrateArchive() {
       for (const s of existing.stories) {
         if (!s?.id || seenIds.has(s.id)) continue;
         const bundle = await readJsonSafe(storyBundlePath(s.id));
-        if (!bundle || !bundle.selection || !bundle.readings) continue;
+        if (!bundle || !bundle.selection || !bundle.readings) throw Error('Incomplete archive '+s.id);
+        if (existing.schemaVersion === 2) {
+          for (const id of s.thinkerIds || []) {
+            if (!bundle.readings[s.id+':'+id]) throw Error('Missing reading '+s.id+':'+id);
+          }
+          archivedStories.push(s);
+          seenIds.add(s.id);
+          continue;
+        }
 
         const thinkerIds =
           Array.isArray(s.thinkerIds) && s.thinkerIds.length > 0
@@ -452,81 +461,88 @@ async function run() {
     );
 
     const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
-    let selection = await selectThinkersForNews({ news: story, recentStories });
-    await sleep(1200);
-    if (!selection || selection.provider === 'fallback') {
-      console.log('[build_static_edition]   Retrying selection after 4s...');
-      await sleep(4000);
-      selection = await selectThinkersForNews({ news: story, recentStories, forceRefresh: true });
+    let selection, storyReadings;
+    if (version === 'v2') {
+      const result = await generateStory(story, recentStories);
+      if (!result) continue;
+      ({selection, readings:storyReadings} = result);
+    } else {
+      selection = await selectThinkersForNews({ news: story, recentStories });
       await sleep(1200);
-    }
-
-    if (!selection || selection.provider === 'fallback') {
-      console.warn(`[build_static_edition]   Skipping story (selection fallback): ${story.title}`);
-      markSkipped(story);
-      continue;
-    }
-
-    const picks = [
-      ...(selection.recommended || []).map((r) => ({
-        thinkerId: r.thinkerId,
-        role: 'recommended',
-        selectionReason: r.whySelected || '',
-      })),
-      ...(selection.blindsided?.thinkerId
-        ? [
-            {
-              thinkerId: selection.blindsided.thinkerId,
-              role: 'blindsided',
-              selectionReason: selection.blindsided.whyBlindsided || '',
-            },
-          ]
-        : []),
-    ];
-
-    const storyReadings = {};
-    let allOk = true;
-    for (const pick of picks) {
-      let reading = await generateThinkerReading({
-        news: story,
-        thinkerId: pick.thinkerId,
-        role: pick.role,
-        selectionReason: pick.selectionReason,
-        forceRefresh: false,
-      });
-      await sleep(1200);
-
-      if ((!reading || reading.provider === 'fallback') && !reading?.withheld) {
-        console.log(`[build_static_edition]   Retrying reading for ${pick.thinkerId} after 4s...`);
+      if (!selection || selection.provider === 'fallback') {
+        console.log('[build_static_edition]   Retrying selection after 4s...');
         await sleep(4000);
-        reading = await generateThinkerReading({
+        selection = await selectThinkersForNews({ news: story, recentStories, forceRefresh: true });
+        await sleep(1200);
+      }
+
+      if (!selection || selection.provider === 'fallback') {
+        console.warn(`[build_static_edition]   Skipping story (selection fallback): ${story.title}`);
+        markSkipped(story);
+        continue;
+      }
+
+      const picks = [
+        ...(selection.recommended || []).map((r) => ({
+          thinkerId: r.thinkerId,
+          role: 'recommended',
+          selectionReason: r.whySelected || '',
+        })),
+        ...(selection.blindsided?.thinkerId
+          ? [
+              {
+                thinkerId: selection.blindsided.thinkerId,
+                role: 'blindsided',
+                selectionReason: selection.blindsided.whyBlindsided || '',
+              },
+            ]
+          : []),
+      ];
+
+      storyReadings = {};
+      let allOk = true;
+      for (const pick of picks) {
+        let reading = await generateThinkerReading({
           news: story,
           thinkerId: pick.thinkerId,
           role: pick.role,
           selectionReason: pick.selectionReason,
-          forceRefresh: true,
+          forceRefresh: false,
         });
         await sleep(1200);
+
+        if ((!reading || reading.provider === 'fallback') && !reading?.withheld) {
+          console.log(`[build_static_edition]   Retrying reading for ${pick.thinkerId} after 4s...`);
+          await sleep(4000);
+          reading = await generateThinkerReading({
+            news: story,
+            thinkerId: pick.thinkerId,
+            role: pick.role,
+            selectionReason: pick.selectionReason,
+            forceRefresh: true,
+          });
+          await sleep(1200);
+        }
+
+        if (!reading || reading.provider === 'fallback') {
+          console.warn(
+            reading?.withheld
+              ? `[build_static_edition]   Reading withheld by editorial review for ${pick.thinkerId}; skipping story.`
+              : `[build_static_edition]   Reading fell back for ${pick.thinkerId}; skipping story.`
+          );
+          allOk = false;
+          break;
+        }
+
+        storyReadings[`${story.id}:${pick.thinkerId}`] = reading;
       }
 
-      if (!reading || reading.provider === 'fallback') {
-        console.warn(
-          reading?.withheld
-            ? `[build_static_edition]   Reading withheld by editorial review for ${pick.thinkerId}; skipping story.`
-            : `[build_static_edition]   Reading fell back for ${pick.thinkerId}; skipping story.`
-        );
-        allOk = false;
-        break;
+      if (!allOk || Object.keys(storyReadings).length < 3) {
+        markSkipped(story);
+        continue;
       }
 
-      storyReadings[`${story.id}:${pick.thinkerId}`] = reading;
     }
-
-    if (!allOk || Object.keys(storyReadings).length < 3) {
-      markSkipped(story);
-      continue;
-    }
-
     const thinkerIds = extractThinkerIds(selection, storyReadings);
     const cleanStory = sanitizeStoryForEdition(story, selection, {
       addedAt: batchTimestamp,
@@ -538,7 +554,7 @@ async function run() {
       readings: storyReadings,
     };
 
-    await fs.writeFile(storyBundlePath(cleanStory.id), JSON.stringify(bundle, null, 2) + '\n', 'utf8');
+    await fs.writeFile(storyBundlePath(cleanStory.id), JSON.stringify(bundle, null, 2) + '\n', {flag:'wx'});
     newlyAdded.push(cleanStory);
   }
 
@@ -548,6 +564,7 @@ async function run() {
     );
   }
 
+  if (!newlyAdded.length && archivedStories.length && version === "v2") return;
   const combinedStories = [...newlyAdded, ...archivedStories];
   const effectiveGeneratedAt =
     newlyAdded.length > 0 || !prevGeneratedAt ? batchTimestamp : prevGeneratedAt;

@@ -13,7 +13,7 @@ export default function ThinkerReadingPane({
   selection,
   activeThinker,
   activeRole,
-  thinkerCount = 55,
+  thinkerCount = 61,
   reading,
   loadingReading,
   readingSteps,
@@ -82,6 +82,7 @@ export default function ThinkerReadingPane({
 
   const isBlindsided = activeRole === 'blindsided';
   const isHighRetention = Boolean(reading?.stickyNote);
+  const v2 = reading?.editorialVersion === 'v2';
   const hasModernTwist = Boolean(reading?.modernTwist?.text);
   const latestStep = readingSteps[readingSteps.length - 1];
 
@@ -128,7 +129,7 @@ export default function ThinkerReadingPane({
                 style={{ fontSize: 12, marginLeft: 4 }}
                 onClick={onOpenDirectory}
               >
-                All {thinkerCount || 55} →
+                All {thinkerCount || 61} →
               </button>
             </div>
           )}
@@ -264,7 +265,7 @@ export default function ThinkerReadingPane({
 
         {reading && !reading.reviewUnavailable && !loadingReading && (
           <article>
-            {!hasModernTwist && (
+            {!v2 && !hasModernTwist && (
               <span className="micro-label">
                 {isHighRetention && reading.textsReferenced?.length
                   ? `Deep dive · ${reading.textsReferenced.join(' · ')}`
@@ -280,17 +281,17 @@ export default function ThinkerReadingPane({
 
             <SourcePassage thinker={activeThinker} passageKey={reading.passageKey} works={reading.textsReferenced} />
 
-            {hasModernTwist && (reading.reading || []).length >= 3 ? (
+            {v2 || hasModernTwist && (reading.reading || []).length >= 3 ? (
               <>
                 <h3 className="reading-section-label">The idea &amp; its setting</h3>
                 <div className="essay-body">
-                  {reading.reading.slice(0, 2).map((para, idx) => (
+                  {reading.reading.slice(0, v2 ? 1 : 2).map((para, idx) => (
                     <p key={idx}>{renderInlineItalics(para)}</p>
                   ))}
                 </div>
                 <h3 className="reading-section-label">Through their eyes</h3>
                 <div className="essay-body">
-                  {reading.reading.slice(2).map((para, idx) => (
+                  {reading.reading.slice(v2 ? 1 : 2).map((para, idx) => (
                     <p key={idx + 2}>{renderInlineItalics(para)}</p>
                   ))}
                 </div>
@@ -313,7 +314,7 @@ export default function ThinkerReadingPane({
             {hasModernTwist && (
               <section className="modern-twist">
                 <h3 className="modern-twist-heading">
-                  Modern twist
+                  {v2 ? 'A modern parallel' : 'Modern twist'}
                   {reading.modernTwist.title && (
                     <>
                       {' · '}
@@ -321,7 +322,8 @@ export default function ThinkerReadingPane({
                     </>
                   )}
                 </h3>
-                <p className="modern-twist-text">{renderInlineItalics(reading.modernTwist.text)}</p>
+                <p className="modern-twist-text">{renderInlineItalics(reading.modernTwist.text)}
+                  {v2 && reading.modernTwist.url?.startsWith('https://') && <> <a href={reading.modernTwist.url} target="_blank" rel="noreferrer">Source</a></>}</p>
               </section>
             )}
 

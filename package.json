@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Minimalist world-news reader that routes current events to 55 thinkers.",
+  "description": "Minimalist world-news reader that routes current events to 61 thinkers.",
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,green \"node --watch server/index.js\" \"vite --config client/vite.config.js\"",
     "dev:api": "node --watch server/index.js",

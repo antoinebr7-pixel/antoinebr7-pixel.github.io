@@ -1,3 +1,15 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+export const usageContext = new AsyncLocalStorage();
+function countCall() {
+  const stats = usageContext.getStore();
+  if (stats) stats.calls++;
+}
+function recordUsage({usage,usageMetadata}) {
+  const stats = usageContext.getStore();
+  if (!stats) return;
+  stats.input += usage?.prompt_tokens ?? usage?.input_tokens ?? usageMetadata?.promptTokenCount ?? 0;
+  stats.output += usage?.completion_tokens ?? usage?.output_tokens ?? usageMetadata?.candidatesTokenCount ?? 0;
+}
 /**
  * Unified LLM Client for Atlas Thinkers.
  *
@@ -87,6 +99,7 @@ async function callOpenAiCompat({
     body.response_format = { type: 'json_object' };
   }
 
+  countCall();
   const res = await fetch(url, {
     method: 'POST',
     headers: {
@@ -103,6 +116,7 @@ async function callOpenAiCompat({
   }
 
   const data = await res.json();
+  recordUsage(data);
   const content = data?.choices?.[0]?.message?.content;
   if (!content || typeof content !== 'string') {
     throw new Error(`Empty response from model ${model}`);
@@ -119,6 +133,7 @@ async function callAnthropic({
   maxTokens = 1600,
   timeoutMs = 25000,
 }) {
+  countCall();
   const res = await fetch(ANTHROPIC_URL, {
     method: 'POST',
     headers: {
@@ -142,6 +157,7 @@ async function callAnthropic({
   }
 
   const data = await res.json();
+  recordUsage(data);
   const textBlocks = (data?.content || []).filter((b) => b.type === 'text').map((b) => b.text);
   const content = textBlocks.join('\n').trim();
   if (!content) {
@@ -187,6 +203,7 @@ export async function callGeminiGroundedSearch({
     }
 
     try {
+      countCall();
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
@@ -216,6 +233,7 @@ export async function callGeminiGroundedSearch({
       }
 
       const data = await res.json();
+      recordUsage(data);
       const candidate = data?.candidates?.[0];
       const text = (candidate?.content?.parts || [])
         .map((p) => p?.text || '')

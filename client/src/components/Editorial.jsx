@@ -2,12 +2,14 @@ import { passageFor } from '../passages.js';
 import React from 'react';
 
 export const concepts = [
+  ['Duty', 'What do we owe others when the outcome is uncertain?', ['vyasa','immanuel_kant','thomas_aquinas','maimonides']],
+  ['Desire', 'How do our attachments shape our judgment?', ['gautama_buddha','augustine','al_ghazali','rene_girard']],
   ['Power', 'Who can make a decision stick, and whose cooperation do they need?', ['james_c_scott', 'stanley_milgram', 'thomas_schelling', 'sun_tzu', 'carl_von_clausewitz', 'michel_foucault', 'niccolo_machiavelli', 'hannah_arendt', 'max_weber']],
   ['Imitation', 'We learn what to want by watching others. A model can become a rival.', ['rene_girard', 'aristotle', 'margaret_mead']],
   ['Decline', 'A group can lose the habits of cooperation that once made it powerful.', ['ibn_khaldun', 'niccolo_machiavelli', 'frantz_fanon']],
   ['Freedom', 'Which choices can people actually make under the conditions they inherit?', ['soren_kierkegaard', 'augustine', 'simone_de_beauvoir', 'john_stuart_mill', 'john_locke', 'karl_marx']],
   ['Legitimacy', 'Why do people accept a decision even when they lose?', ['alexis_de_tocqueville', 'john_rawls', 'max_weber', 'thomas_hobbes', 'jean_jacques_rousseau']],
-  ['Evidence', 'What observation would give us a reason to change our minds?', ['daniel_kahneman', 'karl_popper', 'david_hume', 'rene_descartes', 'franz_boas']],
+  ['Evidence', 'What observation would give us a reason to change our minds?', ['ibn_rushd','daniel_kahneman', 'karl_popper', 'david_hume', 'rene_descartes', 'franz_boas']],
   ['Scarcity', 'When does pressure on resources encourage invention?', ['thomas_malthus', 'ester_boserup', 'adam_smith', 'jane_jacobs']],
   ['Attention', 'Which features of a message determine what reaches us?', ['william_james', 'marshall_mcluhan', 'michel_serres']],
   ['Identity', 'What makes the self seem stable across changes?', ['nagarjuna', 'carl_jung', 'david_hume']],
@@ -27,12 +29,16 @@ export function DailyConcept({ onExplore }) {
 }
 
 export function Debate({ selection }) {
+  const v2 = selection.editorialVersion === 'v2';
+  const headings = { competing:'Where they disagree', complementary:'How their ideas connect',
+    levels:'What each perspective reveals', limitation:'What both might overlook' };
   const { disagreement, counterevidence, historicalParallel } = selection;
   if (!disagreement && !counterevidence && !historicalParallel) return null;
   return (
     <section className="debate" aria-label="Compare the interpretations">
-      {disagreement && <><h2>Where do they disagree?</h2><p>{disagreement}</p></>}
-      {counterevidence && <details><summary>What would prove them wrong?</summary><p>{counterevidence}</p></details>}
+      {disagreement && <><h2>{v2 ? headings[selection.relationship] : 'Where do they disagree?'}</h2><p>{disagreement}</p></>}
+      {counterevidence && <details><summary>{v2 ? 'What would settle the question?' : 'What would prove them wrong?'}</summary><p>{counterevidence}</p></details>}
+      {v2 && selection.sharedBlindSpot && <details><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
       {historicalParallel && <details><summary>Historical parallel</summary><p>{historicalParallel} {selection.parallelUrl?.startsWith("https://") && <a href={selection.parallelUrl} target="_blank" rel="noreferrer">Source</a>}</p></details>}
     </section>
   );
@@ -61,7 +67,7 @@ export function Methodology({ onBack }) {
       <h2>Why these thinkers?</h2>
       <p>An AI model compares the story with ideas from the Atlas directory. It picks two thinkers whose ideas help explain the event and a third whose assumptions the event challenges. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
       <h2>Where does interpretation begin?</h2>
-      <p>Atlas uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. It cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
+      <p>Atlas uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
       <h2>How are quotations checked?</h2>
       <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. An essay shows a passage only when the editor selects it and the essay names its source work. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
     </main>

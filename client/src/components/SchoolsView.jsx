@@ -30,8 +30,11 @@ const paths = [
   ['Strategic thought', 'How does an opponent’s response change the value of a choice?', 'sun_tzu carl_von_clausewitz thomas_schelling'],
   ['Psychology', 'How do attention and authority shape judgment?', 'stanley_milgram carl_jung william_james daniel_kahneman'],
   ['Media studies', 'How does the channel change the message?', 'marshall_mcluhan michel_serres'],
-  ['Christian philosophy', 'Why do we fail to act on what we believe?', 'augustine soren_kierkegaard'],
-  ['Buddhist philosophy', 'Which conditions sustain what we take for granted?', 'nagarjuna'],
+  ['Christian philosophy', 'Why do we fail to act on what we believe?', 'augustine thomas_aquinas soren_kierkegaard'],
+  ['Buddhist philosophy', 'Which conditions sustain what we take for granted?', 'gautama_buddha nagarjuna'],
+  ['Islamic philosophy', 'How do reason and revelation inform judgment?', 'al_ghazali ibn_rushd ibn_khaldun'],
+  ['Jewish philosophy', 'How can giving protect independence?', 'maimonides'],
+  ['Hindu philosophy', 'What does duty require when results are uncertain?', 'vyasa'],
   ['Complexity thinking', 'How do small decisions combine into unexpected results?', 'edgar_morin'],
 ];
 
@@ -41,7 +44,7 @@ export default function SchoolsView({ stories, thinkers, school, onChange, onRea
     const members = ids.split(' ').map(id => thinkers.find(t => t.id === id)).filter(Boolean);
     const matches = stories.filter(s => members.some(t => s.thinkerIds?.includes(t.id)));
     return { name, question, members, matches };
-  }).filter(g => g.matches.length);
+  }).filter(g => g.members.length);
   const current = groups.find(g => g.name === school);
   return (
     <main className="schools-page">
@@ -49,6 +52,7 @@ export default function SchoolsView({ stories, thinkers, school, onChange, onRea
         <button className="text-btn" onClick={() => onChange('')}>← All schools</button>
         <h1>{current.name}</h1>
         <p>{current.question}</p>
+        <p>{current.members.map(t => t.name).join(" · ")}</p>
         <div className="school-filter">
           <span>{current.matches.length} {current.matches.length === 1 ? 'story' : 'stories'}</span>
           <select aria-label="Change school" value={school} onChange={e => onChange(e.target.value)}>
