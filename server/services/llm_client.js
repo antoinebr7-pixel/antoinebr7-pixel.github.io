@@ -88,7 +88,7 @@ async function callOpenAiCompat({
 }) {
   const body = {
     model,
-    temperature,
+    ...(url===GEMINI_OPENAI_URL && model==='gemini-4-carbon' ? {reasoning_effort:'medium'} : {temperature}),
     max_tokens: maxTokens,
     messages: [
       { role: 'system', content: systemPrompt },
@@ -284,6 +284,7 @@ export async function callGeminiGroundedSearch({
  * Returns { data, provider, model } or null if no provider succeeds.
  */
 export async function callLlmJson({
+  philosophyWriter = false,
   systemPrompt,
   userPrompt,
   temperature = 0.45,
@@ -297,7 +298,9 @@ export async function callLlmJson({
     for (let pass = 0; pass < 2; pass++) {
       let sawRetryable = false;
       const now = Date.now();
-      const activeModels = GEMINI_MODELS.filter((m) => (modelCooldownUntil.get(m) || 0) <= now);
+      const preferred = process.env.GEMINI_WRITER_MODEL?.trim() || 'gemini-4-carbon';
+      const order = philosophyWriter ? [...new Set([preferred,...GEMINI_MODELS])] : GEMINI_MODELS;
+      const activeModels = order.filter((m) => (modelCooldownUntil.get(m) || 0) <= now);
 
       for (const model of activeModels) {
         try {
@@ -308,6 +311,7 @@ export async function callLlmJson({
             systemPrompt,
             userPrompt,
             temperature,
+            ...(philosophyWriter && model===preferred ? {timeoutMs:45000} : {}),
             maxTokens,
             jsonMode: true,
           });

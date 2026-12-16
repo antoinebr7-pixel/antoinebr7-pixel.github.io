@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compose,decision,finalize} from '../services/editorial_pipeline_v2.js';
+import {compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
 import {profiles,profilesFor} from '../config/thinker_profiles.js';
 import {THINKERS} from '../config/thinkers.js';
 
-const review={scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
+const decision=(r,d)=>evaluate(r,d,news);
+const checks={grounding:{pass:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,reason:'Original domain'},blindSpot:{pass:true,reply:'Strongest defense',reason:'Constraint remains'}};
+const review={checks,scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
   claims:[{claim:'Example',type:'article',support:'excerpt',supported:true}],criticalFailures:[],objections:[]};
 const draft={headline:'Test the mechanism',idea:'An idea',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
 test('catalog is complete and unique',()=>{
@@ -15,7 +17,7 @@ test('weighted gates and overrides',()=>{
   assert.equal(decision(review),'accept');
   assert.equal(decision({...review,criticalFailures:['fabrication']}),'reject');
   assert.equal(decision({...review,scores:{...review.scores,counterargument:40}}),'revise');
-  assert.equal(decision({...review,scores:{...review.scores,fidelity:70}}),'edit');
+  assert.equal(decision({...review,scores:{...review.scores,fidelity:70}}),'revise');
   assert.equal(decision({}),'reject');
 });
 test('optional passages and parallels require reviewed provenance',()=>{
@@ -62,9 +64,9 @@ test('ten offline smoke fixtures with eight stages per story',async()=>{
   }
 });
 test('80 weighted passes, below 80 or accuracy below 85 requires revision',()=>{
-  const scores={fidelity:76,relevance:80,accuracy:85,originality:80,counterargument:80,writing:80};
+  const scores={fidelity:85,relevance:75,accuracy:85,originality:75,counterargument:80,writing:75};
   assert.equal(decision({...review,scores}),'edit');
-  assert.equal(decision({...review,scores:{...scores,writing:79}}),'revise');
+  assert.equal(decision({...review,scores:{...scores,writing:74}}),'revise');
   assert.equal(decision({...review,scores:{...review.scores,accuracy:84}}),'revise');
   assert.equal(decision({...review,claims:[{...review.claims[0],supported:false}]}),'revise');
 });
@@ -111,4 +113,61 @@ test('repair missing role before drafting or withhold without spending on essays
     assert.deepEqual(stages.slice(0,2),['route','route']);
     if(!repair) assert.equal(stages.length,2);
   }
+});
+
+test('strong scores cannot excuse any failed philosophical check or invented evidence',()=>{
+  for(const [key,reason] of [['grounding','Weber treats an imagined incident as reported'],
+    ['scope','Rawls applies the difference principle to one firm without a bridge'],
+    ['blindSpot','Popper can test predictions even with an opaque model']]) {
+    const context={...news,role:key==='blindSpot'?'blindsided':'recommended'};
+    const failed={...checks,[key]:{...checks[key],pass:false,reason}};
+    assert.equal(evaluate({...review,checks:failed},draft,context),'revise');
+    assert.equal(evaluate({...review,checks:{...checks,[key]:null}},draft,context),'revise');
+    assert.equal(evaluate(review,draft,context),'accept');
+  }
+  assert.equal(decision({...review,checks:{...checks,grounding:{...checks.grounding,evidence:'An invented cybersecurity breach.'}}}),'revise');
+  assert.equal(decision({...review,checks:{...checks,blindSpot:null}}),'accept');
+  assert.equal(finalize('baruch_spinoza',draft,{...review,corrections:{idea:'Unreviewed change'}},[]).reading[0],draft.idea);
+});
+test('only philosophical drafting gets the upgraded Gemini preference, with fallback',async t=>{
+  const {callLlmJson}=await import('../services/llm_client.js');
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async(_,options)=>{
+    calls.push(JSON.parse(options.body).model);
+    if(calls.length===3) return new Response('Unavailable',{status:403});
+    return Response.json({choices:[{message:{content:'{"ok":true}'}}]});
+  });
+  const ask=philosophyWriter=>callLlmJson({philosophyWriter,runtimeKeys:{geminiApiKey:'test'},systemPrompt:'test',userPrompt:'test'});
+  const normal=await ask(false);
+  const writer=await ask(true);
+  assert.equal(writer.model,process.env.GEMINI_WRITER_MODEL || 'gemini-4-carbon');
+  assert.notEqual(normal.model,writer.model);
+  assert.equal((await ask(true)).model,normal.model);
+  assert.deepEqual(calls,[normal.model,writer.model,writer.model,normal.model]);
+});
+test('a failed blind spot reaches the writer and requires a second review',async()=>{
+  let reviews=0,rewrites=0;
+  const failed={...checks,blindSpot:{pass:false,reason:'Opacity alone is insufficient',reply:'Outputs remain testable'}};
+  const result=await compose({...news,title:'Oversight'},[],async(stage,x)=>{
+    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='writer'){
+      if(x.feedback){
+        assert.deepEqual(x.feedback.checks,failed);
+        assert.match(x.feedback.issues,/blindSpot/);
+        rewrites++;
+      }
+      return {...draft,work:x.profile.works[0],application:x.feedback?'Correction may come too late.':draft.application};
+    }
+    if(stage==='critic'){
+      if(x.role==='blindsided'){
+        if(++reviews===1) return {...review,checks:failed};
+        assert.equal(x.draft.application,'Correction may come too late.');
+      }
+      return review;
+    }
+    return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+  });
+  assert.ok(result);
+  assert.equal(reviews,2);
+  assert.equal(rewrites,1);
 });
