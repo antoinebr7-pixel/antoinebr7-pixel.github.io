@@ -1,4 +1,4 @@
-import { passageFor } from '../passages.js';
+import { selectPassage } from '../passages.js';
 import React from 'react';
 
 export const concepts = [
@@ -44,14 +44,14 @@ export function Debate({ selection }) {
   );
 }
 
-export function SourcePassage({ thinker, passageKey, works }) {
-  const passage = passageFor(thinker?.thinkerId || thinker?.id, passageKey, works);
+export function SourcePassage({ thinker, reading }) {
+  const passage = selectPassage(thinker?.thinkerId || thinker?.id, reading);
   if (!passage) return null;
   return (
     <blockquote className="editorial-quote">
       <p className="editorial-quote-text">“{passage.text}”</p>
       <footer className="editorial-quote-source">
-        {thinker.name} · <a href={passage.url} target="_blank" rel="noreferrer">{passage.work}</a>
+        {thinker.name} · <a href={passage.url} target="_blank" rel="noreferrer">{passage.work}, {passage.chapter}</a>
       </footer>
     </blockquote>
   );
@@ -69,7 +69,7 @@ export function Methodology({ onBack }) {
       <h2>Where does interpretation begin?</h2>
       <p>Atlas uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
       <h2>How are quotations checked?</h2>
-      <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. An essay shows a passage only when the editor selects it and the essay names its source work. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
+      <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. A quotation may be a short excerpt. Atlas uses editorial selections or matches concepts in the interpretation with passages by the same thinker, favoring the work discussed. A related work is identified in the citation. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
     </main>
   );
 }

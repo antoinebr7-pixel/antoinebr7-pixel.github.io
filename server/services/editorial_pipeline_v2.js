@@ -1,6 +1,6 @@
 import { THINKER_MAP } from '../config/thinkers.js';
 import { profiles } from '../config/thinker_profiles.js';
-import { passages,lastMan,passageFor } from '../../client/src/passages.js';
+import { candidatesFor,passageFor } from '../../client/src/passages.js';
 import { enrichStoryContext } from './agent_service.js';
 import { callLlmJson, usageContext } from './llm_client.js';
 import * as prompts from '../prompts/editorial_v2.js';
@@ -60,9 +60,7 @@ function shortlist(candidates,recent,trace) {
 }
 
 function registry(id) {
-  return Object.entries({primary:passages[id],lastMan:id==='friedrich_nietzsche'?lastMan:null})
-    .filter(([,p])=>p?.text && p.work && p.url.startsWith('https://'))
-    .map(([key,p])=>({key,thinkerId:id,verified:true,...p}));
+  return candidatesFor(id).map(p=>({...p,thinkerId:id,verified:true}));
 }
 export function finalize(id,draft,review,refs) {
   const d = {...draft};

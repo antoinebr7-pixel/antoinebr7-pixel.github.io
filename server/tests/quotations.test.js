@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { THINKERS } from '../config/thinkers.js';
+import { candidatesFor, passageFor, selectPassage } from '../../client/src/passages.js';
+
+test('the complete roster has distinct, attributed excerpts with stable keys',()=>{
+  assert.equal(THINKERS.length,61);
+  for(const {id} of THINKERS) {
+    const list=candidatesFor(id);
+    assert.ok(list.length>=5 && list.length<=10,id);
+    assert.equal(new Set(list.map(q=>q.key)).size,list.length);
+    assert.equal(new Set(list.map(q=>q.text.toLowerCase())).size,list.length);
+    for(const q of list) {
+      assert.ok(q.work.trim() && q.chapter.trim() && q.text.trim() && q.concepts.length,id);
+      assert.equal(new URL(q.url).protocol,'https:');
+      assert.equal(passageFor(id,q.key,[q.work]).text,q.text);
+    }
+  }
+});
+test('selection respects authorship, reviewed choices and title variants',()=>{
+  const reading=Object.freeze({thinkerId:'immanuel_kant',passageKey:'primary',
+    textsReferenced:['Groundwork of the Metaphysics of Morals']});
+  assert.equal(selectPassage('immanuel_kant',reading).key,'primary');
+  assert.equal(selectPassage('plato',reading),null);
+  assert.equal(selectPassage('constructor',{}),null);
+  assert.match(selectPassage('john_rawls',{headline:'Status behind the veil of ignorance'}).text,/no one knows/);
+  assert.match(selectPassage('karl_popper',{headline:'Testing falsifiable science'}).text,/refutable/);
+});

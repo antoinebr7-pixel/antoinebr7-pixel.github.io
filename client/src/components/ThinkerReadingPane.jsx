@@ -279,7 +279,7 @@ export default function ThinkerReadingPane({
               </p>
             )}
 
-            <SourcePassage thinker={activeThinker} passageKey={reading.passageKey} works={reading.textsReferenced} />
+            <SourcePassage thinker={activeThinker} reading={reading} />
 
             {v2 || hasModernTwist && (reading.reading || []).length >= 3 ? (
               <>

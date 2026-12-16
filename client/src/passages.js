@@ -1,3 +1,4 @@
+import quotations from './quotations.js';
 // Only transcribed passages with an edition and a locator can appear as quotations.
 export const passages = {
   john_locke: {
@@ -93,13 +94,68 @@ export const lastMan = {
   url: 'https://www.gutenberg.org/files/1998/1998-h/1998-h.htm',
 };
 
-export function passageFor(id, key, works) {
-  const candidate = key === 'lastMan' && id === 'friedrich_nietzsche'
-    ? lastMan
-    : key === 'primary' && Object.hasOwn(passages, id) ? passages[id] : null;
-  if (!candidate || !Array.isArray(works)) return null;
-  const normalize = title => title.toLowerCase().replace(/[*_]/g, '').trim();
-  const title = normalize(candidate.work.split(',')[0]);
-  return works.some(work => typeof work === 'string' &&
-    normalize(work.split(/[,:(]/)[0]) === title) ? candidate : null;
+const tags = {
+  john_locke:'law tyranny rights', baruch_spinoza:'conatus persistence survival',
+  rene_descartes:'reason judgment', laozi:'government restraint intervention',
+  ludwig_wittgenstein:'language limits world', bronislaw_malinowski:'culture value exchange',
+  friedrich_nietzsche:'transformation monsters conflict', niccolo_machiavelli:'appearance deception reputation',
+  confucius:'rectification names truth language', marcus_aurelius:'common good community',
+  immanuel_kant:'dignity autonomy means ends', karl_marx:'agency history conditions',
+  aristotle:'imitation learning', ibn_khaldun:'asabiyyah solidarity authority',
+  rene_girard:'mimetic rivalry escalation', john_stuart_mill:'harm liberty paternalism',
+  thomas_hobbes:'covenants enforcement sovereignty'
+};
+function legacy(p,key,concepts) {
+  const [work,...rest]=p.work.split(', ');
+  return {...p,key,work,chapter:rest.join(', '),concepts:concepts.split(' ')};
+}
+export function candidatesFor(id) {
+  if (!Object.hasOwn(quotations,id)) return [];
+  const list=[...quotations[id]];
+  if (passages[id]) list.push(legacy(passages[id],'primary',tags[id]));
+  if (id==='friedrich_nietzsche') list.push(legacy(lastMan,'lastMan','comfort complacency happiness'));
+  return list;
+}
+
+const aliases = {
+  'groundwork of the metaphysics of morals':'fundamental principles of the metaphysic of morals',
+  'groundwork for the metaphysics of morals':'fundamental principles of the metaphysic of morals',
+  'tao te ching':'dao de jing', 'das kapital':'capital',
+  'thus spake zarathustra':'thus spoke zarathustra',
+  'discourse on the method':'discourse on method',
+  'an inquiry into the nature and causes of the wealth of nations':'wealth of nations',
+};
+function title(s) {
+  const name=s.toLowerCase().replace(/[*_]/g,'').split(/[:(]|, (?:book|chapter|part|vol\.|§)/)[0].trim().replace(/^the /,'');
+  return Object.hasOwn(aliases,name)?aliases[name]:name;
+}
+function cited(p,works) {
+  return Array.isArray(works) && works.some(w=>typeof w==='string' && title(w)===title(p.work));
+}
+export function passageFor(id,key,works) {
+  return candidatesFor(id).find(p=>p.key===key && cited(p,works)) || null;
+}
+
+function terms(value) {
+  return String(value).normalize('NFD').toLowerCase().replace(/\p{M}/gu,'')
+    .match(/[a-z]{3,}/g)?.map(t=>t.replace(/(?:ing|ies|ed|es|s)$/,'')) || [];
+}
+// Score only transcribed excerpts. Keep the archive immutable, including older omissions.
+export function selectPassage(id,reading) {
+  if (!reading || (reading.thinkerId && reading.thinkerId!==id)) return null;
+  const works=reading.textsReferenced;
+  const chosen=passageFor(id,reading.passageKey,works);
+  if (chosen) return chosen;
+  const focus=new Set(terms([reading.headline,reading.stickyNote]));
+  const body=new Set(terms(reading.reading));
+  let best=null, high=-Infinity;
+  for (const p of candidatesFor(id)) {
+    const length=p.text.split(/\s+/).length;
+    let score=(cited(p,works)?4:0)+Math.min(length,12)/4-(length<4?10:length<6?5:0);
+    for (const t of new Set(terms(p.concepts))) {
+      score+=focus.has(t)?6:body.has(t)?2:0;
+    }
+    if (score>high) { high=score; best=p; }
+  }
+  return best;
 }
