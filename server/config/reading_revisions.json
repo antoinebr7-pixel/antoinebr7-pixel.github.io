@@ -15,5 +15,54 @@
       "text": "Two independent firms might each struggle to fund even one costly experiment. If a combined company could sustain competing teams and let independent reviewers compare their results, consolidation could give dissenting researchers more room to work. Popper’s argument alone cannot tell us which arrangement would fund those trials."
     },
     "closingQuestion": "What evidence should persuade JSR’s research directors to give a discarded idea another year of funding?"
+  },
+  "news_c231dc40c468:karl_popper": {
+    "headline": "Better to fail small today than collapse under fifty trillion later",
+    "keyConcepts": [
+      "Piecemeal Social Engineering",
+      "Immunizing Stratagems"
+    ],
+    "textsReferenced": [
+      "The Open Society and Its Enemies",
+      "Conjectures and Refutations"
+    ],
+    "reading": [
+      "Writing after the rise of totalitarianism, Popper championed *Piecemeal Social Engineering*, the practice of making small, reversible reforms to address specific harms, and warned against *Immunizing Stratagems*, logical loopholes used to shield failing theories from refutation.",
+      "In *The Open Society*, Popper contrasts the piecemeal reformer against the Utopian planner who insists on wiping the canvas clean in one sweep; in *Conjectures and Refutations*, he cites Einstein’s 1919 eclipse test as science staking a clear prediction that real observation can disprove.",
+      "The $50 trillion AI projection functions as a Utopian blueprint, ignoring the reality that 66% of Texas grid requests lack tenants. By treating this speculative build-out as an inevitable destiny, firms use *Immunizing Stratagems* to dismiss empty data centers as mere 'growing pains.' An early unraveling is the only way to test the theory before sunk costs become irreversible."
+    ],
+    "blindsidedNote": {
+      "heading": "What would prove him wrong?",
+      "text": "Popper’s gradualism fails if frontier AI rewards only massive front-loaded scale before revenue arrives. Testing substation by substation misses the mark if only wiring an entire Texas power grid unlocks the breakthrough."
+    },
+    "modernTwist": {
+      "title": "The Megaproject Paradox",
+      "text": "Behavioral economics confirms this via the 'Sunk Cost Fallacy,' where investors irrationally double down on failing projects to avoid admitting error. Research by Bent Flyvbjerg on 'megaprojects' shows that grand infrastructure often fails due to 'strategic misrepresentation.' Popper’s call for early failure is a structural defense against the human tendency to lie about progress to protect a failing investment."
+    },
+    "stickyNote": "Judge a project’s strength by how cheaply it can be canceled."
+  },
+  "news_f0d73489c9f7:frantz_fanon": {
+    "headline": "Growth without structural change is merely a change of masters.",
+    "keyConcepts": [
+      "Comprador Bourgeoisie",
+      "Compartmentalization"
+    ],
+    "textsReferenced": [
+      "The Wretched of the Earth"
+    ],
+    "reading": [
+      "Writing during the Algerian War of Independence, Fanon identified the *comprador bourgeoisie*—a local elite acting as middlemen for foreign capital—and *compartmentalization*, the spatial and legal division between protected zones of wealth and marginalized zones of raw police control.",
+      "He famously described the colonial town as a world of bright lights and paved streets, sharply contrasted against the native quarter, a cramped, starving space where the state’s only language is the policeman’s baton.",
+      "Fanon would view the reported 4.6% growth as a hollow metric if it remains trapped within elite financial hubs. If this expansion relies on exporting raw materials managed by a small domestic class, it merely updates the *comprador* role. True acceleration requires dismantling the divide between the paved city and the neglected periphery to serve local needs rather than foreign ledgers."
+    ],
+    "blindsidedNote": {
+      "heading": "What would prove him wrong?",
+      "text": "Fanon ignores how unglamorous banking reforms or cross-border trade blocs can raise living standards without total systemic rupture. Clearing a congested port and cutting border tariffs lets ordinary merchants sell goods without storming the palace."
+    },
+    "modernTwist": {
+      "title": "Kenya’s M-Pesa Leapfrog",
+      "text": "In 2007, Safaricom launched Kenya’s M-Pesa mobile-money network over basic phones, bypassing brick-and-mortar banks controlled by coastal elites. Economists Tavneet Suri and William Jack documented in *Science* that M-Pesa access lifted roughly 194,000 Kenyan households out of extreme poverty—showing decentralized payment rails can route around Fanon’s divided city."
+    },
+    "stickyNote": "Distinguish between a nation building its own tools and one merely renting them."
   }
 }
