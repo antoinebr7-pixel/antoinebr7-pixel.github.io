@@ -61,3 +61,39 @@ test('ten offline smoke fixtures with eight stages per story',async()=>{
     assert.equal(calls,8);
   }
 });
+test('80 weighted passes, below 80 or accuracy below 85 requires revision',()=>{
+  const scores={fidelity:76,relevance:80,accuracy:85,originality:80,counterargument:80,writing:80};
+  assert.equal(decision({...review,scores}),'edit');
+  assert.equal(decision({...review,scores:{...scores,writing:79}}),'revise');
+  assert.equal(decision({...review,scores:{...review.scores,accuracy:84}}),'revise');
+  assert.equal(decision({...review,claims:[{...review.claims[0],supported:false}]}),'revise');
+});
+test('only corrected minor style objections bypass a rewrite',()=>{
+  const issue={section:'idea',severity:'minor',kind:'style'};
+  const r={...review,objections:[issue],corrections:{idea:'Edited idea'}};
+  assert.equal(decision(r,draft),'edit');
+  assert.equal(finalize('baruch_spinoza',draft,r,[]).reading[0],'Edited idea');
+  for(const corrections of [{},{idea:draft.idea},{idea:'https://example.org'}])
+    assert.equal(decision({...r,corrections},draft),'revise');
+  for(const change of [{severity:'major'},{kind:'accuracy'}])
+    assert.equal(decision({...r,objections:[{...issue,...change}]},draft),'revise');
+});
+test('comparison retries reuse approved readings and stop after three attempts',async()=>{
+  for(const succeed of [true,false]) {
+    const stages=[],logs=[];
+    const result=await compose(news,[],async(stage,x)=>{
+      stages.push(stage);
+      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='writer') return {...draft,work:x.profile.works[0]};
+      if(stage==='critic') return review;
+      const anchors=succeed && x.feedback ? Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]])) : {};
+      return {relationship:'levels',disagreement:'Different levels',anchors};
+    },event=>logs.push(event));
+    assert.equal(!!result,succeed);
+    assert.equal(stages.filter(x=>x==='writer').length,3);
+    assert.equal(stages.filter(x=>x==='critic').length,3);
+    assert.equal(stages.filter(x=>x==='comparison').length,succeed?2:3);
+    assert.ok(logs.some(x=>x.stage==='comparison' && x.invalid?.length===3));
+    assert.ok(!JSON.stringify(logs).includes(draft.application));
+  }
+});
