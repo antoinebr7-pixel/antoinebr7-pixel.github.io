@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T01:06:03.546Z",
-  "refreshIntervalHours": 6,
-  "maxNewPerRefresh": 10,
-  "lastRefreshAdded": 7,
-  "totalStories": 108,
+  "generatedAt": "2026-12-16T15:44:14.238Z",
+  "refreshIntervalHours": 12,
+  "maxNewPerRefresh": 5,
+  "lastRefreshAdded": 3,
+  "totalStories": 111,
   "categories": [
     "All",
     "World",
@@ -13,12 +13,19 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "nagarjuna",
+    "james_c_scott",
+    "mary_douglas",
+    "max_weber",
+    "john_rawls",
+    "karl_popper",
+    "marshall_mcluhan",
+    "laozi",
     "margaret_mead",
     "friedrich_nietzsche",
     "karl_marx",
     "bronislaw_malinowski",
     "edgar_morin",
-    "karl_popper",
     "rene_girard",
     "thomas_hobbes",
     "michel_foucault",
@@ -35,13 +42,10 @@
     "gilles_deleuze",
     "john_stuart_mill",
     "plato",
-    "max_weber",
-    "laozi",
     "david_hume",
     "rene_descartes",
     "confucius",
     "marcus_aurelius",
-    "john_rawls",
     "ludwig_wittgenstein",
     "claude_levi_strauss",
     "john_locke",
@@ -50,6 +54,74 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "nagarjuna": [
+      "news_02c2637af5a5"
+    ],
+    "james_c_scott": [
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "mary_douglas": [
+      "news_02c2637af5a5"
+    ],
+    "max_weber": [
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "john_rawls": [
+      "news_a0eeaf142823",
+      "news_a02ab9a738d3",
+      "news_60e65a36dd50",
+      "news_fd71f9023329",
+      "news_7d4f04b336b0",
+      "news_e4266384f927",
+      "news_9b646e5d89c7"
+    ],
+    "karl_popper": [
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "marshall_mcluhan": [
+      "news_e5607095ca14"
+    ],
+    "laozi": [
+      "news_e5607095ca14",
+      "news_8ec4b80c545f",
+      "news_a02ab9a738d3",
+      "news_993fe8d63ef2",
+      "news_18b5a17372f2",
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
     "margaret_mead": [
       "news_6b3a340a1969",
       "news_7524857b0741",
@@ -119,24 +191,6 @@
     "edgar_morin": [
       "news_9992e0de1589",
       "news_082113cd4f5f"
-    ],
-    "karl_popper": [
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "rene_girard": [
       "news_4b6d7a829871",
@@ -330,31 +384,6 @@
       "news_ff1e0c3261ee",
       "news_cc0925ff7d5b"
     ],
-    "max_weber": [
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
-    ],
-    "laozi": [
-      "news_8ec4b80c545f",
-      "news_a02ab9a738d3",
-      "news_993fe8d63ef2",
-      "news_18b5a17372f2",
-      "news_d55007c7ea03",
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
-    ],
     "david_hume": [
       "news_f60ff2d7d437",
       "news_565b8ed323a7",
@@ -397,14 +426,6 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "john_rawls": [
-      "news_a02ab9a738d3",
-      "news_60e65a36dd50",
-      "news_fd71f9023329",
-      "news_7d4f04b336b0",
-      "news_e4266384f927",
-      "news_9b646e5d89c7"
-    ],
     "ludwig_wittgenstein": [
       "news_60e65a36dd50",
       "news_f064e58ee124",
@@ -446,6 +467,51 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_02c2637af5a5",
+      "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+      "source": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+      "publishedAt": "2026-12-16T14:55:43.000Z",
+      "addedAt": "2026-12-16T15:44:14.238Z",
+      "snippet": "Newly discovered ‘superfast rotators’ are challenging what scientists assumed about the makeup of asteroids. The post These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They? first appeared on Quanta Magazine",
+      "category": "Tech",
+      "thinkerIds": [
+        "nagarjuna",
+        "james_c_scott",
+        "mary_douglas"
+      ]
+    },
+    {
+      "id": "news_a0eeaf142823",
+      "title": "AI and responsibility: who shoulders the burden?",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/44f5285e-5808-483a-b8f8-9fa50b637022",
+      "publishedAt": "2026-12-16T13:15:10.000Z",
+      "addedAt": "2026-12-16T15:44:14.238Z",
+      "snippet": "As developments in artificial intelligence outpace regulation, companies must rethink how they manage risk and maintain oversight",
+      "category": "Tech",
+      "thinkerIds": [
+        "max_weber",
+        "john_rawls",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_e5607095ca14",
+      "title": "Italy Joins the List of Countries Trying to Keep Children Off Social Media",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/16/world/europe/social-media-bans-italy.html",
+      "publishedAt": "2026-12-16T11:21:08.000Z",
+      "addedAt": "2026-12-16T15:44:14.238Z",
+      "snippet": "Italy has barred anyone under 13 from using social media as other nations make similar efforts. Whether the bans will work is not yet clear.",
+      "category": "World",
+      "thinkerIds": [
+        "marshall_mcluhan",
+        "james_c_scott",
+        "laozi"
+      ]
+    },
     {
       "id": "news_6b3a340a1969",
       "title": "Ballet helps children in Nairobi's biggest slum leap towards their dreams",
