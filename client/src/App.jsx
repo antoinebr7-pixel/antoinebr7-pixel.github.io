@@ -322,7 +322,7 @@ export default function App() {
           }
           const cacheBust = refresh ? `?t=${Date.now()}` : '';
           const [thinkersRes, editionRes] = await Promise.all([
-            thinkers.length > 0 ? Promise.resolve(null) : fetch('./thinkers.json'),
+            thinkers.length > 0 ? Promise.resolve(null) : fetch('./thinkers.json?v=61'),
             fetch(`./edition.json${cacheBust}`),
           ]);
 
