@@ -22,7 +22,7 @@ const paths = [
   ['Post-structuralism', 'Who gets to define what counts as normal?', 'michel_foucault gilles_deleuze'],
   ['Anticolonial thought', 'How does colonial rule shape a person’s sense of self?', 'frantz_fanon'],
   ['Historical sociology', 'What holds institutions together as generations change?', 'ibn_khaldun max_weber'],
-  ['Cultural anthropology', 'Which familiar customs would seem strange to an outsider?', 'margaret_mead franz_boas bronislaw_malinowski clifford_geertz claude_levi_strauss'],
+  ['Cultural anthropology', 'Which familiar customs would seem strange to an outsider?', 'margaret_mead franz_boas bronislaw_malinowski clifford_geertz claude_levi_strauss james_c_scott mary_douglas marcel_mauss'],
   ['Political thought', 'What makes it possible to act together in public?', 'hannah_arendt simone_weil jean_jacques_rousseau alexis_de_tocqueville'],
   ['Critiques of modernity', 'What do we lose when we call a change progress?', 'friedrich_nietzsche peter_sloterdijk simone_weil'],
   ['Population and resources', 'Does scarcity lead to hardship or invention?', 'thomas_malthus ester_boserup'],

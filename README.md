@@ -1,12 +1,12 @@
-# Atlas — Reading the World Through 52 Thinkers
+# Atlas — Reading the World Through 55 Thinkers
 
 A minimalist web application that pairs **live, auto-refreshing world news** on the left with an **AI philosophical routing and essay agent** on the right—selecting which thinkers from philosophy, epistemology, political theory, and anthropology best illuminate each story, plus who would be **blindsided** by it, with optional work-matched passages on essays.
 
 No scores, no confidence percentages, no market odds, and no metrics.
 
-## The 52 Thinkers
+## The 55 Thinkers
 
-The directory groups 52 thinkers across seven disciplines and eleven traditions. See server/config/thinkers.js and server/config/additions.js for the roster.
+The directory groups 55 thinkers across seven disciplines and eleven traditions. See server/config/thinkers.js and server/config/additions.js for the roster.
 
 ## Features
 
@@ -26,8 +26,8 @@ npm run dev            # Express API on :3001 + Vite frontend on :5173
 ## Build & Verify
 
 ```bash
-npm run fetch:portraits # Downloads all 52 portraits into client/public/portraits/
-npm test                # Verifies 52 thinkers, schools, countries, quotes, portraits, auto-refresh & agents
+npm run fetch:portraits # Downloads all 55 portraits into client/public/portraits/
+npm test                # Verifies 55 thinkers, schools, countries, quotes, portraits, auto-refresh & agents
 npm run build           # Builds client/dist
 npm start               # Serves built frontend & API on :3001
 ```

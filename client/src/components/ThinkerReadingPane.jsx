@@ -13,7 +13,7 @@ export default function ThinkerReadingPane({
   selection,
   activeThinker,
   activeRole,
-  thinkerCount = 52,
+  thinkerCount = 55,
   reading,
   loadingReading,
   readingSteps,
@@ -128,7 +128,7 @@ export default function ThinkerReadingPane({
                 style={{ fontSize: 12, marginLeft: 4 }}
                 onClick={onOpenDirectory}
               >
-                All {thinkerCount || 52} →
+                All {thinkerCount || 55} →
               </button>
             </div>
           )}

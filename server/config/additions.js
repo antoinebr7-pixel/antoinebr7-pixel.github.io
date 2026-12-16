@@ -675,5 +675,133 @@ export const additions = [
       "uncertainty",
       "friction"
     ]
+  },
+  {
+    "id": "james_c_scott",
+    "name": "James C. Scott",
+    "lifespan": "1936–2024",
+    "country": "United States",
+    "disciplineId": "anthropology",
+    "schoolId": "anthropology_mimetic",
+    "wikiSlug": "James_C._Scott",
+    "majorWorks": [
+      "Seeing Like a State",
+      "Weapons of the Weak"
+    ],
+    "keyConcepts": [
+      "State legibility",
+      "Practical knowledge",
+      "Everyday resistance"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Seeing Like a State",
+        "mechanism": "A land registry can make ownership easier to tax while erasing customary rights to shared pastures."
+      },
+      {
+        "text": "Seeing Like a State",
+        "mechanism": "A plan that treats every field alike loses the knowledge farmers gain from working particular soils."
+      },
+      {
+        "text": "Weapons of the Weak",
+        "mechanism": "People who cannot openly challenge a landlord may resist through foot-dragging or feigned ignorance."
+      }
+    ],
+    "blindSpotTriggers": "Local customs can protect powerful insiders and exclude people who need formal rights.",
+    "fallbackKeywords": [
+      "bureaucracy",
+      "planning",
+      "land",
+      "registry",
+      "surveillance",
+      "resistance",
+      "farmers",
+      "standardization"
+    ]
+  },
+  {
+    "id": "mary_douglas",
+    "name": "Mary Douglas",
+    "lifespan": "1921–2007",
+    "country": "United Kingdom",
+    "disciplineId": "anthropology",
+    "schoolId": "anthropology_mimetic",
+    "wikiSlug": "Mary_Douglas",
+    "majorWorks": [
+      "Purity and Danger",
+      "How Institutions Think"
+    ],
+    "keyConcepts": [
+      "Pollution",
+      "Classification",
+      "Institutional memory"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Purity and Danger",
+        "mechanism": "A group reveals its boundaries through what it treats as dirty or out of place."
+      },
+      {
+        "text": "Purity and Danger",
+        "mechanism": "Things that cross familiar categories can provoke taboos because they disturb an accepted order."
+      },
+      {
+        "text": "How Institutions Think",
+        "mechanism": "Institutions shape collective memory by deciding which events belong in official records and which can be forgotten."
+      }
+    ],
+    "blindSpotTriggers": "A focus on symbolic boundaries may understate measurable physical hazards.",
+    "fallbackKeywords": [
+      "taboo",
+      "pollution",
+      "purity",
+      "classification",
+      "institutions",
+      "stigma",
+      "contamination"
+    ]
+  },
+  {
+    "id": "marcel_mauss",
+    "name": "Marcel Mauss",
+    "lifespan": "1872–1950",
+    "country": "France",
+    "disciplineId": "anthropology",
+    "schoolId": "anthropology_mimetic",
+    "wikiSlug": "Marcel_Mauss",
+    "majorWorks": [
+      "The Gift",
+      "Techniques of the Body"
+    ],
+    "keyConcepts": [
+      "Reciprocity",
+      "Total social fact",
+      "Bodily techniques"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "The Gift",
+        "mechanism": "Accepting a gift can put the recipient under an obligation to reciprocate long after the exchange."
+      },
+      {
+        "text": "The Gift",
+        "mechanism": "A ceremonial exchange can redistribute wealth, establish political rank and fulfill religious duties at once."
+      },
+      {
+        "text": "Techniques of the Body",
+        "mechanism": "Even ordinary movements such as swimming and walking follow patterns people learn by imitating others."
+      }
+    ],
+    "blindSpotTriggers": "Apparent reciprocity can conceal coercion when a recipient cannot afford to refuse.",
+    "fallbackKeywords": [
+      "gifts",
+      "debt",
+      "reciprocity",
+      "aid",
+      "donations",
+      "obligations",
+      "exchange",
+      "ritual"
+    ]
   }
 ];

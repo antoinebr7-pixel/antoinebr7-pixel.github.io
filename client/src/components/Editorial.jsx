@@ -2,7 +2,7 @@ import { passageFor } from '../passages.js';
 import React from 'react';
 
 export const concepts = [
-  ['Power', 'Who can make a decision stick, and whose cooperation do they need?', ['stanley_milgram', 'thomas_schelling', 'sun_tzu', 'carl_von_clausewitz', 'michel_foucault', 'niccolo_machiavelli', 'hannah_arendt', 'max_weber']],
+  ['Power', 'Who can make a decision stick, and whose cooperation do they need?', ['james_c_scott', 'stanley_milgram', 'thomas_schelling', 'sun_tzu', 'carl_von_clausewitz', 'michel_foucault', 'niccolo_machiavelli', 'hannah_arendt', 'max_weber']],
   ['Imitation', 'We learn what to want by watching others. A model can become a rival.', ['rene_girard', 'aristotle', 'margaret_mead']],
   ['Decline', 'A group can lose the habits of cooperation that once made it powerful.', ['ibn_khaldun', 'niccolo_machiavelli', 'frantz_fanon']],
   ['Freedom', 'Which choices can people actually make under the conditions they inherit?', ['soren_kierkegaard', 'augustine', 'simone_de_beauvoir', 'john_stuart_mill', 'john_locke', 'karl_marx']],
@@ -11,7 +11,7 @@ export const concepts = [
   ['Scarcity', 'When does pressure on resources encourage invention?', ['thomas_malthus', 'ester_boserup', 'adam_smith', 'jane_jacobs']],
   ['Attention', 'Which features of a message determine what reaches us?', ['william_james', 'marshall_mcluhan', 'michel_serres']],
   ['Identity', 'What makes the self seem stable across changes?', ['nagarjuna', 'carl_jung', 'david_hume']],
-  ['Ritual', 'Repeated public acts can turn private beliefs into shared obligations.', ['bronislaw_malinowski', 'clifford_geertz', 'confucius']],
+  ['Ritual', 'Repeated public acts can turn private beliefs into shared obligations.', ['mary_douglas', 'marcel_mauss', 'bronislaw_malinowski', 'clifford_geertz', 'confucius']],
 ];
 
 export function DailyConcept({ onExplore }) {
