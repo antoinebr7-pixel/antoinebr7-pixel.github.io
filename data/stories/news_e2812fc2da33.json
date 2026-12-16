@@ -1,0 +1,290 @@
+{
+  "story": {
+    "id": "news_e2812fc2da33",
+    "title": "G20 Live Updates: Trump Says He Will Discuss A.I. Guardrails at Xi Dinner",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/live/2026/12/15/us/trump-g20-summit",
+    "publishedAt": "2026-12-16T00:30:26.000Z",
+    "addedAt": "2026-12-16T01:06:03.546Z",
+    "snippet": "President Trump discussed his plans with reporters at the end of the two-day G20 summit. The two leaders are scheduled to meet this evening.",
+    "category": "World",
+    "thinkerIds": [
+      "thomas_hobbes",
+      "michel_foucault",
+      "immanuel_kant"
+    ]
+  },
+  "selection": {
+    "disagreement": "Hobbes views the standoff as a rational security necessity, whereas Foucault views the SI branding as a strategic linguistic trap.",
+    "counterevidence": "Hobbes fails if rivals cooperate without a central enforcer. Foucault fails if SI represents a genuine, objective technical shift rather than a label.",
+    "historicalParallel": "The 1972 SALT I treaty similarly linked domestic weapons restraint to adversary concessions, though nuclear hardware was far easier to verify than software code.",
+    "newsSummary": "At the 2026 G20 summit, President Trump conditioned U.S. AI regulation on reciprocal Chinese commitments, rebranding the technology as Super Intelligence (SI). This Doral Declaration prioritizes maintaining a competitive lead over unilateral safety guardrails in a high-stakes geopolitical race.",
+    "articleQuote": {
+      "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+      "source": "Leviathan Ch. XVII (1651)",
+      "thinkerId": "thomas_hobbes",
+      "thinkerName": "Thomas Hobbes"
+    },
+    "recommended": [
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "quote": {
+          "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+          "source": "Leviathan Ch. XVII (1651)"
+        },
+        "hook": "You cannot disarm while your neighbor sharpens his blade.",
+        "conceptTriggered": "Three Causes of Quarrel",
+        "whySelected": "He recognizes the summit as a classic security dilemma. Trump’s refusal to regulate unilaterally stems from diffidence, the preemptive fear that a restrained America becomes a vulnerable America. Without a shared enforcer, promises remain empty words."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        },
+        "hook": "New names are just new ways to exercise power.",
+        "conceptTriggered": "Regimes of Truth",
+        "whySelected": "He would focus on the Doral Declaration’s pivot to Super Intelligence. This is not a discovery but a naming strategy. By changing the vocabulary, the administration creates a new category of technology that bypasses old regulatory norms."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "immanuel_kant",
+      "name": "Immanuel Kant",
+      "lifespan": "1724–1804",
+      "discipline": "Philosophy",
+      "country": "Germany",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": true,
+      "portrait": "/portraits/immanuel_kant.jpg",
+      "quote": {
+        "text": "Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.",
+        "source": "Groundwork of the Metaphysics of Morals (1785)"
+      },
+      "hook": "Why treat a breakthrough as a weapon instead of a law?",
+      "conceptChallenged": "Republican War Restraint",
+      "whyBlindsided": "He expects rational states to move toward binding legal architectures and treat humanity as an end. Here, leaders treat a transformative technology as a mere instrument for national dominance, explicitly rejecting moral guardrails."
+    },
+    "groundingMode": "gemini-search",
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "cached": false
+  },
+  "readings": {
+    "news_e2812fc2da33:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "role": "recommended",
+      "headline": "Without a global enforcer, AI safety is just a suicide pact",
+      "keyConcepts": [
+        "Diffidence",
+        "Covenants without the sword"
+      ],
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+        "source": "Leviathan Ch. XVII (1651)"
+      },
+      "reading": [
+        "Hobbes wrote during the English Civil War, witnessing how the absence of a central power turns every neighbor into a threat. He defined *diffidence* as the preemptive fear that others will strike first, and warned that *covenants without the sword*—promises without a punisher—are merely empty words that provide no security.",
+        "He famously argued that the Right of Nature gives every person the liberty to use any means for self-preservation, meaning there are no moral limits on what one can do to survive, turning life into a constant tactical standoff.",
+        "Trump’s refusal to regulate Super Intelligence without Chinese reciprocity is a classic display of *diffidence*. In this rivalry, unilateral guardrails appear as a voluntary handicap. Because the Doral Declaration lacks a global sword to punish cheaters, both leaders remain trapped by the Right of Nature, prioritizing SI dominance over the shared risk of technological catastrophe."
+      ],
+      "passageKey": "primary",
+      "modernTwist": {
+        "title": "The Hardware Sword",
+        "text": "Game theory confirms Hobbes’s logic: when the cost of being cheated is total, rational actors refuse to cooperate. Today, compute governance attempts to solve this by tracking physical AI chips. This creates a digital sword—a way to verify compliance through hardware monitoring rather than relying on the empty words of a treaty."
+      },
+      "stickyNote": "Trust is a luxury of the protected; in a vacuum of power, suspicion is a survival skill.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Hobbes overlooks how international reputation and trade can constrain leaders without a literal executioner. He views the world as a series of binary power plays, missing how global supply chains create a commercial peace that makes escalation too expensive, like a fragile glass bridge that breaks if either side jumps."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "originDetail": "England",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "majorWorks": [
+          "Leviathan",
+          "De Cive"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Covenants, without the sword, are but words, and of no strength to secure a man at all.",
+          "source": "Leviathan Ch. XVII (1651)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_e2812fc2da33:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "role": "recommended",
+      "headline": "Power rebrands itself to escape the rules it once wrote",
+      "keyConcepts": [
+        "Dividing Practices",
+        "Episteme"
+      ],
+      "textsReferenced": [
+        "Discipline and Punish",
+        "The Order of Things"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+        "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+      },
+      "reading": [
+        "Foucault analyzed how institutions maintain control through *Dividing Practices*, the act of categorizing subjects to manage them, and the *Episteme*, the hidden rules defining what counts as legitimate truth in an era.",
+        "He famously used the *Panopticon*—a prison design where inmates self-regulate because they never know if they are being watched—to illustrate how visibility functions as a tool of power.",
+        "The Doral Declaration rebrands AI as Super Intelligence (SI), shifting the *Episteme* from public safety to national security. By creating this new category, the administration uses *Dividing Practices* to separate 'strategic assets' from 'regulated utilities.' Like the unseen guard in the tower, the threat of losing a competitive lead forces both nations to police their own innovation cycles rather than accepting external guardrails."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Concept Creep Loophole",
+        "text": "Psychologist Nick Haslam describes 'concept creep' as the expansion of a term’s meaning to cover more ground. By inflating AI into SI, the state creates a semantic loophole that classifies technology as a national security exception, effectively exempting it from the ethical frameworks designed to contain it."
+      },
+      "stickyNote": "To control the rules, first control the names of the things the rules apply to.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "He ignores the physical reality of hardware constraints; a data center without power or a broken chip supply chain renders the 'Super Intelligence' label meaningless. It is like a map that claims to be the territory but lacks the ground to stand on."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "originDetail": "Paris",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "giantNote": "Redefined how power, statistical norms, and historical epistemes produce credible truth and govern modern populations.",
+        "portrait": "/portraits/michel_foucault.jpg",
+        "majorWorks": [
+          "Discipline and Punish",
+          "The Order of Things",
+          "Security, Territory, Population"
+        ],
+        "polymathNote": {
+          "philosophicalEpistemological": "Showed how each historical era defines what counts as \"truth\" (epistemes & regimes of truth).",
+          "politicalAnthropological": "Mapped how power, disciplinary institutions, surveillance, and norms shape human behavior and society (biopower)."
+        },
+        "quote": {
+          "text": "Each society has its regime of truth, its \"general politics\" of truth: that is, the types of discourse which it accepts and makes function as true.",
+          "source": "Power/Knowledge (\"Truth and Power\", 1977)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_e2812fc2da33:immanuel_kant": {
+      "thinkerId": "immanuel_kant",
+      "role": "blindsided",
+      "headline": "Peace is impossible if survival is just a bargaining chip.",
+      "keyConcepts": [
+        "Unsocial Sociability",
+        "Formula of Humanity"
+      ],
+      "textsReferenced": [
+        "Perpetual Peace",
+        "Groundwork of the Metaphysics of Morals"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.",
+        "source": "Groundwork of the Metaphysics of Morals (1785)"
+      },
+      "reading": [
+        "Kant wrote during the Enlightenment’s wars of expansion, proposing *Unsocial Sociability*—the idea that human antagonism and mutual need eventually force rivals into legal frameworks. He argued that friction is the necessary, if painful, engine that drives civilizations toward a shared rule of law.",
+        "In *Perpetual Peace*, he warned that without a federation of states, leaders find only the \"peace of a graveyard.\" He famously insisted a state is not a piece of property to be traded or inherited, but a society of moral beings with their own inherent rights.",
+        "The Doral Declaration’s pivot to \"Super Intelligence\" (SI) treats global safety as a secondary tool for national dominance. By conditioning guardrails on reciprocity, leaders violate the *Formula of Humanity*—the duty to treat people as ends, never as mere means. They risk the graveyard of conflict to protect a competitive lead, turning human survival into a tactical instrument."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Stag Hunt Trap",
+        "text": "The \"Stag Hunt\" in game theory updates Kant’s friction. It shows that even when cooperation benefits everyone, the fear that a rival will defect for a smaller, immediate gain—like a \"super intelligence\" lead—prevents the formation of stable, global guardrails."
+      },
+      "stickyNote": "Do not treat a person’s safety as a means to a strategic end.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Kant’s ethics fail if a moral refusal to compete leads to a more ruthless power's total dominance. If survival requires being the first to build a dangerous tool, his categorical rules shatter like glass in a forge."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "immanuel_kant",
+        "name": "Immanuel Kant",
+        "lifespan": "1724–1804",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "originDetail": "Königsberg (Prussia)",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Rebuilt epistemology, moral autonomy, and international legal philosophy—anchoring modern human dignity and constitutional peace.",
+        "portrait": "/portraits/immanuel_kant.jpg",
+        "majorWorks": [
+          "Perpetual Peace",
+          "Groundwork of the Metaphysics of Morals",
+          "Critique of Pure Reason"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.",
+          "source": "Groundwork of the Metaphysics of Morals (1785)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    }
+  }
+}

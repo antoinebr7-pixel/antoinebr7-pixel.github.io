@@ -1,0 +1,286 @@
+{
+  "story": {
+    "id": "news_70fde036e144",
+    "title": "Tesla’s Future Hangs on Self-Driving. Europe Is About to Test That Bet.",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/business/autos/teslas-future-hangs-on-self-driving-europe-is-about-to-test-that-bet-9882ba2a?mod=rss_worldnews",
+    "publishedAt": "2026-12-15T21:06:00.000Z",
+    "addedAt": "2026-12-16T01:06:03.546Z",
+    "snippet": "The automaker believes subscriptions to its Full Self-Driving (Supervised) technology will be core to its business.",
+    "category": "World",
+    "thinkerIds": [
+      "niccolo_machiavelli",
+      "baruch_spinoza",
+      "bronislaw_malinowski"
+    ]
+  },
+  "selection": {
+    "disagreement": "While Spinoza focuses on how shared emotions drive collective behavior, Machiavelli prioritizes the cold operational leverage of a leader's own capabilities.",
+    "counterevidence": "Spinoza’s model would weaken if Tesla’s European adoption remains high despite widespread public fear or negative sentiment. Machiavelli’s model would weaken if Tesla succeeds by relying on external regulatory or political dependencies rather than internal sovereign control.",
+    "historicalParallel": "",
+    "newsSummary": "Tesla is pivoting its business model toward high-margin software subscriptions, specifically its Full Self-Driving (Supervised) technology, to offset declining electric vehicle profit margins. The European Union’s recent regulatory approval of this software marks a critical test for the company's long-term financial valuation.",
+    "articleQuote": {
+      "text": "He who is successful adapts his mode of proceeding to the quality of the times.",
+      "source": "The Prince Ch. XXV (1532)",
+      "thinkerId": "niccolo_machiavelli",
+      "thinkerName": "Niccolò Machiavelli"
+    },
+    "recommended": [
+      {
+        "thinkerId": "niccolo_machiavelli",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "quote": {
+          "text": "It has appeared to me more fitting to go directly to the effectual truth of the thing than to the imagination of it.",
+          "source": "The Prince Ch. XV (1532)"
+        },
+        "hook": "Adapt your tactics to the times or lose your grip.",
+        "conceptTriggered": "Virtù vs Fortuna",
+        "whySelected": "Tesla is shifting from hardware manufacturing to software to maintain its high valuation as market conditions change. Machiavelli would warn that relying on a single, unproven software pivot in a new regulatory environment is a gamble against fortune."
+      },
+      {
+        "thinkerId": "baruch_spinoza",
+        "name": "Baruch Spinoza",
+        "lifespan": "1632–1677",
+        "discipline": "Epistemology",
+        "country": "Netherlands",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/baruch_spinoza.jpg",
+        "quote": {
+          "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+          "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+        },
+        "hook": "We desire what our rivals desire to feel secure.",
+        "conceptTriggered": "Imitation of the affects",
+        "whySelected": "Tesla’s push into Europe is driven by a need to mirror the success of its domestic market to satisfy investors. Spinoza would note that this expansion is less about the technology itself and more about the contagious desire to persist in a competitive market."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "bronislaw_malinowski",
+      "name": "Bronisław Malinowski",
+      "lifespan": "1884–1942",
+      "discipline": "Anthropology",
+      "country": "Poland",
+      "school": "Anthropology & Mimetic Theory",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/bronislaw_malinowski.jpg",
+      "quote": {
+        "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+        "source": "Argonauts of the Western Pacific (1922)"
+      },
+      "hook": "Does this software actually solve a human need?",
+      "conceptChallenged": "Functional Need Fulfillment",
+      "whyBlindsided": "Malinowski assumes that institutions and technologies persist because they fulfill concrete, observable human needs. He would be blindsided by a business model that prioritizes speculative software subscriptions over the actual, functional utility of the vehicle for the driver."
+    },
+    "groundingMode": "gemini-search",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false
+  },
+  "readings": {
+    "news_70fde036e144:niccolo_machiavelli": {
+      "thinkerId": "niccolo_machiavelli",
+      "role": "recommended",
+      "headline": "Adapt your nature or let the river of luck drown you.",
+      "keyConcepts": [
+        "Verità Effettuale",
+        "Virtù"
+      ],
+      "textsReferenced": [
+        "The Prince"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "It has appeared to me more fitting to go directly to the effectual truth of the thing than to the imagination of it.",
+        "source": "The Prince Ch. XV (1532)"
+      },
+      "reading": [
+        "Writing as Italian city-states collapsed under foreign invasion, Machiavelli demanded leaders track *verità effettuale*, the cold reality of how people actually behave rather than how they should. He argued success requires *virtù*, the flexible skill to change one’s very nature to match the shifting demands of the era.",
+        "He famously compared *fortuna*, or luck, to a torrential river. When it floods, it sweeps away everything in its path; the only defense is to build dikes and dams during calm weather to redirect the flow.",
+        "Tesla is abandoning the dikes of hardware manufacturing to bet on the unpredictable river of software. By chasing high-margin FSD subscriptions to offset shrinking EV profits, the company hands its fate to European regulators. In Machiavelli’s view, relying on external approval is like using auxiliary troops—power that belongs to someone else and fails you at the decisive hour."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Loss Aversion Trap",
+        "text": "Behavioral economics updates this through loss aversion. While Machiavelli urged radical adaptation, Daniel Kahneman showed that humans find the pain of losing profit twice as intense as the joy of gaining it. This bias often freezes leaders in place, preventing the very pivot Machiavelli deemed essential for survival."
+      },
+      "stickyNote": "Never let yesterday’s winning strategy become tomorrow’s suicide note.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Machiavelli assumes actors are rational power-seekers. He might miss how irrational brand devotion sustains a leader even when their strategy fails, like a city that refuses to surrender long after its walls have crumbled."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "niccolo_machiavelli",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "originDetail": "Florence",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "giantNote": "Founded modern political realism by separating operational statecraft (\"effectual truth\") from pious political illusions.",
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "majorWorks": [
+          "The Prince",
+          "Discourses on Livy"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "It has appeared to me more fitting to go directly to the effectual truth of the thing than to the imagination of it.",
+          "source": "The Prince Ch. XV (1532)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    },
+    "news_70fde036e144:baruch_spinoza": {
+      "thinkerId": "baruch_spinoza",
+      "role": "recommended",
+      "headline": "Tesla’s survival depends on turning software into a social habit.",
+      "keyConcepts": [
+        "Conatus",
+        "Affective Imitation"
+      ],
+      "textsReferenced": [
+        "Ethics"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+        "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+      },
+      "reading": [
+        "Writing during the Dutch Golden Age's religious upheavals, Spinoza defined *conatus* as the inherent drive of any entity to persist in its being. He also identified *affective imitation*, the tendency to mirror the emotions of those we perceive as similar to ourselves.",
+        "He famously compared humans to a stone that is kicked into the air; if the stone had consciousness, it would believe it was flying by its own free will rather than being moved by an external force.",
+        "Tesla’s pivot to high-margin software is its *conatus*—a desperate institutional struggle to persist as EV hardware margins decline. Success in Europe hinges on *affective imitation*: if early adopters signal safety, the \"passion\" of trust spreads. Without this shared emotional momentum, the software remains a \"stone\" pushed by investor pressure rather than a self-sustaining market force."
+      ],
+      "passageKey": "primary",
+      "modernTwist": {
+        "title": "The Network Effect",
+        "text": "Behavioral economics confirms that behaviors spread through social clusters. Research by Nicholas Christakis shows that habits ripple through networks up to three degrees of separation. Tesla is not just selling code; it is attempting to seed a cluster of \"automated trust\" that bypasses individual skepticism through the sheer weight of peer adoption."
+      },
+      "stickyNote": "We don't choose our desires; we catch them from the people around us.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "If individual rational calculation consistently overrides social contagion, his theory fails. It would be like a single, cold gear refusing to turn despite the entire machine spinning around it."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "baruch_spinoza",
+        "name": "Baruch Spinoza",
+        "lifespan": "1632–1677",
+        "discipline": "Epistemology",
+        "country": "Netherlands",
+        "originDetail": "Dutch Republic",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/baruch_spinoza.jpg",
+        "majorWorks": [
+          "Ethics",
+          "Theological-Political Treatise",
+          "Political Treatise"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+          "source": "Ethics, Part III, proposition 6 (trans. R. H. M. Elwes)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cached": false
+    },
+    "news_70fde036e144:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "role": "blindsided",
+      "headline": "Software is the digital ritual for a car that cannot drive.",
+      "keyConcepts": [
+        "Functionalism",
+        "Magic"
+      ],
+      "textsReferenced": [
+        "Argonauts of the Western Pacific",
+        "Magic, Science and Religion"
+      ],
+      "quoteIndex": 0,
+      "quote": {
+        "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+        "source": "Argonauts of the Western Pacific (1922)"
+      },
+      "reading": [
+        "Malinowski lived among Trobriand Islanders during WWI to develop *Functionalism*, the idea that every custom exists to satisfy a basic human need. He identified *Magic* as a set of rituals used to manage \"radical uncertainty\" when practical skills alone cannot guarantee success.",
+        "He famously documented the *Kula ring*, where men risked their lives sailing between islands to exchange \"useless\" shell necklaces. These ceremonial gifts were not about profit but about building the social prestige and alliances required for ordinary trade to function.",
+        "Tesla’s pivot to Full Self-Driving (FSD) subscriptions in Europe treats software as a high-tech *Kula* gift. While the car handles the physical commute, the FSD subscription serves as a ritual to bridge the gap between current driving and the \"radical uncertainty\" of full autonomy. The software’s prestige sustains Tesla’s valuation even as hardware margins decline."
+      ],
+      "passageKey": "omit",
+      "modernTwist": {
+        "title": "The Signaling Economy",
+        "text": "Behavioral economists call this \"signaling value.\" In the subscription economy, consumers often pay for the \"identity\" of being an early adopter rather than the utility of the tool. Research on \"phantom features\" suggests users derive more satisfaction from owning a capability than from actually using it."
+      },
+      "stickyNote": "Distinguish between the tool that works and the ritual that pays.",
+      "closingQuestion": "",
+      "blindsidedNote": {
+        "heading": "What would prove them wrong?",
+        "text": "Malinowski would be wrong if the ritual becomes more profitable than the physical need it serves. It would be like a tribe that stops fishing because trading shell necklaces generates more wealth than the fish ever could."
+      },
+      "advice": {
+        "isProbant": false,
+        "title": "",
+        "points": []
+      },
+      "thinker": {
+        "id": "bronislaw_malinowski",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "originDetail": "Polish-British",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "giantNote": null,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "majorWorks": [
+          "Argonauts of the Western Pacific",
+          "Magic, Science and Religion",
+          "A Scientific Theory of Culture"
+        ],
+        "polymathNote": null,
+        "quote": {
+          "text": "The final goal, of which an Ethnographer should never lose sight, is to grasp the native’s point of view, his relation to life, to realize his vision of his world.",
+          "source": "Argonauts of the Western Pacific (1922)"
+        }
+      },
+      "groundingMode": "gemini-search",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "cached": false
+    }
+  }
+}
