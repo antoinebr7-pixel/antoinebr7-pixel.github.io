@@ -54,14 +54,14 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EDITION_MAX_NEW: '5'
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before == '961544e5ce03591ae20f0756d4d86cddfc6c0e80' }}" != "true" ]; then
+          if [ "${{ github.event_name }}" = "push" ]; then
             node server/scripts/build_static_edition.js --skip-refresh
           else
             node server/scripts/build_static_edition.js --if-configured
           fi
 
       - name: Persist updated archive to edition-archive branch
-        if: github.event_name != 'push' || github.event.before == '961544e5ce03591ae20f0756d4d86cddfc6c0e80'
+        if: github.event_name != 'push'
         run: |
           ARCHIVE_DIR="/tmp/atlas-archive-push"
           rm -rf "$ARCHIVE_DIR"
