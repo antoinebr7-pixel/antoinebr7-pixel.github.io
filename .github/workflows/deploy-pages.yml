@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 */12 * * *'
   workflow_dispatch:
 
 permissions:
@@ -47,20 +47,21 @@ jobs:
             echo "No edition-archive branch yet; using repository seed."
           fi
 
-      - name: Refresh static edition archive (max 10 new articles)
+      - name: Refresh static edition archive (schedule or manual dispatch only)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EDITION_MAX_NEW: '10'
+          EDITION_MAX_NEW: '5'
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            node server/scripts/build_static_edition.js --if-configured --max-age-hours 5
+            node server/scripts/build_static_edition.js --skip-refresh
           else
             node server/scripts/build_static_edition.js --if-configured
           fi
 
       - name: Persist updated archive to edition-archive branch
+        if: github.event_name != 'push'
         run: |
           ARCHIVE_DIR="/tmp/atlas-archive-push"
           rm -rf "$ARCHIVE_DIR"

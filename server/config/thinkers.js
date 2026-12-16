@@ -1017,12 +1017,12 @@ const RAW_THINKERS = [
       {
         text: 'The Logic of Scientific Discovery Ch. 1 & 4',
         mechanism:
-          'Ideologies protect themselves from refutation via ad hoc "immunizing stratagems" that absorb every counter-evidence as proof of the doctrine.',
+          'Empirical claims must risk refutation—like black swans disproving "all swans are white" or Einstein’s 1919 eclipse test risking clear failure, unlike ideologies that use "immunizing stratagems" to explain away every outcome.',
       },
       {
         text: 'The Open Society and Its Enemies I, Ch. 9',
         mechanism:
-          'After Nazi Germany annexed Austria in 1938, Popper turned to political philosophy in New Zealand. In this wartime work published in 1945, he contrasts remaking society according to an ideal with tackling identifiable harms through reforms people can criticize and correct. Size alone does not settle the distinction.',
+          'After Nazi Germany annexed Austria in 1938, Popper turned to political philosophy in New Zealand. In this wartime work published in 1945, he contrasts Plato’s utopian "cleaning the canvas" wholesale with piecemeal social engineering against concrete harms people can criticize and correct.',
       },
       {
         text: 'The Open Society and Its Enemies I, Ch. 7',
@@ -1040,6 +1040,7 @@ const RAW_THINKERS = [
       'keep an open mind',
       'do not tolerate the intolerant',
       'learn from mistakes',
+      'ship at sea repaired plank by plank (that is Otto Neurath’s boat, never Popper)',
     ],
     worldviewLens:
       'Audits public claims and policies for ad hoc excuses that shield failure from correction, favoring reversible experimentation and institutional accountability.',

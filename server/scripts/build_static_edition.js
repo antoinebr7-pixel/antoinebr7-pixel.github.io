@@ -32,15 +32,16 @@ const EDITION_OUT = path.join(PUBLIC_DIR, 'edition.json');
 const STORIES_DIR = path.join(PUBLIC_DIR, 'data', 'stories');
 
 const args = process.argv.slice(2);
+const SKIP_REFRESH = args.includes('--skip-refresh');
 const IF_CONFIGURED = args.includes('--if-configured');
 const maxAgeIdx = args.indexOf('--max-age-hours');
 const MAX_AGE_HOURS =
   maxAgeIdx !== -1 && args[maxAgeIdx + 1] ? Number(args[maxAgeIdx + 1]) : null;
 const MAX_NEW_STORIES = Math.max(
   1,
-  Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 10)
+  Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 5)
 );
-const REFRESH_INTERVAL_HOURS = 6;
+const REFRESH_INTERVAL_HOURS = 12;
 
 const DEDUPE_STOP_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'at', 'by', 'from',
@@ -95,10 +96,13 @@ function jaccardSimilarity(setA, setB) {
   return union === 0 ? 0 : inter / union;
 }
 
-function isAlreadyArchived(candidate, archivedStories) {
+function isAlreadyArchived(candidate, archivedStories, skippedSet = new Set()) {
   if (!candidate || !candidate.title) return true;
+  if (candidate.id && skippedSet.has(candidate.id)) return true;
   const candUrlNorm = normalizeUrlForDedupe(candidate.url || '');
+  if (candUrlNorm && skippedSet.has(candUrlNorm)) return true;
   const candTitleNorm = normalizeTitleKey(candidate.title);
+  if (candTitleNorm && skippedSet.has(`title:${candTitleNorm}`)) return true;
   const candTokens = titleTokensForDedupe(candidate.title);
 
   for (const existing of archivedStories) {
@@ -156,7 +160,10 @@ function sanitizeStoryForEdition(story, selection, { addedAt, thinkerIds } = {})
   };
 }
 
-function buildArchiveIndexPayload(stories, { generatedAt, lastRefreshAdded = 0 }) {
+function buildArchiveIndexPayload(
+  stories,
+  { generatedAt, lastRefreshAdded = 0, skippedStoryIds = [] }
+) {
   const thinkerStoryMap = {};
   for (const story of stories) {
     for (const tid of story.thinkerIds || []) {
@@ -178,6 +185,7 @@ function buildArchiveIndexPayload(stories, { generatedAt, lastRefreshAdded = 0 }
     featuredThinkerIds: Object.keys(thinkerStoryMap),
     thinkerStoryMap,
     stories,
+    ...(skippedStoryIds.length > 0 ? { skippedStoryIds } : {}),
   };
 }
 
@@ -195,6 +203,9 @@ async function loadAndMigrateArchive() {
   const existing = await readJsonSafe(EDITION_OUT);
   const archivedStories = [];
   const seenIds = new Set();
+  const skippedStoryIds = Array.isArray(existing?.skippedStoryIds)
+    ? existing.skippedStoryIds.filter((x) => typeof x === 'string' && x)
+    : [];
   let migrated = false;
 
   if (existing && Array.isArray(existing.stories)) {
@@ -278,6 +289,7 @@ async function loadAndMigrateArchive() {
     const v2Index = buildArchiveIndexPayload(archivedStories, {
       generatedAt: generatedAt || new Date().toISOString(),
       lastRefreshAdded: existing?.lastRefreshAdded ?? archivedStories.length,
+      skippedStoryIds,
     });
     await fs.writeFile(EDITION_OUT, JSON.stringify(v2Index, null, 2) + '\n', 'utf8');
     console.log(
@@ -285,7 +297,7 @@ async function loadAndMigrateArchive() {
     );
   }
 
-  return { existing, archivedStories, generatedAt };
+  return { existing, archivedStories, generatedAt, skippedStoryIds };
 }
 
 function pickNewCandidates(unseenStories = [], maxCandidates = 18) {
@@ -367,7 +379,14 @@ async function run() {
   console.log(`[build_static_edition] Wrote ${thinkersPayload.thinkers.length} thinkers to thinkers.json`);
 
   // 2. Restore & auto-migrate existing archive before checking skips
-  const { archivedStories, generatedAt: prevGeneratedAt } = await loadAndMigrateArchive();
+  const { archivedStories, generatedAt: prevGeneratedAt, skippedStoryIds } = await loadAndMigrateArchive();
+
+  if (SKIP_REFRESH) {
+    console.log(
+      `[build_static_edition] --skip-refresh set; keeping existing archive (${archivedStories.length} stories).`
+    );
+    return;
+  }
 
   if (IF_CONFIGURED && !hasLlmConfigured()) {
     if (archivedStories.length >= 1) {
@@ -406,12 +425,23 @@ async function run() {
     url: canonicalizeNewsUrl(s.url || '') || '',
   }));
 
-  const unseen = liveStories.filter((candidate) => !isAlreadyArchived(candidate, archivedStories));
+  const skippedSet = new Set(skippedStoryIds);
+  const markSkipped = (item) => {
+    if (item?.id) skippedSet.add(item.id);
+    const u = normalizeUrlForDedupe(item?.url || '');
+    if (u) skippedSet.add(u);
+    const tKey = normalizeTitleKey(item?.title || '');
+    if (tKey) skippedSet.add(`title:${tKey}`);
+  };
+
+  const unseen = liveStories.filter(
+    (candidate) => !isAlreadyArchived(candidate, archivedStories, skippedSet)
+  );
   console.log(
-    `[build_static_edition] Archive currently holds ${archivedStories.length} stories; ${unseen.length}/${liveStories.length} live stories are new.`
+    `[build_static_edition] Archive currently holds ${archivedStories.length} stories (${skippedSet.size} skipped keys tracked); ${unseen.length}/${liveStories.length} live stories are new.`
   );
 
-  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES + 8);
+  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES + 4);
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
 
@@ -433,6 +463,7 @@ async function run() {
 
     if (!selection || selection.provider === 'fallback') {
       console.warn(`[build_static_edition]   Skipping story (selection fallback): ${story.title}`);
+      markSkipped(story);
       continue;
     }
 
@@ -465,7 +496,7 @@ async function run() {
       });
       await sleep(1200);
 
-      if (!reading || reading.provider === 'fallback') {
+      if ((!reading || reading.provider === 'fallback') && !reading?.withheld) {
         console.log(`[build_static_edition]   Retrying reading for ${pick.thinkerId} after 4s...`);
         await sleep(4000);
         reading = await generateThinkerReading({
@@ -479,7 +510,11 @@ async function run() {
       }
 
       if (!reading || reading.provider === 'fallback') {
-        console.warn(`[build_static_edition]   Reading fell back for ${pick.thinkerId}; skipping story.`);
+        console.warn(
+          reading?.withheld
+            ? `[build_static_edition]   Reading withheld by editorial review for ${pick.thinkerId}; skipping story.`
+            : `[build_static_edition]   Reading fell back for ${pick.thinkerId}; skipping story.`
+        );
         allOk = false;
         break;
       }
@@ -488,6 +523,7 @@ async function run() {
     }
 
     if (!allOk || Object.keys(storyReadings).length < 3) {
+      markSkipped(story);
       continue;
     }
 
@@ -518,6 +554,7 @@ async function run() {
   const indexPayload = buildArchiveIndexPayload(combinedStories, {
     generatedAt: effectiveGeneratedAt,
     lastRefreshAdded: newlyAdded.length,
+    skippedStoryIds: [...skippedSet].slice(-600),
   });
 
   await fs.writeFile(EDITION_OUT, JSON.stringify(indexPayload, null, 2) + '\n', 'utf8');

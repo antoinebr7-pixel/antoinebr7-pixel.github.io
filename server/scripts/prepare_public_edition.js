@@ -7,7 +7,7 @@ const notes = await read(new URL('../config/edition_notes.json', import.meta.url
 const storyRevisions = await read(new URL('../config/story_revisions.json', import.meta.url));
 const revisions = await read(new URL('../config/reading_revisions.json', import.meta.url));
 const internal = new Set(['editVersion', 'archiveEdits', 'advice', 'quote', 'quotes', 'articleQuote', 'quoteIndex', 'enrichedSnippet',
-  'articleExcerpt', 'factBrief', 'rawGroundingResponse']);
+  'articleExcerpt', 'factBrief', 'rawGroundingResponse', 'skippedStoryIds']);
 const publish = (url, data) => writeFile(url, JSON.stringify(data,
   (key, value) => internal.has(key) ? undefined : value, 2) + '\n');
 

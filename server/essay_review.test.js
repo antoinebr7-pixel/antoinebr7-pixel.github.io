@@ -36,12 +36,14 @@ const review = data => reviewEssay({
   },
 });
 
-test('goldStandard matches the exact specification without example bias', () => {
+test('goldStandard matches the exact specification without example bias and enforces metaphor/analogy guardrails', () => {
   assert.equal(editorialStandard, goldStandard);
   assert.match(goldStandard, /## Role & Aesthetic/);
   assert.match(goldStandard, /## Core Writing Rules/);
   assert.match(goldStandard, /## Banned Jargon & AI Clichés/);
   assert.match(goldStandard, /## Output Structure \(Single Philosopher View\)/);
+  assert.match(goldStandard, /Never guess or borrow a famous metaphor/);
+  assert.match(goldStandard, /scalpel/i);
   assert.doesNotMatch(goldStandard, /goodhart/i);
 });
 
@@ -85,8 +87,10 @@ for (const [id, context, claim] of [
   ['john_locke', 'A challenge to bar association accreditation', 'The authority has been revoked.'],
 ]) {
   test(`${id} review separates the draft from reporting and can withhold unsupported claims`, async () => {
+    let withheldReason = '';
     const result = await reviewEssay({
       thinker: { id }, context, draft: { reading: [claim] },
+      onWithhold: reason => { withheldReason = reason; },
       generate: async ({ systemPrompt, userPrompt }) => {
         const input = JSON.parse(userPrompt);
         assert.equal(input.context, context);
@@ -98,6 +102,7 @@ for (const [id, context, claim] of [
       },
     });
     assert.equal(result, null);
+    assert.equal(withheldReason, 'Outcome unconfirmed');
   });
 }
 
@@ -180,4 +185,32 @@ test('story_revisions.json satisfies balanced philosophical gold standard for al
   for (const [twistTitle, count] of twistCounts.entries()) {
     assert.ok(count <= 2, `Modern twist "${twistTitle}" repeated ${count} times (> 2)`);
   }
+});
+
+test('reading_revisions.json patches Popper and Fanon live essays without misattributions or stock clichés', () => {
+  const readingRevisions = JSON.parse(
+    readFileSync(new URL('./config/reading_revisions.json', import.meta.url), 'utf8')
+  );
+  const popper = readingRevisions['news_c231dc40c468:karl_popper'];
+  const fanon = readingRevisions['news_f0d73489c9f7:frantz_fanon'];
+  assert.ok(popper && fanon, 'Expected patched Popper and Fanon entries');
+
+  for (const [label, item] of [['popper', popper], ['fanon', fanon]]) {
+    const serialized = JSON.stringify(item);
+    assert.doesNotMatch(serialized, /ship at sea|plank by plank|scalpel|surgeon/i, `${label} contains banned cliché`);
+    assert.equal(item.reading.length, 3, `${label} must have 3 paragraphs`);
+    assert.ok(countWords(`${item.reading[0]} ${item.reading[1]}`) <= 100, `${label} Idea & Setting > 100w`);
+    assert.ok(countWords(item.reading[2]) <= 65, `${label} Through Their Eyes > 65w`);
+    assert.ok(countWords(item.blindsidedNote.text) <= 45, `${label} blindspot > 45w`);
+    assert.ok(countWords(item.modernTwist.text) <= 65, `${label} modernTwist > 65w`);
+    assert.ok(typeof item.stickyNote === 'string' && item.stickyNote.trim(), `${label} missing stickyNote`);
+    const totalWords = countWords(
+      [item.headline, ...item.reading, item.blindsidedNote.text, item.modernTwist.title, item.modernTwist.text, item.stickyNote].join(' ')
+    );
+    assert.ok(totalWords <= 300, `${label} total words ${totalWords} > 300`);
+  }
+
+  assert.match(popper.reading[1], /1919 eclipse|canvas/i);
+  assert.match(popper.modernTwist.text, /Flyvbjerg/);
+  assert.match(fanon.modernTwist.text, /M-Pesa/);
 });

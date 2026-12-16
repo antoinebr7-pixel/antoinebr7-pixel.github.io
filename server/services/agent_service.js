@@ -32,7 +32,7 @@ const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'atlas-agent.sqlite');
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CONTEXT_CACHE_VERSION = 'v10-high-retention-1';
-const PROMPT_VERSION = 'v12-gold-standard-1';
+const PROMPT_VERSION = 'v13-authentic-metaphors-1';
 const inFlightContextMap = new Map();
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -431,11 +431,10 @@ function buildCompactDirectoryForPrompt() {
     country: t.country,
     school: t.school,
     isPolymath: t.isPolymath,
-    keyConcepts: t.keyConcepts,
-    textualMechanisms: (t.textualMechanisms || []).map((m) => `${m.text}: ${m.mechanism}`),
-    quotes: t.quotes,
-    worldviewLens: t.worldviewLens,
-    blindSpotTriggers: t.blindSpotTriggers,
+    works: (t.majorWorks || []).slice(0, 3),
+    concepts: (t.keyConcepts || []).slice(0, 4),
+    lens: t.worldviewLens,
+    blindSpot: t.blindSpotTriggers,
   }));
 }
 
@@ -610,10 +609,9 @@ A good fit can illuminate a choice, conflict of duties, hidden assumption, or ov
 Topic overlap by itself is insufficient. Apply the same evidence standard to both picks.
 2. Pick exactly 1 distinct thinker (NOT in the recommended list) who would be BLINDSIDED, surprised, or whose core assumptions are contradicted by this event.
 3. Use ONLY exact thinkerId values from the provided roster.
-4. Pick the single most resonant verified quote for this story from one of your recommended thinkers by returning its exact thinkerId and quoteIndex (a valid zero-based index from their "quotes" array). Never invent quotes.
-5. ANTI-HYPE SUMMARY: Interrogate the headline skeptically instead of repeating PR, clickbait, or viral hype. Distinguish surface spectacle or viral spikes from durable economic, institutional, or cultural tension (e.g., fleeting viral windfall vs. sustainable value, policy rhetoric vs. real enforcement, breakthrough hype vs. unresolved uncertainty).
-6. FACTUAL GROUNDING & HEADLINE-WORDPLAY GUARDRAIL: Base newsSummary, whySelected, and whyBlindsided strictly on Verified Factual Brief, Article Excerpt, and Summary/Snippet. Never take ironic, metaphorical, or punny headlines literally against the reported facts (for example, do not misread a headline about a "problem AI can't solve" as a mathematical failure if reporting shows the problem is pedagogical or institutional). If only a bare headline is available, keep the summary cautious and avoid inventing unverified empirical claims.
-7. HIGH-RETENTION CLARITY & VOICE: Write for clarity and memory, never academic impressiveness.
+4. ANTI-HYPE SUMMARY: Interrogate the headline skeptically instead of repeating PR, clickbait, or viral hype. Distinguish surface spectacle or viral spikes from durable economic, institutional, or cultural tension (e.g., fleeting viral windfall vs. sustainable value, policy rhetoric vs. real enforcement, breakthrough hype vs. unresolved uncertainty).
+5. FACTUAL GROUNDING & HEADLINE-WORDPLAY GUARDRAIL: Base newsSummary, whySelected, and whyBlindsided strictly on Verified Factual Brief, Article Excerpt, and Summary/Snippet. Never take ironic, metaphorical, or punny headlines literally against the reported facts (for example, do not misread a headline about a "problem AI can't solve" as a mathematical failure if reporting shows the problem is pedagogical or institutional). If only a bare headline is available, keep the summary cautious and avoid inventing unverified empirical claims.
+6. HIGH-RETENTION CLARITY & VOICE: Write for clarity and memory, never academic impressiveness.
 - Plain-English hooks first: give every thinker (recommended and blindsided) a punchy plain-text "hook" sentence under 12 words (no markdown asterisks) stating their take or blind spot as if explaining it over coffee (e.g., "You cannot order people to feel safe.", "The factories are humming, but the buyers are broke.", "Bad data, or just bad reality?").
 - Distinct voice and rhythm: match the thinker's tone in third person—moral/virtue thinkers calm and focused on trust, broken promises, and habits; structural/material thinkers blunt and focused on money, incentives, and who pays the cost; skeptical/analytic thinkers sharp and focused on illusions, bad data, and premature certainty; realists and anthropologists unsentimental and focused on leverage, rituals, or status rivalry.
 - Concrete over abstract: anchor whySelected and whyBlindsided in tangible details from the supplied reporting (e.g., sinking home values, quiet shops, empty apartment towers) instead of abstract nouns. Never supply direct quotations in prose.
@@ -622,7 +620,7 @@ Topic overlap by itself is insufficient. Apply the same evidence standard to bot
 - For "disagreement": write 1 sharp plain-English sentence (under 22 words) contrasting the EXACT two thinkers chosen in "recommended" side by side (never introduce a third thinker).
 - For "counterevidence": write 1–2 plain-English sentences (max 40 words) naming one concrete observable test that would weaken EACH of the two thinkers chosen in "recommended".
 - For "historicalParallel": include only if the supplied evidence documents an earlier event, giving its date, one precise similarity, and one limit; otherwise return "".
-8. NEVER invent statistics or include AI scores, ratings, rankings, or probabilities. You MAY cite concrete figures or percentages that are explicitly reported in the supplied Verified Factual Brief, Article Excerpt, or Snippet.
+7. NEVER invent statistics or include AI scores, ratings, rankings, or probabilities. You MAY cite concrete figures or percentages that are explicitly reported in the supplied Verified Factual Brief, Article Excerpt, or Snippet.
 
 Return valid JSON with this exact schema:
 {
@@ -630,10 +628,6 @@ Return valid JSON with this exact schema:
   "disagreement": "1 sharp plain-English sentence (under 22 words) contrasting the exact two recommended thinkers side by side.",
   "counterevidence": "1–2 plain-English sentences (max 40 words) naming one concrete observable test for each of the two recommended thinkers.",
   "historicalParallel": "An evidence-backed comparison with date, one similarity, and one limit, or an empty string.",
-  "articleQuote": {
-    "thinkerId": "exact_id_from_recommended",
-    "quoteIndex": 0
-  },
   "recommended": [
     {
       "thinkerId": "exact_id_from_roster",
@@ -914,6 +908,7 @@ ${formatNewsContext(enrichedNews)}`;
   });
 
   let reviewed;
+  let withheld = false;
   if (llmRes) {
     onStep?.({ step: 'Reviewing the argument', detail: 'Checking the evidence and a competing interpretation' });
     reviewed = await reviewEssay({
@@ -921,6 +916,9 @@ ${formatNewsContext(enrichedNews)}`;
       context: formatNewsContext(enrichedNews),
       draft: llmRes.data,
       runtimeKeys,
+      onWithhold: () => {
+        withheld = true;
+      },
     });
   }
   if (!reviewed) {
@@ -928,6 +926,7 @@ ${formatNewsContext(enrichedNews)}`;
       thinkerId: thinker.id,
       role: normalizedRole,
       reviewUnavailable: true,
+      withheld,
       thinker: formatThinkerPublicMeta(thinker),
       groundingMode: ctxResult.groundingMode,
       provider: 'fallback',
