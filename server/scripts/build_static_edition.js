@@ -564,7 +564,15 @@ async function run() {
     );
   }
 
-  if (!newlyAdded.length && archivedStories.length && version === "v2") return;
+  if (!newlyAdded.length && archivedStories.length && version === 'v2') {
+    if (candidateBuffer.length) {
+      console.warn('::warning title=Atlas refresh withheld::No stories accepted from ' +
+        candidateBuffer.length + ' candidates. See Editorial diagnostic entries. Previous edition preserved.');
+    } else {
+      console.log('[build_static_edition] No eligible new stories. Previous edition preserved.');
+    }
+    return;
+  }
   const combinedStories = [...newlyAdded, ...archivedStories];
   const effectiveGeneratedAt =
     newlyAdded.length > 0 || !prevGeneratedAt ? batchTimestamp : prevGeneratedAt;
