@@ -1,24 +1,19 @@
-# Atlas — Reading the World Through 35 Thinkers
+# Atlas — Reading the World Through 52 Thinkers
 
-A minimalist web application that pairs **live, auto-refreshing world news** on the left with an **AI philosophical routing and essay agent** on the right—selecting which thinkers from philosophy, epistemology, political theory, and anthropology best illuminate each story, plus who would be **blindsided** by it, paired with authentic quotes on every article and reading.
+A minimalist web application that pairs **live, auto-refreshing world news** on the left with an **AI philosophical routing and essay agent** on the right—selecting which thinkers from philosophy, epistemology, political theory, and anthropology best illuminate each story, plus who would be **blindsided** by it, with optional work-matched passages on essays.
 
 No scores, no confidence percentages, no market odds, and no metrics.
 
-## The 35 Thinkers
+## The 52 Thinkers
 
-Each thinker sits cleanly in one primary discipline, with **The Giants (10)** serving as a curated starting canon in the explorer and **Polymath** applied as a cross-category tag, plus filtering by **Philosophical Tradition (8 schools)** and **Country (13 countries/regions)**:
-
-- **Philosophy (12)**: Aristotle *(Giant · Polymath)*, Plato *(Giant)*, Confucius *(Giant)*, Immanuel Kant *(Giant)*, Friedrich Nietzsche *(Giant)*, John Stuart Mill, Simone de Beauvoir, Simone Weil, Marcus Aurelius, Laozi, Gilles Deleuze, Peter Sloterdijk
-- **Epistemology (8)**: René Descartes, Baruch Spinoza, David Hume *(Giant)*, John Locke, Karl Popper, Ludwig Wittgenstein, Michel Foucault *(Giant · Polymath)*, Edgar Morin
-- **Political Theory (9)**: Niccolò Machiavelli *(Giant)*, Thomas Hobbes, Karl Marx *(Giant)*, Jean-Jacques Rousseau, Hannah Arendt, Ibn Khaldun *(Giant · Polymath)*, John Rawls, Frantz Fanon, Max Weber
-- **Anthropology (6)**: Franz Boas, Bronisław Malinowski, Claude Lévi-Strauss, Clifford Geertz, Margaret Mead, René Girard
+The directory groups 52 thinkers across seven disciplines and eleven traditions. See server/config/thinkers.js and server/config/additions.js for the roster.
 
 ## Features
 
 1. **Curated Global News Sidebar**: Pulls live stories across *World*, *Economy*, *Society*, and *Tech* from 8 high-signal feeds (`BBC News`, `New York Times`, `Quanta Magazine`, and domain-scoped `WSJ`, `Financial Times`, `The Economist`, `Reuters`, `Bloomberg`, `The New Yorker`, `The Atlantic`, `NPR`, and `Nature`) on a quiet background schedule with a calm `Edition` header, plus custom headlines or URLs.
-2. **Agent Selection & Article Quote**: For any headline, the agent picks **the 2 sharpest thinkers** whose textual mechanisms illuminate the event, **1 blindsided thinker**, and a resonant verified quote.
-3. **Analytical Essays & Essay Quotes**: Clicking any thinker opens a third-person essay grounded in real textual mechanisms, an honest blind-spot critique, **practical advice only when genuinely probant**, a contextual blockquote, and follow-up Q&A.
-4. **Top-Level Thinkers Explorer**: Click **Thinkers (35)** at the top to browse **All (35)**, **The Giants (10)**, **By Tradition**, **By Country**, or **Polymaths (3)**, each card featuring its portrait and signature quote.
+2. **Selection** pairs two perspectives with one thinker whose assumptions the story challenges.
+3. **Essays** show a linked passage only when explicitly selected for a cited work.
+4. **Thinkers** lists each contributor’s articles newest first. Select a headline to open the corresponding reading.
 
 ## Quick Start
 
@@ -31,8 +26,8 @@ npm run dev            # Express API on :3001 + Vite frontend on :5173
 ## Build & Verify
 
 ```bash
-npm run fetch:portraits # Downloads all 35 portraits into client/public/portraits/
-npm test                # Verifies 35 thinkers, schools, countries, quotes, portraits, auto-refresh & agents
+npm run fetch:portraits # Downloads all 52 portraits into client/public/portraits/
+npm test                # Verifies 52 thinkers, schools, countries, quotes, portraits, auto-refresh & agents
 npm run build           # Builds client/dist
 npm start               # Serves built frontend & API on :3001
 ```

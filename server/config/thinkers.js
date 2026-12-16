@@ -1,12 +1,9 @@
-/**
- * Curated Roster of 35 Thinkers across 4 Primary Disciplines,
- * 8 Philosophical Traditions/Schools, 12 Countries, Top 10 Giants,
- * and 3 Cross-Disciplinary Polymaths (Aristotle, Ibn Khaldun, Michel Foucault).
- *
- * Strictly zero metrics, scores, or market indices.
- */
+import { additions } from './additions.js';
 
 export const DISCIPLINES = [
+  { id: 'economics', label: 'Economics', subtitle: 'Markets, resources and incentives' },
+  { id: 'psychology', label: 'Psychology', subtitle: 'Judgment, perception and social behavior' },
+  { id: 'media', label: 'Media Studies', subtitle: 'Communication, technology and culture' },
   {
     id: 'philosophy',
     label: 'Philosophy',
@@ -30,6 +27,9 @@ export const DISCIPLINES = [
 ];
 
 export const SCHOOLS = [
+  { id: 'strategy', label: 'Strategic Thought', subtitle: 'Bargaining, conflict and coordination' },
+  { id: 'population', label: 'Population & Development', subtitle: 'Scarcity, innovation and land use' },
+  { id: 'behavior', label: 'Psychological Inquiry', subtitle: 'Motivation, authority and decision-making' },
   {
     id: 'classical_ancient',
     label: 'Classical & Ancient Ethics',
@@ -2118,7 +2118,7 @@ const RAW_THINKERS = [
 const SCHOOL_MAP = Object.fromEntries(SCHOOLS.map((s) => [s.id, s]));
 
 /**
- * Canonical metadata for all 35 thinkers:
+ * Canonical metadata for the original roster:
  * - country / originDetail
  * - schoolId (maps to SCHOOLS)
  * - isGiant / giantNote (curated Top 10 Giants)
@@ -2702,6 +2702,21 @@ const THINKER_METADATA = {
   },
 };
 
+for (const profile of additions) {
+  const { id, country, schoolId, disciplineId, textualMechanisms, keyConcepts } = profile;
+  THINKER_METADATA[id] = { country, schoolId, quotes: [] };
+  RAW_THINKERS.push({
+    ...profile,
+    discipline: DISCIPLINES.find(d => d.id === disciplineId).label,
+    portrait: '/portraits/' + id + '.jpg',
+    isPolymath: false,
+    summary: textualMechanisms[0].mechanism,
+    worldviewLens: textualMechanisms.map(m => m.mechanism).join(' '),
+    bannedCliches: ['ahead of his time', 'more relevant than ever'],
+    advisoryStyle: 'Use a concrete example to examine ' + keyConcepts.join(', '),
+  });
+}
+
 export const THINKERS = RAW_THINKERS.map((t) => {
   const meta = THINKER_METADATA[t.id];
   if (!meta) {
@@ -2720,7 +2735,7 @@ export const THINKERS = RAW_THINKERS.map((t) => {
     isGiant: Boolean(meta.isGiant),
     giantNote: meta.giantNote || null,
     quotes: meta.quotes,
-    quote: meta.quotes[0],
+    quote: meta.quotes[0] ?? null,
   };
 });
 

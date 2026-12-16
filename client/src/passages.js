@@ -93,8 +93,13 @@ export const lastMan = {
   url: 'https://www.gutenberg.org/files/1998/1998-h/1998-h.htm',
 };
 
-export function passageFor(id, key) {
-  if (key === 'omit') return null;
-  if (id === 'friedrich_nietzsche' && key === 'lastMan') return lastMan;
-  return Object.hasOwn(passages, id) ? passages[id] : null;
+export function passageFor(id, key, works) {
+  const candidate = key === 'lastMan' && id === 'friedrich_nietzsche'
+    ? lastMan
+    : key === 'primary' && Object.hasOwn(passages, id) ? passages[id] : null;
+  if (!candidate || !Array.isArray(works)) return null;
+  const normalize = title => title.toLowerCase().replace(/[*_]/g, '').trim();
+  const title = normalize(candidate.work.split(',')[0]);
+  return works.some(work => typeof work === 'string' &&
+    normalize(work.split(/[,:(]/)[0]) === title) ? candidate : null;
 }

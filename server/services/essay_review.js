@@ -1,4 +1,4 @@
-import { lastMan, passageFor } from '../../client/src/passages.js';
+import { lastMan, passages, passageFor } from '../../client/src/passages.js';
 import { callLlmJson } from './llm_client.js';
 
 export const goldStandard = `## Role & Aesthetic
@@ -50,7 +50,7 @@ Editorial verification checklist:
 - Check *Through Their Eyes* (reading[2]): <= 65 words, tying their concept and classic example directly to concrete facts/numbers in the supplied reporting.
 - Check blindsidedNote: if it supports rather than weakens the reading, replace it with an observation that would actually prove them wrong or weaken their view; if the analogy uses any generic stock cliché ("scalpel", "surgeon", "compass", "lighthouse", "thermostat", etc.), rewrite it using a concrete object or scene from the news story's own physical world (<= 45 words).
 - Keep the total piece (headline, 3 reading paragraphs, blindsidedNote text, modernTwist title and text, and stickyNote) strictly under 300 words.
-- Name only works actually discussed in textsReferenced. Choose the supplied passageKey that directly illuminates the argument or "omit". Do not put quotation blocks in prose.
+- Name only works actually discussed in textsReferenced. Choose the supplied passageKey that comes from a work in textsReferenced and directly illuminates the argument or "omit". Do not put quotation blocks in prose.
 Return a single JSON object with verdict "revise" (and a complete edited "essay" covering sections 3–8) or "withhold" (if facts or textual basis cannot sustain an essay), using this exact schema (plain text fields without outer markdown asterisks except single *italics* around named concepts in reading):
 {"verdict":"revise","objection":"Brief main issue found in draft","essay":{"headline":"1 punchy sentence under 12 words (rendered bold by UI)","keyConcepts":["Concept 1"],"textsReferenced":["Work actually discussed"],"reading":["Paragraph 1 (Historical crisis + named *concepts* translated)","Paragraph 2 (One authentic classic example from THIS philosopher's own work)","Paragraph 3 (Through Their Eyes, max 65 words)"],"blindsidedNote":{"heading":"What would prove them wrong?","text":"1-2 short sentences (max 45 words) ending with a concrete analogy from the story's physical world"},"modernTwist":{"title":"Short Title (2-5 words)","text":"1 tight paragraph (max 65 words) naming a real researcher, book, or case"},"stickyNote":"1 sentence mental rule (without the leading Sticky note: label, which the UI prepends)","passageKey":"primary"}}`;
 
@@ -68,7 +68,7 @@ export function stripStickyPrefix(value) {
 
 export async function reviewEssay({ thinker, context, draft, runtimeKeys, onWithhold, generate = callLlmJson }) {
   const candidates = {};
-  const primary = passageFor(thinker.id);
+  const primary = passages[thinker.id];
   if (primary) candidates.primary = primary;
   if (thinker.id === 'friedrich_nietzsche') candidates.lastMan = lastMan;
   const response = await generate({
@@ -129,7 +129,7 @@ export async function reviewEssay({ thinker, context, draft, runtimeKeys, onWith
       : 'What would prove them wrong?',
     text: essay.blindsidedNote.text.trim().replace(/\*\*/g, ''),
   };
-  const passageKey = Object.hasOwn(candidates, essay.passageKey) ? essay.passageKey : 'omit';
+  const passageKey = passageFor(thinker.id, essay.passageKey, textsReferenced) ? essay.passageKey : 'omit';
   return {
     ...response,
     data: {

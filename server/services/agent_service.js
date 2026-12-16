@@ -2,7 +2,7 @@
  * Two-Stage Philosophical Agent Service + SQLite 24h Cache.
  *
  * Stage 1 (Selection Agent): Reads a news story and chooses:
- *   - 2 most relevant thinkers from the 34-thinker roster
+ *   - 2 most relevant thinkers from the thinker roster
  *   - 1 thinker who would be blindsided / challenged by the story
  *
  * Stage 2 (Reading Agent): Writes a bespoke philosophical reading through a
@@ -471,27 +471,8 @@ function enrichPick(thinker, extra) {
     isPolymath: thinker.isPolymath,
     isGiant: thinker.isGiant,
     portrait: thinker.portrait,
-    quote: thinker.quote,
+    quote: null,
     ...extra,
-  };
-}
-
-function resolveArticleQuote(recommended = [], requestedQuotePick = null) {
-  const requestedThinker =
-    requestedQuotePick?.thinkerId &&
-    recommended.find((r) => r.thinkerId === requestedQuotePick.thinkerId)
-      ? getThinkerById(requestedQuotePick.thinkerId)
-      : null;
-  const targetThinker = requestedThinker || getThinkerById(recommended[0]?.thinkerId) || THINKERS[0];
-  const quotes = targetThinker?.quotes || [];
-  const rawIdx = Number(requestedQuotePick?.quoteIndex);
-  const idx = Number.isInteger(rawIdx) && rawIdx >= 0 && rawIdx < quotes.length ? rawIdx : 0;
-  const chosen = quotes[idx] || targetThinker.quote;
-  return {
-    text: chosen.text,
-    source: chosen.source,
-    thinkerId: targetThinker.id,
-    thinkerName: targetThinker.name,
   };
 }
 
@@ -532,7 +513,7 @@ function buildFallbackSelection(news) {
     newsSummary:
       news.snippet ||
       `This story raises competing questions of power, social order, and how people interpret shifting events.`,
-    articleQuote: resolveArticleQuote(recommended, null),
+    articleQuote: null,
     recommended,
     blindsided: enrichPick(blindCandidate, {
       hook: `What could surprise ${blindCandidate.name}?`,
@@ -588,6 +569,7 @@ export async function selectThinkersForNews({
     if (cached) {
       return {
         ...cached.payload,
+        articleQuote: null,
         groundingMode: ctxResult.groundingMode,
         ...(enrichedSnippet ? { enrichedSnippet } : {}),
         provider: cached.provider,
@@ -732,7 +714,7 @@ Return valid JSON with this exact schema:
       String(raw.newsSummary || '').trim() ||
       enrichedNews.snippet ||
       'This story brings competing ideas of power, culture, and knowledge into sharp focus.',
-    articleQuote: resolveArticleQuote(recommended, raw.articleQuote),
+    articleQuote: null,
     recommended,
     blindsided,
   };
@@ -763,7 +745,7 @@ function formatThinkerPublicMeta(thinker) {
     portrait: thinker.portrait,
     majorWorks: thinker.majorWorks,
     polymathNote: thinker.polymathNote || null,
-    quote: thinker.quote,
+    quote: null,
   };
 }
 
@@ -771,20 +753,6 @@ function formatTextualMechanisms(thinker) {
   return (thinker.textualMechanisms || [])
     .map((m) => `- [${m.text}]: ${m.mechanism}`)
     .join('\n');
-}
-
-function resolveThinkerQuote(thinker, requestedIndex = 0) {
-  const quotes =
-    Array.isArray(thinker?.quotes) && thinker.quotes.length > 0
-      ? thinker.quotes
-      : thinker?.quote
-        ? [thinker.quote]
-        : [];
-  const idx = Number(requestedIndex);
-  if (Number.isInteger(idx) && idx >= 0 && idx < quotes.length) {
-    return quotes[idx];
-  }
-  return quotes[0] || null;
 }
 
 /**
@@ -836,16 +804,10 @@ export async function generateThinkerReading({
         step: 'Loaded cached essay',
         detail: `${thinker.name} (${cached.model})`,
       });
-      const cachedQuoteIdx =
-        cached.payload.quoteIndex !== undefined
-          ? cached.payload.quoteIndex
-          : Math.max(
-              0,
-              (thinker.quotes || []).findIndex((q) => q.text === cached.payload.quote?.text)
-            );
       return {
         ...cached.payload,
-        quote: resolveThinkerQuote(thinker, cachedQuoteIdx),
+        quote: null,
+        quoteIndex: null,
         thinker: formatThinkerPublicMeta(thinker),
         groundingMode: ctxResult.groundingMode,
         provider: cached.provider,
@@ -942,12 +904,6 @@ ${formatNewsContext(enrichedNews)}`;
     ? raw.textsReferenced.map((t) => String(t || '').trim()).filter(Boolean).slice(0, 3)
     : (thinker.textualMechanisms || []).slice(0, 2).map((m) => m.text);
 
-  const chosenQuote = resolveThinkerQuote(thinker, raw?.quoteIndex);
-  const chosenQuoteIndex = Math.max(
-    0,
-    (thinker.quotes || []).findIndex((q) => q.text === chosenQuote?.text)
-  );
-
   const payload = {
     thinkerId: thinker.id,
     role: normalizedRole,
@@ -957,8 +913,8 @@ ${formatNewsContext(enrichedNews)}`;
         ? raw.keyConcepts.map((c) => String(c || '').trim()).filter(Boolean).slice(0, 4)
         : thinker.keyConcepts.slice(0, 3),
     textsReferenced,
-    quoteIndex: chosenQuoteIndex,
-    quote: chosenQuote,
+    quoteIndex: null,
+    quote: null,
     reading: readingParagraphs,
     passageKey: raw.passageKey,
     modernTwist: raw.modernTwist?.text

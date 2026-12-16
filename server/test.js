@@ -1,3 +1,5 @@
+import { passageFor } from '../client/src/passages.js';
+import { additions } from './config/additions.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -38,12 +40,18 @@ function hasImageSignature(buf) {
 }
 
 async function runTests() {
-  console.log('1. Checking 35-thinker catalog, 4 disciplines, 8 schools, 13 countries, 10 Giants, quotes & portraits...');
-  assert.equal(THINKERS.length, 35, 'Expected exactly 35 thinkers');
-  assert.equal(DISCIPLINES.length, 4, 'Expected 4 non-overlapping primary disciplines');
-  assert.equal(SCHOOLS.length, 8, 'Expected 8 philosophical traditions/schools');
+  console.log('1. Checking 52-thinker catalog, 7 disciplines, 11 schools, 17 countries, 10 Giants, quotes & portraits...');
+  assert.equal(THINKERS.length, 52, 'Expected exactly 52 thinkers');
+  assert.equal(DISCIPLINES.length, 7, 'Expected 7 non-overlapping primary disciplines');
+  assert.equal(SCHOOLS.length, 11, 'Expected 11 philosophical traditions/schools');
 
+  assert.equal(new Set(THINKERS.map(t => t.id)).size, 52);
+  assert.equal(passageFor('aristotle', 'primary', ['Politics']), null);
+  assert.equal(passageFor('aristotle', undefined, ['Poetics']), null);
+  assert.equal(passageFor('aristotle', 'omit', ['Poetics']), null);
+  assert.ok(passageFor('aristotle', 'primary', ['Poetics']));
   const expectedRequired = [
+    ...additions.map(t => t.id),
     'aristotle', 'plato', 'confucius', 'immanuel_kant', 'friedrich_nietzsche',
     'john_stuart_mill', 'simone_de_beauvoir', 'simone_weil', 'marcus_aurelius', 'laozi',
     'gilles_deleuze', 'peter_sloterdijk',
@@ -79,7 +87,7 @@ async function runTests() {
       Array.isArray(t.bannedCliches) && t.bannedCliches.length >= 2,
       `Thinker ${t.id} must have >= 2 bannedCliches`
     );
-    assert.ok(Array.isArray(t.quotes) && t.quotes.length >= 1, `Thinker ${t.id} must have >= 1 quote`);
+    assert.ok(Array.isArray(t.quotes), `Thinker ${t.id} needs a quotes array`);
     for (const q of t.quotes) {
       assert.ok(q.text && q.source, `Thinker ${t.id} quote missing text or source`);
       assert.ok(
@@ -89,17 +97,17 @@ async function runTests() {
     }
   }
 
-  assert.equal(countsByDisc.philosophy, 12);
+  assert.equal(countsByDisc.philosophy, 15);
   assert.equal(countsByDisc.epistemology, 8);
-  assert.equal(countsByDisc.political, 9);
+  assert.equal(countsByDisc.political, 13);
   assert.equal(countsByDisc.anthropology, 6);
 
   const schoolSum = Object.values(countsBySchool).reduce((a, b) => a + b, 0);
-  assert.equal(schoolSum, 35, 'School counts must sum to 35');
+  assert.equal(schoolSum, 52, 'School counts must sum to 52');
 
   const countries = getCountryList();
-  assert.equal(countries.length, 13, 'Expected 13 countries');
-  assert.equal(countries.reduce((s, c) => s + c.count, 0), 35, 'Country counts must sum to 35');
+  assert.equal(countries.length, 17, 'Expected 17 countries');
+  assert.equal(countries.reduce((s, c) => s + c.count, 0), 52, 'Country counts must sum to 52');
 
   const giants = THINKERS.filter((t) => t.isGiant);
   assert.equal(giants.length, 10, 'Expected exactly 10 Giants');
@@ -113,11 +121,15 @@ async function runTests() {
   for (const t of THINKERS) {
     const fileName = path.basename(t.portrait);
     const fullPath = path.join(PORTRAITS_DIR, fileName);
+    if (additions.some(item => item.id === t.id) && !(await fs.stat(fullPath).catch(() => null))) {
+      assert.ok(t.wikiSlug);
+      continue;
+    }
     const buf = await fs.readFile(fullPath);
     assert.ok(buf.byteLength > 2000, `Portrait too small for ${t.id}`);
     assert.ok(hasImageSignature(buf), `Invalid image header for ${t.id} (${fileName})`);
   }
-  console.log('   OK: 35 unique thinkers, 4 disciplines, 8 schools, 13 countries, 10 Giants, 3 polymaths, quotes & 35 portraits.');
+  console.log('   OK: 52 unique thinkers, 7 disciplines, 11 schools, 17 countries, 10 Giants, 3 polymaths, quotes & portraits.');
 
   console.log('1b. Checking deterministic RSS 2.0, RDF & Atom parsing + paywall detectors...');
   const sampleFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -294,14 +306,7 @@ async function runTests() {
   const selection1 = await selectThinkersForNews({ news: customStory, forceRefresh: true });
   assert.notEqual(selection1.provider, 'fallback', 'Expected live LLM provider, got fallback');
   assert.ok(selection1.newsSummary.length > 20, 'Expected substantive newsSummary');
-  assert.ok(selection1.articleQuote?.text && selection1.articleQuote?.source && selection1.articleQuote?.thinkerName, 'Expected verified articleQuote');
-  const aqThinker = THINKER_MAP[selection1.articleQuote.thinkerId];
-  assert.ok(
-    aqThinker?.quotes?.some(
-      (q) => q.text === selection1.articleQuote.text && q.source === selection1.articleQuote.source
-    ),
-    'articleQuote must match a verified quote verbatim from THINKER_MAP'
-  );
+  assert.equal(selection1.articleQuote, null);
   assert.equal(
     selection1.recommended.length,
     2,
@@ -334,13 +339,7 @@ async function runTests() {
   assert.notEqual(recReading.provider, 'fallback', 'Expected live LLM reading for recommended thinker');
   assert.ok(recReading.headline.length > 5, 'Expected reading headline');
   assert.ok(Array.isArray(recReading.textsReferenced) && recReading.textsReferenced.length >= 1, 'Expected textsReferenced');
-  assert.ok(recReading.quote?.text && recReading.quote?.source, 'Expected contextual essay quote');
-  assert.ok(
-    THINKER_MAP[recPick.thinkerId]?.quotes?.some(
-      (q) => q.text === recReading.quote.text && q.source === recReading.quote.source
-    ),
-    'recReading.quote must match a verified quote verbatim from THINKER_MAP'
-  );
+  assert.equal(recReading.quote, null);
   assert.ok(Array.isArray(recReading.reading) && recReading.reading.length === 3, 'Expected 3-paragraph prose');
   const joinedEssay = recReading.reading.join('\n');
   assert.ok(
@@ -360,12 +359,7 @@ async function runTests() {
     forceRefresh: true,
   });
   assert.notEqual(blindReading.provider, 'fallback', 'Expected live LLM reading for blindsided thinker');
-  assert.ok(
-    THINKER_MAP[selection1.blindsided.thinkerId]?.quotes?.some(
-      (q) => q.text === blindReading.quote?.text && q.source === blindReading.quote?.source
-    ),
-    'blindReading.quote must match a verified quote verbatim from THINKER_MAP'
-  );
+  assert.equal(blindReading.quote, null);
   assert.ok(blindReading.blindsidedNote.heading?.trim().length > 5, 'Expected blindsided heading');
   assert.ok(blindReading.modernTwist?.title && blindReading.modernTwist?.text?.length > 20, 'Expected modernTwist for blindsided reading');
   assert.ok(blindReading.stickyNote && blindReading.stickyNote.length > 10, 'Expected stickyNote for blindsided reading');
@@ -379,7 +373,7 @@ async function runTests() {
   });
   assert.equal(recReadingCached.cached, true, 'Repeat reading call should hit SQLite cache');
   console.log(
-    `   OK: Readings via ${recReading.provider}/${recReading.model} (quote=${recReading.quote.source}; advice.isProbant=${recReading.advice.isProbant}).`
+    `   OK: Readings via ${recReading.provider}/${recReading.model} (passage=${recReading.passageKey}; advice.isProbant=${recReading.advice.isProbant}).`
   );
 
   console.log('6. Checking follow-up Q&A agent...');

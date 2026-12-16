@@ -1,4 +1,4 @@
-import { DailyConcept, Debate, StoryPassage } from './Editorial.jsx';
+import { DailyConcept, Debate } from './Editorial.jsx';
 import React from 'react';
 
 function formatStoryDate(iso) {
@@ -11,7 +11,7 @@ function formatStoryDate(iso) {
 export default function ThinkerSelectionPane({
   story,
   selection,
-  thinkerCount = 35,
+  thinkerCount = 52,
   loadingSelection,
   selectionError,
   onSelectThinker,
@@ -65,7 +65,6 @@ export default function ThinkerSelectionPane({
               story.snippet ||
               'The agent is identifying which thinkers from philosophy, political theory, epistemology, and anthropology best illuminate this event.'}
           </p>
-          {selection && !loadingSelection && <StoryPassage selection={selection} />}
         </header>
 
         {loadingSelection && (
@@ -200,7 +199,7 @@ export default function ThinkerSelectionPane({
                 className="text-btn"
                 onClick={onOpenDirectory}
               >
-                Explore all {thinkerCount || 35} thinkers →
+                Explore all {thinkerCount || 52} thinkers →
               </button>
             </div>
           </>

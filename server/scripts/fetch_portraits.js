@@ -83,14 +83,24 @@ async function downloadPortrait(thinker) {
 
 async function main() {
   await fs.mkdir(PORTRAITS_DIR, { recursive: true });
+  const missingOnly = process.argv.includes('--missing');
+  const targets = [];
+  for (const t of THINKERS) {
+    const file = path.join(PORTRAITS_DIR, path.basename(t.portrait));
+    if (!missingOnly || !(await fs.stat(file).catch(() => null))) targets.push(t);
+  }
   const results = [];
   const batchSize = 4;
 
-  for (let i = 0; i < THINKERS.length; i += batchSize) {
-    const batch = THINKERS.slice(i, i + batchSize);
-    const settled = await Promise.all(batch.map((t) => downloadPortrait(t)));
-    results.push(...settled);
-    if (i + batchSize < THINKERS.length) {
+  for (let i = 0; i < targets.length; i += batchSize) {
+    const batch = targets.slice(i, i + batchSize);
+    const settled = await Promise.all(batch.map((t) => downloadPortrait(t).catch(error => {
+      if (!missingOnly) throw error;
+      console.warn(t.id, error.message);
+      return null;
+    })));
+    results.push(...settled.filter(Boolean));
+    if (i + batchSize < targets.length) {
       await new Promise((r) => setTimeout(r, 350));
     }
   }
@@ -98,7 +108,7 @@ async function main() {
   for (const r of results) {
     console.log(`OK  ${r.fileName.padEnd(26)} ${String(r.bytes).padStart(7)} bytes  (${r.contentType})`);
   }
-  console.log(`\nFetched ${results.length}/${THINKERS.length} portraits into ${PORTRAITS_DIR}`);
+  console.log(`\nFetched ${results.length}/${targets.length} portraits into ${PORTRAITS_DIR}`);
 }
 
 main().catch((err) => {

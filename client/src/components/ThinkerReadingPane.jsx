@@ -13,7 +13,7 @@ export default function ThinkerReadingPane({
   selection,
   activeThinker,
   activeRole,
-  thinkerCount = 35,
+  thinkerCount = 52,
   reading,
   loadingReading,
   readingSteps,
@@ -128,7 +128,7 @@ export default function ThinkerReadingPane({
                 style={{ fontSize: 12, marginLeft: 4 }}
                 onClick={onOpenDirectory}
               >
-                All {thinkerCount || 35} →
+                All {thinkerCount || 52} →
               </button>
             </div>
           )}
@@ -278,7 +278,7 @@ export default function ThinkerReadingPane({
               </p>
             )}
 
-            <SourcePassage thinker={activeThinker} passageKey={reading.passageKey} />
+            <SourcePassage thinker={activeThinker} passageKey={reading.passageKey} works={reading.textsReferenced} />
 
             {hasModernTwist && (reading.reading || []).length >= 3 ? (
               <>

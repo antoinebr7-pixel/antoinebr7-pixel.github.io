@@ -2,12 +2,15 @@ import { passageFor } from '../passages.js';
 import React from 'react';
 
 export const concepts = [
-  ['Power', 'Who can make a decision stick, and whose cooperation do they need?', ['michel_foucault', 'niccolo_machiavelli', 'hannah_arendt', 'max_weber']],
+  ['Power', 'Who can make a decision stick, and whose cooperation do they need?', ['stanley_milgram', 'thomas_schelling', 'sun_tzu', 'carl_von_clausewitz', 'michel_foucault', 'niccolo_machiavelli', 'hannah_arendt', 'max_weber']],
   ['Imitation', 'We learn what to want by watching others. A model can become a rival.', ['rene_girard', 'aristotle', 'margaret_mead']],
   ['Decline', 'A group can lose the habits of cooperation that once made it powerful.', ['ibn_khaldun', 'niccolo_machiavelli', 'frantz_fanon']],
-  ['Freedom', 'Which choices can people actually make under the conditions they inherit?', ['simone_de_beauvoir', 'john_stuart_mill', 'john_locke', 'karl_marx']],
-  ['Legitimacy', 'Why do people accept a decision even when they lose?', ['john_rawls', 'max_weber', 'thomas_hobbes', 'jean_jacques_rousseau']],
-  ['Evidence', 'What observation would give us a reason to change our minds?', ['karl_popper', 'david_hume', 'rene_descartes', 'franz_boas']],
+  ['Freedom', 'Which choices can people actually make under the conditions they inherit?', ['soren_kierkegaard', 'augustine', 'simone_de_beauvoir', 'john_stuart_mill', 'john_locke', 'karl_marx']],
+  ['Legitimacy', 'Why do people accept a decision even when they lose?', ['alexis_de_tocqueville', 'john_rawls', 'max_weber', 'thomas_hobbes', 'jean_jacques_rousseau']],
+  ['Evidence', 'What observation would give us a reason to change our minds?', ['daniel_kahneman', 'karl_popper', 'david_hume', 'rene_descartes', 'franz_boas']],
+  ['Scarcity', 'When does pressure on resources encourage invention?', ['thomas_malthus', 'ester_boserup', 'adam_smith', 'jane_jacobs']],
+  ['Attention', 'Which features of a message determine what reaches us?', ['william_james', 'marshall_mcluhan', 'michel_serres']],
+  ['Identity', 'What makes the self seem stable across changes?', ['nagarjuna', 'carl_jung', 'david_hume']],
   ['Ritual', 'Repeated public acts can turn private beliefs into shared obligations.', ['bronislaw_malinowski', 'clifford_geertz', 'confucius']],
 ];
 
@@ -35,18 +38,8 @@ export function Debate({ selection }) {
   );
 }
 
-export function StoryPassage({ selection }) {
-  const candidates = [...(selection.recommended || []), selection.blindsided];
-  for (const person of candidates) {
-    if (!person) continue;
-    const key = selection.passageKey ?? selection.reviewedPassages?.[person.thinkerId];
-    if (passageFor(person.thinkerId, key)) return <SourcePassage thinker={person} passageKey={key} />;
-  }
-  return null;
-}
-
-export function SourcePassage({ thinker, passageKey }) {
-  const passage = passageFor(thinker?.thinkerId || thinker?.id, passageKey);
+export function SourcePassage({ thinker, passageKey, works }) {
+  const passage = passageFor(thinker?.thinkerId || thinker?.id, passageKey, works);
   if (!passage) return null;
   return (
     <blockquote className="editorial-quote">
@@ -70,7 +63,7 @@ export function Methodology({ onBack }) {
       <h2>Where does interpretation begin?</h2>
       <p>Atlas uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. It cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
       <h2>How are quotations checked?</h2>
-      <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. Atlas chooses a passage from one of the featured thinkers when one is available. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
+      <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. An essay shows a passage only when the editor selects it and the essay names its source work. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
     </main>
   );
 }

@@ -23,8 +23,15 @@ const paths = [
   ['Anticolonial thought', 'How does colonial rule shape a person’s sense of self?', 'frantz_fanon'],
   ['Historical sociology', 'What holds institutions together as generations change?', 'ibn_khaldun max_weber'],
   ['Cultural anthropology', 'Which familiar customs would seem strange to an outsider?', 'margaret_mead franz_boas bronislaw_malinowski clifford_geertz claude_levi_strauss'],
-  ['Political thought', 'What makes it possible to act together in public?', 'hannah_arendt simone_weil jean_jacques_rousseau'],
+  ['Political thought', 'What makes it possible to act together in public?', 'hannah_arendt simone_weil jean_jacques_rousseau alexis_de_tocqueville'],
   ['Critiques of modernity', 'What do we lose when we call a change progress?', 'friedrich_nietzsche peter_sloterdijk simone_weil'],
+  ['Population and resources', 'Does scarcity lead to hardship or invention?', 'thomas_malthus ester_boserup'],
+  ['Political economy', 'How does specialization change a community?', 'adam_smith jane_jacobs karl_marx'],
+  ['Strategic thought', 'How does an opponent’s response change the value of a choice?', 'sun_tzu carl_von_clausewitz thomas_schelling'],
+  ['Psychology', 'How do attention and authority shape judgment?', 'stanley_milgram carl_jung william_james daniel_kahneman'],
+  ['Media studies', 'How does the channel change the message?', 'marshall_mcluhan michel_serres'],
+  ['Christian philosophy', 'Why do we fail to act on what we believe?', 'augustine soren_kierkegaard'],
+  ['Buddhist philosophy', 'Which conditions sustain what we take for granted?', 'nagarjuna'],
   ['Complexity thinking', 'How do small decisions combine into unexpected results?', 'edgar_morin'],
 ];
 

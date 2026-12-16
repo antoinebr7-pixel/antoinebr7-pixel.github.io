@@ -8,6 +8,8 @@ export default function ThinkersView({
   thinkers = [],
   onBackToNews,
   onChooseThinker,
+  stories = [],
+  onRead,
   isStaticEdition = false,
   editionReadings = null,
   editionThinkerMap = null,
@@ -22,23 +24,27 @@ export default function ThinkersView({
 
   const giants = useMemo(() => thinkers.filter((t) => t.isGiant), [thinkers]);
   const polymaths = useMemo(() => thinkers.filter((t) => t.isPolymath), [thinkers]);
-  const thinkerEssayCounts = useMemo(() => {
-    const counts = new Map();
-    if (editionThinkerMap) {
-      for (const [tid, storyIds] of Object.entries(editionThinkerMap)) {
-        const count = Array.isArray(storyIds) ? storyIds.length : 0;
-        if (tid && count > 0) counts.set(tid, count);
-      }
-      return counts;
-    }
-    if (editionReadings) {
-      for (const [key, val] of Object.entries(editionReadings)) {
-        const tid = val?.thinker?.id || val?.thinkerId || key.slice(key.lastIndexOf(':') + 1);
-        if (tid) counts.set(tid, (counts.get(tid) || 0) + 1);
+  const articles = useMemo(() => {
+    const byThinker = new Map();
+    const byStory = new Map();
+    for (const [id, ids] of Object.entries(editionThinkerMap || {})) {
+      for (const storyId of ids || []) {
+        if (!byStory.has(storyId)) byStory.set(storyId, new Set());
+        byStory.get(storyId).add(id);
       }
     }
-    return counts;
-  }, [editionThinkerMap, editionReadings]);
+    for (const story of stories) {
+      const ids = new Set([...(story.thinkerIds || []), ...(byStory.get(story.id) || [])]);
+      if (editionReadings) {
+        for (const t of thinkers) if (editionReadings[story.id + ':' + t.id]) ids.add(t.id);
+      }
+      for (const id of ids) {
+        if (!byThinker.has(id)) byThinker.set(id, []);
+        byThinker.get(id).push(story);
+      }
+    }
+    return byThinker;
+  }, [stories, thinkers, editionReadings, editionThinkerMap]);
 
   const modeTabs = [
     { id: 'all', label: `All (${thinkers.length})` },
@@ -49,8 +55,8 @@ export default function ThinkersView({
     { id: 'polymaths', label: `Polymaths (${polymaths.length})` },
   ];
 
-  const handleCardClick = (thinkerId, isFeaturedInEdition) => {
-    if (isStaticEdition && !isFeaturedInEdition) {
+  const handleCardClick = (thinkerId) => {
+    if (isStaticEdition) {
       setExpandedIds((prev) => ({ ...prev, [thinkerId]: !prev[thinkerId] }));
       return;
     }
@@ -58,17 +64,17 @@ export default function ThinkersView({
   };
 
   const renderCard = (t, { showGiantNote = false, showPolymathNote = false } = {}) => {
-    const essayCount = isStaticEdition ? thinkerEssayCounts.get(t.id) || 0 : 0;
+    const essayCount = isStaticEdition ? articles.get(t.id)?.length || 0 : 0;
     const isFeaturedInEdition = isStaticEdition && essayCount > 0;
-    const isExpanded = isStaticEdition && !isFeaturedInEdition && Boolean(expandedIds[t.id]);
+    const isExpanded = isStaticEdition && Boolean(expandedIds[t.id]);
 
     return (
+      <div key={t.id}>
       <button
-        key={t.id}
         type="button"
-        className="thinker-explorer-card"
-        onClick={() => handleCardClick(t.id, isFeaturedInEdition)}
-        aria-expanded={isStaticEdition && !isFeaturedInEdition ? isExpanded : undefined}
+        className="thinker-explorer-card" style={{ width: '100%' }}
+        onClick={() => handleCardClick(t.id)}
+        aria-expanded={isStaticEdition ? isExpanded : undefined}
       >
         <img
           src={t.portrait}
@@ -110,8 +116,9 @@ export default function ThinkersView({
             </p>
           )}
 
-          {isExpanded && (
+          {isExpanded && !essayCount && (
             <div className="directory-polymath-note">
+              <p>No articles in the archive yet.</p>
               {Array.isArray(t.majorWorks) && t.majorWorks.length > 0 && (
                 <p style={{ margin: '0 0 6px' }}>
                   <strong>Major Works:</strong> {t.majorWorks.join(' · ')}
@@ -128,6 +135,18 @@ export default function ThinkersView({
 
         </div>
       </button>
+      {isExpanded && essayCount > 0 && (
+        <section className="thinker-articles" aria-label={t.name + ' articles'}>
+          {articles.get(t.id).map(story => (
+            <button type="button" key={story.id} onClick={() => onRead(story, t.id)}>
+              <small>{[story.source, story.publishedAt && new Date(story.publishedAt).toLocaleDateString('en-US',
+                { month: 'short', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' · ')}</small>
+              {story.title}
+            </button>
+          ))}
+        </section>
+      )}
+      </div>
     );
   };
 

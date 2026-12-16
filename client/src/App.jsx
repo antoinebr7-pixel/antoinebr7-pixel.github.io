@@ -596,7 +596,14 @@ export default function App() {
   const activeThinker = thinkers.find((t) => t.id === activeThinkerId) || reading?.thinker || null;
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" onErrorCapture={event => {
+      const image = event.target;
+      if (image.tagName !== 'IMG' || !image.src.includes('/portraits/')) return;
+      const initials = (image.alt || '').split(/\s+/).map(word => word[0]).join('').slice(0, 2)
+        .replace(/[^\p{L}]/gu, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 78"><rect width="64" height="78" fill="#eee"/><text x="32" y="46" text-anchor="middle" font-size="20" fill="#555">${initials}</text></svg>`;
+      image.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }}>
       <header className="topbar">
         <div className="topbar-brand">
           <button
@@ -642,6 +649,8 @@ export default function App() {
           onRead={(story, thinkerId) => openThinkerReading({ storyOverride: story, thinkerId })} />
       ) : activeView === 'method' ? <Methodology onBack={showHeadlines} /> : activeView === 'thinkers' ? (
         <ThinkersView
+          stories={sortStories(stories, 'published')}
+          onRead={(story, thinkerId) => openThinkerReading({ storyOverride: story, thinkerId })}
           initialConcept={initialConcept}
           disciplines={disciplines}
           schools={schools}
@@ -652,46 +661,6 @@ export default function App() {
           editionThinkerMap={staticEdition?.thinkerStoryMap || null}
           onBackToNews={showHeadlines}
           onChooseThinker={(thinkerId) => {
-            if (IS_STATIC_EDITION) {
-              const edition = staticEditionRef.current;
-              const currentHasReading = Boolean(
-                selectedStory &&
-                  (selectedStory.thinkerIds?.includes(thinkerId) ||
-                    storyBundleCacheRef.current.get(selectedStory.id)?.readings?.[
-                      `${selectedStory.id}:${thinkerId}`
-                    ] ||
-                    edition?.readings?.[`${selectedStory.id}:${thinkerId}`])
-              );
-              let targetStory = currentHasReading ? selectedStory : null;
-              if (!targetStory && edition?.thinkerStoryMap?.[thinkerId]?.length > 0) {
-                const targetId = edition.thinkerStoryMap[thinkerId][0];
-                targetStory = (edition.stories || []).find((s) => s.id === targetId) || null;
-              }
-              if (!targetStory) {
-                targetStory = (edition?.stories || []).find(
-                  (s) =>
-                    s.thinkerIds?.includes(thinkerId) ||
-                    Boolean(edition?.readings?.[`${s.id}:${thinkerId}`])
-                );
-              }
-              if (targetStory) {
-                const cachedBundle = storyBundleCacheRef.current.get(targetStory.id);
-                const cachedSel =
-                  targetStory.id === selectedStory?.id
-                    ? selection
-                    : cachedBundle?.selection || edition?.selections?.[targetStory.id];
-                const isRec = cachedSel?.recommended?.find((r) => r.thinkerId === thinkerId);
-                const isBlind =
-                  cachedSel?.blindsided?.thinkerId === thinkerId ? cachedSel.blindsided : null;
-                openThinkerReading({
-                  thinkerId,
-                  role: isBlind ? 'blindsided' : isRec ? 'recommended' : 'directory',
-                  selectionReason: isBlind?.whyBlindsided || isRec?.whySelected || '',
-                  storyOverride: targetStory,
-                });
-                return;
-              }
-            }
             const isRec = selection?.recommended?.find((r) => r.thinkerId === thinkerId);
             const isBlind =
               selection?.blindsided?.thinkerId === thinkerId ? selection.blindsided : null;

@@ -1317,3 +1317,12 @@ a {
   margin: 0;
   color: var(--ink-secondary);
 }
+
+.thinker-articles { max-height: 45vh; overflow-y: auto; }
+.thinker-articles button {
+  display: block; width: 100%; padding: 12px 6px; text-align: left;
+  color: var(--ink); background: transparent; border: none;
+  border-bottom: 1px solid var(--border); font: inherit; cursor: pointer;
+}
+.thinker-articles small { display: block; color: var(--ink-muted); margin-bottom: 4px; }
+.thinker-articles button:hover { text-decoration: underline; }
