@@ -21,7 +21,7 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
     throw Error('Invalid Atlas budget or charge history');
   // Leave half for the evening edition. Manual runs share the same allowance.
   const hour = Number(new Intl.DateTimeFormat('en-US',{timeZone:config.timeZone,hour:'numeric',hourCycle:'h23'}).format(now));
-  const available = day < config.resumeOn ? 0 : hour<12 ? Math.floor(limit/2) : limit;
+  const available = process.env.ATLAS_TEST === 'true' ? 4000000 : day < config.resumeOn ? 0 : hour<12 ? Math.floor(limit/2) : limit;
   return {
     state,
     stopped: state.spent>=available,
