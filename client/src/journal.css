@@ -74,3 +74,16 @@
 #input-archive-search:focus-visible { outline: 1px solid var(--blind-ink); }
 .custom-news-form .news-sync-status { border: 0; padding: 0; }
 .custom-news-form select { max-width: 95px; text-align: right; }
+
+/* Keep the full essay and its notes on a shared reading measure. */
+.detail-inner:has(.perspective-essay) { max-width: 660px; }
+.reading-time { font: 12px var(--font); color: var(--ink-muted); margin-right: 12px; }
+.perspective-essay .reading-section-label { color: var(--blind-ink); margin: 2.4em 0 1.2em; letter-spacing: .14em; }
+.perspective-essay .essay-body p { margin: 0 0 1.05em; text-wrap: pretty; }
+.perspective-essay :is(.blindspot-text,.modern-twist-text) { font: 18px/1.55 var(--serif); white-space: pre-line; }
+.perspective-essay .sticky-note {
+  margin: 32px auto; padding: 23px 0 0; max-width: 32em;
+  font: italic 450 clamp(21px,2vw,26px)/1.4 var(--serif);
+  text-align: center; color: var(--blind-ink); background: none;
+  border: none; border-top: 1px solid var(--border);
+}

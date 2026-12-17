@@ -11,7 +11,7 @@ export const version = process.env.EDITORIAL_ENGINE_VERSION || 'v2';
 if (!['v1','v2'].includes(version)) throw Error('Unknown editorial version');
 const clean = s => typeof s === 'string' && s.trim().length > 0 && !/https?:|www\.|[“”"]/i.test(s);
 const score = n => Number.isFinite(n) && n>=0 && n<=100;
-const weights = {fidelity:25,relevance:20,accuracy:20,originality:15,counterargument:10,writing:10};
+const weights = {fidelity:25,relevance:15,accuracy:20,originality:10,counterargument:10,writing:20};
 const fields = ['headline','idea','application','objection','stickyNote'];
 const nonempty = x => typeof x==='string' && x.trim().length>0;
 function audit(r,draft,context={}) {

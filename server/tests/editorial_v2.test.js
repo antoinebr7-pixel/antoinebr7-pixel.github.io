@@ -187,3 +187,13 @@ test('evidence repairs reuse essays and invented evidence still fails',async()=>
     if(valid) assert.equal(writes,3);
   }
 });
+
+test('clarity carries 20 percent and a local edit keeps the draft structure',()=>{
+  const scores={fidelity:85,relevance:85,accuracy:85,originality:85,counterargument:85,writing:60};
+  assert.equal(decision({...review,scores}),'edit');
+  assert.equal(decision({...review,scores:{...scores,writing:59}}),'revise');
+  const idea='Imagine a fire.\n\nIt needs fuel.';
+  const copy={...review,objections:[{kind:'style',severity:'minor',section:'idea'}],corrections:{idea}};
+  assert.equal(decision(copy,draft),'edit');
+  assert.deepEqual(finalize('baruch_spinoza',draft,copy,[]).reading,[idea,draft.application]);
+});

@@ -1,3 +1,4 @@
+import { paragraphs, readingMinutes } from '../essayText.js';
 import { SourcePassage } from './Editorial.jsx';
 import React, { useState, useEffect } from 'react';
 
@@ -264,12 +265,13 @@ export default function ThinkerReadingPane({
         )}
 
         {reading && !reading.reviewUnavailable && !loadingReading && (
-          <article>
+          <article className="perspective-essay">
+            <span className="reading-time">{readingMinutes(reading)} min read</span>
             {!v2 && !hasModernTwist && (
               <span className="micro-label">
                 {isHighRetention && reading.textsReferenced?.length
                   ? `Deep dive · ${reading.textsReferenced.join(' · ')}`
-                  : 'AI interpretation'}
+                  : 'Perspective'}
               </span>
             )}
             <h2 className="essay-headline">{renderInlineItalics(reading.headline)}</h2>
@@ -283,22 +285,22 @@ export default function ThinkerReadingPane({
 
             {v2 || hasModernTwist && (reading.reading || []).length >= 3 ? (
               <>
-                <h3 className="reading-section-label">The idea &amp; its setting</h3>
+                <h3 className="reading-section-label">The idea</h3>
                 <div className="essay-body">
-                  {reading.reading.slice(0, v2 ? 1 : 2).map((para, idx) => (
+                  {reading.reading.slice(0, v2 ? 1 : 2).flatMap(paragraphs).map((para, idx) => (
                     <p key={idx}>{renderInlineItalics(para)}</p>
                   ))}
                 </div>
                 <h3 className="reading-section-label">Through their eyes</h3>
                 <div className="essay-body">
-                  {reading.reading.slice(v2 ? 1 : 2).map((para, idx) => (
+                  {reading.reading.slice(v2 ? 1 : 2).flatMap(paragraphs).map((para, idx) => (
                     <p key={idx + 2}>{renderInlineItalics(para)}</p>
                   ))}
                 </div>
               </>
             ) : (
               <div className="essay-body">
-                {(reading.reading || []).map((para, idx) => (
+                {(reading.reading || []).flatMap(paragraphs).map((para, idx) => (
                   <p key={idx}>{renderInlineItalics(para)}</p>
                 ))}
               </div>
@@ -329,7 +331,6 @@ export default function ThinkerReadingPane({
 
             {reading.stickyNote ? (
               <p className="sticky-note">
-                <strong><em>Sticky note:</em></strong>{' '}
                 {renderInlineItalics(
                   reading.stickyNote.replace(/^\*?\s*sticky\s*note\s*:?\s*\*?\s*:?\s*/i, '')
                 )}
