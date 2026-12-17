@@ -292,6 +292,7 @@ export async function callGeminiGroundedSearch({
 export async function callLlmJson({
   philosophyWriter = false,
   models,
+  reportFailure,
   systemPrompt,
   userPrompt,
   temperature = 0.45,
@@ -320,7 +321,7 @@ export async function callLlmJson({
             systemPrompt,
             userPrompt,
             temperature,
-            ...(philosophyWriter && model===preferred ? {timeoutMs:45000} : {}),
+            ...(philosophyWriter ? {timeoutMs:model===preferred ? 90000 : 45000} : {}),
             maxTokens,
             jsonMode: true,
           });
@@ -328,10 +329,16 @@ export async function callLlmJson({
           if (parsed && typeof parsed === 'object') {
             return { data: parsed, provider: 'gemini', model };
           }
+          reportFailure?.({model,reason:'invalid_json'});
           errors.push(`gemini/${model}: invalid JSON output`);
         } catch (err) {
           if(err instanceof BudgetStop) throw err;
           const msg = String(err?.message || '');
+          const status=msg.match(/^HTTP (\d+)/)?.[1];
+          const reason=status ? 'http_'+status : /timeout|timed out|abort/i.test(err.name+' '+msg) ?
+            'timeout' : msg.startsWith('Empty response') ? 'empty_response' :
+            err instanceof SyntaxError ? 'malformed_response' : 'transport_error';
+          reportFailure?.({model,reason});
           errors.push(`gemini/${model}: ${msg}`);
           if (/HTTP 429/i.test(msg)) {
             if (/exceeded your current quota|PerDay|daily/i.test(msg)) {

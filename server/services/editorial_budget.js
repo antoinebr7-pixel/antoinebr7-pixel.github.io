@@ -14,6 +14,7 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
   const initial = Object.fromEntries(Object.entries(config.initialRejections ?? {})
     .map(([id,when])=>[digest(id),Date.parse(when)+7*86400000]));
   const state = {
+    pending: Object.fromEntries(Object.entries(previous.pending ?? {}).filter(([,item])=>item.expires>now)),
     day, spent: previous.day===day ? previous.spent : 0,
     rejected: Object.fromEntries(Object.entries(previous.rejected ?? initial).filter(([,until])=>until>now))
   };
@@ -21,7 +22,7 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
     throw Error('Invalid Atlas budget or charge history');
   // Leave half for the evening edition. Manual runs share the same allowance.
   const hour = Number(new Intl.DateTimeFormat('en-US',{timeZone:config.timeZone,hour:'numeric',hourCycle:'h23'}).format(now));
-  const available = day < config.resumeOn ? 0 : hour<12 ? Math.floor(limit/2) : limit;
+  const available = process.env.ATLAS_TEST === 'true' ? state.spent+4000000 : day < config.resumeOn ? 0 : hour<12 ? Math.floor(limit/2) : limit;
   return {
     state,
     stopped: state.spent>=available,

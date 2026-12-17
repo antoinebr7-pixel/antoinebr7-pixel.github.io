@@ -197,3 +197,32 @@ test('clarity carries 20 percent and a local edit keeps the draft structure',()=
   assert.equal(decision(copy,draft),'edit');
   assert.deepEqual(finalize('baruch_spinoza',draft,copy,[]).reading,[idea,draft.application]);
 });
+
+test('numbered evidence resolves only to supplied source text',async()=>{
+  const {sourcePassages,resolveEvidence}=await import('../services/editorial_pipeline_v2.js');
+  const rows=sourcePassages({...news,factBrief:'Additional supported detail. '.repeat(15)});
+  assert.ok(rows.every(r=>r.text.length>=12 && r.text.length<=180));
+  const verified=resolveEvidence('critic',{...review,checks:{...checks,grounding:{pass:true,reason:'Event',evidenceId:1}}},rows);
+  assert.equal(decision(verified),'accept');
+  assert.equal(resolveEvidence('evidence',{evidenceId:999,evidence:'invented'},rows).evidence,null);
+});
+test('approved slots survive an interrupted story and expire on source change',async()=>{
+  const checkpoint={};
+  let drafts=0,fail=true;
+  const ask=async(stage,x)=>{
+    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='writer'){
+      if(++drafts===2 && fail) throw Error('interrupted');
+      return {...draft,work:x.profile.works[0]};
+    }
+    if(stage==='critic') return review;
+    return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+  };
+  await assert.rejects(compose(news,[],ask,undefined,checkpoint),/interrupted/);
+  fail=false;
+  const saved=JSON.parse(JSON.stringify(checkpoint));
+  assert.ok(await compose(news,[],ask,undefined,saved));
+  assert.equal(drafts,4);
+  assert.ok(await compose({...news,articleExcerpt:news.articleExcerpt+' New detail.'},[],ask,undefined,saved));
+  assert.equal(drafts,7);
+});
