@@ -32,7 +32,7 @@ export default function ThinkerSelectionPane({
   const dateLabel = formatStoryDate(story.publishedAt);
 
   return (
-    <section className="detail-pane" aria-label="Agent Thinker Selection">
+    <section className="detail-pane" aria-label="Perspectives">
       <div className="detail-inner">
         <header>
           <div className="story-meta-line">
@@ -54,7 +54,7 @@ export default function ThinkerSelectionPane({
                   rel="noreferrer"
                   className="story-source-link"
                 >
-                  Source
+                  Original article <svg aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M2 10 10 2M3 2h7v7" /></svg>
                 </a>
               </>
             )}
@@ -102,7 +102,7 @@ export default function ThinkerSelectionPane({
         {selection && !loadingSelection && (
           <>
             <div className="section-heading-row">
-              <h2 className="micro-label">AI interpretations</h2>
+              <h2 className="micro-label">Perspectives</h2>
             </div>
 
             <div className="thinker-list">
@@ -128,11 +128,10 @@ export default function ThinkerSelectionPane({
                     <div className="thinker-card-header">
                       <div className="thinker-card-title-row">
                         <span className="thinker-name">{pick.name}</span>
-                        {pick.isPolymath && <span className="polymath-tag">Polymath</span>}
                       </div>
                       <span className="thinker-meta">
                         {pick.lifespan}
-                        {pick.country ? ` · ${pick.country}` : ''} · {pick.discipline}
+                        {pick.work || pick.discipline ? ' · ' + (pick.work || pick.discipline) : ''}
                       </span>
                     </div>
                     <p className={pick.hook ? 'thinker-hook' : 'thinker-concept'}>
@@ -144,11 +143,11 @@ export default function ThinkerSelectionPane({
               ))}
             </div>
 
-            <Debate selection={selection} />
+
             {selection.blindsided && (
               <div>
                 <div className="section-heading-row">
-                  <h2 className="micro-label blindsided">Who Would Be Blindsided</h2>
+                  <h2 className="micro-label blindsided">A blind spot</h2>
                 </div>
 
                 <button
@@ -171,14 +170,10 @@ export default function ThinkerSelectionPane({
                     <div className="thinker-card-header">
                       <div className="thinker-card-title-row">
                         <span className="thinker-name">{selection.blindsided.name}</span>
-                        {selection.blindsided.isPolymath && (
-                          <span className="polymath-tag">Polymath</span>
-                        )}
                       </div>
                       <span className="thinker-meta">
                         {selection.blindsided.lifespan}
-                        {selection.blindsided.country ? ` · ${selection.blindsided.country}` : ''} ·{' '}
-                        {selection.blindsided.discipline}
+                        {selection.blindsided.work || selection.blindsided.discipline ? ' · ' + (selection.blindsided.work || selection.blindsided.discipline) : ''}
                       </span>
                     </div>
                     <p className={selection.blindsided.hook ? 'thinker-hook' : 'thinker-concept'}>
@@ -190,7 +185,9 @@ export default function ThinkerSelectionPane({
               </div>
             )}
 
+            <Debate selection={selection} />
             <DailyConcept onExplore={onExplore} />
+            <p className="disclosure">Atlas uses AI to write these perspectives. They are interpretations of the thinkers’ work.</p>
             <div className="directory-footer-link">
 
               <button

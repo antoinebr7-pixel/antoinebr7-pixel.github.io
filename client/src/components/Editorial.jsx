@@ -30,13 +30,11 @@ export function DailyConcept({ onExplore }) {
 
 export function Debate({ selection }) {
   const v2 = selection.editorialVersion === 'v2';
-  const headings = { competing:'Where they disagree', complementary:'How their ideas connect',
-    levels:'What each perspective reveals', limitation:'What both might overlook' };
   const { disagreement, counterevidence, historicalParallel } = selection;
   if (!disagreement && !counterevidence && !historicalParallel) return null;
   return (
     <section className="debate" aria-label="Compare the interpretations">
-      {disagreement && <><h2>{v2 ? headings[selection.relationship] : 'Where do they disagree?'}</h2><p>{disagreement}</p></>}
+      {disagreement && <><h2>In dialogue</h2><p>{disagreement}</p></>}
       {counterevidence && <details><summary>{v2 ? 'What would settle the question?' : 'What would prove them wrong?'}</summary><p>{counterevidence}</p></details>}
       {v2 && selection.sharedBlindSpot && <details><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
       {historicalParallel && <details><summary>Historical parallel</summary><p>{historicalParallel} {selection.parallelUrl?.startsWith("https://") && <a href={selection.parallelUrl} target="_blank" rel="noreferrer">Source</a>}</p></details>}

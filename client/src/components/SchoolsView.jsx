@@ -49,13 +49,13 @@ export default function SchoolsView({ stories, thinkers, school, onChange, onRea
   return (
     <main className="schools-page">
       {current ? <>
-        <button className="text-btn" onClick={() => onChange('')}>← All schools</button>
+        <button className="text-btn" onClick={() => onChange('')}>← All traditions</button>
         <h1>{current.name}</h1>
         <p>{current.question}</p>
         <p>{current.members.map(t => t.name).join(" · ")}</p>
         <div className="school-filter">
           <span>{current.matches.length} {current.matches.length === 1 ? 'story' : 'stories'}</span>
-          <select aria-label="Change school" value={school} onChange={e => onChange(e.target.value)}>
+          <select aria-label="Change tradition" value={school} onChange={e => onChange(e.target.value)}>
             {groups.map(g => <option key={g.name}>{g.name}</option>)}
           </select>
         </div>
@@ -70,7 +70,7 @@ export default function SchoolsView({ stories, thinkers, school, onChange, onRea
           </article>
         ))}
       </> : <>
-        <h1>Schools of thought</h1>
+        <h1>Traditions of thought</h1>
         <p>Explore the archive through a tradition or an approach. Some thinkers appear in more than one.</p>
         {loading ? <p>Loading the archive…</p> : !groups.length ? <p>No archived readings available.</p> :
           <div className="school-grid">{groups.map(g =>

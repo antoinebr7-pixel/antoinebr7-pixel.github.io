@@ -89,6 +89,20 @@ export default function NewsSidebar({
     ? formatEditionDateTime(newsUpdatedAt)
     : formatEditionDate(newsUpdatedAt);
 
+  const sortMenu = (
+    <div id="news-edition-bar" className="news-sync-status">
+        <select
+          id="select-story-sort"
+          aria-label="Rank headlines by"
+          value={sortOrder}
+          onChange={(event) => onSortChange(event.target.value)}
+        >
+          <option value="added">Latest</option>
+          <option value="published">Published date</option>
+        </select>
+      </div>
+  );
+
   return (
     <aside className="news-pane" aria-label="World News">
       <div className="news-controls">
@@ -98,7 +112,7 @@ export default function NewsSidebar({
               id="input-archive-search"
               type="search"
               className="custom-news-input"
-              placeholder="Search archive by headline, outlet, or topic..."
+              aria-label="Search by headline, outlet or topic" placeholder="Search the archive…"
               value={archiveQuery}
               onChange={(e) => setArchiveQuery(e.target.value)}
             />
@@ -112,6 +126,7 @@ export default function NewsSidebar({
                 Clear
               </button>
             )}
+            {sortMenu}
           </div>
         ) : (
           <>
@@ -156,21 +171,7 @@ export default function NewsSidebar({
         </div>
       </div>
 
-      <div id="news-edition-bar" className="news-sync-status">
-        {isStaticEdition
-          ? `${totalArchiveCount ?? stories.length} stories · Updated ${editionLabel}`
-          : `Edition · ${editionLabel}`}
-        <select
-          id="select-story-sort"
-          aria-label="Rank headlines by"
-          value={sortOrder}
-          onChange={(event) => onSortChange(event.target.value)}
-        >
-          <option value="added">Recently added</option>
-          <option value="published">Published date</option>
-        </select>
-      </div>
-
+      {!isStaticEdition && sortMenu}
       <div className="news-list" ref={listRef}>
         {loadingNews && stories.length === 0 ? (
           <div style={{ padding: '20px' }}>
@@ -204,8 +205,6 @@ export default function NewsSidebar({
                   onClick={() => onSelectStory(story)}
                 >
                   <div className="news-item-meta">
-                    <span className="news-item-cat">{story.category}</span>
-                    <span>·</span>
                     <span>{story.source}</span>
                     {rel && (
                       <>
@@ -215,7 +214,7 @@ export default function NewsSidebar({
                     )}
                   </div>
                   <h2 className="news-item-title">{story.title}</h2>
-                  {story.snippet && <p className="news-item-snippet">{story.snippet}</p>}
+
                 </button>
               );
             })}
@@ -241,6 +240,11 @@ export default function NewsSidebar({
           </>
         )}
       </div>
+      <footer className="archive-count">
+        {isStaticEdition
+          ? `${totalArchiveCount ?? stories.length} stories · Updated ${editionLabel}`
+          : `Edition · ${editionLabel}`}
+      </footer>
     </aside>
   );
 }

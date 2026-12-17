@@ -45,6 +45,9 @@ for (const file of await readdir(stories)) {
   for (const [key, reading] of Object.entries(bundle.readings || {})) {
     if (revisions[key]) Object.assign(reading, revisions[key]);
   }
+  if (id === 'news_5a6703e94e37' && bundle.selection?.newsSummary?.startsWith('The provided article title')) {
+    bundle.selection.newsSummary = 'A question inspired by the headline — If AI makes it easier to coordinate work, which tasks will companies bring in-house and which will they entrust to others?';
+  }
   const reviewed = Object.values(bundle.readings || {}).filter(item => item.passageKey);
   if (bundle.selection && reviewed.length) {
     bundle.selection.reviewedPassages = Object.fromEntries(

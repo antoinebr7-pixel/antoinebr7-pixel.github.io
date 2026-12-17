@@ -201,6 +201,12 @@ export default function App() {
     const url = `./data/stories/${encodeURIComponent(safeFileId)}.json${cacheBust ? `?t=${Date.now()}` : ''}`;
     const res = await fetch(url, { signal });
     const bundle = await parseJsonResponse(res);
+    for (const pick of [...(bundle.selection?.recommended ?? []), bundle.selection?.blindsided]) {
+      if (!pick) continue;
+      const works = bundle.readings?.[`${storyId}:${pick.thinkerId}`]?.textsReferenced;
+      if (Array.isArray(works) && typeof works[0] === 'string') pick.work = works[0];
+    }
+
     storyBundleCacheRef.current.set(storyId, bundle);
     return bundle;
   }, []);
@@ -637,9 +643,9 @@ export default function App() {
           </button>
           {IS_STATIC_EDITION && <button type="button" id="nav-schools"
             className={`topbar-nav-btn ${activeView === 'schools' ? 'active' : ''}`}
-            onClick={() => { setSchool(''); setActiveView('schools'); }}>Schools</button>}
+            onClick={() => { setSchool(''); setActiveView('schools'); }}>Traditions</button>}
           <button type="button" className={`topbar-nav-btn ${activeView === 'method' ? 'active' : ''}`}
-            onClick={() => setActiveView('method')}>Methodology</button>
+            onClick={() => setActiveView('method')}>About</button>
         </nav>
       </header>
 
