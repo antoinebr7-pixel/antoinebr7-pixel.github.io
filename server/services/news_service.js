@@ -730,7 +730,7 @@ async function fetchAndCacheAllNews() {
     const deduped = dedupeStories(interleaved).slice(0, 48);
 
     const status = deduped.length > 0 ? 'live' : 'fallback';
-    const stories = process.env.ATLAS_TEST==='true' ? [...byCategory.values()].flat() : deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;
+    const stories = deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;
     const nowMs = Date.now();
 
     const payload = {

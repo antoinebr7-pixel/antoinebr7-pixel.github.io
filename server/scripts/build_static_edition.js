@@ -461,7 +461,7 @@ async function run() {
     `[build_static_edition] Archive currently holds ${archivedStories.length} stories (${skippedSet.size} skipped keys tracked); ${unseen.length}/${liveStories.length} live stories are new.`
   );
 
-  const candidateBuffer = process.env.ATLAS_TEST==='true' ? ["news_2b1212342fe2","news_9354cfed4cbb","news_4aeeb1e36c83","news_dee42bd0a43f"].map(id=>unseen.find(x=>x.id===id && budget.state.pending[id])).filter(Boolean) : pickNewCandidates(unseen, MAX_NEW_STORIES);
+  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES);
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
 
