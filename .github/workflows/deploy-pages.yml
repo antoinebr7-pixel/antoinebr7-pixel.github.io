@@ -53,16 +53,15 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EDITION_MAX_NEW: '5'
-          ATLAS_TEST: ${{ github.event_name == 'push' && github.event.before == 'ef9154470defb254ed7ac473414d14ee11e7eb9e' && github.run_attempt == 1 }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && [ "$ATLAS_TEST" != "true" ]; then
+          if [ "${{ github.event_name }}" = "push" ]; then
             node server/scripts/build_static_edition.js --skip-refresh
           else
             node server/scripts/build_static_edition.js --if-configured
           fi
 
       - name: Persist updated archive to edition-archive branch
-        if: github.event_name != 'push' || (github.event_name == 'push' && github.event.before == 'ef9154470defb254ed7ac473414d14ee11e7eb9e' && github.run_attempt == 1)
+        if: github.event_name != 'push'
         run: |
           ARCHIVE_DIR="/tmp/atlas-archive-push"
           rm -rf "$ARCHIVE_DIR"
