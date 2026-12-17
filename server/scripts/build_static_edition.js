@@ -1,3 +1,4 @@
+import { createBudget } from '../services/editorial_budget.js';
 import { version, generateStory } from '../services/editorial_pipeline_v2.js';
 /**
  * Builds and updates a persistent split-file archive for GitHub Pages:
@@ -6,7 +7,7 @@ import { version, generateStory } from '../services/editorial_pipeline_v2.js';
  *   - client/public/data/stories/<id>.json  (per-story selection & 3 essays)
  *
  * Each refresh preserves every previously archived story/essay and appends at most
- * MAX_NEW_STORIES (default: 10) new deduplicated stories.
+ * MAX_NEW_STORIES (default: 5) new deduplicated stories.
  *
  * Usage:
  *   node server/scripts/build_static_edition.js [--if-configured] [--max-age-hours 5]
@@ -388,7 +389,7 @@ async function run() {
   console.log(`[build_static_edition] Wrote ${thinkersPayload.thinkers.length} thinkers to thinkers.json`);
 
   // 2. Restore & auto-migrate existing archive before checking skips
-  const { archivedStories, generatedAt: prevGeneratedAt, skippedStoryIds } = await loadAndMigrateArchive();
+  const { existing, archivedStories, generatedAt: prevGeneratedAt, skippedStoryIds } = await loadAndMigrateArchive();
 
   if (SKIP_REFRESH) {
     console.log(
@@ -427,6 +428,15 @@ async function run() {
     throw new Error('LLM API key is required to refresh the static edition archive.');
   }
 
+  if (process.env.GITHUB_ACTIONS && !existing)
+    throw Error('Missing archive and budget history. Refusing unmetered refresh.');
+  const budget=createBudget(existing?.editorialBudget);
+  if (budget.stopped) {
+    console.log('Atlas allowance unavailable for this window',budget.state.day);
+    return;
+  }
+  if (process.env.GITHUB_ACTIONS && (version!=='v2' || !process.env.GEMINI_API_KEY))
+    throw Error('Scheduled editions require metered Gemini v2');
   console.log('[build_static_edition] Fetching live news across World, Economy, Society, Tech (incl. Quanta Magazine & Financial Times)...');
   const liveNews = await getLiveNews({ category: 'All', forceRefresh: true });
   const liveStories = (liveNews.stories || []).map((s) => ({
@@ -443,19 +453,21 @@ async function run() {
     if (tKey) skippedSet.add(`title:${tKey}`);
   };
 
+  const keys=item=>[item.id,normalizeUrlForDedupe(item.url || ''),normalizeTitleKey(item.title || '')].filter(Boolean);
   const unseen = liveStories.filter(
-    (candidate) => !isAlreadyArchived(candidate, archivedStories, skippedSet)
+    (candidate) => !budget.blocked(keys(candidate)) && !isAlreadyArchived(candidate, archivedStories, skippedSet)
   );
   console.log(
     `[build_static_edition] Archive currently holds ${archivedStories.length} stories (${skippedSet.size} skipped keys tracked); ${unseen.length}/${liveStories.length} live stories are new.`
   );
 
-  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES + 4);
+  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES);
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
 
   for (const story of candidateBuffer) {
-    if (newlyAdded.length >= MAX_NEW_STORIES) break;
+    if (budget.stopped || newlyAdded.length >= MAX_NEW_STORIES) break;
+    if (budget.blocked(keys(story))) continue;
     console.log(
       `[build_static_edition] [new ${newlyAdded.length + 1}/${MAX_NEW_STORIES}] Selecting thinkers for (${story.source}): ${story.title}`
     );
@@ -463,7 +475,7 @@ async function run() {
     const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
     let selection, storyReadings;
     if (version === 'v2') {
-      const result = await generateStory(story, recentStories);
+      const result = await generateStory(story, recentStories,budget,()=>budget.reject(keys(story)));
       if (!result) continue;
       ({selection, readings:storyReadings} = result);
     } else {
@@ -564,12 +576,16 @@ async function run() {
     );
   }
 
+  console.log('Atlas daily estimated USD including reserves',budget.state.spent/1e6);
   if (!newlyAdded.length && archivedStories.length && version === 'v2') {
     if (candidateBuffer.length) {
       console.warn('::warning title=Atlas refresh withheld::No stories accepted from ' +
         candidateBuffer.length + ' candidates. See Editorial diagnostic entries. Previous edition preserved.');
     } else {
       console.log('[build_static_edition] No eligible new stories. Previous edition preserved.');
+    }
+    if (candidateBuffer.length) {
+      await fs.writeFile(EDITION_OUT, JSON.stringify({...existing,editorialBudget:budget.state},null,2)+'\n');
     }
     return;
   }
@@ -582,6 +598,7 @@ async function run() {
     skippedStoryIds: [...skippedSet].slice(-600),
   });
 
+  indexPayload.editorialBudget=budget.state;
   await fs.writeFile(EDITION_OUT, JSON.stringify(indexPayload, null, 2) + '\n', 'utf8');
   console.log(
     `[build_static_edition] Archive updated: +${newlyAdded.length} new stories (${combinedStories.length} total preserved) written to edition.json + data/stories/`

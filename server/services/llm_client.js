@@ -1,14 +1,17 @@
+import { BudgetStop, flash, lite } from './editorial_budget.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 export const usageContext = new AsyncLocalStorage();
-function countCall() {
+function countCall(model,body,maxTokens,search=false) {
   const stats = usageContext.getStore();
+  const settle=stats?.budget?.reserve(model,body,maxTokens,search,stats);
   if (stats) stats.calls++;
+  return settle;
 }
 function recordUsage({usage,usageMetadata}) {
   const stats = usageContext.getStore();
   if (!stats) return;
   stats.input += usage?.prompt_tokens ?? usage?.input_tokens ?? usageMetadata?.promptTokenCount ?? 0;
-  stats.output += usage?.completion_tokens ?? usage?.output_tokens ?? usageMetadata?.candidatesTokenCount ?? 0;
+  stats.output += usage?.completion_tokens ?? usage?.output_tokens ?? (usageMetadata?.candidatesTokenCount ?? 0)+(usageMetadata?.thoughtsTokenCount ?? 0);
 }
 /**
  * Unified LLM Client for Atlas Thinkers.
@@ -99,7 +102,7 @@ async function callOpenAiCompat({
     body.response_format = { type: 'json_object' };
   }
 
-  countCall();
+  const settle=countCall(model,body,maxTokens);
   const res = await fetch(url, {
     method: 'POST',
     headers: {
@@ -116,6 +119,7 @@ async function callOpenAiCompat({
   }
 
   const data = await res.json();
+  settle?.(data);
   recordUsage(data);
   const content = data?.choices?.[0]?.message?.content;
   if (!content || typeof content !== 'string') {
@@ -188,7 +192,7 @@ export async function callGeminiGroundedSearch({
 
   const errors = [];
   let sawQuotaOrAuthBlock = false;
-  for (const model of GEMINI_MODELS) {
+  for (const model of (usageContext.getStore()?.budget ? [flash,lite] : GEMINI_MODELS)) {
     const endpoint = `${GEMINI_NATIVE_BASE}/${encodeURIComponent(model)}:generateContent`;
     const payload = {
       contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
@@ -203,7 +207,7 @@ export async function callGeminiGroundedSearch({
     }
 
     try {
-      countCall();
+      const settle=countCall(model,payload,maxTokens,true);
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
@@ -233,6 +237,7 @@ export async function callGeminiGroundedSearch({
       }
 
       const data = await res.json();
+      settle?.(data);
       recordUsage(data);
       const candidate = data?.candidates?.[0];
       const text = (candidate?.content?.parts || [])
@@ -265,6 +270,7 @@ export async function callGeminiGroundedSearch({
         model,
       };
     } catch (err) {
+      if(err instanceof BudgetStop) throw err;
       errors.push(`gemini-search/${model}: ${err.message}`);
     }
   }
@@ -285,6 +291,7 @@ export async function callGeminiGroundedSearch({
  */
 export async function callLlmJson({
   philosophyWriter = false,
+  models,
   systemPrompt,
   userPrompt,
   temperature = 0.45,
@@ -294,12 +301,14 @@ export async function callLlmJson({
   const keys = resolveKeys(runtimeKeys);
   const errors = [];
 
+  const metered=!!usageContext.getStore()?.budget;
+  if (metered) models ??= [lite,flash];
   if (keys.gemini) {
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < (metered ? 1 : 2); pass++) {
       let sawRetryable = false;
       const now = Date.now();
       const preferred = process.env.GEMINI_WRITER_MODEL?.trim() || 'gemini-4-carbon';
-      const order = philosophyWriter ? [...new Set([preferred,...GEMINI_MODELS])] : GEMINI_MODELS;
+      const order = models ?? (philosophyWriter ? [...new Set([preferred,...GEMINI_MODELS])] : GEMINI_MODELS);
       const activeModels = order.filter((m) => (modelCooldownUntil.get(m) || 0) <= now);
 
       for (const model of activeModels) {
@@ -321,6 +330,7 @@ export async function callLlmJson({
           }
           errors.push(`gemini/${model}: invalid JSON output`);
         } catch (err) {
+          if(err instanceof BudgetStop) throw err;
           const msg = String(err?.message || '');
           errors.push(`gemini/${model}: ${msg}`);
           if (/HTTP 429/i.test(msg)) {
@@ -335,7 +345,7 @@ export async function callLlmJson({
         }
       }
 
-      if (pass === 0 && sawRetryable) {
+      if (!metered && pass === 0 && sawRetryable) {
         await sleep(4500);
         continue;
       }
@@ -343,6 +353,7 @@ export async function callLlmJson({
     }
   }
 
+  if (metered) return null; // No unpriced provider fallback in scheduled editions.
   if (keys.openai) {
     const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
     try {

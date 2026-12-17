@@ -44,9 +44,9 @@ function simulation(reject) {
   };
   return async title=>({result:await compose({...news,title},[],ask),calls});
 }
-test('two rewrites before one replacement, no repeated successful slot',async()=>{
+test('one rewrite before one replacement, no repeated successful slot',async()=>{
   const {result,calls}=await simulation(x=>x.hook==='plato')('Test');
-  assert.equal(calls,14);
+  assert.equal(calls,12);
   assert.equal(Object.keys(result.readings).length,3);
   assert.ok(result.readings['demo:john_locke']);
   assert.ok(!JSON.stringify(result).includes('scores'));
@@ -54,7 +54,7 @@ test('two rewrites before one replacement, no repeated successful slot',async()=
 test('withhold after both attempts fail',async()=>{
   const {result,calls}=await simulation(()=>true)('Test');
   assert.equal(result,null);
-  assert.equal(calls,13);
+  assert.equal(calls,9);
 });
 test('ten offline smoke fixtures with eight stages per story',async()=>{
   for(const topic of ['banks','software','AI regulation','agriculture','social media','reform','cities','negotiations','consumers','aid']) {
@@ -170,4 +170,20 @@ test('a failed blind spot reaches the writer and requires a second review',async
   assert.ok(result);
   assert.equal(reviews,2);
   assert.equal(rewrites,1);
+});
+
+test('evidence repairs reuse essays and invented evidence still fails',async()=>{
+  for (const valid of [true,false]) {
+    let writes=0,repairs=0;
+    const result=await compose(news,[],async(stage,x)=>{
+      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='writer'){writes++;return {...draft,work:x.profile.works[0]};}
+      if(stage==='critic') return {...review,checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
+      if(stage==='evidence'){repairs++;return {evidence:valid?news.articleExcerpt:'This is invented.'};}
+      return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    });
+    assert.equal(!!result,valid);
+    assert.equal(writes,repairs);
+    if(valid) assert.equal(writes,3);
+  }
 });
