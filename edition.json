@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T15:44:14.238Z",
+  "generatedAt": "2026-12-17T00:38:53.505Z",
   "refreshIntervalHours": 12,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 3,
-  "totalStories": 111,
+  "lastRefreshAdded": 4,
+  "totalStories": 115,
   "categories": [
     "All",
     "World",
@@ -13,9 +13,17 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "nagarjuna",
+    "adam_smith",
     "james_c_scott",
+    "karl_marx",
+    "michel_foucault",
+    "john_locke",
     "mary_douglas",
+    "john_stuart_mill",
+    "plato",
+    "thomas_aquinas",
+    "edgar_morin",
+    "nagarjuna",
     "max_weber",
     "john_rawls",
     "karl_popper",
@@ -23,12 +31,9 @@
     "laozi",
     "margaret_mead",
     "friedrich_nietzsche",
-    "karl_marx",
     "bronislaw_malinowski",
-    "edgar_morin",
     "rene_girard",
     "thomas_hobbes",
-    "michel_foucault",
     "immanuel_kant",
     "ibn_khaldun",
     "aristotle",
@@ -40,28 +45,100 @@
     "hannah_arendt",
     "franz_boas",
     "gilles_deleuze",
-    "john_stuart_mill",
-    "plato",
     "david_hume",
     "rene_descartes",
     "confucius",
     "marcus_aurelius",
     "ludwig_wittgenstein",
     "claude_levi_strauss",
-    "john_locke",
     "simone_de_beauvoir",
     "clifford_geertz",
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
-    "nagarjuna": [
-      "news_02c2637af5a5"
+    "adam_smith": [
+      "news_1a527e21ae66",
+      "news_e2aca2abddcc"
     ],
     "james_c_scott": [
+      "news_1a527e21ae66",
       "news_02c2637af5a5",
       "news_e5607095ca14"
     ],
+    "karl_marx": [
+      "news_1a527e21ae66",
+      "news_6b3a340a1969",
+      "news_a756711a9ee4",
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "michel_foucault": [
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "john_locke": [
+      "news_e2aca2abddcc",
+      "news_c5b7fd78c6fe",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
     "mary_douglas": [
+      "news_265688612e7d",
+      "news_02c2637af5a5"
+    ],
+    "john_stuart_mill": [
+      "news_265688612e7d",
+      "news_e2fba54385df",
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "plato": [
+      "news_c82eef00548e",
+      "news_f0e1c23f0868",
+      "news_ff1e0c3261ee",
+      "news_cc0925ff7d5b"
+    ],
+    "thomas_aquinas": [
+      "news_c82eef00548e"
+    ],
+    "edgar_morin": [
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "nagarjuna": [
       "news_02c2637af5a5"
     ],
     "max_weber": [
@@ -144,26 +221,6 @@
       "news_c6d02b705737",
       "news_3bdfe4c0afce"
     ],
-    "karl_marx": [
-      "news_6b3a340a1969",
-      "news_a756711a9ee4",
-      "news_1fb7566bb9ae",
-      "news_81166b41557d",
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
-    ],
     "bronislaw_malinowski": [
       "news_9992e0de1589",
       "news_c2295ad9baef",
@@ -187,10 +244,6 @@
       "news_0b8d2f355d61",
       "news_ed470ac94601",
       "news_680f66eaa28b"
-    ],
-    "edgar_morin": [
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
     ],
     "rene_girard": [
       "news_4b6d7a829871",
@@ -225,17 +278,6 @@
       "news_f424e1cf7230",
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
-    ],
-    "michel_foucault": [
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "immanuel_kant": [
       "news_e2812fc2da33",
@@ -370,20 +412,6 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "john_stuart_mill": [
-      "news_e2fba54385df",
-      "news_8067c6c3f340",
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
-    "plato": [
-      "news_f0e1c23f0868",
-      "news_ff1e0c3261ee",
-      "news_cc0925ff7d5b"
-    ],
     "david_hume": [
       "news_f60ff2d7d437",
       "news_565b8ed323a7",
@@ -439,16 +467,6 @@
       "news_d51bca0e9a9a",
       "news_2ba05b27d445"
     ],
-    "john_locke": [
-      "news_c5b7fd78c6fe",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
-    ],
     "simone_de_beauvoir": [
       "news_1f6c9809066b",
       "news_fd71f9023329",
@@ -467,6 +485,66 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_1a527e21ae66",
+      "title": "Schools, Factories, Businesses: Iran Shuts Down Under Energy Crisis",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html",
+      "publishedAt": "2026-12-16T14:54:06.000Z",
+      "addedAt": "2026-12-17T00:38:53.505Z",
+      "snippet": "Severe energy shortfalls are hitting the country, a major gas producer, as war compounds decades of policy missteps and underinvestment.",
+      "category": "World",
+      "thinkerIds": [
+        "adam_smith",
+        "james_c_scott",
+        "karl_marx"
+      ]
+    },
+    {
+      "id": "news_e2aca2abddcc",
+      "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-16T21:15:58.000Z",
+      "addedAt": "2026-12-17T00:38:53.505Z",
+      "snippet": "Google also said schools would be allowed to use its search engine even if they ban AI - a major reversal from its announcement in November.",
+      "category": "Economy",
+      "thinkerIds": [
+        "michel_foucault",
+        "john_locke",
+        "adam_smith"
+      ]
+    },
+    {
+      "id": "news_265688612e7d",
+      "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-17T00:18:13.000Z",
+      "addedAt": "2026-12-17T00:38:53.505Z",
+      "snippet": "It is likely to intensify scrutiny of Huang just weeks after he was reinstated as the AI giant's chief executive.",
+      "category": "Economy",
+      "thinkerIds": [
+        "mary_douglas",
+        "michel_foucault",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_c82eef00548e",
+      "title": "Google agrees to allow schools to turn off AI features in $1bn US settlement",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f",
+      "publishedAt": "2026-12-16T19:38:10.000Z",
+      "addedAt": "2026-12-17T00:38:53.505Z",
+      "snippet": "Deal with Federal Trade Commission comes after claims company allowed access to its Gemini AI chatbot without parental consent",
+      "category": "Tech",
+      "thinkerIds": [
+        "plato",
+        "thomas_aquinas",
+        "edgar_morin"
+      ]
+    },
     {
       "id": "news_02c2637af5a5",
       "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",

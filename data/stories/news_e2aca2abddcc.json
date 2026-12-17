@@ -1,0 +1,121 @@
+{
+  "story": {
+    "id": "news_e2aca2abddcc",
+    "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+    "publishedAt": "2026-12-16T21:15:58.000Z",
+    "addedAt": "2026-12-17T00:38:53.505Z",
+    "snippet": "Google also said schools would be allowed to use its search engine even if they ban AI - a major reversal from its announcement in November.",
+    "category": "Economy",
+    "thinkerIds": [
+      "michel_foucault",
+      "john_locke",
+      "adam_smith"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Google agreed to a record one billion dollar settlement with the FTC for forcing AI features onto children and schools. The company will now allow schools and parents to disable these AI tools, reversing its previous policy of mandatory integration.",
+    "recommended": [
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "Which conduct does routine surveillance produce?",
+        "whySelected": "The integration of AI into search engines functions as a mechanism of surveillance that shapes student behavior by embedding algorithmic influence into their primary information source."
+      },
+      {
+        "thinkerId": "john_locke",
+        "name": "John Locke",
+        "lifespan": "1632–1704",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_locke.jpg",
+        "hook": "When does delegated authority exceed its trust?",
+        "whySelected": "Google violated the implicit trust of schools and parents by unilaterally altering the terms of service to mandate AI, exceeding its role as a service provider."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "adam_smith",
+      "name": "Adam Smith",
+      "lifespan": "1723–1790",
+      "discipline": "Economics",
+      "country": "United Kingdom",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/adam_smith.jpg",
+      "hook": "How do specialization and incentives coordinate strangers?",
+      "whyBlindsided": "The assumption that market competition and profit incentives naturally align corporate behavior with user needs fails here, as Google used its market dominance to force unwanted features on captive users."
+    },
+    "relationship": "complementary",
+    "disagreement": "Foucault identifies the harm as the subtle normalization of algorithmic authority within the student’s psyche, while Locke identifies it as a formal breach of the fiduciary trust between a service provider and the parents' custodial rights. They differ on whether the primary issue is the internal habituation of the subject or the external violation of delegated authority.",
+    "counterevidence": "Long-term student search logs following the introduction of 'opt-out' settings would provide clarity. If students continue to use AI summaries as their primary source despite parental disabling, it supports Foucault’s theory of normalized inquiry. If parents immediately exercise the new controls to revert to standard search, it confirms Locke’s focus on the restoration of custodial choice.",
+    "sharedBlindSpot": "All three thinkers assume Google’s actions were a calculated exercise of power or market leverage, potentially overlooking the possibility that the mandatory rollout was a disorganized, engineering-led panic response to the competitive threat of ChatGPT."
+  },
+  "readings": {
+    "news_e2aca2abddcc:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v2",
+      "headline": "Mandatory AI in classrooms reveals how default infrastructure normalizes student inquiry",
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "reading": [
+        "Michel Foucault examined how eighteenth- and nineteenth-century European prisons, barracks, and schools replaced physical coercion with disciplinary power. Instead of relying on royal decrees, modern institutions organize space, schedules, and examinations to make subjects continuously visible and evaluable. Jeremy Bentham’s Panopticon prison design illustrated the mechanism: inmates who cannot tell when a central tower observes them internalize the guard's gaze and regulate themselves. Routine architecture and technical standards quietly train populations into compliant habits while defining what counts as normal competence and credible knowledge.",
+        "Before agreeing to a record one-billion-dollar FTC settlement under COPPA, Google embedded AI summaries into search so completely that parents could not disable them, and told schools banning AI they would lose Google Search entirely. Crossing from state schools to commercial software shares a disciplinary mechanism: unavoidable institutional architecture shapes daily conduct. Yet the analogy ends at legal compulsion, since districts can theoretically buy rival tools. Still, Foucault would scrutinize the proposal that mandatory AI shapes behavior through surveillance. While the report does not detail what student data Google logged—leaving exact behavioral profiling unknown—he would infer that forcing AI Overviews into children's primary research tool normalizes automated synthesis as baseline truth, habituating students to algorithmic authority before parents or teachers can intervene."
+      ],
+      "stickyNote": "Default technical infrastructure trains daily habits of inquiry long before users notice a rule has been set.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Foucault's focus on subtle normalization overstates ideological design where commercial haste suffices. Since ChatGPT launched in late 2022, tech firms have raced to deploy AI features across flagship products. Bundling AI into search and resisting custom school builds likely reflected engineering convenience and market-share anxiety rather than an apparatus to discipline student habits, especially as employee petitions and regulatory fines quickly forced a retreat."
+      },
+      "passageKey": "q5"
+    },
+    "news_e2aca2abddcc:john_locke": {
+      "thinkerId": "john_locke",
+      "editorialVersion": "v2",
+      "headline": "Google Breached Delegated Parental Authority by Making AI Tools Mandatory in Schools",
+      "textsReferenced": [
+        "Two Treatises of Government"
+      ],
+      "reading": [
+        "Contesting Stuart royal absolutism, John Locke defined governing authority as a conditional fiduciary trust rather than an absolute possession. Rulers hold delegated power solely to serve bounded ends, while parents exercise custodial stewardship over their children's intellectual upbringing until reason matures. When an institution acts arbitrarily beyond its original grant or usurps responsibilities reserved to families, that breach forfeits legitimacy. Imagine a public librarian, hired to provide books, who suddenly forces patrons to read state-sanctioned pamphlets as a condition of entry. For Locke, exceeding the original contract turns lawful service into unauthorized coercion, violating the trust placed in the provider.",
+        "This framework clarifies why Google’s reported ultimatum—mandating AI in schools while embedding features parents could not disable—triggered regulatory intervention. Although Locke addressed sovereigns, the mechanism of institutional dependence holds: when a dominant digital provider unilaterally alters essential infrastructure to bypass user choice, exit becomes prohibitively costly. This forces a shift from service provider to de facto governor. The analogy stops short of political tyranny because Google remains subject to civil law, as the FTC’s billion-dollar COPPA penalty confirms. Locke would infer that bundling search access with unremovable AI usurped custodial discretion reserved to parents. While Google justifies this as market integration, it remains unknown whether such coercive design was intended to circumvent specific statutory privacy protections."
+      ],
+      "stickyNote": "Providers of essential infrastructure forfeit legitimacy when they leverage user dependence to usurp custodial authority.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Framing this as a breach of fiduciary trust ignores standard commercial competition. The excerpt notes an industry-wide race since late 2022 to normalize new interfaces. Google’s mandatory integration likely reflected aggressive tactics to capture market share, not an attempt to govern education. Private terms of service never constituted a formal public trusteeship."
+      }
+    },
+    "news_e2aca2abddcc:adam_smith": {
+      "thinkerId": "adam_smith",
+      "editorialVersion": "v2",
+      "headline": "Market Dominance and the Failure of Consumer Choice in Educational AI Integration",
+      "textsReferenced": [
+        "The Wealth of Nations"
+      ],
+      "reading": [
+        "Smith argues that specialization increases productivity by refining specific tasks, provided producers remain responsive to consumer demand. In a healthy market, the specialist survives by serving the customer's needs. However, when a firm achieves near-total dominance, it may invert this relationship. Instead of adapting to consumer preferences, the firm leverages its essential status to impose standardized features, such as mandatory AI tools, upon captive users. Imagine a pin factory that mandates every buyer also purchase unwanted, inferior tools, knowing the buyer has no alternative source for the essential product. This forces compliance rather than facilitating mutually beneficial exchange.",
+        "Google’s integration of AI into its search engine, initially presented as a mandatory feature for schools, demonstrates the limits of market coordination when the provider controls an essential utility. By tethering AI tools to its search engine, Google attempted to dictate user interaction patterns to satisfy its own internal development incentives rather than local educational needs. The subsequent FTC intervention highlights the breakdown of the invisible hand: the company ignored the signals of parents and educators until the threat of a record penalty and internal employee dissent forced a reversal. The mechanism of specialization here failed to benefit the user, as the platform used its market position to bypass the competitive pressure that would normally force it to offer customizable, user-centric tools from the outset."
+      ],
+      "stickyNote": "When market dominance removes the necessity of consumer consent, the invisible hand ceases to coordinate and begins to coerce.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The rival cause is the industry-wide race for AI dominance, where firms prioritize rapid deployment to maintain market share against rivals like OpenAI. Google’s behavior may reflect an engineering-led urgency to validate its models rather than a calculated attempt to exploit captive school markets, suggesting a competitive, rather than monopolistic, failure."
+      },
+      "passageKey": "q6"
+    }
+  }
+}
