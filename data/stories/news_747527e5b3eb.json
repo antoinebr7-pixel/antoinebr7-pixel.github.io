@@ -1,0 +1,126 @@
+{
+  "story": {
+    "id": "news_747527e5b3eb",
+    "title": "Can We Live Without Encryption?",
+    "source": "The Atlantic",
+    "url": "https://www.theatlantic.com/ideas/2026/12/encryption-ai-cryptography-cybersecurity/689788/",
+    "publishedAt": "2026-12-17T12:00:00.000Z",
+    "addedAt": "2026-12-17T12:35:31.786Z",
+    "snippet": "Not being able to trust internet communications might be dangerous. It might also be weird, surprising, and even delightful.",
+    "category": "Society",
+    "thinkerIds": [
+      "thomas_hobbes",
+      "nagarjuna",
+      "adam_smith"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Recent reports suggest AI breakthroughs may compromise standard encryption methods like RSA and lattice-based systems. While some claims require impossible hardware, the NSA acknowledges innovations impacting cryptographic security, triggering market volatility and concerns over global digital infrastructure.",
+    "recommended": [
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "hook": "The Digital State of Nature",
+        "whySelected": "Without the sovereign protection of encryption to secure private property and communication, online life reverts to a chaotic war of all against all."
+      },
+      {
+        "thinkerId": "nagarjuna",
+        "name": "Nāgārjuna",
+        "lifespan": "c. 150–250",
+        "discipline": "Philosophy",
+        "country": "India",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/nagarjuna.jpg",
+        "hook": "Dependent Co-arising of Security",
+        "whySelected": "The supposedly independent security of the internet is revealed as empty because it relies entirely on the fragile conditions of unproven mathematical conjectures."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "adam_smith",
+      "name": "Adam Smith",
+      "lifespan": "1723–1790",
+      "discipline": "Economics",
+      "country": "United Kingdom",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/adam_smith.jpg",
+      "hook": "The Paralyzed Hand",
+      "whyBlindsided": "Smith assumes that specialization and coordination between strangers are facilitated by secure exchange, but AI-driven decryption destroys the trust required for the invisible hand to function."
+    },
+    "relationship": "complementary",
+    "disagreement": "Hobbes and Smith disagree on the primary driver of market collapse. Hobbes argues that collapse is a psychological phenomenon triggered by the mere perception of vulnerability, which causes rational actors to preemptively withdraw. Smith argues that collapse is a structural phenomenon, where the extreme specialization of the digital economy creates a fragile dependency on cryptographic infrastructure that, if compromised, would physically prevent the coordination of labor and trade regardless of individual psychology.",
+    "counterevidence": "If markets remain stable despite cryptographic rumors, it supports Hobbes's view that trust is a social construct; if markets collapse only after a verifiable, widespread breach of encryption, it supports Smith's view that the infrastructure itself is the limiting factor.",
+    "sharedBlindSpot": "All three thinkers struggle to account for the resilience of decentralized, non-sovereign, and non-specialized systems that may continue to function through redundancy even when primary cryptographic standards are compromised."
+  },
+  "readings": {
+    "news_747527e5b3eb:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "Why Rumored Cryptographic Failures Trigger Hobbesian Panic Long Before Encryption Breaks",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "Writing amid seventeenth-century England's civil wars, Thomas Hobbes asked how rational people escape destructive conflict when no supreme political authority enforces promises. In this state of nature, conflict stems less from innate wickedness than from diffidence—preemptive mutual fear. Because nobody can verify another's restraint, everyone anticipates betrayal and withholds trust. For Hobbes, war denotes not constant fighting, but a climate of known vulnerability where industry, commerce, and long-term planning cease because rewards cannot be secured. Suppose two merchants agree to trade grain across lawless territory; without an armed magistrate ensuring delivery, each fears robbery first, collapsing exchange before a single bandit strikes.",
+        "Hobbes originally analyzed armed political commonwealths, whereas encryption relies on mathematical asymmetry rather than sovereign punishment. Yet the mechanism of diffidence bridges both domains: commerce requires credible assurance against predation, though the analogy shifts where automated code replaces human magistrates who weigh intent and punish lawbreakers. Treating encryption itself as a sovereign misstates Hobbes, since protocols cannot coerce; rather, cryptography substitutes for missing global jurisdiction online. The article reports rumors of cracked 2048-bit RSA, an NSA statement that unnamed innovations impact current cryptography, and bitcoin's 25 percent price drop, while actual capabilities remain unknown and Anthropic's lattice result required an impossible quantum computer. A Hobbesian would infer that mere uncertainty suffices to destabilize digital markets: once participants doubt mathematical locks, rational preemptive retreat begins before widespread theft occurs."
+      ],
+      "stickyNote": "Commerce stalls not only when defenses fail, but as soon as participants reasonably doubt their future protection.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Market actors often adapt through decentralized redundancy rather than retreating into paralysis or awaiting sovereign rescue. Cryptography researchers routinely upgrade threatened standards before practical attacks scale, and bitcoin's price drop could reflect routine speculative volatility rather than systemic collapse of trust across ordinary networked commerce, which continued operating despite the NSA statement."
+      },
+      "passageKey": "primary"
+    },
+    "news_747527e5b3eb:nagarjuna": {
+      "thinkerId": "nagarjuna",
+      "editorialVersion": "v2",
+      "headline": "Digital Trust Collapses When Dependent Mathematical Conditions Fail to Sustain Independent Security",
+      "textsReferenced": [
+        "Mūlamadhyamakakārikā"
+      ],
+      "reading": [
+        "Nāgārjuna argues that phenomena lack inherent nature because they arise only through conditions. In the Mūlamadhyamakakārikā, he demonstrates that if a thing were self-sufficient, it would never change or interact. Using the relationship between fire and fuel, he shows that fire cannot exist without fuel, yet is not identical to it. This emptiness does not imply non-existence; rather, it means things function conventionally while remaining ontologically dependent. If the supporting conditions disappear, the entity they sustained—whether a physical object or a conceptual category—necessarily dissolves because it never possessed a fixed essence.",
+        "Modern digital life treats encryption as a fixed guarantee of privacy, yet it is merely a conditional state. The article reports that Anthropic revealed lattice encryption vulnerabilities, while an NSA statement confirmed unnamed innovations impact current cryptography. This reveals a vulnerability: the assumption that security is an inherent property of the code. Suppose a breakthrough renders prime factorization trivial; the secure nature of the internet would not just change, but be revealed as having never been inherently secure. Nāgārjuna would infer that panic erupts when users mistake conventional reliability for permanent security. Encryption works only relative to current computational limits. Recognizing this conditional dependence shows digital trust never held an intrinsic guarantee, as its existence depends entirely on the mathematical difficulty remaining unsolved."
+      ],
+      "stickyNote": "Security is not an inherent property of code but a temporary state sustained by computational limits.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Professional cryptographers never claimed encryption was permanent; they explicitly model security as a function of time and compute. The panic reported is a rational response to the sudden acceleration of hardware capabilities, not a philosophical error regarding essence. Furthermore, Nāgārjuna’s critique of dependence fails to distinguish between a system that is temporarily reliable and one that is fundamentally broken."
+      },
+      "passageKey": "q6",
+      "modernTwist": {
+        "text": "The article describes how the perceived stability of the digital economy relies on the unproven difficulty of math problems, illustrating how the security of a system is contingent on external innovations rather than inherent strength. This aligns with the concept of dependent co-arising, where the utility of a tool vanishes when its supporting conditions shift.",
+        "url": "https://www.theatlantic.com/ideas/2026/12/encryption-ai-cryptography-cybersecurity/689788/"
+      }
+    },
+    "news_747527e5b3eb:adam_smith": {
+      "thinkerId": "adam_smith",
+      "editorialVersion": "v2",
+      "headline": "Why Adam Smith’s Division of Labor Fractures When AI Threatens Digital Security",
+      "textsReferenced": [
+        "The Wealth of Nations"
+      ],
+      "reading": [
+        "In eighteenth-century Britain, Adam Smith examined how commercial societies generate material abundance without central planning. He observed that dividing pin manufacturing into distinct tasks multiplied output through increased dexterity and saved time. Yet extreme specialization carries a prerequisite: the division of labor is limited by the extent of the market. A worker dedicating life to making pinheads needs reliable access to countless strangers to trade for food and shelter. Originally framed around physical transport like sea lanes and state enforcement of contracts, Smith's framework treats secure exchange infrastructure as the stable background condition allowing self-interested strangers to coordinate.",
+        "In modern digital commerce, mathematical encryption replaces physical waterways as the infrastructure enabling distant strangers to transact, though mathematical secrecy lacks the territorial bounds of sovereign courts. Smith's model assumes innovation deepens specialization and widens markets. Reports that AI might compromise 2048-bit RSA encryption—prompting an NSA warning regarding unnamed innovations and a 25 percent drop in bitcoin—expose a vulnerable assumption: that commercial productivity naturally scales alongside secure exchange. Within Smith's theory, one might reply that market incentives will spur security specialists to invent stronger locks, or states will enforce property laws. However, because contemporary exchange relies almost instantaneously on shared cryptographic standards, what remains unknown is whether commercial adaptation can arrive before a sudden mathematical breakthrough paralyzes global markets simultaneously."
+      ],
+      "stickyNote": "Specialization can produce innovations that corrode the very trust infrastructure large markets require to function.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The market reaction may reflect speculative panic rather than broken commercial infrastructure. Anthropic's demonstrated vulnerability in lattice encryption requires a quantum computer containing more atoms than exist in the observable universe, whereas the largest lab array holds 6,000. Furthermore, state regulation and institutional clearinghouses, rather than mathematics alone, backstop everyday fiat transactions."
+      },
+      "passageKey": "q6"
+    }
+  }
+}

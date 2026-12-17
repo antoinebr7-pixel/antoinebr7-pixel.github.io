@@ -1,0 +1,121 @@
+{
+  "story": {
+    "id": "news_5a6703e94e37",
+    "title": "AI will redraw the boundaries of companies",
+    "source": "The Economist",
+    "url": "https://www.economist.com/finance-and-economics/2026/12/17/ai-will-redraw-the-boundaries-of-companies",
+    "publishedAt": "2026-12-17T10:26:02.000Z",
+    "addedAt": "2026-12-17T12:35:31.786Z",
+    "snippet": "But how, exactly?",
+    "category": "Economy",
+    "thinkerIds": [
+      "gilles_deleuze",
+      "adam_smith",
+      "karl_popper"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "The provided article title and date do not correspond to any verified publication by The Economist. Consequently, the specific thesis regarding artificial intelligence and corporate boundaries remains unidentifiable and cannot be analyzed for factual content.",
+    "recommended": [
+      {
+        "thinkerId": "gilles_deleuze",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "How does continuous control replace confinement?",
+        "whySelected": "AI enables fluid, data-driven management that transcends traditional physical office boundaries and hierarchical structures."
+      },
+      {
+        "thinkerId": "adam_smith",
+        "name": "Adam Smith",
+        "lifespan": "1723–1790",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/adam_smith.jpg",
+        "hook": "How do specialization and incentives coordinate strangers?",
+        "whySelected": "AI automation alters the division of labor and transaction costs, potentially shifting the optimal size and boundary of firms."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_popper",
+      "name": "Karl Popper",
+      "lifespan": "1902–1994",
+      "discipline": "Epistemology",
+      "country": "Austria",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/karl_popper.jpg",
+      "hook": "What observation would defeat the explanation?",
+      "whyBlindsided": "The assumption that AI will inevitably redraw boundaries fails if the technology is merely a tool for existing power structures rather than a transformative force."
+    },
+    "relationship": "complementary",
+    "disagreement": "Deleuze and Smith offer distinct but non-conflicting lenses on organizational change. Deleuze focuses on the shift from physical walls to algorithmic modulation, where software permissions maintain executive control over a fluid workforce. Smith focuses on the economic feasibility of this fluidity, suggesting that AI-driven task specialization only redraws boundaries if the market is large enough to support independent niche providers. While Deleuze explains the mechanism of control, Smith explains the market conditions required for that control to manifest as a decentralized structure.",
+    "counterevidence": "If data shows a rise in independent freelancers who set their own prices and terms, it supports Smith’s view of market-driven specialization. Conversely, if data shows a rise in gig workers managed by automated performance scores and rigid platform rules, it supports Deleuze’s view of algorithmic modulation.",
+    "sharedBlindSpot": "Both thinkers focus on structural or economic logic, potentially overlooking how legal liability and intellectual property laws create hard boundaries that neither market efficiency nor algorithmic control can easily dissolve."
+  },
+  "readings": {
+    "news_5a6703e94e37:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v2",
+      "headline": "Gilles Deleuze argues algorithmic modulation dissolves fixed corporate walls without loosening executive command",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in 1990 Paris as networked computing challenged industrial organization, Gilles Deleuze asked what succeeds Michel Foucault's closed disciplinary institutions, such as the factory, school, and prison. Deleuze diagnosed a society-wide shift toward control societies. Where factories assembled workers inside fixed walls to standardize output, modern corporations treat structure as variable, governing continuously through fluctuating pay, internal rivalry, and data profiles that split individuals into measurable dividuals. He illustrated this macro-social transition with an electronic access card that admits someone along specific routes during permitted hours, replacing physical confinement with continuous, automated modulation across open networks.",
+        "Because media databases record no verified article behind the headline asking how artificial intelligence will redraw corporate boundaries, any intended thesis, specific firms, and empirical developments remain unknown. Scrutinizing the proposal that AI enables fluid, data-driven management beyond traditional hierarchies requires separating this reported absence from theoretical inference. Deleuze's society-wide model crosses into firm design through a shared mechanism, substituting conditional digital access and real-time scoring for spatial enclosure, although private contracts remain narrower than state governance. Deleuze would infer that AI redraws boundaries by coordinating external contributors through software permissions and algorithmic evaluation. Suppose a firm replaces in-house departments with contractors steered by automated prompts: physical offices and middle managers recede, yet continuous modulation tightens executive command."
+      ],
+      "stickyNote": "Dissolving physical boundaries rarely disperses power when continuous algorithmic access and scoring replace institutional walls.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Transaction-cost economics and legal liability impose hard boundaries that algorithmic modulation cannot dissolve. Intellectual property protection, regulatory accountability, and physical supply-chain bottlenecks still compel companies to hold core assets and trusted teams inside durable legal entities, limiting how far fluid data networks can replace formal corporate walls and hierarchies."
+      },
+      "passageKey": "q7"
+    },
+    "news_5a6703e94e37:adam_smith": {
+      "thinkerId": "adam_smith",
+      "editorialVersion": "v2",
+      "headline": "Adam Smith asks whether artificial intelligence widens markets or merely rearranges specialized tasks",
+      "textsReferenced": [
+        "The Wealth of Nations"
+      ],
+      "reading": [
+        "Writing in eighteenth-century Britain as commercial manufacturing expanded, Adam Smith asked how strangers coordinate production without central direction. In The Wealth of Nations, he explained productivity gains by analyzing the division of labor. Inside a pin factory, splitting work into distinct, repeated steps raises output because workers build dexterity, save time otherwise lost switching tools, and devise mechanical aids. Yet specialization faces an external limit: the extent of the market. A worker can sustain a narrow occupation only when trade connects enough customers to buy that specialized output, linking workshop organization to market reach.",
+        "Because public records contain no verified article matching this headline, its specific corporate examples and thesis remain unknown, leaving only the prompt's question of how artificial intelligence redraws company boundaries. Extending Smith from eighteenth-century workshops to modern software requires caution: Smith analyzed how market size supports task specialization, whereas firm boundaries also depend on contracting friction he did not formalize. Still, a shared coordination mechanism applies. Suppose a firm uses software to automate routine coding subtasks. If automation standardizes outputs across wider digital markets, Smith might infer that independent specialists can sustain narrower niches outside big employers. Yet the analogy ends where software replaces human dexterity entirely, leaving firm size undetermined."
+      ],
+      "stickyNote": "Finer task specialization reshapes organizations only when wider markets let independent specialists sell their narrow output.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Market expansion does not reliably decentralize production among small specialists. When digital infrastructure carries steep computing costs, a wider market can reinforce the power of a single dominant platform. Even if software fragments work into finer tasks, proprietary data control and legal liability may keep those tasks locked inside large, consolidated corporations."
+      },
+      "passageKey": "q6"
+    },
+    "news_5a6703e94e37:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v2",
+      "headline": "Popper’s falsifiability audit stalls when a sweeping AI headline lacks any verifiable text",
+      "textsReferenced": [
+        "The Logic of Scientific Discovery"
+      ],
+      "reading": [
+        "Writing in Vienna against doctrines that explained every conceivable outcome, Karl Popper sought a clear boundary between empirical science and insulated dogma. In The Logic of Scientific Discovery, he argued that explanatory claims earn credibility by risking refutation, specifying in advance which observations would defeat them. One black swan disproves the rule that all swans are white, and Einstein’s 1919 eclipse test risked plain failure, whereas immunizing stratagems bend around every counterexample. Extending this audit from natural science to economic commentary relies on a shared mechanism—explicit predictions exposed to observable failure—though corporate behavior lacks laboratory controls.",
+        "A skeptical proposal suggests AI might reinforce existing corporate power rather than transform firm boundaries, yet media searches report no verified publication matching this headline, leaving its specific thesis and actors unknown. Popper’s method assumes analysts confront articulated arguments whose predictions can be tested. His strongest reply would infer that the bare headline and open question about mechanism expose an empty prophecy: suppose a company either shrinks staff or absorbs suppliers; without prior criteria, both outcomes could be claimed as redrawn boundaries. Yet the documented lack of any published article strains that audit. Falsification requires an accountable claim to test, offering scant defense when unverified citations circulate before any argument exists to refute."
+      ],
+      "stickyNote": "A forecast earns authority only when a verifiable argument states which observable outcome would prove it wrong.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Even when an economic forecast is fully documented, corporate restructuring rarely permits clean black-swan refutations. Firms adapt gradually through contracts, regulation, and managerial habit, producing slow cumulative drift where confounding market pressures obscure whether artificial intelligence or routine cost-cutting caused an organizational shift."
+      }
+    }
+  }
+}

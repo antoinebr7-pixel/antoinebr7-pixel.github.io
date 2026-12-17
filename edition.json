@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T00:38:53.505Z",
+  "generatedAt": "2026-12-17T12:35:31.786Z",
   "refreshIntervalHours": 12,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 4,
-  "totalStories": 115,
+  "lastRefreshAdded": 2,
+  "totalStories": 117,
   "categories": [
     "All",
     "World",
@@ -13,7 +13,11 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "thomas_hobbes",
+    "nagarjuna",
     "adam_smith",
+    "gilles_deleuze",
+    "karl_popper",
     "james_c_scott",
     "karl_marx",
     "michel_foucault",
@@ -23,17 +27,14 @@
     "plato",
     "thomas_aquinas",
     "edgar_morin",
-    "nagarjuna",
     "max_weber",
     "john_rawls",
-    "karl_popper",
     "marshall_mcluhan",
     "laozi",
     "margaret_mead",
     "friedrich_nietzsche",
     "bronislaw_malinowski",
     "rene_girard",
-    "thomas_hobbes",
     "immanuel_kant",
     "ibn_khaldun",
     "aristotle",
@@ -44,7 +45,6 @@
     "frantz_fanon",
     "hannah_arendt",
     "franz_boas",
-    "gilles_deleuze",
     "david_hume",
     "rene_descartes",
     "confucius",
@@ -56,9 +56,60 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "thomas_hobbes": [
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "nagarjuna": [
+      "news_747527e5b3eb",
+      "news_02c2637af5a5"
+    ],
     "adam_smith": [
+      "news_747527e5b3eb",
+      "news_5a6703e94e37",
       "news_1a527e21ae66",
       "news_e2aca2abddcc"
+    ],
+    "gilles_deleuze": [
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "karl_popper": [
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
     ],
     "james_c_scott": [
       "news_1a527e21ae66",
@@ -138,9 +189,6 @@
       "news_9992e0de1589",
       "news_082113cd4f5f"
     ],
-    "nagarjuna": [
-      "news_02c2637af5a5"
-    ],
     "max_weber": [
       "news_a0eeaf142823",
       "news_a756711a9ee4",
@@ -165,25 +213,6 @@
       "news_7d4f04b336b0",
       "news_e4266384f927",
       "news_9b646e5d89c7"
-    ],
-    "karl_popper": [
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "marshall_mcluhan": [
       "news_e5607095ca14"
@@ -264,20 +293,6 @@
       "news_f6591f923ff3",
       "news_680f66eaa28b",
       "news_3026155f49ff"
-    ],
-    "thomas_hobbes": [
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "immanuel_kant": [
       "news_e2812fc2da33",
@@ -403,15 +418,6 @@
       "news_6de7c5a19744",
       "news_18b5a17372f2"
     ],
-    "gilles_deleuze": [
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "david_hume": [
       "news_f60ff2d7d437",
       "news_565b8ed323a7",
@@ -485,6 +491,36 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_747527e5b3eb",
+      "title": "Can We Live Without Encryption?",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/ideas/2026/12/encryption-ai-cryptography-cybersecurity/689788/",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "addedAt": "2026-12-17T12:35:31.786Z",
+      "snippet": "Not being able to trust internet communications might be dangerous. It might also be weird, surprising, and even delightful.",
+      "category": "Society",
+      "thinkerIds": [
+        "thomas_hobbes",
+        "nagarjuna",
+        "adam_smith"
+      ]
+    },
+    {
+      "id": "news_5a6703e94e37",
+      "title": "AI will redraw the boundaries of companies",
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/17/ai-will-redraw-the-boundaries-of-companies",
+      "publishedAt": "2026-12-17T10:26:02.000Z",
+      "addedAt": "2026-12-17T12:35:31.786Z",
+      "snippet": "But how, exactly?",
+      "category": "Economy",
+      "thinkerIds": [
+        "gilles_deleuze",
+        "adam_smith",
+        "karl_popper"
+      ]
+    },
     {
       "id": "news_1a527e21ae66",
       "title": "Schools, Factories, Businesses: Iran Shuts Down Under Energy Crisis",
