@@ -226,3 +226,16 @@ test('approved slots survive an interrupted story and expire on source change',a
   assert.ok(await compose({...news,articleExcerpt:news.articleExcerpt+' New detail.'},[],ask,undefined,saved));
   assert.equal(drafts,7);
 });
+test('comparison accepts numbered passages only from each finished essay',async()=>{
+  let comparisons=0;
+  const result=await compose(news,[],async(stage,x)=>{
+    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='writer') return {...draft,work:x.profile.works[0]};
+    if(stage==='critic') return review;
+    comparisons++;
+    return {relationship:'levels',disagreement:'Different levels',
+      anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,comparisons===1?999:e.anchors[0].id]))};
+  });
+  assert.ok(result);
+  assert.equal(comparisons,2);
+});
