@@ -5,7 +5,7 @@ import {profiles,profilesFor} from '../config/thinker_profiles.js';
 import {THINKERS} from '../config/thinkers.js';
 
 const decision=(r,d)=>evaluate(r,d,news);
-const checks={grounding:{pass:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,reason:'Original domain'},blindSpot:{pass:true,reply:'Strongest defense',reason:'Constraint remains'}};
+const checks={grounding:{pass:true,certaintyPreserved:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,reason:'Original domain'},blindSpot:{pass:true,fit:'challenges',reply:'Strongest defense',reason:'Constraint remains'}};
 const review={checks,scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
   claims:[{claim:'Example',type:'article',support:'excerpt',supported:true}],criticalFailures:[],objections:[]};
 const draft={headline:'Test the mechanism',idea:'An idea',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
@@ -202,7 +202,7 @@ test('numbered evidence resolves only to supplied source text',async()=>{
   const {sourcePassages,resolveEvidence}=await import('../services/editorial_pipeline_v2.js');
   const rows=sourcePassages({...news,factBrief:'Additional supported detail. '.repeat(15)});
   assert.ok(rows.every(r=>r.text.length>=12 && r.text.length<=180));
-  const verified=resolveEvidence('critic',{...review,checks:{...checks,grounding:{pass:true,reason:'Event',evidenceId:1}}},rows);
+  const verified=resolveEvidence('critic',{...review,checks:{...checks,grounding:{pass:true,certaintyPreserved:true,reason:'Event',evidenceId:1}}},rows);
   assert.equal(decision(verified),'accept');
   assert.equal(resolveEvidence('evidence',{evidenceId:999,evidence:'invented'},rows).evidence,null);
 });
@@ -238,4 +238,12 @@ test('comparison accepts numbered passages only from each finished essay',async(
   });
   assert.ok(result);
   assert.equal(comparisons,2);
+});
+
+test('strong scores cannot turn a prediction into an outcome or confirmation into a blind spot',()=>{
+  const grounding={...checks.grounding,certaintyPreserved:false};
+  assert.equal(decision({...review,checks:{...checks,grounding}},draft),'revise');
+  const blindSpot={...checks.blindSpot,fit:'confirms'};
+  assert.equal(evaluate({...review,checks:{...checks,blindSpot}},draft,{...news,role:'blindsided'}),'reject');
+  assert.equal(finalize('baruch_spinoza',{...draft,idea:'The shared mechanism is pressure.'},review,[]),null);
 });

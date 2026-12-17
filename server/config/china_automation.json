@@ -1,0 +1,67 @@
+{
+  "news_2b1212342fe2": {
+    "thinkers": [
+      "gilles_deleuze",
+      "ester_boserup",
+      "laozi"
+    ],
+    "thirdPerspective": true,
+    "newsSummary": "China is investing heavily in AI and robotics. The Financial Times asks what kinds of work might disappear, what could take their place and how much choice workers would have in the transition.",
+    "recommended": [
+      {
+        "hook": "When the factory follows you home",
+        "whySelected": "A machinist who becomes a delivery rider might trade a fixed shift for a score that shapes every job offer."
+      },
+      {
+        "hook": "Does scarcity make us invent?",
+        "whySelected": "A robot may sit in a catalogue for years. What makes a factory decide to buy it now?"
+      }
+    ],
+    "blindsided": {
+      "hook": "When should the cook intervene?",
+      "whyBlindsided": "Laozi’s advice about cooking a small fish invites a question about automation policy. Which interventions give workers more room to choose?"
+    },
+    "disagreement": "Boserup asks what might make workers hard to find on one factory shift. Deleuze asks who sets the terms of their next job. Put those questions together and a puzzle emerges. A factory can struggle to hire while a delivery rider nearby struggles to get enough orders. Laozi gives policymakers a reason to pause before counting another robot as a success. Could the rider afford to turn down a bad offer and train for the job the factory needs filled?",
+    "counterevidence": "Compare vacancies, pay and training access at plants before and after automation. Then follow workers who leave. Do they gain control over their hours, and can they refuse assignments without losing future income?",
+    "sharedBlindSpot": "All three readings risk overlooking the distance between a vacant job and a worker who might want it. Travel costs, childcare and the need for a steady paycheck can make retraining impossible.",
+    "essays": {
+      "gilles_deleuze": {
+        "headline": "When the Factory Follows You Home",
+        "reading": [
+          "Imagine an access card that opens the factory gate on Monday and refuses you entry on Tuesday. The lock still works. Somewhere, a record of your eligibility has changed.\n\nIn his 1990 essay on societies of control, Gilles Deleuze used the example of an electronic card to explain a change in how authority works. A factory gate draws a line between inside and outside. A code can redraw that line for each person, at any moment.\n\nDeleuze called this continual adjustment *modulation*. Think of the difference between taking a final exam and living with a score that changes after every assignment. When does the second test end?",
+          "The Financial Times asks what China’s investment in robotics could mean for people who earn a living on the factory floor. One possibility raised in the discussion is a shift toward gig work. Imagine how that might feel to one worker.\n\nSuppose a machinist loses her job after a plant automates her station. She starts making deliveries. For the first time in years, she can decide when to start work. She can also turn down any order.\n\nNow suppose the app gives first choice of tomorrow’s orders to riders who accept the most jobs today. She can still decline a delivery. How much will that decision cost her tomorrow?\n\nThis is where Deleuze earns his place in the story. Counting jobs would tell us that the machinist found work again. To find out how much freedom she gained, we would need to see the rules that govern her next offer."
+        ],
+        "blindsidedNote": {
+          "heading": "Where this interpretation could fail",
+          "text": "The delivery app is hypothetical. A robot can replace a task without changing how anyone else is supervised. If a machinist moves into a maintenance job with fixed hours and negotiated pay, the more revealing questions may concern training and wages. A robot count alone tells us very little about who sets the terms of a working day."
+        },
+        "stickyNote": "To measure a worker’s freedom, ask what happens the day after she turns down a job."
+      },
+      "ester_boserup": {
+        "headline": "Does Scarcity Make Us Invent?",
+        "reading": [
+          "Imagine a village where farmers can leave a field fallow for twenty years. While the soil recovers, they cultivate other plots. Now imagine that more families need land. Each plot has to feed people again much sooner.\n\nFarmers might already know how to restore fertility with manure. Until recently, hauling it across the fields took more effort than clearing another plot. What changed was the cost of waiting.\n\nIn *The Conditions of Agricultural Growth* (1965), Ester Boserup asked how population growth could change farming itself. She called the move toward more frequent cultivation *intensification*. A village could grow more food per acre even as each hour of work yielded less.",
+          "What might make a Chinese factory owner buy a robot this year if the same machine was available last year?\n\nImagine a plant where a supervisor has spent months trying to fill a night shift. An idle production line now costs more than the loan payments on a robot. A nearby plant can still recruit enough people. It keeps the equipment it has.\n\nBoserup gives us a reason to compare those plants. If local hiring difficulties help explain when factories automate, we might learn as much from vacancy records as from the price of machinery. The Financial Times discussion leaves that question open.\n\nThen the analogy takes a surprising turn. More intensive farming could put more people to work on a scarce acre. Automating the night shift could let a plant run with fewer people. What counts as relief to a supervisor might close off an opportunity for a job seeker."
+        ],
+        "blindsidedNote": {
+          "heading": "Where this interpretation could fail",
+          "text": "A cheaper or more capable machine could persuade both factories to automate at once. If purchases follow a price cut across regions with very different hiring conditions, the timing would favor an explanation that starts with the technology. Boserup’s account of land and labor gives us a question to test in factories, with no guarantee of the same answer."
+        },
+        "stickyNote": "An invention can sit unused for years until the cost of carrying on as usual rises.",
+        "passageKey": null
+      },
+      "laozi": {
+        "headline": "When Should the Cook Intervene?",
+        "reading": [
+          "A small fish needs heat. It also needs a cook who knows when to leave it alone. Turn it too often and it falls apart.\n\nChapter 60 of the *Dao De Jing* compares governing a large country to cooking a small fish. The image helps explain *wu wei*, the art of acting without forcing things. A cook still tends the fire. Restraint takes judgment.\n\nThe difficult part of that advice is deciding what counts as interference. From the kitchen door, the cook who is watching carefully and the cook who has forgotten dinner may look exactly alike.",
+          "Consider two ways a local government might encourage a factory to automate. In the first, officials reward managers for each robot installed. In the second, they pay workers to take time away from the line to learn how to operate the new equipment.\n\nThese are imagined policies. The Financial Times describes enthusiasm for China’s growing AI and robotics industries alongside uncertainty about the jobs people will find. It leaves open how many workers will lose their livelihoods.\n\nLaozi’s fish gives us a way to distinguish the two policies. A purchase target could push managers to install machines even where a different investment would help more. Paid training might give workers room to choose what they do next.\n\nBoth policies require officials to act. To judge how heavy their hand is, ask whose choices become narrower once the policy takes effect."
+        ],
+        "blindsidedNote": {
+          "heading": "Where this interpretation could fail",
+          "text": "Suppose the only training center is too far away for workers to attend after a shift. Building a local one could require years of coordinated public investment. The cooking analogy offers little guidance on how quickly to build it or who should pay. Waiting carries its own risks for people whose jobs may disappear first."
+        },
+        "stickyNote": "Restraint is hardest to judge when the cost of waiting falls on someone else."
+      }
+    }
+  }
+}

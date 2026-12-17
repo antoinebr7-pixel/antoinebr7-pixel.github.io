@@ -10,7 +10,8 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 export const version = process.env.EDITORIAL_ENGINE_VERSION || 'v2';
 if (!['v1','v2'].includes(version)) throw Error('Unknown editorial version');
-const clean = s => typeof s === 'string' && s.trim().length > 0 && !/https?:|www\.|[“”"]/i.test(s);
+const rubric = /\b(?:the vulnerable assumption is|the constraint remaining|the shared mechanism is|the analogy hits a firm boundary|what remains unknown from the reporting|(?:his|her|their) reply:)/i;
+const clean = s => typeof s === 'string' && s.trim().length > 0 && !rubric.test(s) && !/https?:|www\.|[“”"]/i.test(s);
 const score = n => Number.isFinite(n) && n>=0 && n<=100;
 const weights = {fidelity:25,relevance:15,accuracy:20,originality:10,counterargument:10,writing:20};
 const fields = ['headline','idea','application','objection','stickyNote'];
@@ -25,6 +26,9 @@ function audit(r,draft,context={}) {
   const total = Object.entries(weights).reduce((sum,[k,w])=>sum+w*r.scores[k],0)/100;
   const issues=[];
   const checks=r.checks;
+  if (context.role==='blindsided' && checks?.blindSpot?.fit==='confirms') return reject('confirms_theory');
+  if (context.role==='blindsided' && checks?.blindSpot?.fit!=='challenges') issues.push('unproven_challenge');
+  if(checks?.grounding?.certaintyPreserved!==true) issues.push('certainty');
   const required=context.role==='blindsided'?['grounding','scope','blindSpot']:['grounding','scope'];
   for(const key of required) {
     const check=checks?.[key];
@@ -85,7 +89,9 @@ export function finalize(id,draft,review,refs) {
   const out = {thinkerId:id,editorialVersion:'v2',headline:d.headline,textsReferenced:[d.work],
     reading:[d.idea,d.application],stickyNote:d.stickyNote,
     blindsidedNote:{heading:'Where this interpretation could fail',text:d.objection}};
-  if (review.passageReason && passageFor(id,review.passageKey,[d.work])) out.passageKey=review.passageKey;
+  const passage=passageFor(id,review.passageKey,[d.work]);
+  if (nonempty(review.passageReason) && passage && passage.text.trim().split(/\s+/).length>=6)
+    out.passageKey=review.passageKey;
   const p=d.parallel;
   const ref=refs.find(x=>x.sourceId===p?.sourceId);
   if (ref && review.parallelSupported===true && clean(p.text) && typeof p.evidence==='string' &&
@@ -141,6 +147,7 @@ async function write(candidate,context,ask,trace) {
     let assessment=audit(review,draft,input);
     // Escalate substantive concerns once. Never overrule critical failures.
     if (assessment.verdict==='revise' && assessment.reason!=='missing_source_span' &&
+        review.checks?.grounding?.certaintyPreserved!==false &&
         !attempt && ask.lastModel===lite) {
       review=await ask('seniorCritic',packet);
       assessment=audit(review,draft,input);

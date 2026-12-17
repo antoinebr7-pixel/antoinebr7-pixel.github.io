@@ -81,7 +81,7 @@ export default function ThinkerReadingPane({
     });
   }
 
-  const isBlindsided = activeRole === 'blindsided';
+  const isBlindsided = activeRole === 'blindsided' && !selection?.thirdPerspective;
   const isHighRetention = Boolean(reading?.stickyNote);
   const v2 = reading?.editorialVersion === 'v2';
   const hasModernTwist = Boolean(reading?.modernTwist?.text);
@@ -103,10 +103,10 @@ export default function ThinkerReadingPane({
                   <button
                     key={qt.id}
                     type="button"
-                    className={`mini-thinker-btn ${qt.role === 'blindsided' ? 'blindsided' : ''} ${
+                    className={`mini-thinker-btn ${qt.role === 'blindsided' && !selection?.thirdPerspective ? 'blindsided' : ''} ${
                       active ? 'active' : ''
                     }`}
-                    title={qt.role === 'blindsided' ? `${qt.name} (Blindsided)` : qt.name}
+                    title={qt.role === 'blindsided' && !selection?.thirdPerspective ? `${qt.name} (Blindsided)` : qt.name}
                     onClick={() =>
                       onSwitchThinker({
                         thinkerId: qt.id,

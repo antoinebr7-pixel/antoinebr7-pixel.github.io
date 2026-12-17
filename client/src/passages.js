@@ -145,6 +145,9 @@ export function selectPassage(id,reading) {
   if (!reading || (reading.thinkerId && reading.thinkerId!==id)) return null;
   const works=reading.textsReferenced;
   const chosen=passageFor(id,reading.passageKey,works);
+  // An absent editorial choice must stay absent. Only legacy entries use automatic matching.
+  if (reading.editorialVersion==='v2' || reading.passageKey===null)
+    return chosen && chosen.text.trim().split(/\s+/).length>=6 ? chosen : null;
   if (chosen) return chosen;
   const focus=new Set(terms([reading.headline,reading.stickyNote]));
   const body=new Set(terms(reading.reading));

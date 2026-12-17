@@ -26,3 +26,9 @@ test('selection respects authorship, reviewed choices and title variants',()=>{
   assert.match(selectPassage('john_rawls',{headline:'Status behind the veil of ignorance'}).text,/no one knows/);
   assert.match(selectPassage('karl_popper',{headline:'Testing falsifiable science'}).text,/refutable/);
 });
+
+test('reviewed essays do not fall back to a topic fragment or an unselected quote',()=>{
+  const reading={editorialVersion:'v2',thinkerId:'ester_boserup',textsReferenced:['The Conditions of Agricultural Growth']};
+  assert.equal(selectPassage('ester_boserup',reading),null);
+  assert.equal(selectPassage('ester_boserup',{...reading,passageKey:'q1'}),null);
+});

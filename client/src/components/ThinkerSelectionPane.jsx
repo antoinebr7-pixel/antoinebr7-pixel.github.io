@@ -147,7 +147,7 @@ export default function ThinkerSelectionPane({
             {selection.blindsided && (
               <div>
                 <div className="section-heading-row">
-                  <h2 className="micro-label blindsided">A blind spot</h2>
+                  <h2 className="micro-label blindsided">{selection.thirdPerspective ? 'A third perspective' : 'A blind spot'}</h2>
                 </div>
 
                 <button
