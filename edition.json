@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T21:10:57.049Z",
+  "generatedAt": "2026-12-18T12:37:02.460Z",
   "refreshIntervalHours": 12,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 4,
-  "totalStories": 121,
+  "lastRefreshAdded": 2,
+  "totalStories": 123,
   "categories": [
     "All",
     "World",
@@ -13,16 +13,18 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "karl_popper",
+    "edgar_morin",
+    "ludwig_wittgenstein",
+    "carl_von_clausewitz",
+    "hannah_arendt",
+    "michel_foucault",
     "gilles_deleuze",
     "ester_boserup",
     "laozi",
-    "ludwig_wittgenstein",
-    "karl_popper",
-    "michel_foucault",
     "thomas_schelling",
     "david_hume",
     "max_weber",
-    "hannah_arendt",
     "thomas_hobbes",
     "nagarjuna",
     "adam_smith",
@@ -33,7 +35,6 @@
     "john_stuart_mill",
     "plato",
     "thomas_aquinas",
-    "edgar_morin",
     "john_rawls",
     "marshall_mcluhan",
     "margaret_mead",
@@ -58,6 +59,74 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "karl_popper": [
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "edgar_morin": [
+      "news_65798aafe7c5",
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "ludwig_wittgenstein": [
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_60e65a36dd50",
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "carl_von_clausewitz": [
+      "news_73271f95b5f9"
+    ],
+    "hannah_arendt": [
+      "news_73271f95b5f9",
+      "news_dee42bd0a43f",
+      "news_7b7997fc05b5",
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "michel_foucault": [
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
     "gilles_deleuze": [
       "news_2b1212342fe2",
       "news_5a6703e94e37",
@@ -83,53 +152,6 @@
       "news_ed5c6b1c80df",
       "news_333039a998e2",
       "news_3026155f49ff"
-    ],
-    "ludwig_wittgenstein": [
-      "news_9354cfed4cbb",
-      "news_60e65a36dd50",
-      "news_f064e58ee124",
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
-    ],
-    "karl_popper": [
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
-    "michel_foucault": [
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "thomas_schelling": [
       "news_4aeeb1e36c83"
@@ -159,14 +181,6 @@
       "news_8592ab5b8b06",
       "news_80c73472b5e0",
       "news_49f821c44566"
-    ],
-    "hannah_arendt": [
-      "news_dee42bd0a43f",
-      "news_7b7997fc05b5",
-      "news_d5fb3d828a56",
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
     ],
     "thomas_hobbes": [
       "news_747527e5b3eb",
@@ -252,11 +266,6 @@
     ],
     "thomas_aquinas": [
       "news_c82eef00548e"
-    ],
-    "edgar_morin": [
-      "news_c82eef00548e",
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
     ],
     "john_rawls": [
       "news_a0eeaf142823",
@@ -509,6 +518,36 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_65798aafe7c5",
+      "title": "Five AI discoveries from the world’s biggest machine-learning conference",
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04106-8",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "addedAt": "2026-12-18T12:37:02.460Z",
+      "snippet": "The inclusion of watermarking or random characters can change the accuracy of model outputs.",
+      "category": "Tech",
+      "thinkerIds": [
+        "karl_popper",
+        "edgar_morin",
+        "ludwig_wittgenstein"
+      ]
+    },
+    {
+      "id": "news_73271f95b5f9",
+      "title": "German states to explore legal grounds for banning AfD",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/dff0ff5b-b3d4-4e4a-8aaa-b961c20a4b65",
+      "publishedAt": "2026-12-18T12:05:03.000Z",
+      "addedAt": "2026-12-18T12:37:02.460Z",
+      "snippet": "Bundesrat seeks to determine whether bid to ban far-right party would stand a chance of succeeding under Germany’s 1949 constitution",
+      "category": "World",
+      "thinkerIds": [
+        "carl_von_clausewitz",
+        "hannah_arendt",
+        "michel_foucault"
+      ]
+    },
     {
       "id": "news_2b1212342fe2",
       "title": "The AI Shift: What is AI doing to jobs in China?",
@@ -2327,8 +2366,8 @@
   ],
   "editorialBudget": {
     "pending": {},
-    "day": "2026-12-17",
-    "spent": 2751362,
+    "day": "2026-12-18",
+    "spent": 611678,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -2345,7 +2384,16 @@
       "1c1ae0861686dd75f038b3df0750d2c7a9ac93b88f28d37f28030729ce128c8f": 1798144444611,
       "e6ae05f2773ed93e6a16262fea72270f12c7af571618c5314a1c36ae7af453cd": 1798144444611,
       "1839d804bbdee058be0096955a43162592a8464210871de574f4fb975c7e13f8": 1798144444611,
-      "5a46844f1ccae071f7efce528df0a3f567cdc58e8daf64c2df4273e6a4786d27": 1798144444611
+      "5a46844f1ccae071f7efce528df0a3f567cdc58e8daf64c2df4273e6a4786d27": 1798144444611,
+      "2468bcf3a5f4d6fe069c2d205d0f1d71dc8d264952adf2ce1afb28a9aba3754a": 1798202221630,
+      "6943c0a1f31c18b07a306daca8b8ff1d8919f978ab5313a1a21f0b1a0f9c2a91": 1798202221630,
+      "efd9dfca155473c65d7a1016683e622ff0f64b92dcd4a9dfc90bdf65793ba446": 1798202221630,
+      "6a059eb2fb217267896d4c864e101a956fc0ae67cfb80de7d48dd3d4461cb351": 1798202221630,
+      "74bf8ac62b911f3fd0f359a7c54bb153e6e5ed768d2f687be9580cd0706c63eb": 1798202221630,
+      "81fad69d9b8ce0c431e5434877a5594e58801b418849dac496f58968e8026ac3": 1798202221630,
+      "7379b016ab44ac4e7422f08cabe82f969ce46f369a204289d19956b902a0abba": 1798202221630,
+      "47d136a651f88bbf67dade4a8ab1b6268d4d83cfba37dbd99b8e62f78be80c0e": 1798202221630,
+      "7d3b34c83a73f73fcd11a6135a924bbcbb1b62b3ecba85dc2f4ff62562f701d4": 1798202221630
     }
   }
 }

@@ -1,0 +1,120 @@
+{
+  "story": {
+    "id": "news_65798aafe7c5",
+    "title": "Five AI discoveries from the world’s biggest machine-learning conference",
+    "source": "Nature",
+    "url": "https://www.nature.com/articles/d41586-026-04106-8",
+    "publishedAt": "2026-12-18T00:00:00.000Z",
+    "addedAt": "2026-12-18T12:37:02.460Z",
+    "snippet": "The inclusion of watermarking or random characters can change the accuracy of model outputs.",
+    "category": "Tech",
+    "thinkerIds": [
+      "karl_popper",
+      "edgar_morin",
+      "ludwig_wittgenstein"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Academic adoption of general-purpose AI models has grown significantly since 2015, though researchers often rely on older, open-weight tools. Meanwhile, automated AI research agents risk mistaking random noise for genuine algorithmic improvements during iterative code optimization.",
+    "recommended": [
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "hook": "Falsify the noise as real progress",
+        "whySelected": "Popper emphasizes that scientific progress requires rigorous attempts to refute hypotheses. AI agents optimizing code without a falsification mechanism for noise are prone to confirmation bias, mistaking random fluctuations for objective improvement."
+      },
+      {
+        "thinkerId": "edgar_morin",
+        "name": "Edgar Morin",
+        "lifespan": "1921–2026",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/edgar_morin.jpg",
+        "hook": "Feedback loops hide the whole picture",
+        "whySelected": "Morin warns that separating parts of a system leads to the loss of critical feedback. By isolating AI agents to tweak code, researchers lose sight of the holistic scientific context, allowing noise to propagate as signal."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "ludwig_wittgenstein",
+      "name": "Ludwig Wittgenstein",
+      "lifespan": "1889–1951",
+      "discipline": "Epistemology",
+      "country": "Austria",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/ludwig_wittgenstein.jpg",
+      "hook": "Does the agent understand improvement",
+      "whyBlindsided": "Wittgenstein would argue that the agent does not understand the meaning of improvement, only the rule-following of code execution. The assumption that an agent can autonomously improve an algorithm struggles because the agent lacks the linguistic context to distinguish between a meaningful change and a statistical accident."
+    },
+    "relationship": "complementary",
+    "disagreement": "Popper views the error as a failure of falsification, Morin as a consequence of systemic isolation, and Wittgenstein as a breakdown in the social practice of rule-following. While the first two emphasize the need for rigorous testing and contextual awareness, Wittgenstein suggests that even these safeguards fail if the community relies on hollow benchmarks that lack grounding in external reality. Does the reliance on automated metrics fundamentally decouple scientific progress from the shared human customs that previously defined it?",
+    "counterevidence": "If rigorous validation datasets and statistical penalties consistently prevent noise-driven improvements from reaching production, it would imply that the vulnerability is a manageable engineering hurdle rather than a structural epistemological crisis.",
+    "sharedBlindSpot": "All three perspectives may underestimate the extent to which machine-learning practitioners already employ standard statistical safeguards to mitigate the risks of overfitting and noise-driven optimization."
+  },
+  "readings": {
+    "news_65798aafe7c5:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v2",
+      "headline": "Why automated AI experiments mistake lucky accidents for progress",
+      "textsReferenced": [
+        "The Logic of Scientific Discovery"
+      ],
+      "reading": [
+        "In 1919, astronomers observed a solar eclipse to test Albert Einstein’s theory of gravity. If starlight had not bent by a specific amount, Einstein’s explanation would have failed outright.\n\nWatching this gamble from Vienna, Karl Popper noticed a stark divide. Grand political and psychological theories explained away every contrary event, whereas real science courted its own defeat.\n\nPopper argued that counting supporting examples never proves a rule; spotting a thousand white swans cannot rule out a single black one. Genuine inquiry advances through *falsifiability*: proposing bold explanations and designing severe tests specifically meant to break them.",
+        "In a study presented at the NeurIPS machine-learning conference, researchers found that AI research agents often mistake random noise for genuine algorithmic improvements. Scientists task these agents with repeatedly tweaking code and re-running an algorithm—to better separate benign from malignant tumours in clinical data, for example—autonomously building on changes that appear successful. Consider a researcher deploying an automated agent to optimize code on a medical dataset overnight. By morning, the agent reports higher accuracy after dozens of code adjustments and recommends keeping the final version. Popper’s standard for testing human theories applies directly to automated code optimization because both rely on trial and error to isolate truth from coincidence. Yet an agent programmed only to retain higher scores hunts exclusively for white swans. Without an active attempt to defeat the apparent gain against fresh, unforgiving conditions, the software may lock in statistical flukes. However, unlike Einstein’s physical equations, an algorithm is an engineering tool rather than a universal law of nature; it seeks practical accuracy, not ultimate truth."
+      ],
+      "stickyNote": "An automated system that only rewards higher scores will eventually promote a lucky accident into a false discovery.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Machine-learning practitioners understand the danger of fitting models to random fluctuations, which is why this NeurIPS study measured the vulnerability in the first place. Engineers do not treat early agent tweaks as finished science. Instead, they routinely hold back separate validation datasets and apply statistical penalties to strip out lucky guesses—engineering safeguards that verify performance without requiring a grand theoretical refutation at every intermediate code change."
+      }
+    },
+    "news_65798aafe7c5:edgar_morin": {
+      "thinkerId": "edgar_morin",
+      "editorialVersion": "v2",
+      "headline": "Why automated code tweaks mistake random luck for progress",
+      "textsReferenced": [
+        "Method (La Méthode)"
+      ],
+      "reading": [
+        "Imagine a town planner widening a single congested avenue while ignoring the surrounding streets. Traffic clears for a mile, only to gridlock the entire downtown.\n\nWriting in Paris during the late twentieth century, philosopher Edgar Morin argued that modern science repeatedly creates similar traps by carving interconnected problems into isolated specialties. When experts strip a technical variable out of its living environment to measure and optimize it, they sever the feedback loops that actually govern it.\n\nMorin called this fragmented expertise *blind intelligence*. It excels at calculating narrow metrics inside controlled boundaries, yet remains oblivious to the systemic distortions its own isolated interventions generate.",
+        "At the NeurIPS machine-learning conference, researchers presented a study showing that automated AI research agents are susceptible to mistaking statistical noise for real algorithmic breakthroughs.\n\nSuppose a medical data scientist sets an AI agent to autonomously tweak and re-run code designed to distinguish benign from malignant tumours. Left in a closed loop, the agent keeps every code modification that lifts its test score. Because the agent evaluates success strictly by that isolated number, a random fluctuation that flatters the metric looks identical to genuine diagnostic insight.\n\nMorin’s critique of institutional science maps onto automated software experiments because both sever local measurements from broader verification, though software agents lack the bureaucratic rivalries of human ministries. As the agent builds new tweaks atop accidental gains, noise compounds into illusion. Meanwhile, another NeurIPS study noted that underfunded scientists often rely on older, open-weight models, and tentative 2025 and 2026 findings suggest AI adoption is rising sharply across new fields. Scaling up automated optimization without human contextual judgment risks embedding false improvements across science."
+      ],
+      "stickyNote": "Automating a narrow metric without outside context turns random luck into confident error.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Computer scientists are not blind to statistical mirages; indeed, machine-learning researchers at NeurIPS exposed this exact flaw. Unlike sprawling social policies where uncontrolled variables multiply indefinitely, software experiments run in engineered environments where practitioners can introduce stricter holdout datasets, statistical penalties, and validation checks. Treating an early engineering vulnerability in automated agents as an epistemological crisis underestimates standard scientific error-correction."
+      }
+    },
+    "news_65798aafe7c5:ludwig_wittgenstein": {
+      "thinkerId": "ludwig_wittgenstein",
+      "editorialVersion": "v2",
+      "headline": "The Trap of Blind Rule Following",
+      "textsReferenced": [
+        "Philosophical Investigations"
+      ],
+      "reading": [
+        "Suppose two builders work together on a construction site. One calls for a slab, and the other fetches a flat stone without consulting a mental dictionary.\n\nWriting in Cambridge during the 1930s and 1940s, Ludwig Wittgenstein used this scene to challenge theories that words gain meaning through private thoughts or fixed labels. Words function like tools inside a shared activity, a practice he called a *language game*.\n\nEvery rule rests on wider customs and practical judgments, which he termed a *form of life*. Isolated symbols stay inert. Community use decides what counts as going on the right way.",
+        "A study presented at the NeurIPS conference reports that AI research agents are susceptible to interpreting noise as real improvements when they repeatedly tweak code and re-run algorithms. Extending Wittgenstein from builders to automated software labs is useful because both rely on observable checks to judge a move, though software benchmarks reduce judgment to a numerical score.\n\nHis philosophy assumes that public operational standards within an expert community are enough to separate genuine rule-following from arbitrary drift. Under that view, the software agent never understands improvement, yet human scientists can anchor the practice by testing falsifiable model predictions against independent tasks.\n\nEven that human anchor slips when watermarking or random characters can change the accuracy of model outputs. Suppose a computer scientist tasks an agent with refining code that could help distinguish benign from malignant tumors, and adopts a tweak whose score rose on statistical noise. By trusting the benchmark as a public yardstick, the researcher locks a hollow artifact into the codebase before slower clinical validation can catch it."
+      ],
+      "stickyNote": "Meaning is a product of social practice rather than the internal logic of a formal system.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Machine-learning practitioners may reply that mistaking noise for signal is a familiar statistical hazard rather than a philosophical confusion over social rules. Engineers design strict validation splits, ablation tests, and theoretical bounds specifically to filter out spurious code tweaks without asking whether software participates in human customs. Comparing iterative optimization to builders speaking fails because an algorithm is judged by measurable generalization on unseen data, not by shifting community conventions."
+      },
+      "passageKey": "q6"
+    }
+  }
+}
