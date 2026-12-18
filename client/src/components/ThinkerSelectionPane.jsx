@@ -1,4 +1,4 @@
-import { DailyConcept, Debate } from './Editorial.jsx';
+import { Debate } from './Editorial.jsx';
 import React from 'react';
 
 function formatStoryDate(iso) {
@@ -17,7 +17,6 @@ export default function ThinkerSelectionPane({
   onSelectThinker,
   onOpenDirectory,
   onRetrySelection,
-  onExplore,
 }) {
   if (!story) {
     return (
@@ -186,7 +185,6 @@ export default function ThinkerSelectionPane({
             )}
 
             <Debate selection={selection} />
-            <DailyConcept onExplore={onExplore} />
             <p className="disclosure">Royalhare uses AI to write these perspectives. They are interpretations of the thinkers’ work.</p>
             <div className="directory-footer-link">
 

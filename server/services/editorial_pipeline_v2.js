@@ -107,6 +107,13 @@ function normalizeCopy(d) {
   }
   return out;
 }
+export function validSynthesis(value) {
+  if(!clean(value) || /[\r\n]|\b(?:I|we|our|us|my|imagine|roleplay)\b|\bsays (?:yes|no)\b/i.test(value)) return false;
+  const words=value.trim().split(/\s+/).length;
+  const sentences=value.toLowerCase().split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);
+  return words>=45 && words<=75 && new Set(sentences).size===sentences.length;
+}
+
 export function copyIssues(d,prior=[]) {
   const issues=fields.filter(k=>!clean(d?.[k])).map(k=>k+': missing or invalid copy');
   if(issues.length) return issues;
@@ -120,6 +127,7 @@ export function copyIssues(d,prior=[]) {
     issues.push('first_person_or_direct_address_in_main_prose');
   if(count(d.stickyNote)!==1 || /[\r\n]/.test(d.stickyNote)) issues.push('sticky_note_must_be_one_sentence');
   for(const p of prior) {
+    if(d.headline.includes('?') && p.headline?.includes('?')) issues.push('use_a_statement_for_headline');
     if(same(p.headline,d.headline)) issues.push('duplicate_headline');
     if(same(p.angle,d.stickyNote)) issues.push('duplicate_takeaway');
     if(same(p.counterargument,d.objection)) issues.push('duplicate_counterargument');
@@ -321,6 +329,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     if (!['competing','complementary','levels','limitation'].includes(c?.relationship)) invalid.push('relationship');
     for (const key of ['disagreement','counterevidence','sharedBlindSpot'])
       if (!clean(c?.[key])) invalid.push(key);
+    if(!validSynthesis(c?.disagreement)) invalid.push('disagreement: one 45–75 word paragraph, no repeated sentences, first-person voices or roleplay');
     const cards=[];
     for(const e of comparisonEssays) {
       const card=c?.cards?.[e.thinkerId];

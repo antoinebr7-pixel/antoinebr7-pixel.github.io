@@ -1,3 +1,4 @@
+const lesson='A promise can change how people cooperate long before anyone tests whether it will be kept. One account explains how trust develops, another shows how shared expectations spread, and the third asks who can afford to wait. The same public commitment may carry very different costs for each person.';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getPublicThinkerRoster } from './config/thinkers.js';
@@ -69,7 +70,7 @@ test('cards follow approved essays and incomplete comparisons are withheld',asyn
       scores:{fidelity:95,relevance:95,accuracy:95,originality:95,counterargument:95,writing:95}};
     assert.equal(stage,'comparison');
     assert.equal(drafts,3);
-    const c={cards:{},anchors:{},relationship:'levels',disagreement:'A tension.',counterevidence:'Observe a vote.',sharedBlindSpot:'Missing voices.'};
+    const c={cards:{},anchors:{},relationship:'levels',disagreement:lesson,counterevidence:'Observe a vote.',sharedBlindSpot:'Missing voices.'};
     for (const e of input.essays) {
       c.cards[e.thinkerId]=e.stickyNote;
       c.anchors[e.thinkerId]=e.anchors[0].id;

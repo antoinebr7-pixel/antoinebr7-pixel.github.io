@@ -1,6 +1,7 @@
+const lesson='A promise can change how people cooperate long before anyone tests whether it will be kept. One account explains how trust develops, another shows how shared expectations spread, and the third asks who can afford to wait. The same public commitment may carry very different costs for each person.';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
+import {validSynthesis,compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
 import {profiles,profilesFor} from '../config/thinker_profiles.js';
 import {THINKERS} from '../config/thinkers.js';
 
@@ -49,7 +50,7 @@ function simulation(reject,options=candidates) {
     if(stage==='route') return {newsSummary:'Summary',candidates:options};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:critique(x);
-    return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
   };
   return async title=>({result:await compose({...news,title},[],ask),calls});
 }
@@ -98,7 +99,7 @@ test('comparison retries reuse approved readings and stop after three attempts',
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
       const anchors=succeed && x.feedback ? Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]])) : {};
-      return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors};
+      return {...comparison(x),relationship:'levels',disagreement:lesson,anchors};
     },event=>logs.push(event));
     assert.equal(!!result,succeed);
     assert.equal(stages.filter(x=>x==='writer').length,3);
@@ -116,7 +117,7 @@ test('repair incomplete trio before drafting or withhold without spending on ess
       if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,2)};
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
-      return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+      return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
     });
     assert.equal(!!result,repair);
     assert.deepEqual(stages.slice(0,2),['route','route']);
@@ -174,7 +175,7 @@ test('a failed blind spot reaches the writer and requires a second review',async
       }
       return critique(x);
     }
-    return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
   });
   assert.ok(result);
   assert.equal(reviews,2);
@@ -189,7 +190,7 @@ test('evidence repairs reuse essays and invented evidence still fails',async()=>
       if(stage==='writer'){writes++;return {...writeFixture(x)};}
       if(stage==='critic') return {...critique(x),checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
       if(stage==='evidence'){repairs++;return {evidence:valid?news.articleExcerpt:'This is invented.'};}
-      return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+      return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
     });
     assert.equal(!!result,valid);
     assert.equal(writes,repairs);
@@ -225,7 +226,7 @@ test('approved slots survive an interrupted story and expire on source change',a
       return {...writeFixture(x)};
     }
     if(stage==='critic') return critique(x);
-    return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
   };
   await assert.rejects(compose(news,[],ask,undefined,checkpoint),/interrupted/);
   fail=false;
@@ -242,7 +243,7 @@ test('comparison accepts numbered passages only from each finished essay',async(
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return critique(x);
     comparisons++;
-    return {...comparison(x),relationship:'levels',disagreement:'Different levels',
+    return {...comparison(x),relationship:'levels',disagreement:lesson,
       anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,comparisons===1?999:e.anchors[0].id]))};
   });
   assert.ok(result);
@@ -285,4 +286,12 @@ test('a failed challenge can be replaced by a separately reviewed perspective',a
   assert.equal(result.selection.blindsided,undefined);
   assert.ok(result.readings['demo:john_locke']);
   assert.ok(!result.readings['demo:david_hume']);
+});
+
+test('educational synthesis can explain agreement but rejects appended roleplay or repetition',()=>{
+  assert.ok(validSynthesis(lesson));
+  assert.ok(!validSynthesis(lesson+' Machiavelli says no.'));
+  assert.ok(!validSynthesis(lesson+' '+lesson));
+  assert.ok(!validSynthesis('Too short.'));
+  assert.ok(!validSynthesis(lesson+' An extra sentence. An extra sentence.'));
 });

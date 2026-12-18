@@ -16,18 +16,6 @@ export const concepts = [
   ['Ritual', 'Repeated public acts can turn private beliefs into shared obligations.', ['mary_douglas', 'marcel_mauss', 'bronislaw_malinowski', 'clifford_geertz', 'confucius']],
 ];
 
-export function DailyConcept({ onExplore }) {
-  const day = Math.floor(Date.now() / 86400000);
-  const [name, description] = concepts[day % concepts.length];
-  return (
-    <button className="daily-concept" onClick={() => onExplore(name)}>
-      <span className="micro-label">Concept of the day</span>
-      <strong>{name} →</strong>
-      {description}
-    </button>
-  );
-}
-
 export function Debate({ selection }) {
   const v2 = selection.editorialVersion === 'v2';
   const { disagreement, counterevidence, historicalParallel } = selection;

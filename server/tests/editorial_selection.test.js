@@ -58,3 +58,23 @@ test('whole-story admission checks remaining allowance before starting, with che
   b.state.spent=1999999;
   assert.equal(canStartStory(b,news[0]),false);
 });
+
+test('one supported discovery gets an early opportunity without forcing a weak one',()=>{
+  const rows=news.map(s=>review(s.id,90,'society'));
+  Object.assign(rows[2],{stakes:10,future:20,overlooked:true});
+  assert.equal(rankCandidates(news,[],rows,{},3)[2].story.id,'science');
+  rows[2].support=15;
+  assert.ok(!rankCandidates(news,[],rows).some(s=>s.story.id==='science'));
+});
+test('a story without major news keywords can reach the bounded review',async()=>{
+  const items=Array.from({length:32},(_,i)=>({...news[1],id:String(i)}));
+  items.push({id:'odd',title:'Why small birds take turns',snippet:'A careful observation of a recurring behaviour among nesting birds.'});
+  const budget=createBudget({},Date.parse('2026-12-18T15:00:00Z'),2);
+  let batch;
+  await selectEditorialStories(items,[],budget,10,async args=>{
+    batch=JSON.parse(args.userPrompt).candidates;
+    return {data:{reviews:[]}};
+  });
+  assert.equal(batch.length,30);
+  assert.ok(batch.some(s=>s.id==='odd'));
+});
