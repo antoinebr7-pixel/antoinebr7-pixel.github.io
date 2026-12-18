@@ -654,7 +654,7 @@ export default function App() {
             aria-label="Royalhare — Headlines"
             onClick={showHeadlines}
           >
-            <img className="topbar-wordmark-image" src="./royalhare-wordmark.webp" alt="Royalhare" width="125" height="34" />
+            <img className="topbar-wordmark-image" src="./royalhare-wordmark.webp?v=3" alt="Royalhare" width="560" height="141" />
           </button>
           <span className="topbar-subtitle">
             Today’s news, read by history’s sharpest minds.
