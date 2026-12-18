@@ -1,0 +1,122 @@
+{
+  "story": {
+    "id": "news_1c3b2d69c72f",
+    "title": "Do dead robots bounce?",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/dcb290fc-52ab-4d78-a2e1-208afb701672",
+    "publishedAt": "2026-12-17T21:00:00.000Z",
+    "addedAt": "2026-12-18T20:39:21.524Z",
+    "snippet": "Is it too soon to call an end to the AI market correction?",
+    "category": "Economy",
+    "thinkerIds": [
+      "john_maynard_keynes",
+      "daniel_kahneman",
+      "karl_popper"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Technology stocks surged following Commerce Secretary Howard Lutnick’s Senate testimony, which investors interpreted as clearing Nvidia of major regulatory wrongdoing. Analysts remain skeptical whether this rally signals a genuine market recovery or a temporary reprieve from ongoing AI sector volatility.",
+    "recommended": [
+      {
+        "thinkerId": "john_maynard_keynes",
+        "name": "John Maynard Keynes",
+        "lifespan": "1883–1946",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_maynard_keynes.jpg",
+        "hook": "Why no bad news bought Nvidia three hundred billion dollars",
+        "whySelected": "Professional managers and retail investors may drive a $300 billion Nvidia surge by pricing each other's relief after an inconclusive Senate hearing, unless shares simply repriced lower legal risk."
+      },
+      {
+        "thinkerId": "daniel_kahneman",
+        "name": "Daniel Kahneman",
+        "lifespan": "1934–2024",
+        "discipline": "Psychology",
+        "country": "United States",
+        "school": "Psychological Inquiry",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/daniel_kahneman.jpg",
+        "hook": "When a portfolio drops, chasing the old high looks like safety",
+        "whySelected": "Retail investors anchored to peak 2026 prices might treat an inconclusive political hearing as an excuse to chase lost highs, though institutional benchmark pressures and algorithms could dominate the rally."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_popper",
+      "name": "Karl Popper",
+      "lifespan": "1902–1994",
+      "discipline": "Epistemology",
+      "country": "Austria",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/karl_popper.jpg",
+      "hook": "Surviving one Senate grilling cannot prove an AI debt boom works",
+      "whyBlindsided": "Mistaking an uneventful Senate inquiry for proof of AI's health evades real debt tests and threatens household savings, unless short-term traders are merely riding forty-eight-hour momentum before debt matures."
+    },
+    "relationship": "complementary",
+    "disagreement": "Keynes and Kahneman both trace Nvidia's surge to investor psychology rather than cleared AI debt, splitting over whether traders are anticipating crowd relief to match professional benchmarks or gambling individually to erase painful drawdowns from peak 2026 prices. Popper shifts the stakes of both explanations: even if buyers are rationally pricing reduced export-penalty risk or riding forty-eight-hour momentum rather than defending a grand thesis, soaring share prices actively alter real borrowing costs. Together, they raise a sharper question: can short-term momentum traders and relieved institutions exit fast enough if their rally prolongs unsustainable AI borrowing, leaving heavily concentrated retail households holding the eventual default?",
+    "counterevidence": "Track who bought during the two-day surge and how Nvidia reacts to upcoming AI corporate debt-service reports. Heavy institutional inflows paired with stable prices despite weak debt metrics would suggest rational repricing of China export-sanction risk, whereas retail buying followed by sharp selloffs on credit warnings would indicate fragile loss-chasing and untested optimism.",
+    "sharedBlindSpot": "All three essays focus on secondary-market stock traders while omitting Nvidia's corporate borrowers and chip customers, whose actual capital spending, revenues, and operational incentives determine whether AI debt can be repaid."
+  },
+  "readings": {
+    "news_1c3b2d69c72f:john_maynard_keynes": {
+      "thinkerId": "john_maynard_keynes",
+      "editorialVersion": "v2",
+      "headline": "Why no bad news bought Nvidia three hundred billion dollars",
+      "textsReferenced": [
+        "The General Theory of Employment, Interest and Money"
+      ],
+      "reading": [
+        "During the Great Depression, British factories sat idle while London financiers traded shares by the hour. Writing in 1936, John Maynard Keynes watched liquid stock markets turn long-term capital funding into a nervous daily referendum.\n\nProfessional investors, he observed, rarely succeed by calculating what a business will earn over ten years. Instead, they try to anticipate what average opinion expects average opinion to be, a dynamic he compared to a *newspaper beauty contest* where readers win by picking the most popular faces. Prices swing violently when traders chase shifts in crowd mood rather than underlying enterprise.",
+        "Nvidia gained $300 billion in market value after Commerce Secretary Howard Lutnick faced bipartisan Senate questioning over advanced chips reaching China. The catalyst was not a breakthrough product or lower AI debt, only the perception that the hearing produced no smoking gun of illegal activity. In Keynes's terms, a missing catastrophe becomes a buy signal when traders are pricing each other's relief.\n\nWith retail investors holding over a third of their portfolios in AI stocks, a significant volume of capital sensitive to market sentiment stands ready to cheer any reprieve. Professional managers who doubt the AI correction has truly ended may still buy into the two-day surge because sitting out a 10% jump punishes those who wait for long-term clarity."
+      ],
+      "stickyNote": "Markets often rally not because a business grew stronger, but because traders expect other traders to exhale.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The rally may reflect rational repricing rather than crowd psychology. If investors had heavily discounted Nvidia's shares to account for potential export penalties or legal sanctions after the China chip controversy, an official hearing revealing no clear evidence of illegal conduct legitimately lowers that risk and raises the firm's expected future cash flows."
+      },
+      "passageKey": "royal1"
+    },
+    "news_1c3b2d69c72f:daniel_kahneman": {
+      "thinkerId": "daniel_kahneman",
+      "editorialVersion": "v2",
+      "headline": "When a portfolio drops, chasing the old high looks like safety",
+      "textsReferenced": [
+        "Maps of Bounded Rationality"
+      ],
+      "reading": [
+        "In the 1970s, standard economic models assumed people judge financial choices by calculating their total resulting wealth. Working in psychology departments from Jerusalem to American universities, Daniel Kahneman and Amos Tversky tested how ordinary decision-makers actually evaluate risk.\n\nThey found that people rarely measure outcomes in absolute terms; instead, they judge shifts up or down from a baseline, a mental anchor called a *reference point*. When people sit below that baseline and view their current position as a loss, they often abandon caution and take bigger gambles to break even.",
+        "Retail investors entered mid-December 2026 holding over one-third of their portfolios in AI stocks after a bruising market correction. When Commerce Secretary Howard Lutnick's Senate testimony produced no smoking gun on Nvidia chips reaching China, Nvidia surged 10 percent. That jump raises a question: why would an unresolved debt worry vanish after one political hearing?\n\nKahneman's work originally tested individuals choosing between fixed monetary gambles, yet individual loss psychology scales up when retail portfolios tilt heavily toward one volatile sector. If investors anchor on peak 2026 stock prices rather than current fundamentals, sitting in a drawdown feels like an unbooked loss. Under those conditions, a thin headline can become an excuse to double down and chase the old high, even while Wall Street grows wary of AI debt.\n\nUnlike isolated lab subjects, however, market participants face compounding leverage and algorithmic trading that distort individual sentiment."
+      ],
+      "stickyNote": "Chasing a lost high can feel like caution right up to the moment the risk comes due.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Professional fund managers and algorithmic systems, not nervous individuals, drive most of a $300 billion market-cap swing. Institutional traders face quarterly benchmark pressures and risk mandates that force them to buy rapidly during a two-day rally to avoid lagging competitors, producing aggressive price jumps without any personal attachment to past highs."
+      },
+      "passageKey": "royal1"
+    },
+    "news_1c3b2d69c72f:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v2",
+      "headline": "Surviving one Senate grilling cannot prove an AI debt boom works",
+      "textsReferenced": [
+        "Conjectures and Refutations"
+      ],
+      "reading": [
+        "In early twentieth-century Vienna, Karl Popper watched grand psychological and political systems claim victory after every fresh headline. Meanwhile, Einstein staked general relativity on the 1919 solar eclipse, specifying measurements that could wreck his theory overnight.\n\nPopper saw that hunting for supportive clues rarely tests an idea, because believers easily bend ambiguous outcomes into fresh validation. Genuine empirical claims require *falsifiability*: stating in advance what specific observation would prove the hypothesis wrong. Originally framed to distinguish science from dogma, this method assumes people can survive failed experiments and revise course in time.",
+        "Treating a missing scandal as proof of AI's financial health mistakes relief for a real stress test. When Commerce Secretary Howard Lutnick's Senate testimony produced no smoking gun on Nvidia chips reaching China, Nvidia gained $300 billion in two days, even as Wall Street remained wary of AI debt. Like a scientific theory evaluated through selective evidence, a bullish investment thesis must survive specific observations—such as weak debt service—that could break it, though stock prices alter real borrowing costs while physical theories do not.\n\nPopper might argue that markets self-correct: when debt-heavy firms miss earnings, clear losses will refute false optimism and steer capital elsewhere. Yet with retail investors holding over one-third of their portfolios in AI stocks alongside algorithmic trading, waiting for an undeniable default could wipe out household savings before trial-and-error correction arrives."
+      ],
+      "stickyNote": "Surviving an inquiry without a scandal only clears yesterday's legal threat, not tomorrow's unpaid debt.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Stock buyers may not be testing a grand theory about AI sector health at all. Unlike scientists seeking durable truth, short-term traders and algorithmic models simply exploit immediate price momentum over forty-eight hours. If buyers plan to exit before long-term AI debt matures, ignoring balance-sheet warnings reflects narrow profit-taking rather than a dogmatic refusal to test beliefs."
+      },
+      "passageKey": "q10"
+    }
+  }
+}

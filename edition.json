@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T19:51:05.562Z",
+  "generatedAt": "2026-12-18T20:39:21.524Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 1,
-  "totalStories": 126,
+  "lastRefreshAdded": 5,
+  "totalStories": 131,
   "categories": [
     "All",
     "World",
@@ -13,16 +13,24 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "john_maynard_keynes",
-    "gilles_deleuze",
-    "thomas_hobbes",
-    "claude_levi_strauss",
-    "ludwig_wittgenstein",
-    "clifford_geertz",
+    "erving_goffman",
+    "bronislaw_malinowski",
+    "friedrich_hayek",
+    "niccolo_machiavelli",
+    "karl_popper",
+    "rene_descartes",
     "joseph_schumpeter",
+    "thomas_hobbes",
+    "albert_hirschman",
+    "max_weber",
+    "ludwig_wittgenstein",
+    "john_maynard_keynes",
+    "daniel_kahneman",
+    "gilles_deleuze",
+    "claude_levi_strauss",
+    "clifford_geertz",
     "adam_smith",
     "karl_marx",
-    "karl_popper",
     "edgar_morin",
     "carl_von_clausewitz",
     "hannah_arendt",
@@ -31,7 +39,6 @@
     "laozi",
     "thomas_schelling",
     "david_hume",
-    "max_weber",
     "nagarjuna",
     "james_c_scott",
     "john_locke",
@@ -43,40 +50,116 @@
     "marshall_mcluhan",
     "margaret_mead",
     "friedrich_nietzsche",
-    "bronislaw_malinowski",
     "rene_girard",
     "immanuel_kant",
     "ibn_khaldun",
     "aristotle",
-    "niccolo_machiavelli",
     "baruch_spinoza",
     "peter_sloterdijk",
     "simone_weil",
     "frantz_fanon",
     "franz_boas",
-    "rene_descartes",
     "confucius",
     "marcus_aurelius",
     "simone_de_beauvoir",
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
-    "john_maynard_keynes": [
-      "news_2ca5f4a211e6"
+    "erving_goffman": [
+      "news_05f461b2e565"
     ],
-    "gilles_deleuze": [
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
+    "bronislaw_malinowski": [
+      "news_05f461b2e565",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_70fde036e144",
       "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "friedrich_hayek": [
+      "news_05f461b2e565",
+      "news_e39b10e31a54"
+    ],
+    "niccolo_machiavelli": [
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "karl_popper": [
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "rene_descartes": [
+      "news_9366106f2fea",
+      "news_f60ff2d7d437",
+      "news_f064e58ee124",
+      "news_a4c195369a3e",
+      "news_d154244b7f1e",
+      "news_0f39d9b20719",
+      "news_64fa7f19dff3",
+      "news_8592ab5b8b06",
+      "news_1423b7d86862"
+    ],
+    "joseph_schumpeter": [
+      "news_e39b10e31a54",
+      "news_4e5fa57ca4c8"
     ],
     "thomas_hobbes": [
+      "news_e39b10e31a54",
       "news_2ca5f4a211e6",
       "news_747527e5b3eb",
       "news_e2812fc2da33",
@@ -92,12 +175,29 @@
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
     ],
-    "claude_levi_strauss": [
-      "news_370ae4eed8e9",
-      "news_d51bca0e9a9a",
-      "news_2ba05b27d445"
+    "albert_hirschman": [
+      "news_6d2161ebfdea"
+    ],
+    "max_weber": [
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
     ],
     "ludwig_wittgenstein": [
+      "news_6d2161ebfdea",
       "news_370ae4eed8e9",
       "news_65798aafe7c5",
       "news_9354cfed4cbb",
@@ -109,6 +209,30 @@
       "news_9cf552e23663",
       "news_f6591f923ff3"
     ],
+    "john_maynard_keynes": [
+      "news_1c3b2d69c72f",
+      "news_2ca5f4a211e6"
+    ],
+    "daniel_kahneman": [
+      "news_1c3b2d69c72f"
+    ],
+    "gilles_deleuze": [
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "claude_levi_strauss": [
+      "news_370ae4eed8e9",
+      "news_d51bca0e9a9a",
+      "news_2ba05b27d445"
+    ],
     "clifford_geertz": [
       "news_370ae4eed8e9",
       "news_30490b16fbf3",
@@ -117,9 +241,6 @@
       "news_8aa2c56dfd89",
       "news_cca57dc957f0",
       "news_ed5c6b1c80df"
-    ],
-    "joseph_schumpeter": [
-      "news_4e5fa57ca4c8"
     ],
     "adam_smith": [
       "news_4e5fa57ca4c8",
@@ -149,30 +270,6 @@
       "news_3b340bc77779",
       "news_5b8b9855a214",
       "news_c8e47f53e00f"
-    ],
-    "karl_popper": [
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "edgar_morin": [
       "news_65798aafe7c5",
@@ -233,23 +330,6 @@
       "news_2f14c1ac64c2",
       "news_cc0925ff7d5b",
       "news_373c6fb08155"
-    ],
-    "max_weber": [
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "nagarjuna": [
       "news_747527e5b3eb",
@@ -327,30 +407,6 @@
       "news_9cf552e23663",
       "news_c6d02b705737",
       "news_3bdfe4c0afce"
-    ],
-    "bronislaw_malinowski": [
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_70fde036e144",
-      "news_f99227bea280",
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "rene_girard": [
       "news_4b6d7a829871",
@@ -433,25 +489,6 @@
       "news_f6591f923ff3",
       "news_10c8d488984e"
     ],
-    "niccolo_machiavelli": [
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
-    ],
     "baruch_spinoza": [
       "news_70fde036e144",
       "news_ee3d09541a0a",
@@ -489,16 +526,6 @@
       "news_6de7c5a19744",
       "news_18b5a17372f2"
     ],
-    "rene_descartes": [
-      "news_f60ff2d7d437",
-      "news_f064e58ee124",
-      "news_a4c195369a3e",
-      "news_d154244b7f1e",
-      "news_0f39d9b20719",
-      "news_64fa7f19dff3",
-      "news_8592ab5b8b06",
-      "news_1423b7d86862"
-    ],
     "confucius": [
       "news_4bb09ca6a90a",
       "news_1fb7566bb9ae",
@@ -533,6 +560,81 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_05f461b2e565",
+      "title": "Cartel of building firms overcharged for schools and hospitals, regulator says",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c9n70004py6ko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-18T12:20:42.000Z",
+      "addedAt": "2026-12-18T20:39:21.524Z",
+      "snippet": "An illegal cartel in the construction industry rigged bids for public projects, the Competition and Markets Authority has found.",
+      "category": "Economy",
+      "thinkerIds": [
+        "erving_goffman",
+        "bronislaw_malinowski",
+        "friedrich_hayek"
+      ]
+    },
+    {
+      "id": "news_9366106f2fea",
+      "title": "Inside Colossal Biosciences’ Push to Revive Extinct Species",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/18/climate/colossal-biosciences-regulations-oversight.html",
+      "publishedAt": "2026-12-18T15:35:06.000Z",
+      "addedAt": "2026-12-18T20:39:21.524Z",
+      "snippet": "Government documents and other records show how Colossal Biosciences, a start-up that says it can solve Earth’s extinction crisis, sidestepped regulatory oversight.",
+      "category": "World",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "karl_popper",
+        "rene_descartes"
+      ]
+    },
+    {
+      "id": "news_e39b10e31a54",
+      "title": "Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/tech/ai/chinese-researcher-stirs-encryption-fears-with-claim-of-ai-breakthrough-81947eca?mod=rss_Technology",
+      "publishedAt": "2026-12-18T13:44:00.000Z",
+      "addedAt": "2026-12-18T20:39:21.524Z",
+      "snippet": "The finding suggests traditional computers could one day break algorithms protecting bitcoin and the internet.",
+      "category": "Tech",
+      "thinkerIds": [
+        "joseph_schumpeter",
+        "friedrich_hayek",
+        "thomas_hobbes"
+      ]
+    },
+    {
+      "id": "news_6d2161ebfdea",
+      "title": "Reading First was called flawed, upending literacy education. Turns out, it works",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/18/nx-s1-6069541/reading-first-worked-phonics-literacy",
+      "publishedAt": "2026-12-18T10:00:00.000Z",
+      "addedAt": "2026-12-18T20:39:21.524Z",
+      "snippet": "The program, Reading First, was abandoned by Congress over concerns about its effectiveness. Years later, some researchers have a different view.",
+      "category": "Society",
+      "thinkerIds": [
+        "albert_hirschman",
+        "max_weber",
+        "ludwig_wittgenstein"
+      ]
+    },
+    {
+      "id": "news_1c3b2d69c72f",
+      "title": "Do dead robots bounce?",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/dcb290fc-52ab-4d78-a2e1-208afb701672",
+      "publishedAt": "2026-12-17T21:00:00.000Z",
+      "addedAt": "2026-12-18T20:39:21.524Z",
+      "snippet": "Is it too soon to call an end to the AI market correction?",
+      "category": "Economy",
+      "thinkerIds": [
+        "john_maynard_keynes",
+        "daniel_kahneman",
+        "karl_popper"
+      ]
+    },
     {
       "id": "news_2ca5f4a211e6",
       "title": "Robinhood users trading with Grok AI can opt out of human controls",
@@ -2425,9 +2527,135 @@
     }
   ],
   "editorialBudget": {
-    "pending": {},
+    "pending": {
+      "news_b8ac8cb84ffb": {
+        "expires": 1797713002113,
+        "fingerprint": "cc34d9200430205f95405bc92a9e6ef3efef35149c71b43f72d63fbd01588854",
+        "route": {
+          "newsSummary": "Prime Minister Andy Burnham announced plans to abolish the House of Lords to replace it with an elected Senate of the Nations and Regions. This proposal for a 10-year state reform has prompted constitutional debate regarding legislative scrutiny and royal intervention.",
+          "tension": "The tension lies between the democratic mandate for modernization and the preservation of institutional continuity that provides non-partisan legislative review.",
+          "candidates": [
+            {
+              "id": "walter_bagehot",
+              "role": "recommended",
+              "hook": "Dignified parts versus efficient parts",
+              "reason": "Bagehot distinguishes between the parts of government that inspire reverence and those that perform actual work. The Lords serve as a dignified check, and replacing them risks losing the stabilizing influence of an institution that does not rely on electoral popularity.",
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "alexis_de_tocqueville",
+              "role": "recommended",
+              "hook": "Centralization versus independent local bodies",
+              "reason": "Tocqueville examines how centralizing power under a single democratic mandate can erode the intermediate institutions that prevent tyranny. The Senate of the Nations and Regions may struggle to maintain the independence of the current chamber.",
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 70,
+              "contrast": 75
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Asabiyyah and the decay of authority",
+              "reason": "Ibn Khaldun analyzes how institutions lose their social cohesion as they age. The abolition reflects a loss of belief in the traditional authority of the Lords, necessitating a new basis for group solidarity in the state.",
+              "mechanism": 75,
+              "specificity": 65,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Rationalization of traditional authority",
+              "reason": "Weber describes the transition from traditional to legal-rational authority. The move to an elected Senate represents the final rationalization of a chamber that previously relied on historical legitimacy.",
+              "mechanism": 90,
+              "specificity": 80,
+              "originality": 60,
+              "contrast": 70
+            },
+            {
+              "id": "edmund_burke",
+              "role": "blindsided",
+              "hook": "The wisdom of inherited institutions",
+              "reason": "Burke assumes that long-standing institutions embody a collective wisdom that cannot be replicated by new, abstract designs. The government's plan assumes that democratic legitimacy is the only valid metric for legislative utility, ignoring the value of historical continuity.",
+              "mechanism": 85,
+              "specificity": 95,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "blindsided",
+              "hook": "The danger of divided sovereignty",
+              "reason": "Hobbes assumes that stable government requires a singular, undivided source of authority to prevent civil discord. The constitutional debate between the Prime Minister and the King exposes the fragility of a system where multiple actors claim the right to define the state's structure.",
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 65,
+              "contrast": 80
+            }
+          ]
+        },
+        "pool": [
+          {
+            "id": "alexis_de_tocqueville",
+            "role": "recommended",
+            "hook": "Centralization versus independent local bodies",
+            "reason": "Tocqueville examines how centralizing power under a single democratic mandate can erode the intermediate institutions that prevent tyranny. The Senate of the Nations and Regions may struggle to maintain the independence of the current chamber.",
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 77.50252280836872
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Rationalization of traditional authority",
+            "reason": "Weber describes the transition from traditional to legal-rational authority. The move to an elected Senate represents the final rationalization of a chamber that previously relied on historical legitimacy.",
+            "mechanism": 90,
+            "specificity": 80,
+            "originality": 60,
+            "contrast": 70,
+            "rank": 75.07886334424606
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "blindsided",
+            "hook": "The danger of divided sovereignty",
+            "reason": "Hobbes assumes that stable government requires a singular, undivided source of authority to prevent civil discord. The constitutional debate between the Prime Minister and the King exposes the fragility of a system where multiple actors claim the right to define the state's structure.",
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 65,
+            "contrast": 80,
+            "rank": 70.73857460646329
+          }
+        ],
+        "approved": {
+          "alexis_de_tocqueville": {
+            "thinkerId": "alexis_de_tocqueville",
+            "editorialVersion": "v2",
+            "headline": "Replacing nobles with voters could speed up the majority's mistakes",
+            "textsReferenced": [
+              "Democracy in America"
+            ],
+            "reading": [
+              "In 1831, a young French aristocrat named Alexis de Tocqueville traveled across the United States while his own country struggled with decades of revolution and centralized rule. He wanted to see how an egalitarian society prevented a popular majority from crushing independent judgment.\n\nIn *Democracy in America*, he observed that when old aristocratic ranks vanish, little stands between the individual citizen and a commanding central government. Unless intermediate bodies—local governments, independent courts, and *voluntary associations*—hold distinct authority and slow down impulsive lawmaking, public opinion easily hardens into unchecked majority power.",
+              "King Charles III recently questioned whether abolishing the House of Lords might weaken legislative scrutiny, highlighting a risk democratic reformers often overlook. Prime Minister Andy Burnham intends to replace the unelected 700-year-old chamber of bishops, hereditary peers, and appointed specialists with an elected Senate of the Nations and Regions during a 10-year state overhaul."
+            ],
+            "stickyNote": "When every lawmaker answers to the same electoral mood, nobody is free to slow a popular mistake.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "An elected regional chamber need not mirror the House of Commons. If the new senators serve staggered terms or answer primarily to regional voters with distinct local interests, election could strengthen their legitimacy to block London's plans. Unelected peers today often hesitate to defy an elected government precisely because they lack a democratic mandate."
+            },
+            "passageKey": "q2"
+          }
+        }
+      }
+    },
     "day": "2026-12-18",
-    "spent": 1216668,
+    "spent": 1828133,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -2462,7 +2690,10 @@
       "b218dd0b1ee109779816aabde2efe83964ba6dabf900a72f5b23049a168e1f14": 1798222801204,
       "24b5fa876105c33fd8b6933dcc901346fe0529ac436589be3d7a41055f140ffa": 1798222801204,
       "9b2bb6912f7f8214d18716cb178a65326da81988ea005ffc5a030a0aa60673b6": 1798222801204,
-      "eadaf515caa496a7d2327bc5c656e39262de8db2e8a98482f6990794be1828b6": 1798222801204
+      "eadaf515caa496a7d2327bc5c656e39262de8db2e8a98482f6990794be1828b6": 1798222801204,
+      "9736de0b7e46450262ea49803bcfc9f759df3eb2439a54163d8f72163f57a287": 1798231157282,
+      "1e933adc0553ef878195353bd968f0ff01de3c0172eff4c4876a06012a1f1074": 1798231157282,
+      "b404f0e932155f935d750c5c07061169a64ed624ff2936158ae5b7fb54eda56b": 1798231157282
     }
   }
 }

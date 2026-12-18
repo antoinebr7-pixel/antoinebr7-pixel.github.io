@@ -1,0 +1,122 @@
+{
+  "story": {
+    "id": "news_e39b10e31a54",
+    "title": "Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/tech/ai/chinese-researcher-stirs-encryption-fears-with-claim-of-ai-breakthrough-81947eca?mod=rss_Technology",
+    "publishedAt": "2026-12-18T13:44:00.000Z",
+    "addedAt": "2026-12-18T20:39:21.524Z",
+    "snippet": "The finding suggests traditional computers could one day break algorithms protecting bitcoin and the internet.",
+    "category": "Tech",
+    "thinkerIds": [
+      "joseph_schumpeter",
+      "friedrich_hayek",
+      "thomas_hobbes"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "A Tsinghua University researcher used GPT-6.3 Astra to develop a new mathematical approach for solving the elliptic curve discrete logarithm problem. This theoretical breakthrough raises concerns that traditional computers may eventually compromise current encryption standards protecting digital assets and internet communications.",
+    "recommended": [
+      {
+        "thinkerId": "joseph_schumpeter",
+        "name": "Joseph Schumpeter",
+        "lifespan": "1883–1950",
+        "discipline": "Economics",
+        "country": "Austria",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/joseph_schumpeter.jpg",
+        "hook": "Can an algorithm dismantle the locks without building new hardware?",
+        "whySelected": "Recombining commercial AI with pure mathematics could theoretically render deployed encryption obsolete without exotic quantum hardware, destroying defensive trust unless coordinated software patches intervene first."
+      },
+      {
+        "thinkerId": "friedrich_hayek",
+        "name": "Friedrich Hayek",
+        "lifespan": "1899–1992",
+        "discipline": "Economics",
+        "country": "Austria",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/friedrich_hayek.jpg",
+        "hook": "When a lone researcher sees a crack before the standards board",
+        "whySelected": "Commercial AI lets individual researchers uncover theoretical cryptographic flaws ahead of central standards boards, though concentrated corporate models and missing public warning signals complicate defense."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "thomas_hobbes",
+      "name": "Thomas Hobbes",
+      "lifespan": "1588–1679",
+      "discipline": "Political Theory",
+      "country": "United Kingdom",
+      "school": "Political Realism & Social Contract",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/thomas_hobbes.jpg",
+      "hook": "What can a sovereign enforce when math stops keeping secrets?",
+      "whyBlindsided": "If theoretical math shortcuts ever let ordinary computers break encryption, state penalties could not deter anonymous, borderless digital theft unless voluntary engineering upgrades restore order."
+    },
+    "relationship": "levels",
+    "disagreement": "Schumpeter treats Zhang's unproven theoretical claim as potential capital obsolescence where recombining off-the-shelf AI and math could wipe out encryption's protective value unless coordinated patches outpace exploits. Hayek shifts focus to who spots that flaw first, noting commercial AI empowers dispersed outsiders ahead of standards committees—provided breakthroughs do not merely reflect OpenAI's concentrated tooling—yet warns cryptography lacks automatic price signals if an exploit stays secret. Hobbes escalates the stakes of Hayek's silent breakthrough and Schumpeter's vanished lock: because legal deterrence fails against anonymous, borderless theft, digital order cannot fall back on state force if math fails. Together, they raise a stark question: if commercial AI lets outsiders quietly break mathematical locks where neither automatic alarms nor sovereign police work, can voluntary engineering coordination alone secure digital property?",
+    "counterevidence": "Testing whether Zhang's theoretical paper scales to break real keys on ordinary computers, and watching how fast browsers and exchanges patch protocols, will clarify the risk. Fast, voluntary upgrades before practical exploits emerge would undercut Schumpeter's wipeout and Hobbes's lawless predation; breakthroughs restricted to OpenAI's frontier tools would weaken Hayek's decentralization account.",
+    "sharedBlindSpot": "All three omit OpenAI's corporate incentives and governance responsibilities in monitoring, restricting, or disclosing cryptographic breakthroughs generated through its proprietary GPT-6.3 Astra platform."
+  },
+  "readings": {
+    "news_e39b10e31a54:joseph_schumpeter": {
+      "thinkerId": "joseph_schumpeter",
+      "editorialVersion": "v2",
+      "headline": "Can an algorithm dismantle the locks without building new hardware?",
+      "textsReferenced": [
+        "Capitalism, Socialism and Democracy"
+      ],
+      "reading": [
+        "In 1942, as World War II reshaped global production and giant corporations dwarfed family workshops, Austrian-born economist Joseph Schumpeter studied how industrial markets actually evolve.\n\nHe rejected the textbook picture of calm price competition among identical shops. Instead, he tracked outsiders who combine existing tools in unfamiliar ways to overturn established industries—a recurring cycle he called *creative destruction*. Just as railroads wiped out stagecoach routes rather than merely undercutting ticket fares, genuine breakthroughs render an incumbent's prized equipment suddenly obsolete.",
+        "Digital security defenders have spent years bracing for a specialized machine—such as a future quantum computer—to threaten online locks. Yet Tsinghua University researcher Kaiyi Zhang reportedly used an existing commercial artificial intelligence model, GPT-6.3 Astra, to uncover a new mathematical approach to the elliptic curve discrete logarithm problem.\n\nThe finding remains theoretical, and no current networks have been breached. Still, Schumpeter’s economic mechanism maps onto cryptographic infrastructure through sudden capital obsolescence: combining an off-the-shelf reasoning model with pure mathematics could eventually let ordinary computers break algorithms protecting internet traffic and bitcoin. If an incumbent system relies on mathematical difficulty, a conceptual shortcut destroys the protective value of deployed software just as ruthlessly as a railway strands a coach builder.\n\nIndustrial upheaval normally leaves behind a superior product, like faster transport. Breaking an encryption standard creates no immediate replacement lock; it only strips away the defensive trust that digital commerce requires."
+      ],
+      "stickyNote": "The biggest threat to an entrenched system often comes from recombining familiar tools rather than waiting for exotic hardware.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Mathematical research may not behave like commercial competition at all. Zhang’s reported claim remains a theoretical paper whose practical feasibility on real keys is unproven. Even if verified, cryptographers commonly patch software protocols in coordinated upgrades before attackers deploy exploits, preventing the sudden asset wipeout that Schumpeter observed among rigid industrial firms."
+      },
+      "passageKey": "royal1"
+    },
+    "news_e39b10e31a54:friedrich_hayek": {
+      "thinkerId": "friedrich_hayek",
+      "editorialVersion": "v2",
+      "headline": "When a lone researcher sees a crack before the standards board",
+      "textsReferenced": [
+        "The Use of Knowledge in Society"
+      ],
+      "reading": [
+        "In 1945, as wartime governments debated extending central economic planning into peacetime, Austrian economist Friedrich Hayek warned that ministries were chasing an illusion. No single bureau could ever gather the scattered, fleeting facts known to millions of shopkeepers, shippers, and engineers.\n\nCrucial insights rarely sit neatly in official reports. Instead, people act on local observations of time and place—what Hayek called *dispersed knowledge*. In a market, prices compress those scattered clues into public signals, letting strangers adjust to a tin shortage without waiting for a central committee's decree.",
+        "Tsinghua University postdoctoral researcher Kaiyi Zhang reportedly used OpenAI's GPT-6.3 Astra to find a new mathematical approach to the elliptic curve discrete logarithm problem. The claim remains theoretical, suggesting traditional computers might one day break encryption protecting bitcoin and internet traffic, though the method's scalability is unproven.\n\nGlobal security relies on shared cryptographic standards vetted by committees and agencies. Like Hayek's economic planners, those bodies depend on discoveries trickling in from scattered minds. Broad access to commercial AI widens who can probe mathematical blind spots outside formal security reviews, letting an individual researcher spot a potential flaw first.\n\nYet mathematics lacks a price ticker. When Zhang publishes, defenders gain a public warning. Suppose a lone researcher using the same commercial model kept a working exploit secret; internet users would receive no automatic signal prompting them to switch locks in time."
+      ],
+      "stickyNote": "Broad tools let outsiders find systemic flaws faster, even in systems lacking an automatic alarm to warn everyone else.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Cryptographic discovery may reflect concentrated computing power rather than scattered local insight. Zhang relied on GPT-6.3 Astra, a frontier model built and controlled by one major firm, OpenAI. If breakthroughs depend primarily on access to centralized AI labs rather than unique personal perspective, concentrated corporate tooling—not decentralized curiosity—drives who finds vulnerabilities first."
+      },
+      "passageKey": "royal1"
+    },
+    "news_e39b10e31a54:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "What can a sovereign enforce when math stops keeping secrets?",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "During the English Civil Wars of the 1640s, Thomas Hobbes fled to Paris as parliamentarians and royalists tore England's legal order apart. Without an undisputed ruler, neighbors could not trust contracts or courts to protect their lives and property.\n\nHobbes argued that promises fail whenever people lack a central power strong enough to punish rule-breakers. Only a supreme authority—a *sovereign*—can deter theft and violence by making penalties certain. Order holds because physical force backs the law and compels obedience inside clear borders.",
+        "Bitcoin wallets and internet traffic rely on mathematics rather than police patrols to keep intruders out. Now Tsinghua University researcher Kaiyi Zhang has reportedly used OpenAI's GPT-6.3 Astra to propose a theoretical method for solving the elliptic curve discrete logarithm problem on traditional computers. Hobbes took for granted that a ruler who monopolizes force can guarantee property and safe exchange.\n\nA Hobbesian might reply that states can simply outlaw unauthorized decryption and prosecute digital thieves just as they punish lockpicks. Yet deterrence requires identifying a culprit inside a jurisdiction and intervening before property vanishes. The reported approach remains theoretical, and no networks have broken, nor is its real-world speed known.\n\nStill, if ordinary computers ever crack these algorithms, an anonymous attacker could drain borderless bitcoin holdings or copy private communications before any court learns a crime occurred."
+      ],
+      "stickyNote": "Laws cannot deter a break-in when vanishing math lets anonymous strangers empty the vault instantly.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The reported finding may trigger an orderly engineering transition rather than lawless predation. Unlike civil war, mathematical research gives defenders early warning before theoretical insights become practical exploits. Even without sovereign coercion, developers, exchanges, and browsers routinely adopt stronger cryptographic algorithms voluntarily because every participant loses value if shared network trust collapses."
+      },
+      "passageKey": "primary"
+    }
+  }
+}
