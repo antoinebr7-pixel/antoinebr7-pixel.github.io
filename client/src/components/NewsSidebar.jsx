@@ -1,17 +1,11 @@
 import StudyMode from './StudyMode.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-function formatRelativeTime(iso) {
+function formatPublicationDate(iso) {
   if (!iso) return '';
-  const ts = Date.parse(iso);
-  if (Number.isNaN(ts)) return '';
-  const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
-  if (diffMin < 1) return 'just now';
-  if (diffMin < 60) return `${diffMin}m ago`;
-  const diffHr = Math.floor(diffMin / 60);
-  if (diffHr < 24) return `${diffHr}h ago`;
-  const diffDays = Math.floor(diffHr / 24);
-  return `${diffDays}d ago`;
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return '';
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
 function formatEditionDate(iso) {
@@ -38,8 +32,6 @@ function formatEditionDateTime(iso) {
 export default function NewsSidebar({
   study,
   stories,
-  sortOrder,
-  onSortChange,
   categories,
   activeCategory,
   onSelectCategory,
@@ -62,7 +54,7 @@ export default function NewsSidebar({
   useEffect(() => {
     setVisibleCount(30);
     if (listRef.current) listRef.current.scrollTop = 0;
-  }, [activeCategory, archiveQuery, sortOrder, study?.value]);
+  }, [activeCategory, archiveQuery, study?.value]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -91,25 +83,11 @@ export default function NewsSidebar({
     ? formatEditionDateTime(newsUpdatedAt)
     : formatEditionDate(newsUpdatedAt);
 
-  const sortMenu = (
-    <div id="news-edition-bar" className="news-sync-status">
-        <select
-          id="select-story-sort"
-          aria-label="Rank headlines by"
-          value={sortOrder}
-          onChange={(event) => onSortChange(event.target.value)}
-        >
-          <option value="added">Latest</option>
-          <option value="published">Published date</option>
-        </select>
-      </div>
-  );
-
   return (
     <aside className="news-pane" aria-label="World News">
       <div className="news-controls">
         {isStaticEdition ? (
-          <div className="custom-news-form">
+          <div className="custom-news-form archive-toolbar">
             <input
               id="input-archive-search"
               type="search"
@@ -122,13 +100,13 @@ export default function NewsSidebar({
               <button
                 id="btn-clear-archive-search"
                 type="button"
-                className="solid-btn"
+                className="archive-clear" aria-label="Clear archive search" title="Clear search"
                 onClick={() => setArchiveQuery('')}
               >
-                Clear
+                ×
               </button>
             )}
-            {sortMenu}
+            {study && <StudyMode {...study} compact />}
           </div>
         ) : (
           <>
@@ -156,7 +134,7 @@ export default function NewsSidebar({
           </>
         )}
 
-        {study && <StudyMode {...study} />}
+        {!isStaticEdition && study && <StudyMode {...study} />}
         <div className="category-tabs" role="tablist" aria-label="News categories">
           {categories.map((cat) => (
             <button
@@ -174,7 +152,6 @@ export default function NewsSidebar({
         </div>
       </div>
 
-      {!isStaticEdition && sortMenu}
       <div className="news-list" ref={listRef}>
         {loadingNews && stories.length === 0 ? (
           <div style={{ padding: '20px' }}>
@@ -196,10 +173,8 @@ export default function NewsSidebar({
           <>
             {displayedStories.map((story) => {
               const isActive = story.id === selectedStoryId;
-              const rel =
-                sortOrder === 'added'
-                  ? formatRelativeTime(story.addedAt || story.publishedAt)
-                  : formatRelativeTime(story.publishedAt || story.addedAt);
+              const publishedDate = formatPublicationDate(story.publishedAt);
+              const addedDate = !publishedDate && formatPublicationDate(story.addedAt);
               return (
                 <button
                   key={story.id}
@@ -209,11 +184,13 @@ export default function NewsSidebar({
                 >
                   <div className="news-item-meta">
                     <span>{story.source}</span>
-                    {rel && (
-                      <>
-                        <span>·</span>
-                        <span>{rel}</span>
-                      </>
+                    <span aria-hidden="true">·</span>
+                    {publishedDate ? (
+                      <time dateTime={story.publishedAt} title="Publication date (UTC)">{publishedDate}</time>
+                    ) : addedDate ? (
+                      <time dateTime={story.addedAt} title="Publication date unavailable; archive date shown (UTC)">Added {addedDate}</time>
+                    ) : (
+                      <span>Publication date unavailable</span>
                     )}
                   </div>
                   <h2 className="news-item-title">{story.title}</h2>

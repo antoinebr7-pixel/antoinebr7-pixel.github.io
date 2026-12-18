@@ -101,19 +101,16 @@ function addedTime(story) {
   return Number.isFinite(added) ? added : Date.parse(story.publishedAt);
 }
 
-function sortStories(stories, mode = 'added') {
+function sortStories(stories) {
   return [...stories].sort((a, b) => {
-    const primaryA = mode === 'published' ? publicationTime(a) : addedTime(a);
-    const primaryB = mode === 'published' ? publicationTime(b) : addedTime(b);
-    if (Number.isNaN(primaryA)) return Number.isNaN(primaryB) ? 0 : 1;
-    if (Number.isNaN(primaryB)) return -1;
+    const primaryA = publicationTime(a);
+    const primaryB = publicationTime(b);
+    if (!Number.isFinite(primaryA)) return Number.isFinite(primaryB) ? 1 : 0;
+    if (!Number.isFinite(primaryB)) return -1;
     if (primaryB !== primaryA) return primaryB - primaryA;
-    const tieA = mode === 'published' ? addedTime(a) : publicationTime(a);
-    const tieB = mode === 'published' ? addedTime(b) : publicationTime(b);
-    if (Number.isFinite(tieA) && Number.isFinite(tieB) && tieB !== tieA) {
-      return tieB - tieA;
-    }
-    return 0;
+    const tieA = addedTime(a);
+    const tieB = addedTime(b);
+    return Number.isFinite(tieA) && Number.isFinite(tieB) ? tieB - tieA : 0;
   });
 }
 
@@ -139,7 +136,6 @@ export default function App() {
   const [thinkers, setThinkers] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [sortOrder, setSortOrder] = useState('added');
   const [stories, setStories] = useState([]);
   const [customStories, setCustomStories] = useState([]);
   const [newsUpdatedAt, setNewsUpdatedAt] = useState('');
@@ -344,7 +340,7 @@ export default function App() {
             const eData = await editionRes.json();
             staticEditionRef.current = eData;
             setStaticEdition(eData);
-            const fetchedStories = sortStories(eData.stories || [], 'added');
+            const fetchedStories = sortStories(eData.stories || []);
             setCategories(eData.categories || DEFAULT_CATEGORIES);
             setStories(fetchedStories);
             if (eData.generatedAt) setNewsUpdatedAt(eData.generatedAt);
@@ -373,7 +369,7 @@ export default function App() {
 
         if (newsRes.ok) {
           const nData = await newsRes.json();
-          const fetchedStories = nData.stories || [];
+          const fetchedStories = sortStories(nData.stories || []);
           setCategories(nData.categories || DEFAULT_CATEGORIES);
           setStories(fetchedStories);
           if (nData.updatedAt) setNewsUpdatedAt(nData.updatedAt);
@@ -620,7 +616,7 @@ export default function App() {
       setInitialConcept('');
       const ids = new Set(thinkers.filter(t => t.curricula?.includes(value)).map(t => t.id));
       if (value && !selectedStory?.thinkerIds?.some(id => ids.has(id))) {
-        const first = sortStories(stories, sortOrder).find(s => s.thinkerIds?.some(id => ids.has(id)));
+        const first = sortStories(stories).find(s => s.thinkerIds?.some(id => ids.has(id)));
         if (first) {
           openStory(first);
           if (activeView === 'thinkers') setActiveView('thinkers');
@@ -692,7 +688,7 @@ export default function App() {
           onRead={(story, thinkerId) => openThinkerReading({ storyOverride: story, thinkerId })} />
       ) : activeView === 'method' ? <Methodology onBack={showHeadlines} /> : activeView === 'thinkers' ? (
         <ThinkersView
-          stories={sortStories(stories, 'published')}
+          stories={sortStories(stories)}
           onRead={(story, thinkerId) => openThinkerReading({ storyOverride: story, thinkerId })}
           initialConcept={initialConcept}
           disciplines={disciplines}
@@ -721,9 +717,7 @@ export default function App() {
         <main className={`workspace ${readingStory ? 'show-story' : 'show-headlines'}`}>
           <button className="mobile-back text-btn" onClick={showHeadlines}>← Headlines</button>
           <NewsSidebar study={study}
-            stories={sortStories(visibleStories, sortOrder)}
-            sortOrder={sortOrder}
-            onSortChange={setSortOrder}
+            stories={sortStories(visibleStories)}
             categories={categories}
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}

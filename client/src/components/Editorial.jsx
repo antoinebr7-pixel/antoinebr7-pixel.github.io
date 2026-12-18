@@ -23,7 +23,7 @@ export function Debate({ selection }) {
   return (
     <section className="debate" aria-label="Compare the interpretations">
       {disagreement && <><h2>In dialogue</h2><p>{disagreement}</p></>}
-      {counterevidence && <details open={v2 || undefined}><summary>{v2 ? 'What would settle the question?' : 'What would prove them wrong?'}</summary><p>{counterevidence}</p></details>}
+      {counterevidence && <details open={v2 || undefined}><summary>Developments to watch</summary><p>{counterevidence}</p></details>}
       {v2 && selection.sharedBlindSpot && <details open><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
       {historicalParallel && <details><summary>Historical parallel</summary><p>{historicalParallel} {selection.parallelUrl?.startsWith("https://") && <a href={selection.parallelUrl} target="_blank" rel="noreferrer">Source</a>}</p></details>}
     </section>
