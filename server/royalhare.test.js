@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getPublicThinkerRoster } from './config/thinkers.js';
+import { profiles } from './config/thinker_profiles.js';
+import { createBudget } from './services/editorial_budget.js';
+import { finalize } from './services/editorial_pipeline_v2.js';
+import { candidatesFor, selectPassage } from '../client/src/passages.js';
+
+test('the directory and selection profiles agree, without curriculum prompt tokens',()=>{
+  const roster=getPublicThinkerRoster();
+  assert.equal(roster.length,71);
+  for(const [tag,n] of Object.entries({'IB Philosophy':8,'AP European History':10,'Philosophy 101':16}))
+    assert.equal(roster.filter(t=>t.curricula.includes(tag)).length,n);
+  for(const t of roster) {
+    assert.ok(profiles[t.id]);
+    assert.equal(profiles[t.id].curricula,undefined);
+    assert.ok(candidatesFor(t.id).some(p=>selectPassage(t.id,{
+      editorialVersion:'v2',passageKey:p.key,textsReferenced:[p.work]
+    })?.url?.startsWith('https://')),t.id);
+  }
+});
+test('schedule releases thirds of one Chicago budget through DST',()=>{
+  for(const date of ['2027-01-12','2027-07-12']) {
+    for(const [hour,limit] of [[11,666666],[19,1333333],[27,2000000]]) {
+      const now=Date.parse(date+'T00:17Z')+hour*3600000;
+      const {day}=createBudget({},now,2).state;
+      assert.equal(day,date);
+      assert.equal(createBudget({day,spent:limit},now,2).stopped,true);
+      assert.equal(createBudget({day,spent:limit-1},now,2).stopped,false);
+    }
+  }
+});
+test('copy checks apply after critic edits, including verified quote and takeaway',()=>{
+  const d={headline:'A crown buys silence in the square',work:'The City of God',
+    idea:'Rome was sacked in 410. Augustine heard the accusations in North Africa.\n\nTwo cities grow from two loves.',
+    application:'Public order can hide a private ambition.',objection:'Fear alone could explain the silence.',
+    stickyNote:'The quietest square may conceal a fierce struggle over public honor.'};
+  const review={passageKey:'royal1',passageReason:'Contrasts the two cities.'};
+  const run=(draft,changes={})=>finalize('augustine',draft,{...review,...changes},[]);
+  assert.ok(run(d));
+  for(const change of [{stickyNote:' '},{idea:'One sentence.\n\nNext paragraph.'},{headline:'Too short'},{application:'I famously argued this.'}])
+    assert.equal(run({...d,...change}),null);
+  assert.equal(run(d,{passageKey:'missing'}),null);
+  assert.equal(run(d,{corrections:{headline:'Short'},objections:[{kind:'style',severity:'minor',section:'headline'}]}),null);
+});
+
+test('cards follow approved essays and incomplete comparisons are withheld',async()=>{
+  const {compose}=await import('./services/editorial_pipeline_v2.js');
+  const articleExcerpt='The assembly met at noon to consider the proposed change.';
+  const ids=['isaiah_berlin','leo_tolstoy','augustine'];
+  const candidates=ids.map((id,i)=>({id,role:i===2?'blindsided':'recommended',hook:'Question '+id,
+    reason:'Examine '+id,mechanism:100-i*5,specificity:95,originality:95,contrast:95}));
+  const checkpoint={};
+  let comparisons=0, drafts=0;
+  const ask=async(stage,input)=>{
+    if(stage==='route') return {newsSummary:articleExcerpt,candidates};
+    if(stage==='writer') {
+      assert.equal(input.priorAngles.length,drafts++);
+      const name=input.profile.name.split(' ').at(-1);
+      return {work:input.passages[0].work,headline:'Six concrete words to test '+name,
+        idea:'The city faced a crisis. The council met.\n\nA second paragraph explains the concept.',
+        application:articleExcerpt,objection:'A competing explanation for '+name+'.',stickyNote:'A separate takeaway for '+name+'.'};
+    }
+    if(stage==='critic') return {criticalFailures:[],claims:[{claim:articleExcerpt,supported:true,support:articleExcerpt,type:'fact'}],
+      checks:{grounding:{pass:true,certaintyPreserved:true,evidence:articleExcerpt,reason:'reported'},
+        scope:{pass:true,reason:'bounded'},blindSpot:{pass:true,fit:'challenges',reply:'defense',reason:'challenge'}},
+      objections:[],passageKey:input.passages[0].key,passageReason:'Relevant.',
+      scores:{fidelity:95,relevance:95,accuracy:95,originality:95,counterargument:95,writing:95}};
+    assert.equal(stage,'comparison');
+    assert.equal(drafts,3);
+    const c={cards:{},anchors:{},relationship:'levels',disagreement:'A tension.',counterevidence:'Observe a vote.',sharedBlindSpot:'Missing voices.'};
+    for (const e of input.essays) {
+      c.cards[e.thinkerId]=e.stickyNote;
+      c.anchors[e.thinkerId]=e.anchors[0].id;
+    }
+    if(comparisons++<3) c.sharedBlindSpot=' ';
+    return c;
+  };
+  const run=()=>compose({id:'test',title:'Vote',articleExcerpt},[],ask,()=>{},checkpoint);
+  assert.equal(await run(),null);
+  const {selection}=await run();
+  assert.equal(drafts,3);
+  assert.equal(selection.sharedBlindSpot,'Missing voices.');
+  assert.match(selection.recommended[0].whySelected,/takeaway/);
+});

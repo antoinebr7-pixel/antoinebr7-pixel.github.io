@@ -107,3 +107,8 @@
   .topbar-actions { width: 100%; justify-content: space-between; }
   .news-pane { height: calc(100dvh - 94px); }
 }
+
+@media (max-width: 355px) {
+  .topbar-subtitle { font-size: 11px; white-space: normal; line-height: 1.1; }
+  .topbar-brand { grid-template-columns: 34px minmax(0, auto); }
+}

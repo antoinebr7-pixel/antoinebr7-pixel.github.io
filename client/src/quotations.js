@@ -5,7 +5,7 @@ export default {
       "key": "royal1",
       "work": "Two Concepts of Liberty",
       "chapter": "II",
-      "concepts": [],
+      "concepts": ["liberty", "autonomy"],
       "text": "I wish my life and decisions to depend on myself, not on external forces of whatever kind.",
       "url": "https://web.ics.purdue.edu/~mjacovid/Two%20Concepts.pdf"
     }
@@ -15,7 +15,7 @@ export default {
       "key": "royal1",
       "work": "War and Peace",
       "chapter": "Book Eleven, I",
-      "concepts": [],
+      "concepts": ["history", "collective action"],
       "text": "must leave aside kings, ministers, and generals, and study the common, infinitesimally small elements by which the masses are moved.",
       "url": "https://www.gutenberg.org/files/2600/2600-h/2600-h.htm"
     }
@@ -25,7 +25,7 @@ export default {
       "key": "royal1",
       "work": "Notes from the Underground",
       "chapter": "Part I, IX",
-      "concepts": [],
+      "concepts": ["consciousness", "reason"],
       "text": "Consciousness, for instance, is infinitely superior to twice two makes four.",
       "url": "https://www.gutenberg.org/files/600/600-h/600-h.htm"
     }
@@ -35,7 +35,7 @@ export default {
       "key": "royal1",
       "work": "A Treatise on Christian Liberty",
       "chapter": "Opening propositions",
-      "concepts": [],
+      "concepts": ["freedom", "faith"],
       "text": "A Christian man is a perfectly free lord of all, subject to none.",
       "url": "https://www.uecf.net/books/works-of-martin-luther-vol-2/chapter4.html"
     }
@@ -45,7 +45,7 @@ export default {
       "key": "royal1",
       "work": "Pensées",
       "chapter": "Fragment 139",
-      "concepts": [],
+      "concepts": ["diversion", "solitude"],
       "text": "all the unhappiness of men arises from one single fact, that they cannot stay quietly in their own chamber.",
       "url": "https://www.gutenberg.org/files/18269/18269-h/18269-h.htm"
     }
@@ -55,7 +55,7 @@ export default {
       "key": "royal1",
       "work": "The Presentation of Self in Everyday Life",
       "chapter": "Introduction",
-      "concepts": [],
+      "concepts": ["impression management", "interaction"],
       "text": "When an individual enters the presence of others, they commonly seek to acquire information about him",
       "url": "https://nwkpsych.rutgers.edu/~kharber/selectedtopicsinsocialpsychology/READINGS/Goffman%201958%20Presentation%20of%20self.pdf"
     }
@@ -65,7 +65,7 @@ export default {
       "key": "royal1",
       "work": "Exit, Voice, and Loyalty",
       "chapter": "Chapter 7",
-      "concepts": [],
+      "concepts": ["loyalty", "voice"],
       "text": "As a rule, then, loyalty holds exit at bay and activates voice.",
       "url": "https://www.rwi.uzh.ch/dam/jcr%3Affffffff-a9a1-300b-ffff-ffff9023d189/HirschmanExitVoiceLoyalty.pdf"
     }
@@ -75,7 +75,7 @@ export default {
       "key": "royal1",
       "work": "Capitalism, Socialism and Democracy",
       "chapter": "Chapter VII",
-      "concepts": [],
+      "concepts": ["creative destruction", "capitalism"],
       "text": "This process of Creative Destruction is the essential fact about capitalism.",
       "url": "https://richard-langlois.uconn.edu/home/teaching/creative-destruction/"
     }
@@ -85,7 +85,7 @@ export default {
       "key": "royal1",
       "work": "The General Theory of Employment, Interest and Money",
       "chapter": "Chapter 12",
-      "concepts": [],
+      "concepts": ["speculation", "enterprise"],
       "text": "Speculators may do no harm as bubbles on a steady stream of enterprise.",
       "url": "https://www.marxists.org/reference/subject/economics/keynes/general-theory/ch12.htm"
     }
@@ -95,7 +95,7 @@ export default {
       "key": "royal1",
       "work": "The Use of Knowledge in Society",
       "chapter": "VI",
-      "concepts": [],
+      "concepts": ["decentralization", "knowledge"],
       "text": "We must solve it by some form of decentralization.",
       "url": "https://www.econlib.org/library/Essays/hykKnw.html"
     }
@@ -2954,7 +2954,7 @@ export default {
       "key": "royal1",
       "work": "The City of God",
       "chapter": "XIV.28",
-      "concepts": [],
+      "concepts": ["love", "community"],
       "text": "Accordingly, two cities have been formed by two loves",
       "url": "https://www.newadvent.org/fathers/120114.htm"
     },
@@ -3432,7 +3432,7 @@ export default {
       "key": "royal1",
       "work": "An Essay on the Principle of Population",
       "chapter": "I",
-      "concepts": [],
+      "concepts": ["population", "subsistence"],
       "text": "the power of population is indefinitely greater than the power in the earth to produce subsistence for man.",
       "url": "https://www.gutenberg.org/files/4239/4239-h/4239-h.htm"
     },
@@ -3554,7 +3554,7 @@ export default {
       "key": "royal1",
       "work": "Behavioral Study of Obedience",
       "chapter": "Abstract",
-      "concepts": [],
+      "concepts": ["obedience", "authority"],
       "text": "26 Ss obeyed the experimental commands fully, and administered the highest shock on the generator.",
       "url": "https://www.gvsu.edu/cms4/asset/F51281F0-00AF-E25A-5BF632E8D4A243C7/milgram_behavioral_study_1963.pdf"
     },
@@ -3733,7 +3733,7 @@ export default {
       "key": "royal1",
       "work": "Maps of Bounded Rationality",
       "chapter": "Nobel lecture, opening",
-      "concepts": [],
+      "concepts": ["intuition", "bounded rationality"],
       "text": "Together, we explored the psychology of intuitive beliefs and choices and examined their bounded rationality.",
       "url": "https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf"
     },
@@ -4445,7 +4445,7 @@ export default {
       "key": "royal1",
       "work": "Mishneh Torah",
       "chapter": "Laws of Charity 10:7",
-      "concepts": [],
+      "concepts": ["charity", "independence"],
       "text": "finding employment for him, in order to strengthen his hand so that he will not need to be dependent upon others",
       "url": "https://www.chabad.org/library/article_cdo/aid/823998/jewish/Eight-Levels-of-Charity.htm"
     },

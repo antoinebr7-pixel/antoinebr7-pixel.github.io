@@ -6,11 +6,11 @@ import {THINKERS} from '../config/thinkers.js';
 
 const decision=(r,d)=>evaluate(r,d,news);
 const checks={grounding:{pass:true,certaintyPreserved:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,reason:'Original domain'},blindSpot:{pass:true,fit:'challenges',reply:'Strongest defense',reason:'Constraint remains'}};
-const review={checks,scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
+const review={passageKey:'primary',passageReason:'persistence',checks,scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
   claims:[{claim:'Example',type:'article',support:'excerpt',supported:true}],criticalFailures:[],objections:[]};
-const draft={headline:'Test the mechanism',idea:'An idea',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
+const draft={headline:'These six words test the mechanism',idea:'A dispute arose. Courts intervened.\n\nAn idea.',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
 test('catalog is complete and unique',()=>{
-  assert.equal(Object.keys(profiles).length,61);
+  assert.equal(Object.keys(profiles).length,71);
   assert.throws(()=>profilesFor([...THINKERS,THINKERS[0]]));
 });
 test('weighted gates and overrides',()=>{
@@ -20,9 +20,9 @@ test('weighted gates and overrides',()=>{
   assert.equal(decision({...review,scores:{...review.scores,fidelity:70}}),'revise');
   assert.equal(decision({}),'reject');
 });
-test('optional passages and parallels require reviewed provenance',()=>{
+test('mandatory passages and parallels require reviewed provenance',()=>{
   const run=(d,r)=>finalize('baruch_spinoza',d,r,[]);
-  assert.equal(run(draft,review).passageKey,undefined);
+  assert.equal(run(draft,{...review,passageKey:undefined}),null);
   const r={...review,passageKey:'primary',passageReason:'persistence'};
   assert.equal(run(draft,r).passageKey,'primary');
   assert.equal(run({...draft,work:'Unknown'},r),null);
@@ -33,14 +33,23 @@ const candidates=['aristotle','plato','john_locke','david_hume'].map((id,i)=>({
   id,role:i===3?'blindsided':'recommended',reason:'A specific reason',hook:id,
   mechanism:99-i*8,specificity:95,originality:92,contrast:94
 }));
+function writeFixture(x) {
+  return {...draft,work:x.passages[0].work,headline:'These six words test the mechanism of '+x.hook,
+    stickyNote:'A specific takeaway for '+x.hook+'.',objection:'A competing explanation for '+x.hook+'.'};
+}
+function critique(x) { return {...review,passageKey:x.passages[0].key}; }
+function comparison(x) {
+  return {counterevidence:'Check the vote.',sharedBlindSpot:'Absent voters.',
+    cards:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.stickyNote]))};
+}
 function simulation(reject) {
   let calls=0;
   const ask=async(stage,x)=>{
     calls++;
     if(stage==='route') return {newsSummary:'Summary',candidates};
-    if(stage==='writer') return {...draft,work:x.profile.works[0]};
-    if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:review;
-    return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    if(stage==='writer') return {...writeFixture(x)};
+    if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:critique(x);
+    return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
   };
   return async title=>({result:await compose({...news,title},[],ask),calls});
 }
@@ -72,9 +81,9 @@ test('80 weighted passes, below 80 or accuracy below 85 requires revision',()=>{
 });
 test('only corrected minor style objections bypass a rewrite',()=>{
   const issue={section:'idea',severity:'minor',kind:'style'};
-  const r={...review,objections:[issue],corrections:{idea:'Edited idea'}};
+  const r={...review,objections:[issue],corrections:{idea:'A dispute arose. Courts intervened.\n\nEdited idea.'}};
   assert.equal(decision(r,draft),'edit');
-  assert.equal(finalize('baruch_spinoza',draft,r,[]).reading[0],'Edited idea');
+  assert.equal(finalize('baruch_spinoza',draft,r,[]).reading[0],'A dispute arose. Courts intervened.\n\nEdited idea.');
   for(const corrections of [{},{idea:draft.idea},{idea:'https://example.org'}])
     assert.equal(decision({...r,corrections},draft),'revise');
   for(const change of [{severity:'major'},{kind:'accuracy'}])
@@ -86,10 +95,10 @@ test('comparison retries reuse approved readings and stop after three attempts',
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
       if(stage==='route') return {newsSummary:'Summary',candidates};
-      if(stage==='writer') return {...draft,work:x.profile.works[0]};
-      if(stage==='critic') return review;
+      if(stage==='writer') return {...writeFixture(x)};
+      if(stage==='critic') return critique(x);
       const anchors=succeed && x.feedback ? Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]])) : {};
-      return {relationship:'levels',disagreement:'Different levels',anchors};
+      return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors};
     },event=>logs.push(event));
     assert.equal(!!result,succeed);
     assert.equal(stages.filter(x=>x==='writer').length,3);
@@ -105,9 +114,9 @@ test('repair missing role before drafting or withhold without spending on essays
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
       if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,3)};
-      if(stage==='writer') return {...draft,work:x.profile.works[0]};
-      if(stage==='critic') return review;
-      return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+      if(stage==='writer') return {...writeFixture(x)};
+      if(stage==='critic') return critique(x);
+      return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
     });
     assert.equal(!!result,repair);
     assert.deepEqual(stages.slice(0,2),['route','route']);
@@ -156,16 +165,16 @@ test('a failed blind spot reaches the writer and requires a second review',async
         assert.match(x.feedback.issues,/blindSpot/);
         rewrites++;
       }
-      return {...draft,work:x.profile.works[0],application:x.feedback?'Correction may come too late.':draft.application};
+      return {...writeFixture(x),application:x.feedback?'Correction may come too late.':draft.application};
     }
     if(stage==='critic'){
       if(x.role==='blindsided'){
         if(++reviews===1) return {...review,checks:failed};
         assert.equal(x.draft.application,'Correction may come too late.');
       }
-      return review;
+      return critique(x);
     }
-    return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
   });
   assert.ok(result);
   assert.equal(reviews,2);
@@ -177,10 +186,10 @@ test('evidence repairs reuse essays and invented evidence still fails',async()=>
     let writes=0,repairs=0;
     const result=await compose(news,[],async(stage,x)=>{
       if(stage==='route') return {newsSummary:'Summary',candidates};
-      if(stage==='writer'){writes++;return {...draft,work:x.profile.works[0]};}
-      if(stage==='critic') return {...review,checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
+      if(stage==='writer'){writes++;return {...writeFixture(x)};}
+      if(stage==='critic') return {...critique(x),checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
       if(stage==='evidence'){repairs++;return {evidence:valid?news.articleExcerpt:'This is invented.'};}
-      return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+      return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
     });
     assert.equal(!!result,valid);
     assert.equal(writes,repairs);
@@ -192,7 +201,7 @@ test('clarity carries 20 percent and a local edit keeps the draft structure',()=
   const scores={fidelity:85,relevance:85,accuracy:85,originality:85,counterargument:85,writing:60};
   assert.equal(decision({...review,scores}),'edit');
   assert.equal(decision({...review,scores:{...scores,writing:59}}),'revise');
-  const idea='Imagine a fire.\n\nIt needs fuel.';
+  const idea='Imagine a fire. Flames spread.\n\nIt needs fuel.';
   const copy={...review,objections:[{kind:'style',severity:'minor',section:'idea'}],corrections:{idea}};
   assert.equal(decision(copy,draft),'edit');
   assert.deepEqual(finalize('baruch_spinoza',draft,copy,[]).reading,[idea,draft.application]);
@@ -213,10 +222,10 @@ test('approved slots survive an interrupted story and expire on source change',a
     if(stage==='route') return {newsSummary:'Summary',candidates};
     if(stage==='writer'){
       if(++drafts===2 && fail) throw Error('interrupted');
-      return {...draft,work:x.profile.works[0]};
+      return {...writeFixture(x)};
     }
-    if(stage==='critic') return review;
-    return {relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    if(stage==='critic') return critique(x);
+    return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
   };
   await assert.rejects(compose(news,[],ask,undefined,checkpoint),/interrupted/);
   fail=false;
@@ -230,10 +239,10 @@ test('comparison accepts numbered passages only from each finished essay',async(
   let comparisons=0;
   const result=await compose(news,[],async(stage,x)=>{
     if(stage==='route') return {newsSummary:'Summary',candidates};
-    if(stage==='writer') return {...draft,work:x.profile.works[0]};
-    if(stage==='critic') return review;
+    if(stage==='writer') return {...writeFixture(x)};
+    if(stage==='critic') return critique(x);
     comparisons++;
-    return {relationship:'levels',disagreement:'Different levels',
+    return {...comparison(x),relationship:'levels',disagreement:'Different levels',
       anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,comparisons===1?999:e.anchors[0].id]))};
   });
   assert.ok(result);
@@ -247,3 +256,4 @@ test('strong scores cannot turn a prediction into an outcome or confirmation int
   assert.equal(evaluate({...review,checks:{...checks,blindSpot}},draft,{...news,role:'blindsided'}),'reject');
   assert.equal(finalize('baruch_spinoza',{...draft,idea:'The shared mechanism is pressure.'},review,[]),null);
 });
+

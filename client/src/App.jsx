@@ -621,7 +621,10 @@ export default function App() {
       const ids = new Set(thinkers.filter(t => t.curricula?.includes(value)).map(t => t.id));
       if (value && !selectedStory?.thinkerIds?.some(id => ids.has(id))) {
         const first = sortStories(stories, sortOrder).find(s => s.thinkerIds?.some(id => ids.has(id)));
-        if (first) openStory(first);
+        if (first) {
+          openStory(first);
+          if (activeView === 'thinkers') setActiveView('thinkers');
+        }
         else { setSelectedStory(null); setSelection(null); }
       }
     }
@@ -693,7 +696,9 @@ export default function App() {
           initialConcept={initialConcept}
           disciplines={disciplines}
           schools={schools}
-          countries={countries}
+          countries={curriculum ? countries.map(c => ({
+            ...c, count: members.filter(t => t.country === c.id).length
+          })).filter(c => c.count) : countries}
           thinkers={members}
           study={study}
           isStaticEdition={IS_STATIC_EDITION}
