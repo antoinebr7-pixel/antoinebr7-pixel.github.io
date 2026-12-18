@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T23:25:45.220Z",
+  "generatedAt": "2026-12-18T23:47:56.116Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 2,
-  "totalStories": 136,
+  "lastRefreshAdded": 1,
+  "totalStories": 137,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "marcel_mauss",
+    "daniel_kahneman",
+    "ester_boserup",
     "niccolo_machiavelli",
     "thomas_schelling",
     "john_locke",
@@ -32,7 +35,6 @@
     "thomas_hobbes",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
-    "daniel_kahneman",
     "gilles_deleuze",
     "adam_smith",
     "karl_marx",
@@ -40,7 +42,6 @@
     "carl_von_clausewitz",
     "hannah_arendt",
     "michel_foucault",
-    "ester_boserup",
     "laozi",
     "david_hume",
     "nagarjuna",
@@ -66,6 +67,17 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "marcel_mauss": [
+      "news_aacb1c1ec0f6"
+    ],
+    "daniel_kahneman": [
+      "news_aacb1c1ec0f6",
+      "news_1c3b2d69c72f"
+    ],
+    "ester_boserup": [
+      "news_aacb1c1ec0f6",
+      "news_2b1212342fe2"
+    ],
     "niccolo_machiavelli": [
       "news_7221fad8dffe",
       "news_83cc098c403c",
@@ -286,9 +298,6 @@
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
     ],
-    "daniel_kahneman": [
-      "news_1c3b2d69c72f"
-    ],
     "gilles_deleuze": [
       "news_2ca5f4a211e6",
       "news_2b1212342fe2",
@@ -362,9 +371,6 @@
       "news_bb2459fb926e",
       "news_d2f38201745d",
       "news_10c8d488984e"
-    ],
-    "ester_boserup": [
-      "news_2b1212342fe2"
     ],
     "laozi": [
       "news_2b1212342fe2",
@@ -578,6 +584,29 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_aacb1c1ec0f6",
+      "title": "Indians are borrowing against their family gold",
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/17/indians-are-borrowing-against-their-family-gold",
+      "publishedAt": "2026-12-17T09:35:00.000Z",
+      "addedAt": "2026-12-18T23:47:56.116Z",
+      "snippet": "Literally",
+      "category": "Economy",
+      "editorial": {
+        "theme": "economy",
+        "topic": "household-debt",
+        "region": "asia",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "indian-gold-borrowing",
+      "thinkerIds": [
+        "marcel_mauss",
+        "daniel_kahneman",
+        "ester_boserup"
+      ]
+    },
     {
       "id": "news_7221fad8dffe",
       "title": "US soldier who bet on Maduro capture convicted in Polymarket trading case",
@@ -2636,126 +2665,9 @@
     }
   ],
   "editorialBudget": {
-    "pending": {
-      "news_aacb1c1ec0f6": {
-        "expires": 1797719958440,
-        "fingerprint": "1c3bb4b6550e26f4ce161f6559e96dc593f8c777b82bb2ffbfeb8e04f18cfe3b",
-        "route": {
-          "newsSummary": "Indian households are increasingly using family gold as collateral for loans to meet immediate financial needs. This trend reflects a shift in how traditional assets are leveraged to navigate current economic pressures.",
-          "tension": "Does the conversion of ancestral wealth into liquid capital signal a pragmatic adaptation to economic necessity or the erosion of long-term financial security?",
-          "candidates": [
-            {
-              "id": "marcel_mauss",
-              "role": "recommended",
-              "hook": "What obligation accompanies the gift?",
-              "reason": "Gold often functions as a store of social and familial obligation rather than mere currency, and pledging it shifts the nature of these intergenerational bonds.",
-              "mechanism": 85,
-              "specificity": 70,
-              "originality": 60,
-              "contrast": 75
-            },
-            {
-              "id": "albert_hirschman",
-              "role": "recommended",
-              "hook": "Who loses a voice when dissatisfied members leave?",
-              "reason": "Borrowing against assets allows households to exit immediate financial distress without abandoning their social position, potentially masking systemic economic dissatisfaction.",
-              "mechanism": 75,
-              "specificity": 65,
-              "originality": 80,
-              "contrast": 70
-            },
-            {
-              "id": "ibn_khaldun",
-              "role": "recommended",
-              "hook": "What replenishes solidarity as power becomes secure?",
-              "reason": "The reliance on family gold highlights the role of kinship networks as the primary safety net when formal institutional support is insufficient.",
-              "mechanism": 80,
-              "specificity": 60,
-              "originality": 70,
-              "contrast": 85
-            },
-            {
-              "id": "thomas_malthus",
-              "role": "recommended",
-              "hook": "Which check limits expansion relative to subsistence?",
-              "reason": "The trend illustrates how households manage the gap between rising costs and stagnant income by liquidating stored subsistence assets.",
-              "mechanism": 70,
-              "specificity": 75,
-              "originality": 65,
-              "contrast": 80
-            }
-          ]
-        },
-        "pool": [
-          {
-            "id": "maimonides",
-            "role": "recommended",
-            "hook": "Preventing future dependence through asset management",
-            "reason": "Maimonides prioritizes the preservation of independence. He would view the liquidation of gold as a failure of long-term planning that increases the risk of future poverty.",
-            "mechanism": 70,
-            "specificity": 75,
-            "originality": 85,
-            "contrast": 95,
-            "rank": 80.39736538661565
-          },
-          {
-            "id": "marcel_mauss",
-            "role": "recommended",
-            "hook": "What obligation accompanies the gift?",
-            "reason": "Gold often functions as a store of social and familial obligation rather than mere currency, and pledging it shifts the nature of these intergenerational bonds.",
-            "mechanism": 85,
-            "specificity": 70,
-            "originality": 60,
-            "contrast": 75,
-            "rank": 78.61792364218522
-          },
-          {
-            "id": "ibn_khaldun",
-            "role": "recommended",
-            "hook": "Solidarity relies on shared assets and history",
-            "reason": "Ibn Khaldun emphasizes that social cohesion is tied to the preservation of group identity and resources. Using family gold as collateral risks the dissolution of the physical markers of family continuity.",
-            "mechanism": 85,
-            "specificity": 70,
-            "originality": 80,
-            "contrast": 90,
-            "rank": 77.15351323746879
-          },
-          {
-            "id": "thomas_malthus",
-            "role": "recommended",
-            "hook": "Which check limits expansion relative to subsistence?",
-            "reason": "The trend illustrates how households manage the gap between rising costs and stagnant income by liquidating stored subsistence assets.",
-            "mechanism": 70,
-            "specificity": 75,
-            "originality": 65,
-            "contrast": 80,
-            "rank": 75.50311947966065
-          }
-        ],
-        "approved": {
-          "marcel_mauss": {
-            "thinkerId": "marcel_mauss",
-            "editorialVersion": "v2",
-            "headline": "Heirlooms carry debts long before they secure a bank loan",
-            "textsReferenced": [
-              "The Gift"
-            ],
-            "reading": [
-              "Working in interwar France, sociologist Marcel Mauss studied ethnographic accounts from Polynesia and the Pacific Northwest while Europe wrestled with postwar debts and commercial treaties.\n\nHe observed that early exchanges rarely separated economic value from personal loyalty. When people hand down valuables, they transfer social standing, family memory, and ongoing duties alongside physical metal or shell. Mauss called these interwoven exchanges *total prestations*, though later readers often speak simply of *the gift*.\n\nAccepting such an item binds the receiver to preserve and eventually return or pass on the honor it represents.",
-              "An unprecedented surge in Indian households pledging family gold for cash turns an old social bond into commercial collateral. Reporting notes that families are using these traditional assets to meet immediate financial pressures.\n\nIf that gold arrived through weddings or inheritance, Mauss’s framework suggests it already carried unspoken duties to relatives past and future. Unlike ceremonial exchanges between clans, a collateralized loan answers to a lender’s contract rather than mutual honor. Yet putting an heirloom in a vault still alters the family tie.\n\nThe borrower converts an emblem of kinship into liquid credit without severing the expectation that the specific piece will return intact.\n\nSuppose a household later defaults during a prolonged squeeze. The cost falls beyond the balance sheet: losing pledged jewelry can fracture obligations across generations, turning a temporary cash shortfall into a visible breach of family stewardship."
-            ],
-            "stickyNote": "Using an heirloom as collateral puts a deadline on an obligation meant to outlast generations.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Households may already treat family gold primarily as an informal savings account rather than a sacred bond. In places where banking access was historically thin or inflation eroded cash, buying jewelry has long served as deliberate financial insurance. Pledging gold during hard times might fulfill its intended economic purpose without violating any deeper kinship duty."
-            },
-            "passageKey": "q6"
-          }
-        }
-      }
-    },
+    "pending": {},
     "day": "2026-12-18",
-    "spent": 2824406,
+    "spent": 2921726,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

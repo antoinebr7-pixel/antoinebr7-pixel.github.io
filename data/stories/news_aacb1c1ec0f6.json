@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_aacb1c1ec0f6",
+    "title": "Indians are borrowing against their family gold",
+    "source": "The Economist",
+    "url": "https://www.economist.com/finance-and-economics/2026/12/17/indians-are-borrowing-against-their-family-gold",
+    "publishedAt": "2026-12-17T09:35:00.000Z",
+    "addedAt": "2026-12-18T23:47:56.116Z",
+    "snippet": "Literally",
+    "category": "Economy",
+    "editorial": {
+      "theme": "economy",
+      "topic": "household-debt",
+      "region": "asia",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "indian-gold-borrowing",
+    "thinkerIds": [
+      "marcel_mauss",
+      "daniel_kahneman",
+      "ester_boserup"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "India’s gold-backed lending market has experienced explosive growth, evolving into a mainstream financial pillar. Households are increasingly leveraging family gold holdings to secure liquidity for various economic needs.",
+    "recommended": [
+      {
+        "thinkerId": "marcel_mauss",
+        "name": "Marcel Mauss",
+        "lifespan": "1872–1950",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/marcel_mauss.jpg",
+        "hook": "Borrowing against an heirloom puts two kinds of debt in conflict",
+        "whySelected": "Pledging family gold subjects kinship heirlooms to rigid repayment schedules, risking permanent damage to intergenerational duties if a borrower defaults."
+      },
+      {
+        "thinkerId": "daniel_kahneman",
+        "name": "Daniel Kahneman",
+        "lifespan": "1934–2024",
+        "discipline": "Psychology",
+        "country": "United States",
+        "school": "Psychological Inquiry",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/daniel_kahneman.jpg",
+        "hook": "Pledging gold postpones the feeling of losing it",
+        "whySelected": "Borrowing against gold rather than selling it lets owners preserve their mental baseline of ownership today, even if interest charges make later forfeiture costlier."
+      },
+      {
+        "thinkerId": "ester_boserup",
+        "name": "Ester Boserup",
+        "lifespan": "1910–1999",
+        "discipline": "Economics",
+        "country": "Denmark",
+        "school": "Population & Development",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ester_boserup.jpg",
+        "hook": "Idle wealth works harder only when people have to bear the cost",
+        "whySelected": "Under rising cash demands, households work dormant gold harder for liquidity, trading effortless storage for ongoing fees, debt management, and sudden forfeiture risk."
+      }
+    ],
+    "relationship": "levels",
+    "disagreement": "Why pledge family gold instead of selling it or leaving it untouched? Mauss sees families trying to preserve intergenerational obligations while raising cash, whereas Kahneman attributes borrowing to an individual psychological desire to delay locking in a permanent loss. Boserup steps back to show what drives these reserves out of storage: rising financial pressure forces households to work idle wealth harder, revealing elsewhere how mounting fees quietly turn passive safety nets into high-upkeep obligations.",
+    "counterevidence": "Tracking which gold items households pledge distinguishes kinship duties from loss aversion, while loan uses test economic strain. If families readily sell plain bullion coins yet borrow heavily against inherited bridal jewelry, Mauss's intergenerational obligation gains support over Kahneman's general aversion to parting with owned assets; conversely, borrowing equally against newly bought coins and heirlooms favors Kahneman. Separately, Boserup's pressure account weakens if borrowers primarily fund discretionary investments rather than urgent household expenses.",
+    "sharedBlindSpot": "All three focus on household motives and pressures while omitting the commercial lenders, branch networks, and credit regulations actively expanding and pricing this loan market."
+  },
+  "readings": {
+    "news_aacb1c1ec0f6:marcel_mauss": {
+      "thinkerId": "marcel_mauss",
+      "editorialVersion": "v2",
+      "headline": "Borrowing against an heirloom puts two kinds of debt in conflict",
+      "textsReferenced": [
+        "The Gift"
+      ],
+      "reading": [
+        "Writing in Paris after the First World War, Marcel Mauss studied field reports of ceremonial exchanges from Polynesia to the Pacific Northwest to understand how societies cohere without modern commercial contracts.\n\nHe observed that presents look generous on the surface yet carry strict, unspoken rules. Accepting an item binds the recipient to give, receive, and repay, weaving families into enduring relationships that outlast any single transaction. Mauss called this binding cycle *obligatory reciprocity*, arguing that exchanged objects never become purely impersonal property because they continue to represent the social ties and duties of the people who gave them.",
+        "India’s gold-backed lending market has grown explosively into a mainstream financial pillar, as households pledge family gold to secure cash. That shift places an object governed by kinship duties inside a formal credit contract.\n\nIn Mauss’s framework, family heirlooms do more than store wealth; they hold generations together through ongoing duties of care, marriage, and inheritance. Suppose a household pledges inherited jewelry at a commercial lender for short-term liquidity. Unlike selling the metal outright, borrowing against it suggests an effort to unlock cash while eventually recovering the family item.\n\nYet a formal loan strips away social flexibility and introduces fixed repayment schedules.\n\nIf a borrower defaults and forfeits the pledged gold, the household loses more than collateral. It breaks an intergenerational chain of giving, imposing a lasting social cost on relatives whose standing and future ceremonial obligations depended on keeping that heirloom intact."
+      ],
+      "stickyNote": "Using a family heirloom as loan collateral tests whether cash deadlines will override older duties to kin.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Households might treat stored gold primarily as a private savings account rather than a sacred bond. Where banks or formal credit remain hard to access, families could buy and hold gold specifically for its liquidity in emergencies, making a collateralized loan a routine financial calculation rather than a crisis of kinship obligation."
+      },
+      "passageKey": "study55"
+    },
+    "news_aacb1c1ec0f6:daniel_kahneman": {
+      "thinkerId": "daniel_kahneman",
+      "editorialVersion": "v2",
+      "headline": "Pledging gold postpones the feeling of losing it",
+      "textsReferenced": [
+        "Maps of Bounded Rationality"
+      ],
+      "reading": [
+        "In late twentieth-century American psychology departments, standard economics still assumed that people calculate total wealth with calm consistency. Daniel Kahneman and Amos Tversky tested actual choices under uncertainty and mapped how human intuition regularly departs from those tidy equations.\n\nThey found that people rarely judge an option by their final net worth. Instead, people measure changes from a current baseline, or *reference point*, and feel a loss far more intensely than an equal gain. To avoid locking in a sure loss today, decision-makers often accept a riskier gamble tomorrow.",
+        "As India's gold-backed lending market becomes a mainstream financial pillar, a collateralized loan offers a revealing psychological bargain alongside its cash. Selling family gold raises immediate funds, yet it forces the owner to lock in a permanent loss relative to the baseline of still owning the jewelry.\n\nSuppose a household needs cash quickly and chooses between selling a gold bangle outright or pledging it for a loan. Selling registers immediately as giving up the asset forever. Borrowing lets the borrower keep the baseline intact in their mind: the gold is merely resting in a vault, waiting to be reclaimed.\n\nThat framing makes a loan feel safer than a sale, even though interest charges mount. If income falls short later, the household bears a steeper cost—paying borrowing fees and risking forfeiture of the very gold they tried not to lose."
+      ],
+      "stickyNote": "A loan against a prized possession lets us raise cash today while postponing the mental pain of giving it up.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Psychology may play second fiddle to market structure here. Unsecured loans often carry higher interest rates or stricter credit checks than gold-backed credit. If lenders simply price collateralized debt more cheaply and approve it faster, households pledging gold are responding sensibly to institutional terms rather than dodging the mental pain of a sale."
+      },
+      "passageKey": "royal1"
+    },
+    "news_aacb1c1ec0f6:ester_boserup": {
+      "thinkerId": "ester_boserup",
+      "editorialVersion": "v2",
+      "headline": "Idle wealth works harder only when people have to bear the cost",
+      "textsReferenced": [
+        "The Conditions of Agricultural Growth"
+      ],
+      "reading": [
+        "In mid-twentieth-century development debates, many economists feared fast-growing populations in Asia and Africa would swiftly outrun a fixed food supply. Danish economist Ester Boserup studied agrarian economies across these regions and flipped that causal arrow in 1965.\n\nFarmers rarely adopt demanding cultivation methods just because better techniques exist; leaving soil fallow requires far less labor than weeding and fertilizing constantly. When rising population density squeezes available land, communities shorten rest periods and work the same plots harder, a shift called *agricultural intensification*. Pressure forces extra output from existing assets, though at a higher ongoing cost per unit gained.",
+        "As India's gold-backed lending market grows explosively into a mainstream financial pillar, households are putting a dormant reserve to continuous economic work. Like fallow land, jewelry sitting in a drawer yields safety without ongoing management or expense.\n\nTurning that static metal into active liquidity parallels how pressured farmers work scarce soil harder. A household controls a fixed stock of family gold, just as a village controls bounded acreage. When immediate cash demands rise, families unlock capital from existing holdings rather than leaving them idle.\n\nYet squeezing active cash flow from a passive reserve carries an extra burden: instead of extra hours spent weeding and fertilizing, borrowers shoulder interest payments, valuation fees, and the administrative discipline of rolling over or repaying debt.\n\nOne difference changes the outcome. Overworked soil degrades gradually while staying in the farmer's hands, whereas a defaulted loan can sever ownership of the pledged gold outright."
+      ],
+      "stickyNote": "Putting an idle reserve to work unlocks immediate value, yet always demands ongoing upkeep.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Rising gold loans might reflect growing opportunity rather than mounting household strain. If surging global bullion prices simply increased the cash value of existing jewelry, or if lenders built smoother branch networks, families could be tapping newly enlarged wealth for profitable investments rather than working scarce reserves harder under economic pressure."
+      },
+      "passageKey": "study45"
+    }
+  }
+}
