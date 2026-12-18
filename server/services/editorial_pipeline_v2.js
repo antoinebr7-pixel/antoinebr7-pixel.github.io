@@ -244,7 +244,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   const refs=[];
   if (articleExcerpt && /^https:\/\//.test(url) && URL.canParse(url)) refs.push({sourceId:0,url,excerpt:articleExcerpt});
   const source={title,articleExcerpt,factBrief,snippet,refs};
-  const fingerprint=createHash('sha256').update('royalhare-1').update(JSON.stringify(source)).digest('hex');
+  const fingerprint=createHash('sha256').update('royalhare-2').update(JSON.stringify(source)).digest('hex');
   if(checkpoint.fingerprint!==fingerprint) {
     Object.assign(checkpoint,{fingerprint,route:null,pool:[],approved:{}});
   }
@@ -253,7 +253,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   const distinct=(a,b)=>a.id!==b.id && a.hook.trim().toLowerCase()!==b.hook.trim().toLowerCase();
   const canLead=(a,items)=>a.role==='recommended' &&
     items.some(b=>b.role==='recommended' && distinct(a,b) &&
-      items.some(c=>c.role==='blindsided' && distinct(a,c) && distinct(b,c)));
+      items.some(c=>distinct(a,c) && distinct(b,c)));
   for(let attempt=1;!checkpoint.route && attempt<=2;attempt++) {
     const batch=await ask('route',{directory,...source,feedback});
     if(!clean(batch?.newsSummary) || !Array.isArray(batch.candidates))
@@ -266,22 +266,24 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     if(pool.some(a=>canLead(a,pool))) break;
     if(attempt===2) return stop('route','incomplete_trio');
     feedback={newsSummary:route.newsSummary,excludeIds:pool.map(c=>c.id),
-      needed:!blindsided?'blindsided':recommended<2?'recommended':'distinct thinkers and concepts'};
+      needed:recommended<2?'recommended':'distinct thinkers and concepts'};
   }
   Object.assign(checkpoint,{route,pool});
   // Resume only approved slots against identical source material and the same shortlist.
   pool=[...pool].sort((a,b)=>Number(!!checkpoint.approved[b.id])-Number(!!checkpoint.approved[a.id]));
   const selection={editorialVersion:'v2',newsSummary:route.newsSummary,recommended:[]};
   const readings={},used=new Set(),essays=[];
-  for(const role of ['recommended','recommended','blindsided']) {
+  for(const role of ['recommended','recommended','third']) {
     let accepted=false;
     for(let n=0;n<2;n++) {
       const available=pool.filter(p=>!used.has(p.id) &&
         selection.recommended.every(x=>distinct(p,{id:x.thinkerId,hook:x.hook})));
-      const pick=available.find(p=>p.role===role && (role==='blindsided' ||
-        (selection.recommended.length===0
-          ? canLead(p,available)
-          : available.some(q=>q.role==='blindsided' && distinct(p,q)))));
+      // Prefer a vetted challenge. A replacement must pass its own review.
+      const pick=role==='third'
+        ? (available.find(p=>checkpoint.approved[p.id]) ??
+           available.find(p=>p.role==='blindsided') ?? available[0])
+        : available.find(p=>p.role==='recommended' && (essays.length===0
+          ? canLead(p,available) : available.some(q=>distinct(p,q))));
       if (!pick) return stop('route','no_distinct_candidate',{role,completed:essays.length});
       used.add(pick.id);
       let reading=checkpoint.approved[pick.id];
@@ -299,11 +301,11 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
       if (!reading) continue;
       const {name,lifespan,discipline,country,school,isPolymath,isGiant,portrait}=THINKER_MAP[pick.id];
       const meta={thinkerId:pick.id,name,lifespan,discipline,country,school,isPolymath,isGiant,portrait,hook:pick.hook};
-      if(role==='recommended') selection.recommended.push({...meta,whySelected:pick.reason});
+      if(pick.role==='recommended') selection.recommended.push({...meta,whySelected:pick.reason});
       else selection.blindsided={...meta,whyBlindsided:pick.reason};
       readings[news.id+':'+pick.id]=reading;
       checkpoint.approved[pick.id]=reading;
-      essays.push({...reading,name,role});
+      essays.push({...reading,name,role:pick.role});
       accepted=true;
       break;
     }
@@ -334,7 +336,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     if(attempt===3) return stop('comparison','retries_exhausted');
     comparisonFeedback={invalid,instruction:'Regenerate the comparison. Select one numeric anchor id from each thinker’s own anchors array.'};
   }
-  for (const pick of [...selection.recommended, selection.blindsided]) {
+  for (const pick of [...selection.recommended, selection.blindsided].filter(Boolean)) {
     pick.hook=readings[news.id+':'+pick.thinkerId].headline;
     pick[pick===selection.blindsided?'whyBlindsided':'whySelected']=c.cards[pick.thinkerId];
   }

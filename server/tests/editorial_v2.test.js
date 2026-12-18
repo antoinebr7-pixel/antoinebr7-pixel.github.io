@@ -42,11 +42,11 @@ function comparison(x) {
   return {counterevidence:'Check the vote.',sharedBlindSpot:'Absent voters.',
     cards:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.stickyNote]))};
 }
-function simulation(reject) {
+function simulation(reject,options=candidates) {
   let calls=0;
   const ask=async(stage,x)=>{
     calls++;
-    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='route') return {newsSummary:'Summary',candidates:options};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:critique(x);
     return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
@@ -108,12 +108,12 @@ test('comparison retries reuse approved readings and stop after three attempts',
     assert.ok(!JSON.stringify(logs).includes(draft.application));
   }
 });
-test('repair missing role before drafting or withhold without spending on essays',async()=>{
+test('repair incomplete trio before drafting or withhold without spending on essays',async()=>{
   for(const repair of [true,false]) {
     const stages=[];
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
-      if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,3)};
+      if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,2)};
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
       return {...comparison(x),relationship:'levels',disagreement:'Different levels',anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
@@ -270,4 +270,19 @@ test('punchy headlines are flexible and exact copy failures are reported',async(
   assert.match(result.reading[1],/\n\n/);
   assert.ok(copyIssues({...draft,headline:'Short'}).includes('headline_word_count (4–12)'));
   assert.ok(copyIssues({...draft,stickyNote:'First. Second.'}).includes('sticky_note_must_be_one_sentence'));
+});
+
+test('three distinct perspectives require no forced challenge or extra routing',async()=>{
+  const {result,calls}=await simulation(()=>false,candidates.slice(0,3))('Test');
+  assert.equal(calls,8);
+  assert.equal(result.selection.recommended.length,3);
+  assert.equal(result.selection.blindsided,undefined);
+  assert.ok(result.selection.recommended.every(p=>p.whySelected));
+});
+test('a failed challenge can be replaced by a separately reviewed perspective',async()=>{
+  const {result}=await simulation(x=>x.role==='blindsided')('Test');
+  assert.equal(result.selection.recommended.length,3);
+  assert.equal(result.selection.blindsided,undefined);
+  assert.ok(result.readings['demo:john_locke']);
+  assert.ok(!result.readings['demo:david_hume']);
 });

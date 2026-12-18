@@ -266,6 +266,8 @@ export async function enrichStoryContext({
         '',
         'Write 4-6 concise, strictly factual bullets summarizing:',
         '1. What the article actually reports and what its central thesis is.',
+        'For research, verify the original study when accessible. Give population, location, dates, measured outcome, magnitude and review status where known. Compare earlier evidence and methods when relevant.',
+        'Distinguish allegations, findings, stated reasons and inferred motives. Identify a concrete consequence for people affected.',
         '2. Explicit clarification of any pun, irony, or wordplay in the headline (e.g., if "a problem AI can\'t solve" refers to a classroom/institutional dilemma rather than an unsolvable equation).',
         '3. Key named actors, institutions, and recent real-world developments it builds upon.',
         'If verified public details are scarce, state only what is established and note the gap. Never invent or guess.',

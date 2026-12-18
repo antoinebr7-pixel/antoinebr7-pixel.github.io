@@ -47,21 +47,23 @@ jobs:
             echo "No edition-archive branch yet; using repository seed."
           fi
 
-      - name: Refresh static edition archive (schedule or manual dispatch only)
+      - name: Refresh static edition archive (schedule, dispatch or marked push)
+        id: edition
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EDITION_MAX_NEW: '5'
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name == 'push' && !(contains(github.event.head_commit.message, '[refresh edition]') && github.run_attempt == 1) }}" = "true" ]; then
             node server/scripts/build_static_edition.js --skip-refresh
           else
             node server/scripts/build_static_edition.js --if-configured
+            echo "refreshed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Persist updated archive to edition-archive branch
-        if: github.event_name != 'push'
+        if: steps.edition.outputs.refreshed == 'true'
         run: |
           ARCHIVE_DIR="/tmp/atlas-archive-push"
           rm -rf "$ARCHIVE_DIR"
