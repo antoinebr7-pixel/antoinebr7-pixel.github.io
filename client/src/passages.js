@@ -1,3 +1,4 @@
+import studyPassages from './studyPassages.js';
 import quotations from './quotations.js';
 // Only transcribed passages with an edition and a locator can appear as quotations.
 export const passages = {
@@ -114,7 +115,7 @@ export function candidatesFor(id) {
   const list=[...quotations[id]];
   if (passages[id]) list.push(legacy(passages[id],'primary',tags[id]));
   if (id==='friedrich_nietzsche') list.push(legacy(lastMan,'lastMan','comfort complacency happiness'));
-  return list;
+  return [...list,...(studyPassages[id] || [])];
 }
 
 const aliases = {
@@ -153,6 +154,7 @@ export function selectPassage(id,reading) {
   const body=new Set(terms(reading.reading));
   let best=null, high=-Infinity;
   for (const p of candidatesFor(id)) {
+    if (p.key.startsWith("study")) continue; // Preserve legacy automatic quotation choices.
     const length=p.text.split(/\s+/).length;
     let score=(cited(p,works)?4:0)+Math.min(length,12)/4-(length<4?10:length<6?5:0);
     for (const t of new Set(terms(p.concepts))) {

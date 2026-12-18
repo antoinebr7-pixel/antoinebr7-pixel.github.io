@@ -1,12 +1,12 @@
 const lesson='A promise can change how people cooperate long before anyone tests whether it will be kept. One account explains how trust develops, another shows how shared expectations spread, and the third asks who can afford to wait. The same public commitment may carry very different costs for each person.';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ProviderFailure,validSynthesis,compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
+import {validLogic,ProviderFailure,validSynthesis,compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
 import {profiles,profilesFor} from '../config/thinker_profiles.js';
 import {THINKERS} from '../config/thinkers.js';
 
 const decision=(r,d)=>evaluate(r,d,news);
-const checks={grounding:{pass:true,certaintyPreserved:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,reason:'Original domain'},blindSpot:{pass:true,fit:'challenges',reply:'Strongest defense',reason:'Constraint remains'}};
+const checks={grounding:{pass:true,certaintyPreserved:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,mode:'direct',mechanism:'Voting records preferences',boundary:'Private preferences may differ',reason:'Original domain'},blindSpot:{pass:true,fit:'challenges',reply:'Strongest defense',reason:'Constraint remains'}};
 const review={passageKey:'primary',passageReason:'persistence',checks,scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
   claims:[{claim:'Example',type:'article',support:'excerpt',supported:true}],criticalFailures:[],objections:[]};
 const draft={headline:'These six words test the mechanism',idea:'A dispute arose. Courts intervened.\n\nAn idea.',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
@@ -39,6 +39,10 @@ function writeFixture(x) {
     stickyNote:'A specific takeaway for '+x.hook+'.',objection:'A competing explanation for '+x.hook+'.'};
 }
 function critique(x) { return {...review,passageKey:x.passages[0].key}; }
+function logicPass(x) {
+  return {pass:true,complete:true,tests:[{thinkerId:x.essays[0].thinkerId,outcome:x.counterevidence,
+    claimed:'inconclusive',expected:'inconclusive',reason:'The vote cannot establish intent.'}]};
+}
 function comparison(x) {
   return {counterevidence:'Check the vote.',sharedBlindSpot:'Absent voters.',
     cards:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.stickyNote]))};
@@ -47,6 +51,7 @@ function simulation(reject,options=candidates) {
   let calls=0;
   const ask=async(stage,x)=>{
     calls++;
+    if(stage==='logicReview') return logicPass(x);
     if(stage==='route') return {newsSummary:'Summary',candidates:options};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:critique(x);
@@ -56,7 +61,7 @@ function simulation(reject,options=candidates) {
 }
 test('one rewrite before one replacement, no repeated successful slot',async()=>{
   const {result,calls}=await simulation(x=>x.hook==='plato')('Test');
-  assert.equal(calls,12);
+  assert.equal(calls,13);
   assert.equal(Object.keys(result.readings).length,3);
   assert.ok(result.readings['demo:john_locke']);
   assert.ok(!JSON.stringify(result).includes('scores'));
@@ -66,11 +71,11 @@ test('withhold after both attempts fail',async()=>{
   assert.equal(result,null);
   assert.equal(calls,9);
 });
-test('ten offline smoke fixtures with eight stages per story',async()=>{
+test('ten offline smoke fixtures with nine stages per story',async()=>{
   for(const topic of ['banks','software','AI regulation','agriculture','social media','reform','cities','negotiations','consumers','aid']) {
     const {result,calls}=await simulation(()=>false)(topic);
     assert.equal(result.selection.relationship,'levels');
-    assert.equal(calls,8);
+    assert.equal(calls,9);
   }
 });
 test('80 weighted passes, below 80 or accuracy below 85 requires revision',()=>{
@@ -95,6 +100,7 @@ test('comparison retries reuse approved readings and stop after three attempts',
     const stages=[],logs=[];
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
+      if(stage==='logicReview') return logicPass(x);
       if(stage==='route') return {newsSummary:'Summary',candidates};
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
@@ -114,6 +120,7 @@ test('repair incomplete trio before drafting or withhold without spending on ess
     const stages=[];
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
+      if(stage==='logicReview') return logicPass(x);
       if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,2)};
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
@@ -159,6 +166,7 @@ test('a failed blind spot reaches the writer and requires a second review',async
   let reviews=0,rewrites=0;
   const failed={...checks,blindSpot:{pass:false,reason:'Opacity alone is insufficient',reply:'Outputs remain testable'}};
   const result=await compose({...news,title:'Oversight'},[],async(stage,x)=>{
+    if(stage==='logicReview') return logicPass(x);
     if(stage==='route') return {newsSummary:'Summary',candidates};
     if(stage==='writer'){
       if(x.feedback){
@@ -186,6 +194,7 @@ test('evidence repairs reuse essays and invented evidence still fails',async()=>
   for (const valid of [true,false]) {
     let writes=0,repairs=0;
     const result=await compose(news,[],async(stage,x)=>{
+      if(stage==='logicReview') return logicPass(x);
       if(stage==='route') return {newsSummary:'Summary',candidates};
       if(stage==='writer'){writes++;return {...writeFixture(x)};}
       if(stage==='critic') return {...critique(x),checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
@@ -220,6 +229,7 @@ test('approved slots survive an interrupted story and expire on source change',a
   const checkpoint={};
   let drafts=0,fail=true;
   const ask=async(stage,x)=>{
+    if(stage==='logicReview') return logicPass(x);
     if(stage==='route') return {newsSummary:'Summary',candidates};
     if(stage==='writer'){
       if(++drafts===2 && fail) throw Error('interrupted');
@@ -239,6 +249,7 @@ test('approved slots survive an interrupted story and expire on source change',a
 test('comparison accepts numbered passages only from each finished essay',async()=>{
   let comparisons=0;
   const result=await compose(news,[],async(stage,x)=>{
+    if(stage==='logicReview') return logicPass(x);
     if(stage==='route') return {newsSummary:'Summary',candidates};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return critique(x);
@@ -275,7 +286,7 @@ test('punchy headlines are flexible and exact copy failures are reported',async(
 
 test('three distinct perspectives require no forced challenge or extra routing',async()=>{
   const {result,calls}=await simulation(()=>false,candidates.slice(0,3))('Test');
-  assert.equal(calls,8);
+  assert.equal(calls,9);
   assert.equal(result.selection.recommended.length,3);
   assert.equal(result.selection.blindsided,undefined);
   assert.ok(result.selection.recommended.every(p=>p.whySelected));
@@ -301,6 +312,7 @@ test('a technically failed senior review uses the initial critique and still req
     const stages=[],logs=[];
     const ask=async(stage,x)=>{
       stages.push([stage,x.hook]);
+      if(stage==='logicReview') return logicPass(x);
       if(stage==='route') return {newsSummary:'Summary',candidates};
       if(stage==='writer') {
         if(x.hook==='aristotle' && x.feedback)
@@ -334,4 +346,47 @@ test('truncated provider responses are logged as such and never accepted',async 
   const result=await callLlmJson({models:['gemini-3-flash-preview','gemini-3.1-flash-lite'],reportFailure:x=>failures.push(x),runtimeKeys:{geminiApiKey:'test'},systemPrompt:'test',userPrompt:'test'});
   assert.equal(failures[0].reason,'output_truncated');
   assert.equal(result.model,'gemini-3.1-flash-lite');
+});
+
+test('a bare analogy or a repeated mechanism masquerading as a limit requires revision',()=>{
+  for(const boundary of ['',checks.scope.mechanism]) {
+    assert.equal(decision({...review,checks:{...checks,scope:{...checks.scope,mode:'analogy',boundary}}}),'revise');
+  }
+});
+test('a direction mismatch fails even with an overall pass and cannot be hidden by unrelated evidence',()=>{
+  const essays=[{thinkerId:'machiavelli'}], text='Higher fines reduced leakage.';
+  const t={thinkerId:'machiavelli',outcome:text,reason:'Behavior responds to cost.',claimed:'supports',expected:'supports'};
+  const ok=change=>validLogic({complete:true,pass:true,tests:[{...t,...change}]},text,essays);
+  assert.ok(ok({}));
+  assert.ok(!ok({claimed:'weakens'}));
+  assert.ok(!ok({expected:'inconclusive'}));
+  assert.ok(!ok({outcome:'A different observation'}));
+  assert.ok(!ok({thinkerId:'new'}));
+  assert.ok(!validLogic({pass:true,complete:true,tests:[]},text,essays));
+});
+test('reversed inference repairs only the evidence and withholds if still wrong',async()=>{
+  for(const recover of [true,false]) {
+    const stages=[];
+    const result=await compose(news,[],async(stage,x)=>{
+      stages.push(stage);
+      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='writer'){
+        assert.ok(x.passages.every(p=>p.chapter && p.concepts.length));
+        return writeFixture(x);
+      }
+      if(stage==='critic') return critique(x);
+      if(stage==='logicReview'){
+        const r=logicPass(x);
+        if(!recover || x.counterevidence==='Check the vote.') r.tests[0].claimed='supports';
+        return r;
+      }
+      if(stage==='repairEvidence') return {counterevidence:'A public vote alone cannot reveal private motives.',disagreement:'Discard this.'};
+      return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.anchors[0].id]))};
+    });
+    assert.equal(!!result,recover);
+    if(recover) assert.equal(result.selection.disagreement,lesson);
+    assert.equal(stages.filter(x=>x==='writer').length,3);
+    assert.equal(stages.filter(x=>x==='comparison').length,1);
+    assert.equal(stages.filter(x=>x==='repairEvidence').length,recover?1:2);
+  }
 });

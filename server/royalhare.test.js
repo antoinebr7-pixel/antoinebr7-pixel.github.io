@@ -65,9 +65,11 @@ test('cards follow approved essays and incomplete comparisons are withheld',asyn
     }
     if(stage==='critic') return {criticalFailures:[],claims:[{claim:articleExcerpt,supported:true,support:articleExcerpt,type:'fact'}],
       checks:{grounding:{pass:true,certaintyPreserved:true,evidence:articleExcerpt,reason:'reported'},
-        scope:{pass:true,reason:'bounded'},blindSpot:{pass:true,fit:'challenges',reply:'defense',reason:'challenge'}},
+        scope:{pass:true,mode:'direct',mechanism:'Voting records preferences',boundary:'Private preferences may differ',reason:'bounded'},blindSpot:{pass:true,fit:'challenges',reply:'defense',reason:'challenge'}},
       objections:[],passageKey:input.passages[0].key,passageReason:'Relevant.',
       scores:{fidelity:95,relevance:95,accuracy:95,originality:95,counterargument:95,writing:95}};
+    if(stage==='logicReview') return {pass:true,complete:true,tests:[{thinkerId:input.essays[0].thinkerId,
+      outcome:input.counterevidence,claimed:'inconclusive',expected:'inconclusive',reason:'Cannot show motive.'}]};
     assert.equal(stage,'comparison');
     assert.equal(drafts,3);
     const c={cards:{},anchors:{},relationship:'levels',disagreement:lesson,counterevidence:'Observe a vote.',sharedBlindSpot:'Missing voices.'};
