@@ -1,7 +1,7 @@
 const lesson='A promise can change how people cooperate long before anyone tests whether it will be kept. One account explains how trust develops, another shows how shared expectations spread, and the third asks who can afford to wait. The same public commitment may carry very different costs for each person.';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validSynthesis,compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
+import {ProviderFailure,validSynthesis,compose,decision as evaluate,finalize} from '../services/editorial_pipeline_v2.js';
 import {profiles,profilesFor} from '../config/thinker_profiles.js';
 import {THINKERS} from '../config/thinkers.js';
 
@@ -294,4 +294,44 @@ test('educational synthesis can explain agreement but rejects appended roleplay 
   assert.ok(!validSynthesis(lesson+' '+lesson));
   assert.ok(!validSynthesis('Too short.'));
   assert.ok(!validSynthesis(lesson+' An extra sentence. An extra sentence.'));
+});
+
+test('a technically failed senior review uses the initial critique and still requires reapproval',async()=>{
+  for(const invalidShape of [false,true]) {
+    const stages=[],logs=[];
+    const ask=async(stage,x)=>{
+      stages.push([stage,x.hook]);
+      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='writer') {
+        if(x.hook==='aristotle' && x.feedback)
+          assert.match(x.feedback.issues,/accuracy/);
+        return writeFixture(x);
+      }
+      if(stage==='critic') {
+        ask.lastModel='gemini-3.1-flash-lite';
+        if(x.hook==='aristotle' && stages.filter(([s,h])=>s==='critic' && h===x.hook).length===1)
+          return {...critique(x),scores:{...review.scores,accuracy:75}};
+        return critique(x);
+      }
+      if(stage==='seniorCritic') {
+        if(invalidShape) return {};
+        throw new ProviderFailure('Unavailable seniorCritic');
+      }
+      return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
+    };
+    const result=await compose(news,[],ask,e=>logs.push(e));
+    assert.ok(result.readings['demo:aristotle']);
+    assert.equal(stages.filter(([s,h])=>s==='writer'&&h==='aristotle').length,2);
+    assert.equal(stages.filter(([s,h])=>s==='critic'&&h==='aristotle').length,2);
+    assert.ok(logs.some(x=>x.stage==='seniorCritic'&&x.reason.includes('use_first_review')));
+  }
+});
+test('truncated provider responses are logged as such and never accepted',async t=>{
+  const {callLlmJson}=await import('../services/llm_client.js');
+  const failures=[];
+  let n=0;
+  t.mock.method(globalThis,'fetch',async()=>Response.json({choices:[{finish_reason:++n===1?'length':'stop',message:{content:'{"ok":true}'}}]}));
+  const result=await callLlmJson({models:['gemini-3-flash-preview','gemini-3.1-flash-lite'],reportFailure:x=>failures.push(x),runtimeKeys:{geminiApiKey:'test'},systemPrompt:'test',userPrompt:'test'});
+  assert.equal(failures[0].reason,'output_truncated');
+  assert.equal(result.model,'gemini-3.1-flash-lite');
 });

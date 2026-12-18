@@ -121,7 +121,13 @@ async function callOpenAiCompat({
   const data = await res.json();
   settle?.(data);
   recordUsage(data);
-  const content = data?.choices?.[0]?.message?.content;
+  const choice = data?.choices?.[0];
+  if(choice?.finish_reason==='length') {
+    const error=new Error('Model output reached token limit');
+    error.code='output_truncated';
+    throw error;
+  }
+  const content = choice?.message?.content;
   if (!content || typeof content !== 'string') {
     throw new Error(`Empty response from model ${model}`);
   }
@@ -335,7 +341,7 @@ export async function callLlmJson({
           if(err instanceof BudgetStop) throw err;
           const msg = String(err?.message || '');
           const status=msg.match(/^HTTP (\d+)/)?.[1];
-          const reason=status ? 'http_'+status : /timeout|timed out|abort/i.test(err.name+' '+msg) ?
+          const reason=err.code==='output_truncated' ? err.code : status ? 'http_'+status : /timeout|timed out|abort/i.test(err.name+' '+msg) ?
             'timeout' : msg.startsWith('Empty response') ? 'empty_response' :
             err instanceof SyntaxError ? 'malformed_response' : 'transport_error';
           reportFailure?.({model,reason});

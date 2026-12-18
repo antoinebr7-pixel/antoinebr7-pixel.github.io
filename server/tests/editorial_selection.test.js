@@ -78,3 +78,28 @@ test('a story without major news keywords can reach the bounded review',async()=
   assert.equal(batch.length,30);
   assert.ok(batch.some(s=>s.id==='odd'));
 });
+
+test('an explainer about an already published proposal cannot bypass deduplication as a resumed story',()=>{
+  const prior={id:'old-lords',title:'The UK’s House of Lords Survived Centuries. Is This How It Ends?',snippet:'Prime minister announces plans to replace the upper chamber',editorialEvent:'UK proposal to replace House of Lords'};
+  const resumed={id:'explain',title:'What Is the House of Lords and What Does It Do?',snippet:'The British government plans to abolish the second chamber.'};
+  const pending={explain:{approved:{a:{}}}};
+  const rows=[review('explain',90,'power',null,'old-lords')];
+  assert.equal(rankCandidates([resumed],[prior],rows,pending).length,0);
+  assert.equal(rankCandidates([resumed],[prior],[],pending).length,0);
+  assert.equal(rankCandidates([resumed],[prior],[review('explain',90,'power','UK proposal to replace House of Lords')],pending).length,0);
+  const newEvent={id:'later',title:'Commons vote approves new Senate law'};
+  assert.equal(rankCandidates([newEvent],[prior],[review('later',90,'power','Commons passes Senate law')]).length,1);
+});
+test('a single affordable resumed story must undergo a new commissioning review',async()=>{
+  const budget=createBudget({},Date.parse('2026-12-18T15:00:00Z'),2);
+  budget.state.pending.routine={approved:{a:{},b:{}}};
+  budget.state.spent=1800000;
+  let calls=0;
+  const ranked=await selectEditorialStories([news[0]],[{id:'old',title:'Previous report'}],budget,5,async args=>{
+    calls++;
+    assert.equal(JSON.parse(args.userPrompt).candidates[0].resume,true);
+    return {data:{reviews:[review('routine',90,'economy',null,'old')]}};
+  });
+  assert.equal(calls,1);
+  assert.equal(ranked.length,0);
+});

@@ -159,6 +159,7 @@ function sanitizeStoryForEdition(story, selection, { addedAt, thinkerIds } = {})
     addedAt: addedAt || story.addedAt || new Date().toISOString(),
     snippet,
     category: story.category,
+    ...(story.editorialEvent ? { editorialEvent: story.editorialEvent } : {}),
     thinkerIds: Array.isArray(thinkerIds) ? thinkerIds : story.thinkerIds || [],
   };
 }
@@ -399,7 +400,7 @@ async function run() {
   );
 
   const ranked = await selectEditorialStories(unseen, archivedStories, budget, Math.min(15, MAX_NEW_STORIES*3));
-  const candidateBuffer = ranked.map(x=>x.story);
+  const candidateBuffer = ranked.map(x=>({...x.story, editorialEvent:x.event}));
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
 
