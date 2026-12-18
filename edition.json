@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T21:57:56.092Z",
+  "generatedAt": "2026-12-18T22:36:09.397Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 1,
-  "totalStories": 132,
+  "lastRefreshAdded": 2,
+  "totalStories": 134,
   "categories": [
     "All",
     "World",
@@ -13,9 +13,13 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "niccolo_machiavelli",
-    "ibn_khaldun",
+    "john_locke",
+    "alexis_de_tocqueville",
     "max_weber",
+    "albert_hirschman",
+    "niccolo_machiavelli",
+    "james_c_scott",
+    "ibn_khaldun",
     "erving_goffman",
     "bronislaw_malinowski",
     "friedrich_hayek",
@@ -23,7 +27,6 @@
     "rene_descartes",
     "joseph_schumpeter",
     "thomas_hobbes",
-    "albert_hirschman",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
     "daniel_kahneman",
@@ -41,8 +44,6 @@
     "thomas_schelling",
     "david_hume",
     "nagarjuna",
-    "james_c_scott",
-    "john_locke",
     "mary_douglas",
     "john_stuart_mill",
     "plato",
@@ -65,7 +66,47 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "john_locke": [
+      "news_b8ac8cb84ffb",
+      "news_e2aca2abddcc",
+      "news_c5b7fd78c6fe",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "alexis_de_tocqueville": [
+      "news_b8ac8cb84ffb"
+    ],
+    "max_weber": [
+      "news_b8ac8cb84ffb",
+      "news_cc6b9b0a3f66",
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "albert_hirschman": [
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
     "niccolo_machiavelli": [
+      "news_83cc098c403c",
       "news_cc6b9b0a3f66",
       "news_9366106f2fea",
       "news_70fde036e144",
@@ -85,6 +126,12 @@
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
+    ],
+    "james_c_scott": [
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
     ],
     "ibn_khaldun": [
       "news_cc6b9b0a3f66",
@@ -108,25 +155,6 @@
       "news_3bdfe4c0afce",
       "news_ce7faf18797b",
       "news_3026155f49ff"
-    ],
-    "max_weber": [
-      "news_cc6b9b0a3f66",
-      "news_6d2161ebfdea",
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "erving_goffman": [
       "news_05f461b2e565"
@@ -217,9 +245,6 @@
       "news_f424e1cf7230",
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
-    ],
-    "albert_hirschman": [
-      "news_6d2161ebfdea"
     ],
     "ludwig_wittgenstein": [
       "news_6d2161ebfdea",
@@ -359,22 +384,6 @@
     "nagarjuna": [
       "news_747527e5b3eb",
       "news_02c2637af5a5"
-    ],
-    "james_c_scott": [
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
-    "john_locke": [
-      "news_e2aca2abddcc",
-      "news_c5b7fd78c6fe",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
     ],
     "mary_douglas": [
       "news_265688612e7d",
@@ -563,6 +572,36 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_b8ac8cb84ffb",
+      "title": "What Is the House of Lords and What Does It Do?",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/world/uk/what-is-the-house-of-lords-and-what-does-it-do-1c680f4c?mod=rss_worldnews",
+      "publishedAt": "2026-12-18T12:52:00.000Z",
+      "addedAt": "2026-12-18T22:36:09.397Z",
+      "snippet": "The British government plans to abolish the second chamber where nobility, bishops and men and women of note have scrutinized legislation for centuries.",
+      "category": "World",
+      "thinkerIds": [
+        "john_locke",
+        "alexis_de_tocqueville",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_83cc098c403c",
+      "title": "Chip Makers Have Dodged Accountability for Years. Will Nvidia Be Different?",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/17/business/economy/chips-china-russia-nvidia.html",
+      "publishedAt": "2026-12-17T14:44:48.000Z",
+      "addedAt": "2026-12-18T22:36:09.397Z",
+      "snippet": "The United States has long restricted exports to its rivals. But chips continue to end up in the hands of China and Russia, with little penalty.",
+      "category": "Economy",
+      "thinkerIds": [
+        "albert_hirschman",
+        "niccolo_machiavelli",
+        "james_c_scott"
+      ]
+    },
     {
       "id": "news_cc6b9b0a3f66",
       "title": "The UK’s House of Lords Survived Centuries. Is This How It Ends?",
@@ -2546,114 +2585,125 @@
   ],
   "editorialBudget": {
     "pending": {
-      "news_b8ac8cb84ffb": {
-        "expires": 1797713002113,
-        "fingerprint": "f696617e02b2f89e2aaabca83d9ff87b46bac52b950e6ba9153375c15057aa88",
+      "news_aacb1c1ec0f6": {
+        "expires": 1797719958440,
+        "fingerprint": "1c3bb4b6550e26f4ce161f6559e96dc593f8c777b82bb2ffbfeb8e04f18cfe3b",
         "route": {
-          "newsSummary": "Prime Minister Andy Burnham has proposed abolishing the House of Lords to replace it with an elected Senate of the Nations and Regions. This 10-year plan aims to decentralize power, though it faces criticism for potentially weakening legislative scrutiny and constitutional stability.",
-          "tension": "The conflict between the democratic mandate for institutional modernization and the preservation of established checks and balances that rely on non-partisan, unelected scrutiny.",
+          "newsSummary": "Indian households are increasingly using family gold as collateral for loans to meet immediate financial needs. This trend reflects a shift in how traditional assets are leveraged to navigate current economic pressures.",
+          "tension": "Does the conversion of ancestral wealth into liquid capital signal a pragmatic adaptation to economic necessity or the erosion of long-term financial security?",
           "candidates": [
             {
-              "id": "karl_popper",
+              "id": "marcel_mauss",
               "role": "recommended",
-              "hook": "Can we test this reform before implementation?",
-              "reason": "Popper emphasizes piecemeal social engineering, suggesting that large-scale systemic changes like abolishing a chamber are dangerous because they cannot be easily reversed or corrected if they fail.",
+              "hook": "What obligation accompanies the gift?",
+              "reason": "Gold often functions as a store of social and familial obligation rather than mere currency, and pledging it shifts the nature of these intergenerational bonds.",
               "mechanism": 85,
               "specificity": 70,
               "originality": 60,
               "contrast": 75
             },
             {
-              "id": "ibn_khaldun",
+              "id": "albert_hirschman",
               "role": "recommended",
-              "hook": "Does this reform replenish or exhaust solidarity?",
-              "reason": "Khaldun focuses on asabiyyah, or social cohesion; he would analyze whether replacing an established institution with a new elected body strengthens the state's foundation or merely shifts the site of political competition.",
+              "hook": "Who loses a voice when dissatisfied members leave?",
+              "reason": "Borrowing against assets allows households to exit immediate financial distress without abandoning their social position, potentially masking systemic economic dissatisfaction.",
               "mechanism": 75,
               "specificity": 65,
               "originality": 80,
+              "contrast": 70
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "What replenishes solidarity as power becomes secure?",
+              "reason": "The reliance on family gold highlights the role of kinship networks as the primary safety net when formal institutional support is insufficient.",
+              "mechanism": 80,
+              "specificity": 60,
+              "originality": 70,
               "contrast": 85
             },
             {
-              "id": "alexis_de_tocqueville",
+              "id": "thomas_malthus",
               "role": "recommended",
-              "hook": "Will election improve or degrade civic participation?",
-              "reason": "Tocqueville examines how institutional structures shape the habits of a nation; he would question if an elected Senate fosters genuine civic engagement or simply creates a new class of professional politicians.",
-              "mechanism": 80,
+              "hook": "Which check limits expansion relative to subsistence?",
+              "reason": "The trend illustrates how households manage the gap between rising costs and stagnant income by liquidating stored subsistence assets.",
+              "mechanism": 70,
               "specificity": 75,
-              "originality": 70,
-              "contrast": 65
-            },
-            {
-              "id": "max_weber",
-              "role": "recommended",
-              "hook": "How does formal authority change personal judgment?",
-              "reason": "Weber analyzes the transition from traditional authority to rational-legal authority; he would evaluate whether the shift to an elected chamber increases bureaucratic efficiency at the cost of independent, non-partisan expertise.",
-              "mechanism": 90,
-              "specificity": 80,
               "originality": 65,
-              "contrast": 70
+              "contrast": 80
             }
           ]
         },
         "pool": [
           {
-            "id": "alexis_de_tocqueville",
+            "id": "maimonides",
             "role": "recommended",
-            "hook": "Will election improve or degrade civic participation?",
-            "reason": "Tocqueville examines how institutional structures shape the habits of a nation; he would question if an elected Senate fosters genuine civic engagement or simply creates a new class of professional politicians.",
-            "mechanism": 80,
+            "hook": "Preventing future dependence through asset management",
+            "reason": "Maimonides prioritizes the preservation of independence. He would view the liquidation of gold as a failure of long-term planning that increases the risk of future poverty.",
+            "mechanism": 70,
             "specificity": 75,
-            "originality": 70,
-            "contrast": 65,
-            "rank": 78.2109285686243
+            "originality": 85,
+            "contrast": 95,
+            "rank": 80.39736538661565
           },
           {
-            "id": "max_weber",
+            "id": "marcel_mauss",
             "role": "recommended",
-            "hook": "How does formal authority change personal judgment?",
-            "reason": "Weber analyzes the transition from traditional authority to rational-legal authority; he would evaluate whether the shift to an elected chamber increases bureaucratic efficiency at the cost of independent, non-partisan expertise.",
-            "mechanism": 90,
-            "specificity": 80,
-            "originality": 65,
-            "contrast": 70,
-            "rank": 75.71512434880513
-          },
-          {
-            "id": "karl_popper",
-            "role": "recommended",
-            "hook": "Can we test this reform before implementation?",
-            "reason": "Popper emphasizes piecemeal social engineering, suggesting that large-scale systemic changes like abolishing a chamber are dangerous because they cannot be easily reversed or corrected if they fail.",
+            "hook": "What obligation accompanies the gift?",
+            "reason": "Gold often functions as a store of social and familial obligation rather than mere currency, and pledging it shifts the nature of these intergenerational bonds.",
             "mechanism": 85,
             "specificity": 70,
             "originality": 60,
             "contrast": 75,
-            "rank": 70.15965387950337
+            "rank": 78.61792364218522
+          },
+          {
+            "id": "ibn_khaldun",
+            "role": "recommended",
+            "hook": "Solidarity relies on shared assets and history",
+            "reason": "Ibn Khaldun emphasizes that social cohesion is tied to the preservation of group identity and resources. Using family gold as collateral risks the dissolution of the physical markers of family continuity.",
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 90,
+            "rank": 77.15351323746879
+          },
+          {
+            "id": "thomas_malthus",
+            "role": "recommended",
+            "hook": "Which check limits expansion relative to subsistence?",
+            "reason": "The trend illustrates how households manage the gap between rising costs and stagnant income by liquidating stored subsistence assets.",
+            "mechanism": 70,
+            "specificity": 75,
+            "originality": 65,
+            "contrast": 80,
+            "rank": 75.50311947966065
           }
         ],
         "approved": {
-          "alexis_de_tocqueville": {
-            "thinkerId": "alexis_de_tocqueville",
+          "marcel_mauss": {
+            "thinkerId": "marcel_mauss",
             "editorialVersion": "v2",
-            "headline": "Can a new ballot spread power without teaching citizens to rule?",
+            "headline": "Heirlooms carry debts long before they secure a bank loan",
             "textsReferenced": [
-              "Democracy in America"
+              "The Gift"
             ],
             "reading": [
-              "In the 1830s, the young French aristocrat Alexis de Tocqueville traveled across the United States while France struggled to build a stable post-revolutionary order. He wanted to understand why American self-government thrived where French centralization repeatedly choked civic initiative.\n\nTocqueville concluded that constitutions alone do not disperse authority. Free societies rely on *voluntary associations*—everyday local groups where neighbors solve concrete problems without waiting for distant officials. Periodic voting cannot substitute for these daily habits of cooperation, which train ordinary citizens to restrain centralized power.",
-              "On December 17, 2026, British Prime Minister Andy Burnham unveiled a 10-year proposal to abolish the unelected, 800-member House of Lords and create an elected Senate of the Nations and Regions. Burnham argues the plan would spread power across the country and rebuild public trust.\n\nTocqueville’s framework suggests a regional ballot may not shift real initiative away from Westminster. An upper chamber remains a formal legislative body rather than a local forum where citizens act together. Critics warn the replacement could introduce another layer of professional politicians while weakening legislative scrutiny—a concern Buckingham Palace also raised in talks over practicalities.\n\nIf regional senators still answer to national party leadership, voters bear the cost of constitutional upheaval while gaining only another distant representative. Moving authority on paper differs from giving regions independent civic muscle, though the Senate's exact powers remain undisclosed."
+              "Working in interwar France, sociologist Marcel Mauss studied ethnographic accounts from Polynesia and the Pacific Northwest while Europe wrestled with postwar debts and commercial treaties.\n\nHe observed that early exchanges rarely separated economic value from personal loyalty. When people hand down valuables, they transfer social standing, family memory, and ongoing duties alongside physical metal or shell. Mauss called these interwoven exchanges *total prestations*, though later readers often speak simply of *the gift*.\n\nAccepting such an item binds the receiver to preserve and eventually return or pass on the honor it represents.",
+              "An unprecedented surge in Indian households pledging family gold for cash turns an old social bond into commercial collateral. Reporting notes that families are using these traditional assets to meet immediate financial pressures.\n\nIf that gold arrived through weddings or inheritance, Mauss’s framework suggests it already carried unspoken duties to relatives past and future. Unlike ceremonial exchanges between clans, a collateralized loan answers to a lender’s contract rather than mutual honor. Yet putting an heirloom in a vault still alters the family tie.\n\nThe borrower converts an emblem of kinship into liquid credit without severing the expectation that the specific piece will return intact.\n\nSuppose a household later defaults during a prolonged squeeze. The cost falls beyond the balance sheet: losing pledged jewelry can fracture obligations across generations, turning a temporary cash shortfall into a visible breach of family stewardship."
             ],
-            "stickyNote": "Redrawing a legislature changes who holds distant offices, not whether citizens gain daily power over local affairs.",
+            "stickyNote": "Using an heirloom as collateral puts a deadline on an obligation meant to outlast generations.",
             "blindsidedNote": {
               "heading": "Where this interpretation could fail",
-              "text": "Regional accountability may demand formal representation before local civic habits can matter. An unelected chamber of life peers and bishops gives outer regions no electoral leverage at all. Even professionalized senators must court regional voters, which could force national parties to bargain over local priorities in ways informal community groups never could."
+              "text": "Households may already treat family gold primarily as an informal savings account rather than a sacred bond. In places where banking access was historically thin or inflation eroded cash, buying jewelry has long served as deliberate financial insurance. Pledging gold during hard times might fulfill its intended economic purpose without violating any deeper kinship duty."
             },
-            "passageKey": "q2"
+            "passageKey": "q6"
           }
         }
       }
     },
     "day": "2026-12-18",
-    "spent": 2199777,
+    "spent": 2597721,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
