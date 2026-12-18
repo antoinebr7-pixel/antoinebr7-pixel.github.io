@@ -21,13 +21,13 @@ test('the directory and selection profiles agree, without curriculum prompt toke
 });
 test('full daily allowance is available at any hour in Chicago, including across DST',()=>{
   for(const date of ['2027-01-12','2027-07-12']) {
-    for(const hour of [11,19,27]) {
-      const limit=2000000;
+    for(const hour of [11,19,23,27]) {
+      const limit=3000000;
       const now=Date.parse(date+'T00:17Z')+hour*3600000;
-      const {day}=createBudget({},now,2).state;
+      const {day}=createBudget({},now,3).state;
       assert.equal(day,date);
-      assert.equal(createBudget({day,spent:limit},now,2).stopped,true);
-      assert.equal(createBudget({day,spent:limit-1},now,2).stopped,false);
+      assert.equal(createBudget({day,spent:limit},now,3).stopped,true);
+      assert.equal(createBudget({day,spent:limit-1},now,3).stopped,false);
     }
   }
 });

@@ -32,13 +32,13 @@ test('meter debits actual reported tokens and blocks dispatch before overspend',
     assert.equal(JSON.parse(request.body).model,lite);
     return Response.json({usage:{prompt_tokens:100,completion_tokens:10,total_tokens:110},choices:[{message:{content:'{"ok":true}'}}]});
   });
-  const budget=createBudget({},morning,2);
+  const budget=createBudget({},morning,3);
   const stats={calls:0,input:0,output:0,budget,charges:[],story:'fixture',stage:'route'};
   await usageContext.run(stats,async()=>{
     const ask=()=>callLlmJson({runtimeKeys:{geminiApiKey:'fake'},systemPrompt:'test',userPrompt:'test'});
     assert.ok((await ask()).data.ok);
     assert.equal(budget.state.spent,40);
-    budget.state.spent=1999999;
+    budget.state.spent=2999999;
     await assert.rejects(ask,BudgetStop);
     assert.equal(requests,1);
   });
@@ -51,8 +51,10 @@ test('previously rejected stories expire seven days after the last rejection',()
 
 test('hard cap cannot be increased by an override and optional isolated test ceilings still work',()=>{
   const b=createBudget({},morning,5);
-  assert.equal(b.remainingMicroUsd,2000000);
-  assert.equal(createBudget({},morning,2,300000).remainingMicroUsd,300000);
-  const spent={day:b.state.day,spent:1950000};
-  assert.equal(createBudget(spent,morning,2).remainingMicroUsd,50000);
+  assert.equal(b.remainingMicroUsd,3000000);
+  assert.equal(createBudget({},morning,3).remainingMicroUsd,3000000);
+  assert.equal(createBudget({},morning,2).remainingMicroUsd,2000000);
+  assert.equal(createBudget({},morning,3,300000).remainingMicroUsd,300000);
+  const spent={day:b.state.day,spent:2950000};
+  assert.equal(createBudget(spent,morning,3).remainingMicroUsd,50000);
 });
