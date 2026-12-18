@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_7221fad8dffe",
+    "title": "US soldier who bet on Maduro capture convicted in Polymarket trading case",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27",
+    "publishedAt": "2026-12-18T22:32:13.000Z",
+    "addedAt": "2026-12-18T23:25:45.220Z",
+    "snippet": "Special forces operative made more than $400,000 from prediction market trades on Venezuela raid",
+    "category": "Economy",
+    "editorial": {
+      "theme": "economy",
+      "topic": "prediction-markets",
+      "region": "us",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "polymarket-insider-trading-conviction",
+    "thinkerIds": [
+      "niccolo_machiavelli",
+      "thomas_schelling",
+      "john_locke"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "A U.S. Army Special Forces soldier was convicted of wire fraud for using non-public information to profit from prediction market bets regarding a failed raid in Venezuela. The operative earned over $400,000 by trading on the outcome of the operation.",
+    "recommended": [
+      {
+        "thinkerId": "niccolo_machiavelli",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "hook": "When a state's own soldiers trade like hired hands",
+        "whySelected": "Prediction markets let a soldier monetize confidential mission details before an operation ends, splitting personal profit from state loyalty even if his conduct in the field remains unchanged."
+      },
+      {
+        "thinkerId": "thomas_schelling",
+        "name": "Thomas Schelling",
+        "lifespan": "1921–2016",
+        "discipline": "Economics",
+        "country": "United States",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_schelling.jpg",
+        "hook": "A private bet can broadcast a state secret",
+        "whySelected": "Large insider wagers on a Venezuela raid can visibly shift public market odds, potentially turning one operative's private greed into an unintended warning signal for watchful adversaries."
+      },
+      {
+        "thinkerId": "john_locke",
+        "name": "John Locke",
+        "lifespan": "1632–1704",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_locke.jpg",
+        "hook": "How an officer turns borrowed authority into private loot",
+        "whySelected": "Because secret operational knowledge is loaned strictly for public defense, betting it on Polymarket abuses public trust to strip money from unsuspecting traders on the other side."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "All three examine one soldier's $400,000 Polymarket windfall by tracing different hazards of turning state secrets into personal bets. Machiavelli spots divided allegiance inside the ranks, while Schelling shows how heavy wagers move public prices and could tip off hostile watchers. Locke extends the picture outside national security to the market counterparties, revealing that whenever public insiders monetize privileged access, they simultaneously risk the mission and fleece ordinary citizens.",
+    "counterevidence": "Each lesson stops applying under distinct observable conditions. If unit-wide audits show strict discipline and zero operational changes, Machiavelli's structural loyalty worry narrows to lone greed. If normal speculative volume routinely dwarfs $400,000 stakes without distinguishable price jumps, Schelling's intelligence-leak warning fades into market noise. And if platform rules explicitly warn traders that anonymous insiders participate, losing money looks more like an accepted speculative hazard than Locke's abuse of state authority.",
+    "sharedBlindSpot": "All three focus on the soldier, rival governments, and fellow traders, omitting Polymarket's own commercial incentives and institutional responsibility in listing high-stakes geopolitical contracts that invite insider abuse."
+  },
+  "readings": {
+    "news_7221fad8dffe:niccolo_machiavelli": {
+      "thinkerId": "niccolo_machiavelli",
+      "editorialVersion": "v2",
+      "headline": "When a state's own soldiers trade like hired hands",
+      "textsReferenced": [
+        "The Prince"
+      ],
+      "reading": [
+        "During the Italian Wars of the early 1500s, Florence watched rival armies march across the peninsula while hired captains switched sides or stalled battles to protect their paychecks. Serving as a Florentine diplomat and militia organizer, Niccolò Machiavelli saw how states collapsed when their fighters pursued private gain over shared survival.\n\nIn *The Prince*, he warned against fighters tied to a state only by a stipend rather than public loyalty, calling this hazard *mercenary arms*. Such troops serve reliably during quiet routines, yet split their allegiance the moment personal profit diverges from the ruler's mission.",
+        "Making over $400,000 by betting non-public details of a Venezuela raid turns an elite insider into a private speculator. A U.S. Army Special Forces soldier is not a sixteenth-century hired captain, and his conviction for wire fraud shows modern law punishing the breach.\n\nStill, prediction markets introduce a parallel misalignment inside a state's own ranks.\n\nConsider how the mechanism operates. In Renaissance Italy, a hired commander controlled battlefield tempo and could avoid risky clashes to preserve his company's market value. Today, an operative with secret operational knowledge controls information rather than an entire army, yet Polymarket lets him monetize that knowledge before a mission concludes.\n\nWhether any trade altered operational conduct here remains unknown from the reporting. Even if a trader merely cashes in on a doomed plan, heavy betting volume can move public odds, potentially tipping off adversaries while the state bears the strategic cost."
+      ],
+      "stickyNote": "Prediction markets give state insiders a quiet way to profit even when their public mission fails.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "One convicted soldier does not prove institutional rot. Machiavelli condemned entire military systems built on outside contractors, whereas modern special forces rely on vetted citizen-soldiers bound by strict oaths and criminal penalties. If internal discipline holds across the rest of the unit, this trade reflects individual greed rather than a structural split between military duty and private finance."
+      },
+      "passageKey": "study21"
+    },
+    "news_7221fad8dffe:thomas_schelling": {
+      "thinkerId": "thomas_schelling",
+      "editorialVersion": "v2",
+      "headline": "A private bet can broadcast a state secret",
+      "textsReferenced": [
+        "Arms and Influence"
+      ],
+      "reading": [
+        "During the Cold War, Thomas Schelling advised Washington planners trying to read Moscow's intentions across nuclear standoffs where one misjudged move risked catastrophe.\n\nIn strategic contests, adversaries watch behavior rather than words because actions carry real costs. Schelling studied how self-interested moves transmit information to watchful rivals, a process economists call *costly signaling*. Even choices made for narrow personal gain can combine into a public pattern that exposes hidden plans to anyone tracking the board.",
+        "Earning over $400,000 by trading non-public information about a Venezuela raid did more than enrich one U.S. Army Special Forces soldier. In a prediction market, large informed bets shift public odds.\n\nPrediction platforms promise to pool scattered opinions into an accurate public forecast. Yet the same price mechanism turns private greed into an unintended intelligence leak. Suppose an insider places heavy wagers using confidential details before or during an operation.\n\nThe soldier only wants a payout, not to warn a foreign target.\n\nStill, a sudden price jump on a public exchange registers as hard money backing a specific outcome. Anyone monitoring the contract—including a hostile government—could spot unusual volume moving the odds before news breaks. While reporting does not show whether Venezuelan officials watched Polymarket during this failed raid, the market turns secret knowledge into a visible price signal, pushing operational risk onto comrades in the field."
+      ],
+      "stickyNote": "Markets designed to aggregate public wisdom can accidentally broadcast private secrets when insiders place a bet.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A single trader's bet only tips off an adversary if the market is thin enough for that stake to move the price noticeably, and if rivals know how to separate insider money from noise. If normal speculative swings regularly dwarf $400,000 positions, an outsider watching the odds would see ordinary market chatter rather than a reliable warning."
+      },
+      "passageKey": "q6"
+    },
+    "news_7221fad8dffe:john_locke": {
+      "thinkerId": "john_locke",
+      "editorialVersion": "v2",
+      "headline": "How an officer turns borrowed authority into private loot",
+      "textsReferenced": [
+        "Second Treatise of Government"
+      ],
+      "reading": [
+        "In late seventeenth-century England, civil war, royal overreach, and exile forced philosophers to ask what stops state officials from ruling for personal enrichment. John Locke wrote amid fierce contests over Stuart monarchs claiming unchecked authority over public taxation, courts, and force.\n\nLocke argued that every official holds power only on loan from the public for specific, lawful ends. This conditional delegation is a *fiduciary trust*. The moment an agent uses state power or privilege beyond standing law to harm others for private advantage, official authority vanishes and the officeholder acts like an ordinary thief.",
+        "Convicting a U.S. Army Special Forces soldier of wire fraud after he made over $400,000 on Polymarket treats a prediction trade as a property offense, not just a breach of military secrecy. That charge exposes who actually paid for his windfall.\n\nUnlike prior worries about split military loyalty or leaked operational odds, Locke directs attention to the counterparty on the other side of the bet. The state grants an operative access to non-public facts about a Venezuela raid solely to serve public defense. That privileged knowledge belongs to the office, never the individual.\n\nWhen the soldier converts state-granted knowledge into a personal wager, he steps outside his commission. Every trader taking the opposite position expects equal uncertainty, yet loses money to an insider armed with borrowed state privilege. The operative effectively uses public authority to expropriate private funds from unsuspecting participants."
+      ],
+      "stickyNote": "State secrets belong to the public trust, so turning them into private bets picks the pockets of ordinary traders.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Prediction markets differ from compulsory state power because traders enter voluntarily, knowing some counterparties always know more than others. If speculators knowingly accept asymmetric information as part of the game, losing money to an undisclosed insider may look less like official seizure of property and more like an ordinary market hazard that criminal law chooses to police."
+      },
+      "passageKey": "primary"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_6b076e27d8b9",
+    "title": "Cut Marks on Neanderthal Bones Hinted to Scientists That Our Extinct Cousins Practiced Cannibalism. Was That Interpretation Wrong?",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/cut-marks-on-neanderthal-bones-hinted-to-scientists-that-our-extinct-cousins-practiced-cannibalism-was-that-interpretation-wrong-180990074/",
+    "publishedAt": "2026-12-18T17:35:54.000Z",
+    "addedAt": "2026-12-18T23:25:45.220Z",
+    "snippet": "Researchers found major differences between cut marks on Neanderthal and reindeer bones, suggesting the ancient humans may have defleshed their dead as a cultural practice, rather than for nutritional purposes",
+    "category": "Society",
+    "editorial": {
+      "theme": "science",
+      "topic": "neanderthal-behavior",
+      "region": "other",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "neanderthal-cannibalism-reinterpretation",
+    "thinkerIds": [
+      "clifford_geertz",
+      "claude_levi_strauss",
+      "karl_popper"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Researchers analyzed cut marks on Neanderthal and reindeer bones from a 57,000-year-old French site. The distinct patterns suggest Neanderthals processed their peers for cultural reasons rather than for nutrition, challenging previous assumptions of cannibalism.",
+    "recommended": [
+      {
+        "thinkerId": "clifford_geertz",
+        "name": "Clifford Geertz",
+        "lifespan": "1926–2006",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/clifford_geertz.jpg",
+        "hook": "The same blade leaves a very different mark",
+        "whySelected": "Contrasting blade angles on Les Pradelles Neanderthal and reindeer bones suggest distinct social acts rather than identical butchery, though the exact prehistoric custom remains lost."
+      },
+      {
+        "thinkerId": "claude_levi_strauss",
+        "name": "Claude Lévi-Strauss",
+        "lifespan": "1908–2009",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/claude_levi_strauss.jpg",
+        "hook": "People sort the dead before they sort their dinner",
+        "whySelected": "Zero lengthwise cuts on Neanderthal fragments alongside sliced reindeer remains suggest flint users drew a conceptual boundary between peers and prey without revealing the specific rite."
+      },
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "hook": "Why looking for proof can trap an explanation",
+        "whySelected": "Absent lengthwise cuts on Neanderthal bones defeat the prediction of uniform meat-stripping efficiency, challenging purely nutritional cannibalism while requiring any ritual alternative to state falsifiable tests."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "Around the contrasting cut angles at Les Pradelles, Geertz reads repetitive perpendicular marks as a possible mortuary gesture rather than simple meal preparation, while Lévi-Strauss sees the missing lengthwise slices as a disciplined mental boundary separating peers from reindeer prey. Popper clarifies both by showing that refuting uniform nutritional butchery does not confirm any specific ritual: readers can recognize whenever overturning a default explanation still leaves its cultural replacement untested.",
+    "counterevidence": "Finding experimental evidence that bipedal hominin muscle attachments or frozen corpses physically force perpendicular cuts during ordinary meat stripping would weaken both Geertz's social-meaning inference and Lévi-Strauss's conceptual-boundary reading, while showing where Popper's falsification of purely nutritional cannibalism stops applying because identical feeding goals would produce divergent bone geometry.",
+    "sharedBlindSpot": "All three essays treat the Neanderthals wielding the blades and the nine defleshed individuals as a single cohesive community, omitting whether the dead were outsiders, rivals, or kin—a relationship that shapes how societies handle bodies."
+  },
+  "readings": {
+    "news_6b076e27d8b9:clifford_geertz": {
+      "thinkerId": "clifford_geertz",
+      "editorialVersion": "v2",
+      "headline": "The same blade leaves a very different mark",
+      "textsReferenced": [
+        "The Interpretation of Cultures"
+      ],
+      "reading": [
+        "Writing in Princeton during the early 1970s, Clifford Geertz pushed back against social scientists who tried to reduce human behavior to universal physical laws.\n\nA rapid contraction of an eyelid looks identical on camera whether it is an involuntary twitch or a conspiratorial wink. Cataloging the bare muscle movement misses the actual event. To understand what happened, an observer must reconstruct the shared social codes that give the gesture its local meaning, an interpretive practice Geertz called *thick description*.\n\nWithout the surrounding public rules, a physical trace tells only half the story.",
+        "At the 57,000-year-old Les Pradelles camp in France, Neanderthal bone fragments carried an average of 15 cut marks apiece, nearly four times the average of four cuts found on reindeer bones alongside them. A flat physical inventory once lumped both sets of scarred remains together as dinner scraps. Magnified comparisons challenge that assumption.\n\nReindeer bones often bear long lengthwise slices, possibly from stripping meat to dry, while the Neanderthal samples show zero lengthwise marks and roughly 50 percent perpendicular cuts. In Geertz's terms, treating every stone-tool scratch as simple butchery mistakes a wink for a twitch. The contrasting blade angles point to two distinct social acts performed with similar tools.\n\nWhile the exact local meaning remains lost to prehistory, the deliberate, repetitive cutting suggests a possible mortuary custom rather than routine meal preparation, shifting the burden of proof onto anyone claiming purely nutritional cannibalism."
+      ],
+      "stickyNote": "Identical physical traces can mask entirely different acts once you compare the patterns surrounding them.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Geertz relied on observing living communities where insiders still use and debate their public symbols. Thirteen Neanderthal fragments from at least nine individuals represent a tiny sample without surviving witnesses. Furthermore, different muscle attachments and skeleton shapes between bipedal hominins and quadruped reindeer could physically require perpendicular cuts even during strictly nutritional defleshing, without any ritual purpose."
+      },
+      "passageKey": "study33"
+    },
+    "news_6b076e27d8b9:claude_levi_strauss": {
+      "thinkerId": "claude_levi_strauss",
+      "editorialVersion": "v2",
+      "headline": "People sort the dead before they sort their dinner",
+      "textsReferenced": [
+        "The Savage Mind"
+      ],
+      "reading": [
+        "In mid-twentieth-century Paris, Claude Lévi-Strauss pushed back against European scholars who dismissed indigenous peoples as driven solely by hunger and practical survival. He studied ethnographic records of traditional societies to understand why people name and organize thousands of plants and animals with no obvious material benefit.\n\nHe concluded that human thought builds order by drawing sharp boundaries between categories, such as edible versus forbidden, before worrying about immediate physical utility. In this *science of the concrete*, people handle physical objects systematically to mark mental distinctions rather than Simply to fill their stomachs. Treating two bodies differently turns everyday tools into instruments of classification.",
+        "On 13 Neanderthal bone fragments excavated at the 57,000-year-old Les Pradelles camp, researchers found zero lengthwise cut marks, whereas lengthwise slices accounted for roughly 20 percent of the cuts on 1,889 reindeer fragments nearby. Scientists suggest those long slices on reindeer may have stripped meat for drying, while perpendicular cuts made up about half the slices on hominin remains.\n\nIf Neanderthals viewed every carcass strictly as calories, similar stone blades might leave uniform butchering geometry across the camp. Instead, the complete absence of lengthwise cuts on peer remains alongside heavy transverse slicing points to a deliberate boundary between game animals and fellow hominins.\n\nResearchers still do not know what specific funeral rite or social rule motivated the defleshing. Yet the contrasting angles show that someone wielding a flint tool could separate food preparation from the handling of human dead, enforcing an invisible line between animal prey and peer through disciplined physical habits."
+      ],
+      "stickyNote": "How people divide things in practice often reveals mental boundaries long before it reveals material needs.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Classification requires deliberate rules, yet desperate survival chaos could produce uneven cutting without any shared code. If starving survivors hastily stripped frozen or decomposed corpses under extreme stress or poor light, awkward blade angles and extra hacking might appear by accident, leaving distinct marks that reflect physical difficulty rather than a conceptual boundary between peers and prey."
+      },
+      "passageKey": "study32"
+    },
+    "news_6b076e27d8b9:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v2",
+      "headline": "Why looking for proof can trap an explanation",
+      "textsReferenced": [
+        "Conjectures and Refutations"
+      ],
+      "reading": [
+        "In early twentieth-century Vienna, intellectuals argued over grand theories of history and psychology while physicists tested Albert Einstein’s predictions against an eclipse. Karl Popper noticed a sharp divide between ideas that bent to fit every new fact and predictions that risked being proved wrong.\n\nHunting for matching clues rarely earns knowledge, because almost any broad story can collect friendly examples. Genuine inquiry requires *falsifiability*: stating in advance what specific observation would defeat an explanation, then actively trying to break it.",
+        "At the 57,000-year-old Les Pradelles hunting camp in France, 92 percent of excavated Neanderthal bone fragments bore cut marks, compared with 59 percent of the reindeer bones alongside them. For decades, researchers who looked for signs of nutritional cannibalism treated broken bones and blade scars as straightforward confirmation.\n\nPopper would focus on how Marie-Cécile Soulier’s team tested what that dinner-table hypothesis quietly ruled out. If Neanderthals butchered peers just like game animals for meat, the cuts should follow comparable efficient patterns. Under low-angled light, that prediction failed: reindeer bones carried diagonal and lengthwise slices—possibly from stripping meat to dry—while the 12 marked Neanderthal fragments showed zero lengthwise cuts and far more perpendicular marks.\n\nDefeating the strictly nutritional story does not prove what ritual occurred. By surviving attempts to break it, any replacement cultural hypothesis must specify which future bone patterns would rule it out too."
+      ],
+      "stickyNote": "Supporting clues are cheap; an explanation shows its strength only when you test what could prove it wrong.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Historical archaeology rarely offers the clean knockout test Popper admired in physics. Defenders of a nutritional explanation could add auxiliary assumptions—for instance, that Neanderthals reserved special cooking or sharing taboos for human flesh while still eating it—making the boundary between refuting a core claim and adjusting background conditions genuinely blurry."
+      },
+      "passageKey": "q10"
+    }
+  }
+}

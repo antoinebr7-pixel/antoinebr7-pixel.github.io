@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T22:36:09.397Z",
+  "generatedAt": "2026-12-18T23:25:45.220Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 2,
-  "totalStories": 134,
+  "totalStories": 136,
   "categories": [
     "All",
     "World",
@@ -13,17 +13,20 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "niccolo_machiavelli",
+    "thomas_schelling",
     "john_locke",
+    "clifford_geertz",
+    "claude_levi_strauss",
+    "karl_popper",
     "alexis_de_tocqueville",
     "max_weber",
     "albert_hirschman",
-    "niccolo_machiavelli",
     "james_c_scott",
     "ibn_khaldun",
     "erving_goffman",
     "bronislaw_malinowski",
     "friedrich_hayek",
-    "karl_popper",
     "rene_descartes",
     "joseph_schumpeter",
     "thomas_hobbes",
@@ -31,8 +34,6 @@
     "john_maynard_keynes",
     "daniel_kahneman",
     "gilles_deleuze",
-    "claude_levi_strauss",
-    "clifford_geertz",
     "adam_smith",
     "karl_marx",
     "edgar_morin",
@@ -41,7 +42,6 @@
     "michel_foucault",
     "ester_boserup",
     "laozi",
-    "thomas_schelling",
     "david_hume",
     "nagarjuna",
     "mary_douglas",
@@ -66,7 +66,35 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "niccolo_machiavelli": [
+      "news_7221fad8dffe",
+      "news_83cc098c403c",
+      "news_cc6b9b0a3f66",
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "thomas_schelling": [
+      "news_7221fad8dffe",
+      "news_4aeeb1e36c83"
+    ],
     "john_locke": [
+      "news_7221fad8dffe",
       "news_b8ac8cb84ffb",
       "news_e2aca2abddcc",
       "news_c5b7fd78c6fe",
@@ -77,6 +105,49 @@
       "news_c3020f8df528",
       "news_8b8560e11635",
       "news_e4e0c536b220"
+    ],
+    "clifford_geertz": [
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "claude_levi_strauss": [
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_d51bca0e9a9a",
+      "news_2ba05b27d445"
+    ],
+    "karl_popper": [
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
     ],
     "alexis_de_tocqueville": [
       "news_b8ac8cb84ffb"
@@ -104,28 +175,6 @@
     "albert_hirschman": [
       "news_83cc098c403c",
       "news_6d2161ebfdea"
-    ],
-    "niccolo_machiavelli": [
-      "news_83cc098c403c",
-      "news_cc6b9b0a3f66",
-      "news_9366106f2fea",
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
     ],
     "james_c_scott": [
       "news_83cc098c403c",
@@ -187,32 +236,6 @@
     "friedrich_hayek": [
       "news_05f461b2e565",
       "news_e39b10e31a54"
-    ],
-    "karl_popper": [
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "rene_descartes": [
       "news_9366106f2fea",
@@ -277,20 +300,6 @@
       "news_421a357d538a",
       "news_e4c63ff116d9",
       "news_de3b94baebac"
-    ],
-    "claude_levi_strauss": [
-      "news_370ae4eed8e9",
-      "news_d51bca0e9a9a",
-      "news_2ba05b27d445"
-    ],
-    "clifford_geertz": [
-      "news_370ae4eed8e9",
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
     ],
     "adam_smith": [
       "news_4e5fa57ca4c8",
@@ -368,9 +377,6 @@
       "news_ed5c6b1c80df",
       "news_333039a998e2",
       "news_3026155f49ff"
-    ],
-    "thomas_schelling": [
-      "news_4aeeb1e36c83"
     ],
     "david_hume": [
       "news_4aeeb1e36c83",
@@ -572,6 +578,52 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_7221fad8dffe",
+      "title": "US soldier who bet on Maduro capture convicted in Polymarket trading case",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27",
+      "publishedAt": "2026-12-18T22:32:13.000Z",
+      "addedAt": "2026-12-18T23:25:45.220Z",
+      "snippet": "Special forces operative made more than $400,000 from prediction market trades on Venezuela raid",
+      "category": "Economy",
+      "editorial": {
+        "theme": "economy",
+        "topic": "prediction-markets",
+        "region": "us",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "polymarket-insider-trading-conviction",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "thomas_schelling",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_6b076e27d8b9",
+      "title": "Cut Marks on Neanderthal Bones Hinted to Scientists That Our Extinct Cousins Practiced Cannibalism. Was That Interpretation Wrong?",
+      "source": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/smart-news/cut-marks-on-neanderthal-bones-hinted-to-scientists-that-our-extinct-cousins-practiced-cannibalism-was-that-interpretation-wrong-180990074/",
+      "publishedAt": "2026-12-18T17:35:54.000Z",
+      "addedAt": "2026-12-18T23:25:45.220Z",
+      "snippet": "Researchers found major differences between cut marks on Neanderthal and reindeer bones, suggesting the ancient humans may have defleshed their dead as a cultural practice, rather than for nutritional purposes",
+      "category": "Society",
+      "editorial": {
+        "theme": "science",
+        "topic": "neanderthal-behavior",
+        "region": "other",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "neanderthal-cannibalism-reinterpretation",
+      "thinkerIds": [
+        "clifford_geertz",
+        "claude_levi_strauss",
+        "karl_popper"
+      ]
+    },
     {
       "id": "news_b8ac8cb84ffb",
       "title": "What Is the House of Lords and What Does It Do?",
@@ -2703,7 +2755,7 @@
       }
     },
     "day": "2026-12-18",
-    "spent": 2597721,
+    "spent": 2824406,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
