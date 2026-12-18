@@ -43,7 +43,7 @@ const MAX_NEW_STORIES = Math.min(5, Math.max(
   1,
   Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 5) || 5
 ));
-const REFRESH_INTERVAL_HOURS = 12;
+const REFRESH_INTERVAL_HOURS = 8;
 
 const DEDUPE_STOP_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'at', 'by', 'from',

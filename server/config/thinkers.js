@@ -2718,6 +2718,12 @@ for (const profile of additions) {
   });
 }
 
+const curricula = {
+  'IB Philosophy': 'plato confucius laozi rene_descartes john_stuart_mill friedrich_nietzsche simone_de_beauvoir frantz_fanon',
+  'AP European History': 'niccolo_machiavelli martin_luther thomas_hobbes rene_descartes john_locke jean_jacques_rousseau adam_smith immanuel_kant karl_marx friedrich_nietzsche',
+  'Philosophy 101': 'plato aristotle augustine thomas_aquinas rene_descartes baruch_spinoza thomas_hobbes john_locke david_hume jean_jacques_rousseau immanuel_kant john_stuart_mill soren_kierkegaard friedrich_nietzsche ludwig_wittgenstein simone_de_beauvoir'
+};
+
 export const THINKERS = RAW_THINKERS.map((t) => {
   const meta = THINKER_METADATA[t.id];
   if (!meta) {
@@ -2729,6 +2735,7 @@ export const THINKERS = RAW_THINKERS.map((t) => {
   }
   return {
     ...t,
+    curricula: Object.keys(curricula).filter(key => curricula[key].split(' ').includes(t.id)),
     country: meta.country,
     originDetail: meta.originDetail || meta.country,
     schoolId: meta.schoolId,
@@ -2760,6 +2767,7 @@ export function getPublicThinkerRoster() {
   return THINKERS.map((t) => ({
     id: t.id,
     name: t.name,
+    curricula: t.curricula,
     lifespan: t.lifespan,
     discipline: t.discipline,
     disciplineId: t.disciplineId,

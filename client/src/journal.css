@@ -87,3 +87,23 @@
   text-align: center; color: var(--blind-ink); background: none;
   border: none; border-top: 1px solid var(--border);
 }
+
+/* Frame the supplied illustration without repeating the printed name below it. */
+.topbar-brand { display: grid; grid-template-columns: 34px auto; gap: 1px 9px; align-items: center; }
+.topbar-brand::before {
+  content: ''; grid-row: span 2; width: 34px; height: 45px;
+  background: url('/royalhare.webp') 50.8% 35.5% / 142px auto no-repeat;
+  mix-blend-mode: multiply;
+}
+.topbar-wordmark { justify-self: start; line-height: 1; }
+.topbar-subtitle { display: block; font-size: 12px; }
+.directory-filters, .study-mode { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.directory-filters { justify-content: space-between; margin-bottom: 12px; }
+.study-mode { color: var(--ink-muted); font-size: 12px; }
+.study-mode select { font: inherit; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
+.news-controls .study-mode { padding: 8px 16px 0; }
+@media (max-width: 650px) {
+  .topbar { height: 94px; padding-top: 7px; flex-direction: column; }
+  .topbar-actions { width: 100%; justify-content: space-between; }
+  .news-pane { height: calc(100dvh - 94px); }
+}

@@ -1,5 +1,105 @@
 // Stable keys within each thinker. Append new entries without renumbering.
 export default {
+  "isaiah_berlin": [
+    {
+      "key": "royal1",
+      "work": "Two Concepts of Liberty",
+      "chapter": "II",
+      "concepts": [],
+      "text": "I wish my life and decisions to depend on myself, not on external forces of whatever kind.",
+      "url": "https://web.ics.purdue.edu/~mjacovid/Two%20Concepts.pdf"
+    }
+  ],
+  "leo_tolstoy": [
+    {
+      "key": "royal1",
+      "work": "War and Peace",
+      "chapter": "Book Eleven, I",
+      "concepts": [],
+      "text": "must leave aside kings, ministers, and generals, and study the common, infinitesimally small elements by which the masses are moved.",
+      "url": "https://www.gutenberg.org/files/2600/2600-h/2600-h.htm"
+    }
+  ],
+  "fyodor_dostoevsky": [
+    {
+      "key": "royal1",
+      "work": "Notes from the Underground",
+      "chapter": "Part I, IX",
+      "concepts": [],
+      "text": "Consciousness, for instance, is infinitely superior to twice two makes four.",
+      "url": "https://www.gutenberg.org/files/600/600-h/600-h.htm"
+    }
+  ],
+  "martin_luther": [
+    {
+      "key": "royal1",
+      "work": "A Treatise on Christian Liberty",
+      "chapter": "Opening propositions",
+      "concepts": [],
+      "text": "A Christian man is a perfectly free lord of all, subject to none.",
+      "url": "https://www.uecf.net/books/works-of-martin-luther-vol-2/chapter4.html"
+    }
+  ],
+  "blaise_pascal": [
+    {
+      "key": "royal1",
+      "work": "Pensées",
+      "chapter": "Fragment 139",
+      "concepts": [],
+      "text": "all the unhappiness of men arises from one single fact, that they cannot stay quietly in their own chamber.",
+      "url": "https://www.gutenberg.org/files/18269/18269-h/18269-h.htm"
+    }
+  ],
+  "erving_goffman": [
+    {
+      "key": "royal1",
+      "work": "The Presentation of Self in Everyday Life",
+      "chapter": "Introduction",
+      "concepts": [],
+      "text": "When an individual enters the presence of others, they commonly seek to acquire information about him",
+      "url": "https://nwkpsych.rutgers.edu/~kharber/selectedtopicsinsocialpsychology/READINGS/Goffman%201958%20Presentation%20of%20self.pdf"
+    }
+  ],
+  "albert_hirschman": [
+    {
+      "key": "royal1",
+      "work": "Exit, Voice, and Loyalty",
+      "chapter": "Chapter 7",
+      "concepts": [],
+      "text": "As a rule, then, loyalty holds exit at bay and activates voice.",
+      "url": "https://www.rwi.uzh.ch/dam/jcr%3Affffffff-a9a1-300b-ffff-ffff9023d189/HirschmanExitVoiceLoyalty.pdf"
+    }
+  ],
+  "joseph_schumpeter": [
+    {
+      "key": "royal1",
+      "work": "Capitalism, Socialism and Democracy",
+      "chapter": "Chapter VII",
+      "concepts": [],
+      "text": "This process of Creative Destruction is the essential fact about capitalism.",
+      "url": "https://richard-langlois.uconn.edu/home/teaching/creative-destruction/"
+    }
+  ],
+  "john_maynard_keynes": [
+    {
+      "key": "royal1",
+      "work": "The General Theory of Employment, Interest and Money",
+      "chapter": "Chapter 12",
+      "concepts": [],
+      "text": "Speculators may do no harm as bubbles on a steady stream of enterprise.",
+      "url": "https://www.marxists.org/reference/subject/economics/keynes/general-theory/ch12.htm"
+    }
+  ],
+  "friedrich_hayek": [
+    {
+      "key": "royal1",
+      "work": "The Use of Knowledge in Society",
+      "chapter": "VI",
+      "concepts": [],
+      "text": "We must solve it by some form of decentralization.",
+      "url": "https://www.econlib.org/library/Essays/hykKnw.html"
+    }
+  ],
   "aristotle": [
     {
       "key": "q1",
@@ -2851,6 +2951,14 @@ export default {
   ],
   "augustine": [
     {
+      "key": "royal1",
+      "work": "The City of God",
+      "chapter": "XIV.28",
+      "concepts": [],
+      "text": "Accordingly, two cities have been formed by two loves",
+      "url": "https://www.newadvent.org/fathers/120114.htm"
+    },
+    {
       "key": "q1",
       "work": "Confessions",
       "chapter": "I.1",
@@ -3321,6 +3429,14 @@ export default {
   ],
   "thomas_malthus": [
     {
+      "key": "royal1",
+      "work": "An Essay on the Principle of Population",
+      "chapter": "I",
+      "concepts": [],
+      "text": "the power of population is indefinitely greater than the power in the earth to produce subsistence for man.",
+      "url": "https://www.gutenberg.org/files/4239/4239-h/4239-h.htm"
+    },
+    {
       "key": "q1",
       "work": "An Essay on the Principle of Population",
       "chapter": "1",
@@ -3434,6 +3550,14 @@ export default {
     }
   ],
   "stanley_milgram": [
+    {
+      "key": "royal1",
+      "work": "Behavioral Study of Obedience",
+      "chapter": "Abstract",
+      "concepts": [],
+      "text": "26 Ss obeyed the experimental commands fully, and administered the highest shock on the generator.",
+      "url": "https://www.gvsu.edu/cms4/asset/F51281F0-00AF-E25A-5BF632E8D4A243C7/milgram_behavioral_study_1963.pdf"
+    },
     {
       "key": "q1",
       "work": "Behavioral Study of Obedience",
@@ -3605,6 +3729,14 @@ export default {
     }
   ],
   "daniel_kahneman": [
+    {
+      "key": "royal1",
+      "work": "Maps of Bounded Rationality",
+      "chapter": "Nobel lecture, opening",
+      "concepts": [],
+      "text": "Together, we explored the psychology of intuitive beliefs and choices and examined their bounded rationality.",
+      "url": "https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf"
+    },
     {
       "key": "q1",
       "work": "Maps of Bounded Rationality",
@@ -4309,6 +4441,14 @@ export default {
     }
   ],
   "maimonides": [
+    {
+      "key": "royal1",
+      "work": "Mishneh Torah",
+      "chapter": "Laws of Charity 10:7",
+      "concepts": [],
+      "text": "finding employment for him, in order to strengthen his hand so that he will not need to be dependent upon others",
+      "url": "https://www.chabad.org/library/article_cdo/aid/823998/jewish/Eight-Levels-of-Charity.htm"
+    },
     {
       "key": "q1",
       "work": "Mishneh Torah",

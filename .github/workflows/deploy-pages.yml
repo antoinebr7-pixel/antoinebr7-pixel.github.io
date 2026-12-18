@@ -1,10 +1,10 @@
-name: Deploy Atlas to GitHub Pages
+name: Deploy Royalhare to GitHub Pages
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 */12 * * *'
+    - cron: '17 3,11,19 * * *'
   workflow_dispatch:
 
 permissions:

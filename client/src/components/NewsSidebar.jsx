@@ -1,3 +1,4 @@
+import StudyMode from './StudyMode.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 function formatRelativeTime(iso) {
@@ -35,6 +36,7 @@ function formatEditionDateTime(iso) {
 }
 
 export default function NewsSidebar({
+  study,
   stories,
   sortOrder,
   onSortChange,
@@ -60,7 +62,7 @@ export default function NewsSidebar({
   useEffect(() => {
     setVisibleCount(30);
     if (listRef.current) listRef.current.scrollTop = 0;
-  }, [activeCategory, archiveQuery, sortOrder]);
+  }, [activeCategory, archiveQuery, sortOrder, study?.value]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -154,6 +156,7 @@ export default function NewsSidebar({
           </>
         )}
 
+        {study && <StudyMode {...study} />}
         <div className="category-tabs" role="tablist" aria-label="News categories">
           {categories.map((cat) => (
             <button

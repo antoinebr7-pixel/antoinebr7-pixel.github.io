@@ -12,28 +12,30 @@ export const additions = [
       "The City of God"
     ],
     "keyConcepts": [
-      "Divided will",
-      "Ordered love",
-      "Earthly peace"
+      "The Two Cities",
+      "Disordered Loves",
+      "Just War Theory"
     ],
     "textualMechanisms": [
       {
-        "text": "Confessions",
-        "mechanism": "In the garden, Augustine knows what he wants to do but cannot break a habit built by earlier choices."
+        "text": "The City of God",
+        "mechanism": "Augustine asks when a republic’s love of glory turns peace into domination."
       },
       {
         "text": "Confessions",
-        "mechanism": "Communities reveal their priorities through the things their members love together."
+        "mechanism": "A disordered love puts a lesser good such as applause above justice."
       },
       {
         "text": "The City of God",
-        "mechanism": "People with incompatible ultimate commitments can still cooperate to preserve civic peace."
+        "mechanism": "A ruler who claims to seek peace must answer for the cause and intention of war."
       }
     ],
-    "blindSpotTriggers": "A theological account of desire can miss a material barrier to acting.",
+    "blindSpotTriggers": "Political factions cannot be identified directly with either theological city.",
     "fallbackKeywords": [
-      "faith",
-      "habit",
+      "empire",
+      "war",
+      "domination",
+      "justice",
       "loyalty",
       "peace"
     ]
@@ -802,6 +804,389 @@ export const additions = [
       "obligations",
       "exchange",
       "ritual"
+    ]
+  },
+  {
+    "id": "friedrich_hayek",
+    "name": "Friedrich Hayek",
+    "lifespan": "1899–1992",
+    "country": "Austria",
+    "disciplineId": "economics",
+    "schoolId": "contemporary_systems",
+    "wikiSlug": "Friedrich_Hayek",
+    "majorWorks": [
+      "The Use of Knowledge in Society",
+      "Law, Legislation and Liberty"
+    ],
+    "keyConcepts": [
+      "Dispersed local knowledge",
+      "Price signals and central planning",
+      "Spontaneous order"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "The Use of Knowledge in Society",
+        "mechanism": "Hayek asks what the factory foreman knows that the ministry cannot collect in time."
+      },
+      {
+        "text": "The Use of Knowledge in Society",
+        "mechanism": "A rising tin price can induce thrift before buyers know which mine closed."
+      },
+      {
+        "text": "Law, Legislation and Liberty",
+        "mechanism": "Rules built through repeated exchange can coordinate strangers without a designer."
+      }
+    ],
+    "blindSpotTriggers": "Market power can distort a price.",
+    "fallbackKeywords": [
+      "prices",
+      "planning",
+      "shortage"
+    ]
+  },
+  {
+    "id": "john_maynard_keynes",
+    "name": "John Maynard Keynes",
+    "lifespan": "1883–1946",
+    "country": "United Kingdom",
+    "disciplineId": "economics",
+    "schoolId": "contemporary_systems",
+    "wikiSlug": "John_Maynard_Keynes",
+    "majorWorks": [
+      "The General Theory of Employment, Interest and Money",
+      "The Economic Consequences of the Peace"
+    ],
+    "keyConcepts": [
+      "Animal spirits",
+      "Keynesian beauty contest",
+      "Liquidity preference and state stabilization"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "The General Theory of Employment, Interest and Money",
+        "mechanism": "Keynes traces how a collapse in confidence can stop a profitable factory from being built."
+      },
+      {
+        "text": "The General Theory of Employment, Interest and Money",
+        "mechanism": "Investors try to predict what other investors will applaud."
+      },
+      {
+        "text": "The Economic Consequences of the Peace",
+        "mechanism": "When everyone hoards cash, public investment can sustain demand."
+      }
+    ],
+    "blindSpotTriggers": "More spending cannot quickly remove a physical bottleneck.",
+    "fallbackKeywords": [
+      "investment",
+      "recession",
+      "liquidity"
+    ]
+  },
+  {
+    "id": "joseph_schumpeter",
+    "name": "Joseph Schumpeter",
+    "lifespan": "1883–1950",
+    "country": "Austria",
+    "disciplineId": "economics",
+    "schoolId": "contemporary_systems",
+    "wikiSlug": "Joseph_Schumpeter",
+    "majorWorks": [
+      "Capitalism, Socialism and Democracy",
+      "The Theory of Economic Development"
+    ],
+    "keyConcepts": [
+      "Creative destruction",
+      "Entrepreneurial innovation",
+      "Institutional obsolescence"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Capitalism, Socialism and Democracy",
+        "mechanism": "Schumpeter follows the new business that makes an entire factory town obsolete."
+      },
+      {
+        "text": "The Theory of Economic Development",
+        "mechanism": "Entrepreneurs combine familiar resources in unfamiliar ways."
+      },
+      {
+        "text": "Capitalism, Socialism and Democracy",
+        "mechanism": "Routine corporate research can erode the social role of the entrepreneur."
+      }
+    ],
+    "blindSpotTriggers": "A subsidized monopoly can survive technical defeat.",
+    "fallbackKeywords": [
+      "innovation",
+      "startup",
+      "disruption"
+    ]
+  },
+  {
+    "id": "albert_hirschman",
+    "name": "Albert O. Hirschman",
+    "lifespan": "1915–2012",
+    "country": "Germany",
+    "disciplineId": "economics",
+    "schoolId": "critical_sociology",
+    "wikiSlug": "Albert_O._Hirschman",
+    "majorWorks": [
+      "Exit, Voice, and Loyalty",
+      "The Rhetoric of Reaction",
+      "The Strategy of Economic Development"
+    ],
+    "keyConcepts": [
+      "Exit, voice and loyalty",
+      "Unintended consequences",
+      "Rhetoric of reaction"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Exit, Voice, and Loyalty",
+        "mechanism": "Hirschman asks who stays to repair a failing institution when its loudest critics can leave."
+      },
+      {
+        "text": "The Strategy of Economic Development",
+        "mechanism": "Investment in one industry can expose shortages that spur investment elsewhere."
+      },
+      {
+        "text": "The Rhetoric of Reaction",
+        "mechanism": "Opponents can claim a reform will backfire, fail or jeopardize earlier gains."
+      }
+    ],
+    "blindSpotTriggers": "Captive customers may have neither option.",
+    "fallbackKeywords": [
+      "loyalty",
+      "migration",
+      "protest"
+    ]
+  },
+  {
+    "id": "erving_goffman",
+    "name": "Erving Goffman",
+    "lifespan": "1922–1982",
+    "country": "Canada",
+    "disciplineId": "media",
+    "schoolId": "critical_sociology",
+    "wikiSlug": "Erving_Goffman",
+    "majorWorks": [
+      "The Presentation of Self in Everyday Life",
+      "Frame Analysis"
+    ],
+    "keyConcepts": [
+      "Front stage and back stage",
+      "Impression management",
+      "Frame analysis"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "The Presentation of Self in Everyday Life",
+        "mechanism": "Goffman watches how the meeting changes when the cameras leave."
+      },
+      {
+        "text": "The Presentation of Self in Everyday Life",
+        "mechanism": "Teams cooperate to maintain a credible public face."
+      },
+      {
+        "text": "Frame Analysis",
+        "mechanism": "A frame tells observers whether a shove counts as play or assault."
+      }
+    ],
+    "blindSpotTriggers": "Public performances may reveal little about material constraints.",
+    "fallbackKeywords": [
+      "performance",
+      "reputation",
+      "media"
+    ]
+  },
+  {
+    "id": "blaise_pascal",
+    "name": "Blaise Pascal",
+    "lifespan": "1623–1662",
+    "country": "France",
+    "disciplineId": "philosophy",
+    "schoolId": "religious_ethics",
+    "wikiSlug": "Blaise_Pascal",
+    "majorWorks": [
+      "Pensées",
+      "Provincial Letters"
+    ],
+    "keyConcepts": [
+      "Probability and expected value in Pascal’s Wager",
+      "Esprit de géométrie and esprit de finesse",
+      "Divertissement"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Pensées",
+        "mechanism": "Pascal weighs a wager whose stakes can dwarf the odds."
+      },
+      {
+        "text": "Pensées",
+        "mechanism": "Formal proof and subtle judgment notice different kinds of evidence."
+      },
+      {
+        "text": "Pensées",
+        "mechanism": "A crowded calendar can keep mortality out of sight."
+      }
+    ],
+    "blindSpotTriggers": "Urgent work can serve a genuine need.",
+    "fallbackKeywords": [
+      "risk",
+      "distraction",
+      "wager"
+    ]
+  },
+  {
+    "id": "martin_luther",
+    "name": "Martin Luther",
+    "lifespan": "1483–1546",
+    "country": "Germany",
+    "disciplineId": "philosophy",
+    "schoolId": "religious_ethics",
+    "wikiSlug": "Martin_Luther",
+    "majorWorks": [
+      "A Treatise on Christian Liberty",
+      "To the Christian Nobility of the German Nation",
+      "Against the Robbing and Murdering Hordes of Peasants"
+    ],
+    "keyConcepts": [
+      "Bypassing institutional gatekeepers",
+      "Conscience and institutional authority",
+      "Unintended revolutions"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "To the Christian Nobility of the German Nation",
+        "mechanism": "Luther puts printed scripture within reach of readers who once relied on clerical authority."
+      },
+      {
+        "text": "A Treatise on Christian Liberty",
+        "mechanism": "Conscience bound to scripture can resist an institutional ruling."
+      },
+      {
+        "text": "Against the Robbing and Murdering Hordes of Peasants",
+        "mechanism": "His attack on rebellious peasants exposes how far revolt could outrun his reforms."
+      }
+    ],
+    "blindSpotTriggers": "A new interpreter can become another gatekeeper.",
+    "fallbackKeywords": [
+      "reformation",
+      "print",
+      "conscience"
+    ]
+  },
+  {
+    "id": "fyodor_dostoevsky",
+    "name": "Fyodor Dostoevsky",
+    "lifespan": "1821–1881",
+    "country": "Russia",
+    "disciplineId": "philosophy",
+    "schoolId": "existential_modernity",
+    "wikiSlug": "Fyodor_Dostoevsky",
+    "majorWorks": [
+      "Notes from the Underground",
+      "The Brothers Karamazov",
+      "Demons"
+    ],
+    "keyConcepts": [
+      "Rebellion against the Crystal Palace",
+      "The Grand Inquisitor and security",
+      "Ideological possession"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Notes from the Underground",
+        "mechanism": "Dostoevsky imagines a man wrecking a perfect plan just to prove he can."
+      },
+      {
+        "text": "The Brothers Karamazov",
+        "mechanism": "The Inquisitor offers bread and certainty in exchange for freedom."
+      },
+      {
+        "text": "Demons",
+        "mechanism": "An abstract cause can turn a friend into expendable material."
+      }
+    ],
+    "blindSpotTriggers": "Apparent defiance may reflect a hidden incentive.",
+    "fallbackKeywords": [
+      "utopia",
+      "rebellion",
+      "ideology"
+    ]
+  },
+  {
+    "id": "leo_tolstoy",
+    "name": "Leo Tolstoy",
+    "lifespan": "1828–1910",
+    "country": "Russia",
+    "disciplineId": "philosophy",
+    "schoolId": "realism_contract",
+    "wikiSlug": "Leo_Tolstoy",
+    "majorWorks": [
+      "War and Peace",
+      "The Kingdom of God Is Within You"
+    ],
+    "keyConcepts": [
+      "Illusion of the great man",
+      "Emergent mass causality",
+      "Coercion and habitual compliance"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "War and Peace",
+        "mechanism": "Tolstoy follows orders down the ranks until the general disappears from the explanation."
+      },
+      {
+        "text": "War and Peace",
+        "mechanism": "Thousands of small decisions shape a retreat no commander designed."
+      },
+      {
+        "text": "The Kingdom of God Is Within You",
+        "mechanism": "Coercion weakens when ordinary people refuse to carry it out."
+      }
+    ],
+    "blindSpotTriggers": "A single veto can change the options for millions.",
+    "fallbackKeywords": [
+      "leaders",
+      "compliance",
+      "command"
+    ]
+  },
+  {
+    "id": "isaiah_berlin",
+    "name": "Isaiah Berlin",
+    "lifespan": "1909–1997",
+    "country": "United Kingdom",
+    "disciplineId": "political",
+    "schoolId": "enlightenment_justice",
+    "wikiSlug": "Isaiah_Berlin",
+    "majorWorks": [
+      "Two Concepts of Liberty",
+      "The Hedgehog and the Fox"
+    ],
+    "keyConcepts": [
+      "Value pluralism",
+      "Positive and negative liberty",
+      "Hedgehog and fox"
+    ],
+    "textualMechanisms": [
+      {
+        "text": "Two Concepts of Liberty",
+        "mechanism": "Berlin asks which genuine good a victory for another good forces people to surrender."
+      },
+      {
+        "text": "Two Concepts of Liberty",
+        "mechanism": "Freedom from interference differs from control over one’s own life."
+      },
+      {
+        "text": "The Hedgehog and the Fox",
+        "mechanism": "One grand explanation competes with many partial insights."
+      }
+    ],
+    "blindSpotTriggers": "An apparent trade-off may yield to institutional invention.",
+    "fallbackKeywords": [
+      "pluralism",
+      "rights",
+      "liberty"
     ]
   }
 ];

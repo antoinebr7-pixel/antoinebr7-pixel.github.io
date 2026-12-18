@@ -36,7 +36,7 @@ claude_levi_strauss|What opposition organizes these variations?|The raw and the 
 clifford_geertz|Which local meaning changes the visible act?|The wink and the twitch|claude_levi_strauss
 margaret_mead|Which supposedly natural expectation varies with upbringing?|Adolescence in Samoa|carl_jung
 rene_girard|Whose desire makes this object desirable?|Don Quixote imitating Amadis|adam_smith
-augustine|When does love of domination displace civic peace?|The two cities and their loves|niccolo_machiavelli
+augustine|How do disordered loves turn civic peace into domination or a claim of just war?|The two cities and their loves|niccolo_machiavelli
 alexis_de_tocqueville|Where do citizens learn to cooperate independently?|Voluntary associations|thomas_hobbes
 adam_smith|How do specialization and incentives coordinate strangers?|The pin factory|karl_marx
 marshall_mcluhan|How does the medium change the scale of interaction?|Electric light|rene_girard
@@ -61,6 +61,16 @@ thomas_aquinas|When does a bargain exploit another’s need?|Selling defective g
 al_ghazali|How can a public reward corrupt private intention?|Giving for praise|ibn_rushd
 ibn_rushd|When should demonstration change legal interpretation?|Apparent conflicts with scripture|al_ghazali
 maimonides|Which arrangement makes future dependence less likely?|The eight levels of giving|marcel_mauss
+friedrich_hayek|Who sees a shortage before the planner?|Tin prices|john_maynard_keynes
+john_maynard_keynes|When does guessing the crowd displace investment?|The newspaper beauty contest|friedrich_hayek
+joseph_schumpeter|Which innovation destroys an incumbent’s advantage?|Railroads displacing coaches|karl_marx
+albert_hirschman|Who loses a voice when dissatisfied members leave?|Declining railways|friedrich_hayek
+erving_goffman|What does the audience never see?|Restaurant kitchens and dining rooms|marshall_mcluhan
+blaise_pascal|What fear does constant activity conceal?|The king surrounded by amusements|rene_descartes
+martin_luther|What happens when readers bypass an authorized interpreter?|Vernacular scripture|thomas_aquinas
+fyodor_dostoevsky|When might someone choose harm to prove freedom?|The underground man and arithmetic|john_stuart_mill
+leo_tolstoy|Whose habitual cooperation makes an order effective?|Napoleon in Russia|carl_von_clausewitz
+isaiah_berlin|Which goods cannot be secured together?|Self-mastery and interference|jean_jacques_rousseau
 vyasa|What duty survives uncertainty over rewards?|Arjuna’s dilemma|john_stuart_mill`;
 
 const rows = new Map(guides.split('\n').map(line => {

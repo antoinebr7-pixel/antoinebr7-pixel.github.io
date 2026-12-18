@@ -1,7 +1,9 @@
+import StudyMode from './StudyMode.jsx';
 import { concepts } from './Editorial.jsx';
 import React, { useMemo, useState } from 'react';
 
 export default function ThinkersView({
+  study,
   disciplines = [],
   schools = [],
   countries = [],
@@ -167,6 +169,7 @@ export default function ThinkersView({
           </button>
         </div>
 
+        <div className="directory-filters">
         <div className="thinkers-mode-tabs" role="tablist" aria-label="Explorer view modes">
           {modeTabs.map((tab) => (
             <button
@@ -183,6 +186,8 @@ export default function ThinkersView({
           ))}
         </div>
 
+        {study && <StudyMode {...study} onChange={value => { setMode('all'); study.onChange(value); }} />}
+        </div>
         {mode === 'tradition' && (
           <div className="subfilter-bar" aria-label="Filter by philosophical tradition">
             <button

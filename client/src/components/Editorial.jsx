@@ -59,15 +59,15 @@ export function Methodology({ onBack }) {
   return (
     <main className="methodology">
       <button className="text-btn" onClick={onBack}>← Headlines</button>
-      <h1>How Atlas works</h1>
+      <h1>How Royalhare works</h1>
       <h2>What happened?</h2>
-      <p>Atlas collects headlines from publisher feeds and groups similar stories. It may use an article excerpt, web search or related coverage for context. Sometimes only a headline and introduction are available. The source link leads to the publisher.</p>
+      <p>Royalhare collects headlines from publisher feeds and groups similar stories. It may use an article excerpt, web search or related coverage for context. Sometimes only a headline and introduction are available. The source link leads to the publisher.</p>
       <h2>Why these thinkers?</h2>
-      <p>An AI model compares the story with ideas from the Atlas directory. It picks two thinkers whose ideas help explain the event and a third whose assumptions the event challenges. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
+      <p>An AI model compares the story with ideas from the Royalhare directory. It picks two thinkers whose ideas help explain the event and a third whose assumptions the event challenges. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
       <h2>Where does interpretation begin?</h2>
-      <p>Atlas uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
+      <p>Royalhare uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
       <h2>How are quotations checked?</h2>
-      <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. A quotation may be a short excerpt. Atlas uses editorial selections or matches concepts in the interpretation with passages by the same thinker, favoring the work discussed. A related work is identified in the citation. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
+      <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. A quotation may be a short excerpt. Royalhare uses editorial selections or matches concepts in the interpretation with passages by the same thinker, favoring the work discussed. A related work is identified in the citation. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
     </main>
   );
 }

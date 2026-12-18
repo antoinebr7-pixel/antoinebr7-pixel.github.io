@@ -11,7 +11,7 @@ function formatStoryDate(iso) {
 export default function ThinkerSelectionPane({
   story,
   selection,
-  thinkerCount = 61,
+  thinkerCount = 71,
   loadingSelection,
   selectionError,
   onSelectThinker,
@@ -187,7 +187,7 @@ export default function ThinkerSelectionPane({
 
             <Debate selection={selection} />
             <DailyConcept onExplore={onExplore} />
-            <p className="disclosure">Atlas uses AI to write these perspectives. They are interpretations of the thinkers’ work.</p>
+            <p className="disclosure">Royalhare uses AI to write these perspectives. They are interpretations of the thinkers’ work.</p>
             <div className="directory-footer-link">
 
               <button
@@ -196,7 +196,7 @@ export default function ThinkerSelectionPane({
                 className="text-btn"
                 onClick={onOpenDirectory}
               >
-                Explore all {thinkerCount || 61} thinkers →
+                Explore all {thinkerCount || 71} thinkers →
               </button>
             </div>
           </>

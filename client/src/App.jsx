@@ -328,8 +328,8 @@ export default function App() {
           }
           const cacheBust = refresh ? `?t=${Date.now()}` : '';
           const [thinkersRes, editionRes] = await Promise.all([
-            thinkers.length > 0 ? Promise.resolve(null) : fetch('./thinkers.json?v=61'),
-            fetch(`./edition.json${cacheBust}`),
+            thinkers.length > 0 ? Promise.resolve(null) : fetch('./thinkers.json?v=71'),
+            fetch(`./edition.json${cacheBust}`, { cache: 'no-cache' }),
           ]);
 
           if (thinkersRes && thinkersRes.ok) {
@@ -403,7 +403,21 @@ export default function App() {
 
   // Silent periodic background news refresh + tab-focus refresh when stale
   useEffect(() => {
-    if (IS_STATIC_EDITION) return undefined;
+    // Pages revalidates only the public index. Never replace an open reading.
+    if (IS_STATIC_EDITION) {
+      let last = Date.now();
+      const check = () => {
+        if (document.hidden || Date.now() - last < 60000) return;
+        last = Date.now();
+        loadThinkersAndNews({ silent: true });
+      };
+      const timer = setInterval(check, 15 * 60000);
+      document.addEventListener('visibilitychange', check);
+      return () => {
+        clearInterval(timer);
+        document.removeEventListener('visibilitychange', check);
+      };
+    }
     const intervalMs = Math.max(5, refreshIntervalMinutes) * 60 * 1000;
     const timer = setInterval(() => {
       loadThinkersAndNews({ refresh: true, silent: true });
@@ -594,10 +608,29 @@ export default function App() {
     ...customStories,
     ...stories.filter((s) => !customStories.some((c) => c.id === s.id)),
   ];
+  const [curriculum, setCurriculum] = useState('');
+  const members = thinkers.filter(t => !curriculum || t.curricula?.includes(curriculum));
+  const memberIds = new Set(members.map(t => t.id));
+  const study = IS_STATIC_EDITION && {
+    value: curriculum,
+    curricula: [...new Set(thinkers.flatMap(t => t.curricula || []))].sort(),
+    onChange: value => {
+      setCurriculum(value);
+      setActiveCategory('All');
+      setInitialConcept('');
+      const ids = new Set(thinkers.filter(t => t.curricula?.includes(value)).map(t => t.id));
+      if (value && !selectedStory?.thinkerIds?.some(id => ids.has(id))) {
+        const first = sortStories(stories, sortOrder).find(s => s.thinkerIds?.some(id => ids.has(id)));
+        if (first) openStory(first);
+        else { setSelectedStory(null); setSelection(null); }
+      }
+    }
+  };
+  const filtered = combinedStories.filter(s => !curriculum || s.thinkerIds?.some(id => memberIds.has(id)));
   const visibleStories =
     activeCategory === 'All'
-      ? combinedStories
-      : combinedStories.filter((s) => s.category === activeCategory || s.category === 'Custom');
+      ? filtered
+      : filtered.filter((s) => s.category === activeCategory || s.category === 'Custom');
 
   const activeThinker = thinkers.find((t) => t.id === activeThinkerId) || reading?.thinker || null;
 
@@ -617,10 +650,10 @@ export default function App() {
             className="topbar-wordmark"
             onClick={showHeadlines}
           >
-            Atlas
+            Royalhare
           </button>
           <span className="topbar-subtitle">
-            One world. Many interpretations.
+            Today’s news, read by history’s sharpest minds.
           </span>
         </div>
 
@@ -661,7 +694,8 @@ export default function App() {
           disciplines={disciplines}
           schools={schools}
           countries={countries}
-          thinkers={thinkers}
+          thinkers={members}
+          study={study}
           isStaticEdition={IS_STATIC_EDITION}
           editionReadings={staticEdition?.readings || null}
           editionThinkerMap={staticEdition?.thinkerStoryMap || null}
@@ -680,7 +714,7 @@ export default function App() {
       ) : (
         <main className={`workspace ${readingStory ? 'show-story' : 'show-headlines'}`}>
           <button className="mobile-back text-btn" onClick={showHeadlines}>← Headlines</button>
-          <NewsSidebar
+          <NewsSidebar study={study}
             stories={sortStories(visibleStories, sortOrder)}
             sortOrder={sortOrder}
             onSortChange={setSortOrder}
@@ -696,7 +730,7 @@ export default function App() {
             newsUpdatedAt={newsUpdatedAt}
             refreshIntervalMinutes={refreshIntervalMinutes}
             isStaticEdition={IS_STATIC_EDITION}
-            totalArchiveCount={staticEdition?.totalStories || staticEdition?.stories?.length || stories.length}
+            totalArchiveCount={curriculum ? filtered.length : staticEdition?.totalStories || staticEdition?.stories?.length || stories.length}
           />
 
           {activeThinkerId ? (

@@ -20,9 +20,9 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
   };
   if (!Number.isSafeInteger(limit) || limit<0 || !Number.isSafeInteger(state.spent) || state.spent<0)
     throw Error('Invalid Atlas budget or charge history');
-  // Leave half for the evening edition. Manual runs share the same allowance.
+  // Release thirds for 05/06, 13/14 and 21/22 Chicago time. Unused funds roll forward within the day. Manual runs share the same allowance.
   const hour = Number(new Intl.DateTimeFormat('en-US',{timeZone:config.timeZone,hour:'numeric',hourCycle:'h23'}).format(now));
-  const available = day < config.resumeOn ? 0 : hour<12 ? Math.floor(limit/2) : limit;
+  const available = day < config.resumeOn ? 0 : Math.floor(limit * (hour < 12 ? 1 : hour < 20 ? 2 : 3) / 3);
   return {
     state,
     stopped: state.spent>=available,
@@ -53,7 +53,7 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
         if (!Number.isSafeInteger(cost)) return;
         state.spent+=cost-estimate;
         this.stopped=state.spent>=available;
-        Object.assign(event,{input,output:billedOutput,microUsd:cost,status:'estimated'});
+        Object.assign(event,{cached:u?.prompt_tokens_details?.cached_tokens ?? n?.cachedContentTokenCount ?? 0,input,output:billedOutput,microUsd:cost,status:'estimated'});
       };
     }
   };

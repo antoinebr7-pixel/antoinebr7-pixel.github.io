@@ -1,0 +1,23 @@
+name: Royalhare single-story review
+on:
+  push:
+    branches: [royalhare-review-dec18]
+    paths: ['.github/workflows/royalhare-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: node server/scripts/royalhare_preview.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
