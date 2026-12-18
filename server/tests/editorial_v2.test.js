@@ -257,3 +257,17 @@ test('strong scores cannot turn a prediction into an outcome or confirmation int
   assert.equal(finalize('baruch_spinoza',{...draft,idea:'The shared mechanism is pressure.'},review,[]),null);
 });
 
+
+test('punchy headlines are flexible and exact copy failures are reported',async()=>{
+  const {copyIssues}=await import('../services/editorial_pipeline_v2.js');
+  const result=finalize('baruch_spinoza',{...draft,
+    headline:'Power outlives the gate',
+    idea:'Rome faced uncertainty.\n\nInstitutions endure through shared practices.',
+    application:'A decision was made. A vote followed. One objection arose. The council responded. The outcome remained uncertain.',
+    stickyNote:'We should ask what makes the decision endure.'
+  },review,[]);
+  assert.ok(result);
+  assert.match(result.reading[1],/\n\n/);
+  assert.ok(copyIssues({...draft,headline:'Short'}).includes('headline_word_count (4–12)'));
+  assert.ok(copyIssues({...draft,stickyNote:'First. Second.'}).includes('sticky_note_must_be_one_sentence'));
+});

@@ -86,21 +86,61 @@ const segmenter = new Intl.Segmenter('en',{granularity:'sentence'});
 const count = text => [...segmenter.segment(text.trim())].length;
 const blocks = text => text.trim().split(/\n\s*\n/);
 const same = (a,b) => a.toLowerCase().replace(/[^\p{L}\d]/gu,'') === b.toLowerCase().replace(/[^\p{L}\d]/gu,'');
-function validCopy(d,prior=[]) {
-  if (!fields.every(k=>clean(d?.[k]))) return false;
+// Normalise copy without asking Carbon to regenerate an otherwise sound essay.
+function normalizeCopy(d) {
+  if (!d || typeof d !== 'object') return d;
+  const out={...d};
+  for(const k of fields) {
+    if(typeof out[k]!=='string') continue;
+    out[k]=out[k].trim().replace(/\r\n/g,'\n');
+    if(['idea','application','objection'].includes(k)) {
+      out[k]=blocks(out[k]).flatMap((p,i)=>{
+        const sentences=[...segmenter.segment(p.trim())].map(x=>x.segment.trim()).filter(Boolean);
+        // Preserve the historical opening for the critic; split other overly
+        // long paragraphs at existing sentence boundaries, not by rewriting.
+        if(k==='idea' && i===0 || sentences.length<=3) return [p.trim()];
+        const groups=[];
+        for(let j=0;j<sentences.length;j+=3) groups.push(sentences.slice(j,j+3).join(' '));
+        return groups;
+      }).join('\n\n');
+    }
+  }
+  return out;
+}
+export function copyIssues(d,prior=[]) {
+  const issues=fields.filter(k=>!clean(d?.[k])).map(k=>k+': missing or invalid copy');
+  if(issues.length) return issues;
   const words=d.headline.trim().split(/\s+/).filter(w=>/\p{L}|\d/u.test(w)).length;
   const idea=blocks(d.idea);
-  return words>=6 && words<=10 && idea.length>=2 && count(idea[0])===2 &&
-    [d.idea,d.application,d.objection,d.parallel?.text || ''].flatMap(blocks).every(p=>count(p)<=3) &&
-    !/\b(?:I|me|my|mine|myself|we|our|ours|ourselves|us|you|your)\b/.test([d.idea,d.application,d.objection,d.stickyNote,d.parallel?.text].join(' ')) &&
-    count(d.stickyNote)===1 && !/[\r\n]/.test(d.stickyNote) &&
-    !prior.some(p=>same(p.angle,d.stickyNote) || same(p.counterargument,d.objection) || same(p.headline,d.headline));
+  if(words<4 || words>12) issues.push('headline_word_count (4–12)');
+  if(idea.length<2) issues.push('idea_needs_separate_historical_and_concept_paragraphs');
+  if(count(idea[0])<1 || count(idea[0])>3) issues.push('historical_opening_sentence_count (1–3)');
+  if([d.idea,d.application,d.objection].flatMap(blocks).some(p=>count(p)>4)) issues.push('paragraph_sentence_count');
+  if(/\b(?:I|me|my|mine|myself|we|our|ours|ourselves|you|your)\b/i.test([d.idea,d.application,d.objection,d.parallel?.text].join(' ')))
+    issues.push('first_person_or_direct_address_in_main_prose');
+  if(count(d.stickyNote)!==1 || /[\r\n]/.test(d.stickyNote)) issues.push('sticky_note_must_be_one_sentence');
+  for(const p of prior) {
+    if(same(p.headline,d.headline)) issues.push('duplicate_headline');
+    if(same(p.angle,d.stickyNote)) issues.push('duplicate_takeaway');
+    if(same(p.counterargument,d.objection)) issues.push('duplicate_counterargument');
+  }
+  return [...new Set(issues)];
+}
+function correctedCopy(draft,review){
+  const d={...draft};
+  for(const k of fields) if(review.corrections?.[k] && review.objections?.some(o=>o.section===k && o.kind==='style' && o.severity==='minor')) d[k]=review.corrections[k];
+  return normalizeCopy(d);
+}
+function finalIssues(id,d,review,prior){
+  const invalid=copyIssues(d,prior);
+  if(!registry(id).some(p=>p.work===d.work)) invalid.push('unverified_work');
+  const passage=passageFor(id,review.passageKey,[d.work]);
+  if(!nonempty(review.passageReason) || !passage || passage.text.trim().split(/\s+/).length<6) invalid.push('missing_verified_passage');
+  return invalid;
 }
 export function finalize(id,draft,review,refs,prior=[]) {
-  const d = {...draft};
-  for (const k of fields) if (review.corrections?.[k] && review.objections?.some(o=>o.section===k && o.kind==='style' && o.severity==='minor')) d[k]=review.corrections[k];
-  if (!validCopy(d,prior) || !registry(id).some(p=>p.work===d.work) ||
-      /[.!?]\s+\p{Lu}/u.test(d.stickyNote)) return null;
+  const d=correctedCopy(draft,review);
+  if(finalIssues(id,d,review,prior).length) return null;
   const out = {thinkerId:id,editorialVersion:'v2',headline:d.headline,textsReferenced:[d.work],
     reading:[d.idea,d.application],stickyNote:d.stickyNote,
     blindsidedNote:{heading:'Where this interpretation could fail',text:d.objection}};
@@ -151,10 +191,9 @@ async function write(candidate,context,ask,trace) {
   const input={...context,profile,passages,role,hook,reason};
   let feedback;
   for(let attempt=0;attempt<=1;attempt++) {
-    const draft=await ask('writer',{...input,feedback});
+    const draft=normalizeCopy(await ask('writer',{...input,feedback}));
     const log=(stage,details)=>trace({stage,id,role,attempt:attempt+1,...details});
-    const invalid=fields.filter(k=>!clean(draft?.[k]));
-    if (!validCopy(draft,context.priorAngles)) invalid.push('headline, historical paragraph, pacing, voice or repetition');
+    const invalid=copyIssues(draft,context.priorAngles);
     if (!profile.works.includes(draft?.work)) invalid.push('work');
     if (invalid.length) {
       log('writer',{reason:'invalid_fields',invalid});
@@ -186,7 +225,7 @@ async function write(candidate,context,ask,trace) {
     if(verdict!=='revise') {
       const result=finalize(id,draft,review,context.refs,context.priorAngles);
       if(result) return result;
-      log('finalize',{reason:'invalid_copy_or_sticky_note'});
+      log('finalize',{reason:'invalid_final_copy',invalid:finalIssues(id,correctedCopy(draft,review),review,context.priorAngles)});
     }
     feedback={draft,checks:review.checks,objections:review.objections,unsupported:review.claims.filter(c=>!c?.supported),
       issues:verdict==='revise'?assessment.reason:'Use a relevant verified passage and preserve paragraph and title rules',scores:review.scores,instruction:'Repair each failed check and objection. Mark hypotheticals, justify transfers and answer the strongest defense where relevant. Do not copy review metadata. Use the exact work title.'};
@@ -249,7 +288,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
       if(reading) trace({stage:'writer',reason:'reuse_approved',id:pick.id});
       else {
         try {
-          const priorAngles=essays.map(e=>({headline:e.headline,angle:e.stickyNote,counterargument:e.blindsidedNote.text}));
+          const priorAngles=essays.map(e=>({headline:e.headline,angle:e.stickyNote,counterargument:e.blindsidedNote.text,application:e.reading[1].slice(0,450)}));
           reading=await write(pick,{...source,newsSummary:route.newsSummary,priorAngles},ask,trace);
         } catch(error) {
           if(!(error instanceof ProviderFailure)) throw error;

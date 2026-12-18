@@ -19,9 +19,10 @@ test('the directory and selection profiles agree, without curriculum prompt toke
     })?.url?.startsWith('https://')),t.id);
   }
 });
-test('schedule releases thirds of one Chicago budget through DST',()=>{
+test('full daily allowance is available at any hour in Chicago, including across DST',()=>{
   for(const date of ['2027-01-12','2027-07-12']) {
-    for(const [hour,limit] of [[11,666666],[19,1333333],[27,2000000]]) {
+    for(const hour of [11,19,27]) {
+      const limit=2000000;
       const now=Date.parse(date+'T00:17Z')+hour*3600000;
       const {day}=createBudget({},now,2).state;
       assert.equal(day,date);
@@ -38,7 +39,7 @@ test('copy checks apply after critic edits, including verified quote and takeawa
   const review={passageKey:'royal1',passageReason:'Contrasts the two cities.'};
   const run=(draft,changes={})=>finalize('augustine',draft,{...review,...changes},[]);
   assert.ok(run(d));
-  for(const change of [{stickyNote:' '},{idea:'One sentence.\n\nNext paragraph.'},{headline:'Too short'},{application:'I famously argued this.'}])
+  for(const change of [{stickyNote:' '},{idea:'One sentence with no separate concept paragraph.'},{headline:'Too short'},{application:'I famously argued this.'}])
     assert.equal(run({...d,...change}),null);
   assert.equal(run(d,{passageKey:'missing'}),null);
   assert.equal(run(d,{corrections:{headline:'Short'},objections:[{kind:'style',severity:'minor',section:'headline'}]}),null);

@@ -309,7 +309,7 @@ export default function ThinkerReadingPane({
             {reading.blindsidedNote?.text && (
               <div className={`blindspot-callout ${isBlindsided ? 'blindsided' : ''}`}>
                 <h3 className="blindspot-heading">{reading.blindsidedNote.heading}</h3>
-                <p className="blindspot-text">{renderInlineItalics(reading.blindsidedNote.text)}</p>
+                {paragraphs(reading.blindsidedNote.text).map((para, idx) => <p className="blindspot-text" key={idx}>{renderInlineItalics(para)}</p>)}
               </div>
             )}
 

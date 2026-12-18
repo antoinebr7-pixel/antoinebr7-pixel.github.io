@@ -10,7 +10,8 @@ const digest = key => createHash('sha256').update(key).digest('hex');
 
 export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_DAILY_USD ?? config.dailyUsd, runCeiling=Infinity) {
   const day = new Intl.DateTimeFormat('en-CA',{timeZone:config.timeZone}).format(now);
-  const limit = Math.floor(Number(usd)*1e6);
+  const configuredLimit = Math.floor(Number(usd)*1e6);
+  const limit = Math.min(configuredLimit, Math.floor(config.dailyUsd*1e6));
   const initial = Object.fromEntries(Object.entries(config.initialRejections ?? {})
     .map(([id,when])=>[digest(id),Date.parse(when)+7*86400000]));
   const state = {
@@ -18,15 +19,15 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
     day, spent: previous.day===day ? previous.spent : 0,
     rejected: Object.fromEntries(Object.entries(previous.rejected ?? initial).filter(([,until])=>until>now))
   };
-  if (!Number.isSafeInteger(limit) || limit<0 || !Number.isSafeInteger(state.spent) || state.spent<0)
+  if (!Number.isSafeInteger(configuredLimit) || configuredLimit<0 || !Number.isSafeInteger(limit) || limit<0 || !Number.isSafeInteger(state.spent) || state.spent<0)
     throw Error('Invalid Atlas budget or charge history');
-  // Release thirds for 05/06, 13/14 and 21/22 Chicago time. Unused funds roll forward within the day. Manual runs share the same allowance.
-  const hour = Number(new Intl.DateTimeFormat('en-US',{timeZone:config.timeZone,hour:'numeric',hourCycle:'h23'}).format(now));
-  const windowLimit = Math.floor(limit * (hour < 12 ? 1 : hour < 20 ? 2 : 3) / 3);
-  const available = day < config.resumeOn ? 0 : Math.min(windowLimit, state.spent + runCeiling);
+  // One daily allowance, shared across scheduled and manual runs; reset at
+  // Chicago midnight. Only explicit isolated test runs may set runCeiling.
+  const available = day < config.resumeOn ? 0 : Math.min(limit, state.spent + runCeiling);
   return {
     state,
     stopped: state.spent>=available,
+    get remainingMicroUsd() { return Math.max(0, available-state.spent); },
     blocked(keys) { return keys.some(k=>state.rejected[digest(k)]>now); },
     reject(keys) { for(const k of keys) state.rejected[digest(k)]=now+7*86400000; },
     reserve(model,body,maxTokens,search,stats) {
