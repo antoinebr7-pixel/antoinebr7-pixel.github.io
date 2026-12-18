@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T12:37:02.460Z",
-  "refreshIntervalHours": 12,
+  "generatedAt": "2026-12-18T18:20:02.305Z",
+  "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 2,
-  "totalStories": 123,
+  "totalStories": 125,
   "categories": [
     "All",
     "World",
@@ -13,9 +13,14 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "claude_levi_strauss",
+    "ludwig_wittgenstein",
+    "clifford_geertz",
+    "joseph_schumpeter",
+    "adam_smith",
+    "karl_marx",
     "karl_popper",
     "edgar_morin",
-    "ludwig_wittgenstein",
     "carl_von_clausewitz",
     "hannah_arendt",
     "michel_foucault",
@@ -27,9 +32,7 @@
     "max_weber",
     "thomas_hobbes",
     "nagarjuna",
-    "adam_smith",
     "james_c_scott",
-    "karl_marx",
     "john_locke",
     "mary_douglas",
     "john_stuart_mill",
@@ -53,12 +56,68 @@
     "rene_descartes",
     "confucius",
     "marcus_aurelius",
-    "claude_levi_strauss",
     "simone_de_beauvoir",
-    "clifford_geertz",
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "claude_levi_strauss": [
+      "news_370ae4eed8e9",
+      "news_d51bca0e9a9a",
+      "news_2ba05b27d445"
+    ],
+    "ludwig_wittgenstein": [
+      "news_370ae4eed8e9",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_60e65a36dd50",
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "clifford_geertz": [
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "joseph_schumpeter": [
+      "news_4e5fa57ca4c8"
+    ],
+    "adam_smith": [
+      "news_4e5fa57ca4c8",
+      "news_747527e5b3eb",
+      "news_5a6703e94e37",
+      "news_1a527e21ae66",
+      "news_e2aca2abddcc"
+    ],
+    "karl_marx": [
+      "news_4e5fa57ca4c8",
+      "news_1a527e21ae66",
+      "news_6b3a340a1969",
+      "news_a756711a9ee4",
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
     "karl_popper": [
       "news_65798aafe7c5",
       "news_9354cfed4cbb",
@@ -88,17 +147,6 @@
       "news_c82eef00548e",
       "news_9992e0de1589",
       "news_082113cd4f5f"
-    ],
-    "ludwig_wittgenstein": [
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_60e65a36dd50",
-      "news_f064e58ee124",
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
     ],
     "carl_von_clausewitz": [
       "news_73271f95b5f9"
@@ -201,37 +249,10 @@
       "news_747527e5b3eb",
       "news_02c2637af5a5"
     ],
-    "adam_smith": [
-      "news_747527e5b3eb",
-      "news_5a6703e94e37",
-      "news_1a527e21ae66",
-      "news_e2aca2abddcc"
-    ],
     "james_c_scott": [
       "news_1a527e21ae66",
       "news_02c2637af5a5",
       "news_e5607095ca14"
-    ],
-    "karl_marx": [
-      "news_1a527e21ae66",
-      "news_6b3a340a1969",
-      "news_a756711a9ee4",
-      "news_1fb7566bb9ae",
-      "news_81166b41557d",
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
     ],
     "john_locke": [
       "news_e2aca2abddcc",
@@ -496,28 +517,46 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "claude_levi_strauss": [
-      "news_d51bca0e9a9a",
-      "news_2ba05b27d445"
-    ],
     "simone_de_beauvoir": [
       "news_1f6c9809066b",
       "news_fd71f9023329",
       "news_3bdfe4c0afce"
-    ],
-    "clifford_geertz": [
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
     ],
     "jean_jacques_rousseau": [
       "news_9860c284886b"
     ]
   },
   "stories": [
+    {
+      "id": "news_370ae4eed8e9",
+      "title": "Why Does Nature Rhyme?",
+      "source": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
+      "publishedAt": "2026-12-18T14:37:27.000Z",
+      "addedAt": "2026-12-18T18:20:02.305Z",
+      "snippet": "Equations from disparate parts of physics can closely resemble one another. The reason for this spans coincidence, universal truth, and human nature. The post Why Does Nature Rhyme? first appeared on Quanta Magazine",
+      "category": "Tech",
+      "thinkerIds": [
+        "claude_levi_strauss",
+        "ludwig_wittgenstein",
+        "clifford_geertz"
+      ]
+    },
+    {
+      "id": "news_4e5fa57ca4c8",
+      "title": "The Congressional Budget Office boosted its previous U.S. economic forecasts",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/economy/u-s-growth-forecast-looks-rosier-cbo-says-e910a847?mod=rss_socialeconomyfeed",
+      "publishedAt": "2026-12-18T17:49:00.000Z",
+      "addedAt": "2026-12-18T18:20:02.305Z",
+      "snippet": "The Congressional Budget Office said Friday that consumer spending and the AI build-out will keep boosting U.S. growth.",
+      "category": "Economy",
+      "thinkerIds": [
+        "joseph_schumpeter",
+        "adam_smith",
+        "karl_marx"
+      ]
+    },
     {
       "id": "news_65798aafe7c5",
       "title": "Five AI discoveries from the world’s biggest machine-learning conference",
@@ -2367,7 +2406,7 @@
   "editorialBudget": {
     "pending": {},
     "day": "2026-12-18",
-    "spent": 615604,
+    "spent": 1085438,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -2393,7 +2432,16 @@
       "81fad69d9b8ce0c431e5434877a5594e58801b418849dac496f58968e8026ac3": 1798202221630,
       "7379b016ab44ac4e7422f08cabe82f969ce46f369a204289d19956b902a0abba": 1798202221630,
       "47d136a651f88bbf67dade4a8ab1b6268d4d83cfba37dbd99b8e62f78be80c0e": 1798202221630,
-      "7d3b34c83a73f73fcd11a6135a924bbcbb1b62b3ecba85dc2f4ff62562f701d4": 1798202221630
+      "7d3b34c83a73f73fcd11a6135a924bbcbb1b62b3ecba85dc2f4ff62562f701d4": 1798202221630,
+      "0615bf7b751e0d8be9bb30a955857b3a08748148303c40a406a95535b6ae7c16": 1798222801204,
+      "3606535723f3e3c2aca46509e5db283feb2b8d2015985cc769fec4d6dee9a2dd": 1798222801204,
+      "15893e4a9f1374bc753a7ec663909f1be4884ea135bd5badaf454c36c2f405c5": 1798222801204,
+      "52f0c7970731dcd6cf10e18892619aa07f9b479342dc158af6728055fb6615a0": 1798222801204,
+      "3015eaba160b21b13cd7c4818d53d3bba70eee22c2f5a761a50a3a0775deadda": 1798222801204,
+      "b218dd0b1ee109779816aabde2efe83964ba6dabf900a72f5b23049a168e1f14": 1798222801204,
+      "24b5fa876105c33fd8b6933dcc901346fe0529ac436589be3d7a41055f140ffa": 1798222801204,
+      "9b2bb6912f7f8214d18716cb178a65326da81988ea005ffc5a030a0aa60673b6": 1798222801204,
+      "eadaf515caa496a7d2327bc5c656e39262de8db2e8a98482f6990794be1828b6": 1798222801204
     }
   }
 }

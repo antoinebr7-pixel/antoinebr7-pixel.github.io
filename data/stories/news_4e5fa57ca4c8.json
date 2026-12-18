@@ -1,0 +1,122 @@
+{
+  "story": {
+    "id": "news_4e5fa57ca4c8",
+    "title": "The Congressional Budget Office boosted its previous U.S. economic forecasts",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/economy/u-s-growth-forecast-looks-rosier-cbo-says-e910a847?mod=rss_socialeconomyfeed",
+    "publishedAt": "2026-12-18T17:49:00.000Z",
+    "addedAt": "2026-12-18T18:20:02.305Z",
+    "snippet": "The Congressional Budget Office said Friday that consumer spending and the AI build-out will keep boosting U.S. growth.",
+    "category": "Economy",
+    "thinkerIds": [
+      "joseph_schumpeter",
+      "adam_smith",
+      "karl_marx"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "The Congressional Budget Office upgraded its U.S. economic growth forecasts due to sustained consumer spending and infrastructure investment in artificial intelligence. These projections suggest that technological expansion and household demand will continue to drive national economic performance.",
+    "recommended": [
+      {
+        "thinkerId": "joseph_schumpeter",
+        "name": "Joseph Schumpeter",
+        "lifespan": "1883–1950",
+        "discipline": "Economics",
+        "country": "Austria",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/joseph_schumpeter.jpg",
+        "hook": "Every building boom draws the blueprint for a demolition",
+        "whySelected": "Upgraded growth projections count today's data-center construction, yet if artificial intelligence delivers breakthrough models rather than routine incumbent upgrades, its operational phase could later undermine firms tied to older workflows."
+      },
+      {
+        "thinkerId": "adam_smith",
+        "name": "Adam Smith",
+        "lifespan": "1723–1790",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/adam_smith.jpg",
+        "hook": "Giant factories need crowded shops to justify every narrow job",
+        "whySelected": "Sustained consumer spending could widen markets enough to justify hyper-specialized AI infrastructure roles, though immense upfront capital requirements might concentrate gains inside dominant platforms rather than multiplying independent specialists."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_marx",
+      "name": "Karl Marx",
+      "lifespan": "1818–1883",
+      "discipline": "Political Theory",
+      "country": "Germany",
+      "school": "Critical Theory, Sociology & Post-Colonialism",
+      "isPolymath": false,
+      "isGiant": true,
+      "portrait": "/portraits/karl_marx.png",
+      "hook": "Machines built to replace wages can still depend on shoppers",
+      "whyBlindsided": "Simultaneous consumer spending and AI build-outs challenge predictions of an automation-driven demand slump, unless construction wages, credit, or new services are merely delaying payroll pressures or computing tools raise purchasing power."
+    },
+    "relationship": "limitation",
+    "disagreement": "Smith links the CBO's two growth drivers by noting that narrow data-center specialists depend on broad household spending, while Schumpeter warns that once built, this digital infrastructure might disrupt incumbent routines rather than simply entrenching giants. Marx complicates both views by questioning how households keep shopping once construction ends: if operational AI trims routine payrolls faster than it creates new consumer services or cheaper goods, the very restructuring Schumpeter anticipates could shrink the wide consumer market Smith's specialized infrastructure needs to pay off.",
+    "counterevidence": "Tracking household balance sheets, corporate entry rates, and post-construction payrolls would test these scenarios: rising debt alongside flat wages and trimmed shifts once data centers open would support a delayed demand squeeze, whereas new competitors displacing incumbents would point to disruptive renewal, and concentrated platform profits paired with wage-funded shopping would indicate routine capital deepening.",
+    "sharedBlindSpot": "All three essays treat data centers and power grids purely as financial and labor investments, omitting physical resource limits—such as electricity generation capacity or grid bottlenecks—that could constrain the projected AI build-out."
+  },
+  "readings": {
+    "news_4e5fa57ca4c8:joseph_schumpeter": {
+      "thinkerId": "joseph_schumpeter",
+      "editorialVersion": "v2",
+      "headline": "Every building boom draws the blueprint for a demolition",
+      "textsReferenced": [
+        "Capitalism, Socialism and Democracy"
+      ],
+      "reading": [
+        "In 1942, as global war mobilized vast industrial conglomerates across America, Austrian economist Joseph Schumpeter watched mass production reshape everyday life from his Harvard study. Most economists around him measured healthy markets by stable prices and polite competition among similar firms.\n\nSchumpeter argued that capitalism never stays still. Real economic expansion comes from an internal storm that continuously tears down older industries to build new ones, a cycle he named *creative destruction*. Entrepreneurs combine existing resources in unfamiliar ways, much as railroads didn't just outrun stagecoaches—they wiped out the coaching inns and horse breeders tied to the old road.",
+        "The Congressional Budget Office recently upgraded its U.S. economic growth forecasts, pointing to steady consumer spending and heavy infrastructure investment in artificial intelligence. Aggregate projections capture the immediate lift from constructing data centers and buying hardware.\n\nSchumpeter’s framework suggests this investment surge might carry a disruptive second act if the technology delivers on its financial backing. Building new digital infrastructure works like laying nineteenth-century rail tracks: the construction phase hires crews and boosts national output, while the operational phase threatens businesses built around older routines.\n\nSuppose a regional logistics manager delays software upgrades to protect an existing warehouse workflow, while a rival reorganize routes around automated forecasting. The manager saves capital today, yet risks losing freight contracts entirely if the rival cuts delivery times in half. The CBO reports only that the AI build-out and household demand are expected to keep boosting overall growth; which incumbent firms might lose their footing—or whether today's capital spending actually yields breakthrough business models—remains unknown."
+      ],
+      "stickyNote": "Headline GDP forecasts count the new infrastructure going up long before markets tally the old business models coming down.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Macroeconomic forecasters could counter that today's growth reflects capital deepening rather than industrial upheaval. Established corporations often pour billions into routine computing upgrades—much like replacing delivery trucks—to make current staff slightly faster without toppling existing market leaders. Unlike independent nineteenth-century railroad pioneers, the largest modern tech incumbents largely fund the AI build-out themselves, potentially entrenching their dominance rather than clearing the field for upstarts."
+      },
+      "passageKey": "royal1"
+    },
+    "news_4e5fa57ca4c8:adam_smith": {
+      "thinkerId": "adam_smith",
+      "editorialVersion": "v2",
+      "headline": "Giant factories need crowded shops to justify every narrow job",
+      "textsReferenced": [
+        "The Wealth of Nations"
+      ],
+      "reading": [
+        "In eighteenth-century Scotland, expanding maritime trade turned quiet coastal towns into hubs of specialized manufacturing. Adam Smith watched workshops replace general craftsmen with workers assigned to single, repetitive steps.\n\nSplitting production into tiny tasks—what Smith called the *division of labor*—dramatically raises output by building dexterity and saving time. Yet a worker can dedicate every hour to making one small part only if enough buyers want the finished product. In tiny villages, isolated carpenters must build everything from tables to plows; along busy trade routes, wide consumer demand supports narrow occupations and specialized tools.",
+        "The Congressional Budget Office expects consumer spending and artificial intelligence infrastructure to keep boosting U.S. economic growth. Smith’s logic connects these two forces directly rather than treating them as separate tailwinds.\n\nSuppose an electrical contractor considers abandoning general commercial wiring to design custom cooling systems exclusively for AI server farms. Taking that risk requires confidence that millions of households will keep buying goods and services from businesses paying for those servers. Just as Smith’s pin makers relied on bustling trade routes to absorb their output, today’s hyper-specialized engineers and hardware suppliers depend on broad household demand to sustain their narrow roles.\n\nWhether consumer budgets will actually purchase enough AI-driven services to support every new data center does not appear in the summary. Unlike eighteenth-century workshops selling everyday hardware directly to townspeople, digital infrastructure relies on long chains of corporate buyers forecasting future habits. Still, if consumer spending stays strong, the market widens enough to reward deeper technical specialization."
+      ],
+      "stickyNote": "Specialized infrastructure pays off only when everyday buyers form a market wide enough to keep narrow experts busy.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Budget forecasters might observe that expanding markets do not automatically multiply independent specialists. When building artificial intelligence requires immense computing clusters and power grids, wider consumer demand can concentrate wealth inside a few dominant platforms instead of scattering specialized workshops across the economy. Smith’s commercial towns featured low entry barriers for small trades, whereas modern server infrastructure demands upfront capital that few newcomers possess."
+      },
+      "passageKey": "q6"
+    },
+    "news_4e5fa57ca4c8:karl_marx": {
+      "thinkerId": "karl_marx",
+      "editorialVersion": "v2",
+      "headline": "Machines built to replace wages can still depend on shoppers",
+      "textsReferenced": [
+        "Capital"
+      ],
+      "reading": [
+        "In Victorian London, Karl Marx studied blue-book factory reports while steam engines packed textile mills and periodically flooded markets with unsold cloth. He watched industrialists pour fortunes into iron hardware even as the workers operating those looms struggled to buy bread.\n\nIn *Capital*, Marx argued that owners cheapen goods by replacing human workers with heavy machinery. As factories spend more on equipment than on payrolls—a shift he called a rising *organic composition of capital*—they undercut the very wages that allow households to buy finished products. Because Marx believed only living labor generates new profit, he expected machine-heavy booms to squeeze returns and outrun everyday buyers.",
+        "The Congressional Budget Office recently upgraded its U.S. growth forecasts, projecting that artificial intelligence infrastructure and consumer spending will keep lifting the economy together. That dual engine tests Marx's assumption that heavy investment in automation steadily starves household demand.\n\nMarx could reply that a construction surge temporarily masks the squeeze: building data centers and power grids hires crews and circulates cash before the new software displaces routine labor. Suppose a logistics manager orders automated routing tools while still employing full warehouse shifts and spending her own paycheck freely. Yet the CBO forecast explicitly pairs sustained household spending with the AI build-out right now, without projecting an imminent demand collapse.\n\nWhat the brief report leaves open is how consumers fund those purchases—whether through rising wages, wealth gains, or household credit. Still, if AI tools spawn entirely new consumer services rather than merely trimming payrolls in closed factory towns, investment and shopping can reinforce each other far longer than nineteenth-century mill cycles allowed."
+      ],
+      "stickyNote": "An automation boom avoids a demand slump so long as building the machines keeps household wallets open.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Budget economists view computing investments not as wage-crushing looms, but as productivity tools that lower consumer prices and create higher-paying technical roles. Modern service economies also stabilize household buying power through social safety nets, broad equity ownership, and central banking—buffers absent from Victorian Britain. Marx's factory model misses how software infrastructure can expand household purchasing power instead of simply draining the wage pool."
+      },
+      "passageKey": "q7"
+    }
+  }
+}
