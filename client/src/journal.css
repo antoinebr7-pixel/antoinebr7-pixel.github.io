@@ -88,14 +88,15 @@
   border: none; border-top: 1px solid var(--border);
 }
 
-/* Frame the supplied illustration without repeating the printed name below it. */
+/* Original supplied hare and wordmark, separately framed for the compact masthead. */
 .topbar-brand { display: grid; grid-template-columns: 34px auto; gap: 1px 9px; align-items: center; }
 .topbar-brand::before {
   content: ''; grid-row: span 2; width: 34px; height: 45px;
-  background: url('/royalhare.webp') 50.8% 35.5% / 142px auto no-repeat;
+  background: url('/royalhare-hare.webp') center / contain no-repeat;
   mix-blend-mode: multiply;
 }
 .topbar-wordmark { justify-self: start; line-height: 1; }
+.topbar-wordmark-image { display: block; width: 125px; height: auto; object-fit: contain; }
 .topbar-subtitle { display: block; font-size: 12px; }
 .directory-filters, .study-mode { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .directory-filters { justify-content: space-between; margin-bottom: 12px; }
