@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T20:39:21.524Z",
+  "generatedAt": "2026-12-18T21:57:56.092Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 5,
-  "totalStories": 131,
+  "lastRefreshAdded": 1,
+  "totalStories": 132,
   "categories": [
     "All",
     "World",
@@ -13,16 +13,17 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "niccolo_machiavelli",
+    "ibn_khaldun",
+    "max_weber",
     "erving_goffman",
     "bronislaw_malinowski",
     "friedrich_hayek",
-    "niccolo_machiavelli",
     "karl_popper",
     "rene_descartes",
     "joseph_schumpeter",
     "thomas_hobbes",
     "albert_hirschman",
-    "max_weber",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
     "daniel_kahneman",
@@ -52,7 +53,6 @@
     "friedrich_nietzsche",
     "rene_girard",
     "immanuel_kant",
-    "ibn_khaldun",
     "aristotle",
     "baruch_spinoza",
     "peter_sloterdijk",
@@ -65,6 +65,69 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "niccolo_machiavelli": [
+      "news_cc6b9b0a3f66",
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "ibn_khaldun": [
+      "news_cc6b9b0a3f66",
+      "news_ea77a38d589a",
+      "news_c231dc40c468",
+      "news_f0d73489c9f7",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "max_weber": [
+      "news_cc6b9b0a3f66",
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
     "erving_goffman": [
       "news_05f461b2e565"
     ],
@@ -96,26 +159,6 @@
     "friedrich_hayek": [
       "news_05f461b2e565",
       "news_e39b10e31a54"
-    ],
-    "niccolo_machiavelli": [
-      "news_9366106f2fea",
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
     ],
     "karl_popper": [
       "news_9366106f2fea",
@@ -177,24 +220,6 @@
     ],
     "albert_hirschman": [
       "news_6d2161ebfdea"
-    ],
-    "max_weber": [
-      "news_6d2161ebfdea",
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "ludwig_wittgenstein": [
       "news_6d2161ebfdea",
@@ -439,28 +464,6 @@
       "news_c8e47f53e00f",
       "news_f424e1cf7230"
     ],
-    "ibn_khaldun": [
-      "news_ea77a38d589a",
-      "news_c231dc40c468",
-      "news_f0d73489c9f7",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_1f6c9809066b",
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
-    ],
     "aristotle": [
       "news_ea77a38d589a",
       "news_b50b506ce6da",
@@ -560,6 +563,21 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_cc6b9b0a3f66",
+      "title": "The UK’s House of Lords Survived Centuries. Is This How It Ends?",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/18/world/europe/uk-house-of-lords-burnham.html",
+      "publishedAt": "2026-12-18T16:34:16.000Z",
+      "addedAt": "2026-12-18T21:57:56.092Z",
+      "snippet": "The British prime minister’s plan to replace the legislative chamber would put an abrupt end to the lifelong peerages enjoyed by the friends and colleagues of his predecessors.",
+      "category": "World",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "ibn_khaldun",
+        "max_weber"
+      ]
+    },
     {
       "id": "news_05f461b2e565",
       "title": "Cartel of building firms overcharged for schools and hospitals, regulator says",
@@ -2530,70 +2548,50 @@
     "pending": {
       "news_b8ac8cb84ffb": {
         "expires": 1797713002113,
-        "fingerprint": "cc34d9200430205f95405bc92a9e6ef3efef35149c71b43f72d63fbd01588854",
+        "fingerprint": "f696617e02b2f89e2aaabca83d9ff87b46bac52b950e6ba9153375c15057aa88",
         "route": {
-          "newsSummary": "Prime Minister Andy Burnham announced plans to abolish the House of Lords to replace it with an elected Senate of the Nations and Regions. This proposal for a 10-year state reform has prompted constitutional debate regarding legislative scrutiny and royal intervention.",
-          "tension": "The tension lies between the democratic mandate for modernization and the preservation of institutional continuity that provides non-partisan legislative review.",
+          "newsSummary": "Prime Minister Andy Burnham has proposed abolishing the House of Lords to replace it with an elected Senate of the Nations and Regions. This 10-year plan aims to decentralize power, though it faces criticism for potentially weakening legislative scrutiny and constitutional stability.",
+          "tension": "The conflict between the democratic mandate for institutional modernization and the preservation of established checks and balances that rely on non-partisan, unelected scrutiny.",
           "candidates": [
             {
-              "id": "walter_bagehot",
+              "id": "karl_popper",
               "role": "recommended",
-              "hook": "Dignified parts versus efficient parts",
-              "reason": "Bagehot distinguishes between the parts of government that inspire reverence and those that perform actual work. The Lords serve as a dignified check, and replacing them risks losing the stabilizing influence of an institution that does not rely on electoral popularity.",
+              "hook": "Can we test this reform before implementation?",
+              "reason": "Popper emphasizes piecemeal social engineering, suggesting that large-scale systemic changes like abolishing a chamber are dangerous because they cannot be easily reversed or corrected if they fail.",
               "mechanism": 85,
-              "specificity": 90,
-              "originality": 75,
-              "contrast": 80
-            },
-            {
-              "id": "alexis_de_tocqueville",
-              "role": "recommended",
-              "hook": "Centralization versus independent local bodies",
-              "reason": "Tocqueville examines how centralizing power under a single democratic mandate can erode the intermediate institutions that prevent tyranny. The Senate of the Nations and Regions may struggle to maintain the independence of the current chamber.",
-              "mechanism": 80,
               "specificity": 70,
-              "originality": 70,
+              "originality": 60,
               "contrast": 75
             },
             {
               "id": "ibn_khaldun",
               "role": "recommended",
-              "hook": "Asabiyyah and the decay of authority",
-              "reason": "Ibn Khaldun analyzes how institutions lose their social cohesion as they age. The abolition reflects a loss of belief in the traditional authority of the Lords, necessitating a new basis for group solidarity in the state.",
+              "hook": "Does this reform replenish or exhaust solidarity?",
+              "reason": "Khaldun focuses on asabiyyah, or social cohesion; he would analyze whether replacing an established institution with a new elected body strengthens the state's foundation or merely shifts the site of political competition.",
               "mechanism": 75,
               "specificity": 65,
-              "originality": 85,
-              "contrast": 90
+              "originality": 80,
+              "contrast": 85
+            },
+            {
+              "id": "alexis_de_tocqueville",
+              "role": "recommended",
+              "hook": "Will election improve or degrade civic participation?",
+              "reason": "Tocqueville examines how institutional structures shape the habits of a nation; he would question if an elected Senate fosters genuine civic engagement or simply creates a new class of professional politicians.",
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65
             },
             {
               "id": "max_weber",
               "role": "recommended",
-              "hook": "Rationalization of traditional authority",
-              "reason": "Weber describes the transition from traditional to legal-rational authority. The move to an elected Senate represents the final rationalization of a chamber that previously relied on historical legitimacy.",
+              "hook": "How does formal authority change personal judgment?",
+              "reason": "Weber analyzes the transition from traditional authority to rational-legal authority; he would evaluate whether the shift to an elected chamber increases bureaucratic efficiency at the cost of independent, non-partisan expertise.",
               "mechanism": 90,
               "specificity": 80,
-              "originality": 60,
-              "contrast": 70
-            },
-            {
-              "id": "edmund_burke",
-              "role": "blindsided",
-              "hook": "The wisdom of inherited institutions",
-              "reason": "Burke assumes that long-standing institutions embody a collective wisdom that cannot be replicated by new, abstract designs. The government's plan assumes that democratic legitimacy is the only valid metric for legislative utility, ignoring the value of historical continuity.",
-              "mechanism": 85,
-              "specificity": 95,
-              "originality": 70,
-              "contrast": 85
-            },
-            {
-              "id": "thomas_hobbes",
-              "role": "blindsided",
-              "hook": "The danger of divided sovereignty",
-              "reason": "Hobbes assumes that stable government requires a singular, undivided source of authority to prevent civil discord. The constitutional debate between the Prime Minister and the King exposes the fragility of a system where multiple actors claim the right to define the state's structure.",
-              "mechanism": 80,
-              "specificity": 75,
               "originality": 65,
-              "contrast": 80
+              "contrast": 70
             }
           ]
         },
@@ -2601,53 +2599,53 @@
           {
             "id": "alexis_de_tocqueville",
             "role": "recommended",
-            "hook": "Centralization versus independent local bodies",
-            "reason": "Tocqueville examines how centralizing power under a single democratic mandate can erode the intermediate institutions that prevent tyranny. The Senate of the Nations and Regions may struggle to maintain the independence of the current chamber.",
+            "hook": "Will election improve or degrade civic participation?",
+            "reason": "Tocqueville examines how institutional structures shape the habits of a nation; he would question if an elected Senate fosters genuine civic engagement or simply creates a new class of professional politicians.",
             "mechanism": 80,
-            "specificity": 70,
+            "specificity": 75,
             "originality": 70,
-            "contrast": 75,
-            "rank": 77.50252280836872
+            "contrast": 65,
+            "rank": 78.2109285686243
           },
           {
             "id": "max_weber",
             "role": "recommended",
-            "hook": "Rationalization of traditional authority",
-            "reason": "Weber describes the transition from traditional to legal-rational authority. The move to an elected Senate represents the final rationalization of a chamber that previously relied on historical legitimacy.",
+            "hook": "How does formal authority change personal judgment?",
+            "reason": "Weber analyzes the transition from traditional authority to rational-legal authority; he would evaluate whether the shift to an elected chamber increases bureaucratic efficiency at the cost of independent, non-partisan expertise.",
             "mechanism": 90,
             "specificity": 80,
-            "originality": 60,
+            "originality": 65,
             "contrast": 70,
-            "rank": 75.07886334424606
+            "rank": 75.71512434880513
           },
           {
-            "id": "thomas_hobbes",
-            "role": "blindsided",
-            "hook": "The danger of divided sovereignty",
-            "reason": "Hobbes assumes that stable government requires a singular, undivided source of authority to prevent civil discord. The constitutional debate between the Prime Minister and the King exposes the fragility of a system where multiple actors claim the right to define the state's structure.",
-            "mechanism": 80,
-            "specificity": 75,
-            "originality": 65,
-            "contrast": 80,
-            "rank": 70.73857460646329
+            "id": "karl_popper",
+            "role": "recommended",
+            "hook": "Can we test this reform before implementation?",
+            "reason": "Popper emphasizes piecemeal social engineering, suggesting that large-scale systemic changes like abolishing a chamber are dangerous because they cannot be easily reversed or corrected if they fail.",
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 60,
+            "contrast": 75,
+            "rank": 70.15965387950337
           }
         ],
         "approved": {
           "alexis_de_tocqueville": {
             "thinkerId": "alexis_de_tocqueville",
             "editorialVersion": "v2",
-            "headline": "Replacing nobles with voters could speed up the majority's mistakes",
+            "headline": "Can a new ballot spread power without teaching citizens to rule?",
             "textsReferenced": [
               "Democracy in America"
             ],
             "reading": [
-              "In 1831, a young French aristocrat named Alexis de Tocqueville traveled across the United States while his own country struggled with decades of revolution and centralized rule. He wanted to see how an egalitarian society prevented a popular majority from crushing independent judgment.\n\nIn *Democracy in America*, he observed that when old aristocratic ranks vanish, little stands between the individual citizen and a commanding central government. Unless intermediate bodies—local governments, independent courts, and *voluntary associations*—hold distinct authority and slow down impulsive lawmaking, public opinion easily hardens into unchecked majority power.",
-              "King Charles III recently questioned whether abolishing the House of Lords might weaken legislative scrutiny, highlighting a risk democratic reformers often overlook. Prime Minister Andy Burnham intends to replace the unelected 700-year-old chamber of bishops, hereditary peers, and appointed specialists with an elected Senate of the Nations and Regions during a 10-year state overhaul."
+              "In the 1830s, the young French aristocrat Alexis de Tocqueville traveled across the United States while France struggled to build a stable post-revolutionary order. He wanted to understand why American self-government thrived where French centralization repeatedly choked civic initiative.\n\nTocqueville concluded that constitutions alone do not disperse authority. Free societies rely on *voluntary associations*—everyday local groups where neighbors solve concrete problems without waiting for distant officials. Periodic voting cannot substitute for these daily habits of cooperation, which train ordinary citizens to restrain centralized power.",
+              "On December 17, 2026, British Prime Minister Andy Burnham unveiled a 10-year proposal to abolish the unelected, 800-member House of Lords and create an elected Senate of the Nations and Regions. Burnham argues the plan would spread power across the country and rebuild public trust.\n\nTocqueville’s framework suggests a regional ballot may not shift real initiative away from Westminster. An upper chamber remains a formal legislative body rather than a local forum where citizens act together. Critics warn the replacement could introduce another layer of professional politicians while weakening legislative scrutiny—a concern Buckingham Palace also raised in talks over practicalities.\n\nIf regional senators still answer to national party leadership, voters bear the cost of constitutional upheaval while gaining only another distant representative. Moving authority on paper differs from giving regions independent civic muscle, though the Senate's exact powers remain undisclosed."
             ],
-            "stickyNote": "When every lawmaker answers to the same electoral mood, nobody is free to slow a popular mistake.",
+            "stickyNote": "Redrawing a legislature changes who holds distant offices, not whether citizens gain daily power over local affairs.",
             "blindsidedNote": {
               "heading": "Where this interpretation could fail",
-              "text": "An elected regional chamber need not mirror the House of Commons. If the new senators serve staggered terms or answer primarily to regional voters with distinct local interests, election could strengthen their legitimacy to block London's plans. Unelected peers today often hesitate to defy an elected government precisely because they lack a democratic mandate."
+              "text": "Regional accountability may demand formal representation before local civic habits can matter. An unelected chamber of life peers and bishops gives outer regions no electoral leverage at all. Even professionalized senators must court regional voters, which could force national parties to bargain over local priorities in ways informal community groups never could."
             },
             "passageKey": "q2"
           }
@@ -2655,7 +2653,7 @@
       }
     },
     "day": "2026-12-18",
-    "spent": 1828133,
+    "spent": 2199777,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
