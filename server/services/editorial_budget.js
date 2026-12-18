@@ -8,7 +8,7 @@ const rates = { [lite]: [.25,1.5], [flash]: [.5,3], 'gemini-4-carbon': [4,20] };
 export class BudgetStop extends Error {}
 const digest = key => createHash('sha256').update(key).digest('hex');
 
-export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_DAILY_USD ?? config.dailyUsd) {
+export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_DAILY_USD ?? config.dailyUsd, runCeiling=Infinity) {
   const day = new Intl.DateTimeFormat('en-CA',{timeZone:config.timeZone}).format(now);
   const limit = Math.floor(Number(usd)*1e6);
   const initial = Object.fromEntries(Object.entries(config.initialRejections ?? {})
@@ -22,7 +22,8 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
     throw Error('Invalid Atlas budget or charge history');
   // Release thirds for 05/06, 13/14 and 21/22 Chicago time. Unused funds roll forward within the day. Manual runs share the same allowance.
   const hour = Number(new Intl.DateTimeFormat('en-US',{timeZone:config.timeZone,hour:'numeric',hourCycle:'h23'}).format(now));
-  const available = day < config.resumeOn ? 0 : Math.floor(limit * (hour < 12 ? 1 : hour < 20 ? 2 : 3) / 3);
+  const windowLimit = Math.floor(limit * (hour < 12 ? 1 : hour < 20 ? 2 : 3) / 3);
+  const available = day < config.resumeOn ? 0 : Math.min(windowLimit, state.spent + runCeiling);
   return {
     state,
     stopped: state.spent>=available,

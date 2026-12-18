@@ -1,4 +1,4 @@
-name: Royalhare single-story review
+name: Royalhare bounded review with low reasoning
 on:
   push:
     branches: [royalhare-review-dec18]

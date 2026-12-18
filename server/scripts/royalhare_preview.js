@@ -10,10 +10,15 @@ const story = {
   snippet:'German state governments are investigating the legal viability of banning the AfD party under the 1949 constitution.'
 };
 // Isolated, bounded single-story review. Never write the archive or publish.
-const budget=createBudget({},Date.now(),1.2);
+// Use an isolated full-day sandbox with a hard 30-cent ceiling.
+const budget=createBudget({},Date.now(),undefined,300000);
 const result=await generateStory(story,[],budget);
 console.log('Preview USD',budget.state.spent/1e6);
-if (!result) throw Error('Editorial checks did not approve all three readings');
+if (!result) {
+  for (const r of Object.values(budget.state.pending[story.id]?.approved || {}))
+    console.log('Approved partial',JSON.stringify({...r,opening:selectPassage(r.thinkerId,r)}));
+  throw Error('Editorial checks did not approve all three readings');
+}
 for (const r of Object.values(result.readings)) {
   const p=selectPassage(r.thinkerId,r);
   if (!p?.text.trim()) throw Error('No sourced quotation');

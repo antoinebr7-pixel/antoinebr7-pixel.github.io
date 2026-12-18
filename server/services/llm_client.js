@@ -14,7 +14,7 @@ function recordUsage({usage,usageMetadata}) {
   stats.output += usage?.completion_tokens ?? usage?.output_tokens ?? (usageMetadata?.candidatesTokenCount ?? 0)+(usageMetadata?.thoughtsTokenCount ?? 0);
 }
 /**
- * Unified LLM Client for Atlas Thinkers.
+ * Unified LLM Client for Royalhare Thinkers.
  *
  * Uses Gemini OpenAI-compatible endpoint with Authorization: Bearer $GEMINI_API_KEY
  * (and supports OpenAI or Anthropic if configured).
@@ -91,7 +91,7 @@ async function callOpenAiCompat({
 }) {
   const body = {
     model,
-    ...(url===GEMINI_OPENAI_URL && model==='gemini-4-carbon' ? {reasoning_effort:'medium'} : {temperature}),
+    ...(url===GEMINI_OPENAI_URL && model==='gemini-4-carbon' ? {reasoning_effort:'low'} : {temperature}),
     max_tokens: maxTokens,
     messages: [
       { role: 'system', content: systemPrompt },
