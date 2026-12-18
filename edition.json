@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T18:20:02.305Z",
+  "generatedAt": "2026-12-18T19:51:05.562Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 2,
-  "totalStories": 125,
+  "lastRefreshAdded": 1,
+  "totalStories": 126,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "john_maynard_keynes",
+    "gilles_deleuze",
+    "thomas_hobbes",
     "claude_levi_strauss",
     "ludwig_wittgenstein",
     "clifford_geertz",
@@ -24,13 +27,11 @@
     "carl_von_clausewitz",
     "hannah_arendt",
     "michel_foucault",
-    "gilles_deleuze",
     "ester_boserup",
     "laozi",
     "thomas_schelling",
     "david_hume",
     "max_weber",
-    "thomas_hobbes",
     "nagarjuna",
     "james_c_scott",
     "john_locke",
@@ -60,6 +61,37 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "john_maynard_keynes": [
+      "news_2ca5f4a211e6"
+    ],
+    "gilles_deleuze": [
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "thomas_hobbes": [
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
     "claude_levi_strauss": [
       "news_370ae4eed8e9",
       "news_d51bca0e9a9a",
@@ -175,17 +207,6 @@
       "news_d2f38201745d",
       "news_10c8d488984e"
     ],
-    "gilles_deleuze": [
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "ester_boserup": [
       "news_2b1212342fe2"
     ],
@@ -229,21 +250,6 @@
       "news_8592ab5b8b06",
       "news_80c73472b5e0",
       "news_49f821c44566"
-    ],
-    "thomas_hobbes": [
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "nagarjuna": [
       "news_747527e5b3eb",
@@ -527,6 +533,21 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_2ca5f4a211e6",
+      "title": "Robinhood users trading with Grok AI can opt out of human controls",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/19e602c3-bd41-4c7c-9541-901cce97d725",
+      "publishedAt": "2026-12-18T18:34:38.000Z",
+      "addedAt": "2026-12-18T19:51:05.562Z",
+      "snippet": "Retail-focused brokerages are competing to make AI available to traders",
+      "category": "World",
+      "thinkerIds": [
+        "john_maynard_keynes",
+        "gilles_deleuze",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_370ae4eed8e9",
       "title": "Why Does Nature Rhyme?",
@@ -2406,7 +2427,7 @@
   "editorialBudget": {
     "pending": {},
     "day": "2026-12-18",
-    "spent": 1085438,
+    "spent": 1216668,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

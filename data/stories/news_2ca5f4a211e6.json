@@ -1,0 +1,122 @@
+{
+  "story": {
+    "id": "news_2ca5f4a211e6",
+    "title": "Robinhood users trading with Grok AI can opt out of human controls",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/19e602c3-bd41-4c7c-9541-901cce97d725",
+    "publishedAt": "2026-12-18T18:34:38.000Z",
+    "addedAt": "2026-12-18T19:51:05.562Z",
+    "snippet": "Retail-focused brokerages are competing to make AI available to traders",
+    "category": "World",
+    "thinkerIds": [
+      "john_maynard_keynes",
+      "gilles_deleuze",
+      "thomas_hobbes"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Robinhood is expanding agentic trading features by integrating Elon Musk’s Grok AI into its platform. This development allows retail users to grant AI agents increased autonomy to execute trades with reduced human oversight.",
+    "recommended": [
+      {
+        "thinkerId": "john_maynard_keynes",
+        "name": "John Maynard Keynes",
+        "lifespan": "1883–1946",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_maynard_keynes.jpg",
+        "hook": "Automated traders chase the crowd before anyone asks why",
+        "whySelected": "If retail agents follow shared sentiment signals without manual pauses, automated momentum could outrun human calm, unless disciplined software rebalances on hard numbers or small accounts barely move broader capital."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "Removing the human gatekeeper lets the platform steer uninterrupted",
+        "whySelected": "Opting out of trade approvals may swap human checkpoints for continuous algorithmic steering across private platforms, though users opt in voluntarily and hard cash limits or regulatory rules still bind."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "thomas_hobbes",
+      "name": "Thomas Hobbes",
+      "lifespan": "1588–1679",
+      "discipline": "Political Theory",
+      "country": "United Kingdom",
+      "school": "Political Realism & Social Contract",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/thomas_hobbes.jpg",
+      "hook": "People surrender control to chase risk, not just safety",
+      "whyBlindsided": "Retail traders voluntarily surrender financial command not for shared peacekeeper safety, but perhaps to strike faster than rivals, gambling discretionary funds without disarming others or revealing clear brakes against mistakes."
+    },
+    "relationship": "levels",
+    "disagreement": "Keynes warns that removing manual trade approvals could accelerate collective crowd-chasing beyond human restraint unless algorithms stick to hard accounting fundamentals, while Deleuze shifts focus inside the account to show that dropping human sign-offs might quietly subject users to continuous platform modulation within legal cash limits. Hobbes reframes both platform control and market turbulence by asking why investors voluntarily disarm their own protective brakes without gaining a shared market peacekeeper: if fear of slower returns drives traders to surrender command first, then automated modulation and crowd momentum may intensify precisely because nobody wants to be the last human hesitating.",
+    "counterevidence": "Tracking how many users disable manual oversight, which strategies Grok executes, and how platform fees or margin thresholds interact with orders would test these scenarios. Rebalancing around accounting metrics with strict risk caps would undercut fears of reflexive momentum, whereas clustered sentiment trades or fee-driven churn would support them.",
+    "sharedBlindSpot": "None of the three essays examines who bears legal or financial liability when an unapproved Grok trade malfunctions or misreads data, leaving institutional accountability between Elon Musk’s AI provider and Robinhood’s brokerage unexplored."
+  },
+  "readings": {
+    "news_2ca5f4a211e6:john_maynard_keynes": {
+      "thinkerId": "john_maynard_keynes",
+      "editorialVersion": "v2",
+      "headline": "Automated traders chase the crowd before anyone asks why",
+      "textsReferenced": [
+        "The General Theory of Employment, Interest and Money"
+      ],
+      "reading": [
+        "During the Great Depression, British factories sat idle while investors in London hoarded cash and watched ticker tapes. John Maynard Keynes observed these anxious markets from Cambridge and Whitehall, seeking to understand why financial prices drifted so far from business realities.\n\nHe explained that professional traders rarely succeed by calculating what a company will earn over a decade. Instead, they try to anticipate which shares other traders will buy next, a dynamic he illustrated with a *newspaper beauty contest* where readers win prizes only if they pick the faces most popular with other voters.\n\nWhen forecasting short-term crowd psychology eclipses evaluating long-term business prospects, financial turbulence can disrupt real production.",
+        "Retail brokerages are now competing to put artificial intelligence directly into trading accounts. According to the Financial Times, Robinhood is expanding agentic trading features that allow users of Elon Musk’s Grok AI to grant software increased autonomy and opt out of human controls.\n\nSuppose a retail trader authorizes an AI agent to buy and sell equities without waiting for manual approval on each order. Both human speculators and software models trained on public sentiment data respond to shifting attention rather than underlying factory output or ten-year balance sheets. Yet human crowd-guessing still moves at the speed of reading headlines and clicking buttons, whereas autonomous software could execute thousands of reflexive trades before an account holder checks a phone.\n\nReporting has not established how many Robinhood customers will disable oversight or which strategies Grok will favor. If many retail agents react to the same social signals simultaneously, Keynes would suspect that automated momentum could outrun any investor's ability to restore calm."
+      ],
+      "stickyNote": "Removing human hesitation from retail trading can speed up the race to guess what everyone else will buy next.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Quantitative engineers and brokerage executives might counter that taking emotional humans out of the loop stabilizes retail trading. Well-designed software can enforce strict risk limits, diversify holdings, and rebalance portfolios based on hard accounting numbers rather than panic. Furthermore, Keynes studied institutional financiers whose collective caution starved British industry of capital, whereas dispersed retail accounts may lack the volume to move broader corporate borrowing costs."
+      },
+      "passageKey": "royal1"
+    },
+    "news_2ca5f4a211e6:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v2",
+      "headline": "Removing the human gatekeeper lets the platform steer uninterrupted",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "In 1990 Paris, networked computers, flexible corporate pay, and electronic access cards were quietly undermining the rigid factories and schools of postwar France. Gilles Deleuze watched power shift away from walled institutions toward invisible digital networks.\n\nEarlier eras disciplined individuals inside closed sites through fixed rules and periodic exams. Deleuze argued that modern systems govern without walls by tracking fluctuating numbers, passwords, and credit lines, an arrangement he called *societies of control*. Instead of confronting a whole person at a checkpoint, automated networks break people into adjustable data streams—what he termed *dividuals*—and nudge their access or exposure continuously.",
+        "Robinhood is expanding agentic trading by letting retail users connect Elon Musk’s Grok AI to execute trades while opting out of human controls. Competing retail brokerages frame this autonomy as freeing investors from friction.\n\nSuppose a commuter authorizes Grok to manage a small margin account without manual confirmation, hoping to catch market swings during work shifts. Under Deleuze’s framework, dropping the human checkpoint does not erase governance; it trades discrete stops for continuous, automated modulation. Just as Deleuze tracked society-wide shifts from physical barriers to algorithmic gates, a brokerage app replaces deliberate sign-offs with live code adjusting positions tick by tick.\n\nThe user stops acting as a single decision-maker pausing before a purchase and becomes a fluctuating balance routed between two private platforms. Yet the comparison stops short of state coercion: unlike compulsory civic or credit systems, retail traders voluntarily enable these agents. Whether Robinhood’s hidden margin thresholds or fee structures quietly steer Grok’s choices remains unreported."
+      ],
+      "stickyNote": "Opting out of manual approval often hands quiet, continuous steering over to the underlying software rules.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Product engineers and experienced retail traders could reply that delegating execution is a routine convenience, like setting an automatic bill payment or a traditional stop-loss order. Financial regulators still enforce strict statutory capital rules, margin call limits, and legal disclosures on the brokerage. Because hard legal and fiscal boundaries constrain what any software agent can spend, continuous algorithmic adjustment remains subordinate to old-fashioned contract law and account cash limits."
+      },
+      "passageKey": "q6"
+    },
+    "news_2ca5f4a211e6:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "People surrender control to chase risk, not just safety",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "Exiled in Paris during the English Civil War, Thomas Hobbes watched rival armed factions tear apart a kingdom that lacked a single supreme judge. Without one undisputed authority to keep the peace, neighbors struck first out of rational dread.\n\nHobbes argued that mutual suspicion—what he called *diffidence*—drives ordinary people into exhausting conflict even when few start out malicious. To escape that constant danger, citizens agree to transfer their private power to an overarching sovereign. In his political theory, people hand over their freedom to act on their own judgment primarily because they crave predictable protection from ruin.",
+        "Robinhood is expanding agentic trading by integrating Elon Musk’s Grok AI, allowing retail traders to opt out of human controls as brokerages compete to offer AI tools. Suppose an amateur investor switches off manual trade approvals before work so the software can buy and sell shares unassisted, risking sudden losses before the trader even checks a phone.\n\nIn a political covenant, citizens surrender personal agency to lock in safety; here, retail traders voluntarily yield financial command over their savings while courting exposure.\n\nHobbes could reply that competition and status rivalry still drive people to strike first: traders might hand over the wheel out of fear that slower humans will lose out to faster rivals. Yet Robinhood’s feature does not erect a shared peacekeeper over the market. Granting Grok autonomy removes the trader's own protective brake without disarming anyone else, leaving it unclear from the reporting what guards against rapid mistakes before irreversible harm hits an account."
+      ],
+      "stickyNote": "We readily hand over personal command not only to buy safety, but also to gamble faster.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Behavioral economists and retail brokerage designers might argue that opting out of human controls reflects ordinary consumer appetite for novelty and upside, not a political bargain over survival. Hobbes designed his theory for armed civil breakdown where physical life stood in danger, whereas retail brokerage users wager discretionary capital inside regulated apps they can still close or delete."
+      },
+      "passageKey": "primary"
+    }
+  }
+}
