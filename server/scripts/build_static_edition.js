@@ -1,4 +1,5 @@
 import { createBudget } from '../services/editorial_budget.js';
+import { canStartStory, selectEditorialStories } from '../services/editorial_selection.js';
 import { version, generateStory } from '../services/editorial_pipeline_v2.js';
 /**
  * Builds and updates a persistent split-file archive for GitHub Pages:
@@ -310,70 +311,6 @@ async function loadAndMigrateArchive() {
   return { existing, archivedStories, generatedAt, skippedStoryIds };
 }
 
-function pickNewCandidates(unseenStories = [], maxCandidates = 18) {
-  const orderedCats = ['World', 'Tech', 'Society', 'Economy'];
-  const perSourceCap = 2;
-  const picked = [];
-  const seenIds = new Set();
-  const sourceCounts = new Map();
-
-  const canTakeWithinSourceCap = (s) => {
-    const src = String(s?.source || '').toLowerCase();
-    return (sourceCounts.get(src) || 0) < perSourceCap;
-  };
-
-  const addCandidate = (s) => {
-    if (!s || seenIds.has(s.id)) return false;
-    seenIds.add(s.id);
-    const src = String(s.source || '').toLowerCase();
-    sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
-    picked.push(s);
-    return true;
-  };
-
-  // Ensure Quanta Magazine & Financial Times representation near the top when unseen items exist
-  const quantaFirst = unseenStories.find((s) => /\bquanta magazine\b/i.test(s.source || ''));
-  if (quantaFirst && picked.length < maxCandidates) {
-    addCandidate(quantaFirst);
-  }
-  const ftFirst = unseenStories.find(
-    (s) => /\bfinancial times\b/i.test(s.source || '') && !seenIds.has(s.id)
-  );
-  if (ftFirst && picked.length < maxCandidates) {
-    addCandidate(ftFirst);
-  }
-
-  // Round-robin balanced pass across categories honoring perSourceCap
-  const buckets = orderedCats.map((cat) => unseenStories.filter((s) => s.category === cat));
-  const maxBucketLen = Math.max(0, ...buckets.map((b) => b.length));
-  for (let i = 0; i < maxBucketLen && picked.length < maxCandidates; i++) {
-    for (const arr of buckets) {
-      const s = arr[i];
-      if (!s || seenIds.has(s.id) || !canTakeWithinSourceCap(s)) continue;
-      addCandidate(s);
-      if (picked.length >= maxCandidates) break;
-    }
-  }
-
-  // Pass 2: fill any remaining slots within perSourceCap regardless of category order
-  for (const s of unseenStories) {
-    if (picked.length >= maxCandidates) break;
-    if (!seenIds.has(s.id) && canTakeWithinSourceCap(s)) {
-      addCandidate(s);
-    }
-  }
-
-  // Pass 3: overflow buffer if fewer unique sources exist
-  for (const s of unseenStories) {
-    if (picked.length >= maxCandidates) break;
-    if (!seenIds.has(s.id)) {
-      addCandidate(s);
-    }
-  }
-
-  return picked;
-}
-
 async function run() {
   await fs.mkdir(PUBLIC_DIR, { recursive: true });
   await fs.mkdir(STORIES_DIR, { recursive: true });
@@ -432,7 +369,7 @@ async function run() {
     throw Error('Missing archive and budget history. Refusing unmetered refresh.');
   const budget=createBudget(existing?.editorialBudget);
   if (budget.stopped) {
-    console.log('Atlas allowance unavailable for this window',budget.state.day);
+    console.log('Royalhare daily allowance exhausted',budget.state.day);
     return;
   }
   if (process.env.GITHUB_ACTIONS && (version!=='v2' || !process.env.GEMINI_API_KEY))
@@ -461,13 +398,18 @@ async function run() {
     `[build_static_edition] Archive currently holds ${archivedStories.length} stories (${skippedSet.size} skipped keys tracked); ${unseen.length}/${liveStories.length} live stories are new.`
   );
 
-  const candidateBuffer = pickNewCandidates(unseen, MAX_NEW_STORIES);
+  const ranked = await selectEditorialStories(unseen, archivedStories, budget, Math.min(15, MAX_NEW_STORIES*3));
+  const candidateBuffer = ranked.map(x=>x.story);
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
 
   for (const story of candidateBuffer) {
     if (budget.stopped || newlyAdded.length >= MAX_NEW_STORIES) break;
     if (budget.blocked(keys(story))) continue;
+    if (version === 'v2' && !canStartStory(budget,story)) {
+      console.log('[build_static_edition] Deferring before grounding/routing (estimated whole-story cost exceeds remaining allowance): '+story.title);
+      continue;
+    }
     console.log(
       `[build_static_edition] [new ${newlyAdded.length + 1}/${MAX_NEW_STORIES}] Selecting thinkers for (${story.source}): ${story.title}`
     );
@@ -584,7 +526,7 @@ async function run() {
     } else {
       console.log('[build_static_edition] No eligible new stories. Previous edition preserved.');
     }
-    if (candidateBuffer.length) {
+    if (unseen.length) {
       await fs.writeFile(EDITION_OUT, JSON.stringify({...existing,editorialBudget:budget.state},null,2)+'\n');
     }
     return;

@@ -31,12 +31,12 @@ export function DailyConcept({ onExplore }) {
 export function Debate({ selection }) {
   const v2 = selection.editorialVersion === 'v2';
   const { disagreement, counterevidence, historicalParallel } = selection;
-  if (!disagreement && !counterevidence && !historicalParallel) return null;
+  if (!disagreement && !counterevidence && !historicalParallel && !selection.sharedBlindSpot) return null;
   return (
     <section className="debate" aria-label="Compare the interpretations">
       {disagreement && <><h2>In dialogue</h2><p>{disagreement}</p></>}
-      {counterevidence && <details><summary>{v2 ? 'What would settle the question?' : 'What would prove them wrong?'}</summary><p>{counterevidence}</p></details>}
-      {v2 && selection.sharedBlindSpot && <details><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
+      {counterevidence && <details open={v2 || undefined}><summary>{v2 ? 'What would settle the question?' : 'What would prove them wrong?'}</summary><p>{counterevidence}</p></details>}
+      {v2 && selection.sharedBlindSpot && <details open><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
       {historicalParallel && <details><summary>Historical parallel</summary><p>{historicalParallel} {selection.parallelUrl?.startsWith("https://") && <a href={selection.parallelUrl} target="_blank" rel="noreferrer">Source</a>}</p></details>}
     </section>
   );
@@ -61,7 +61,7 @@ export function Methodology({ onBack }) {
       <button className="text-btn" onClick={onBack}>← Headlines</button>
       <h1>How Royalhare works</h1>
       <h2>What happened?</h2>
-      <p>Royalhare collects headlines from publisher feeds and groups similar stories. It may use an article excerpt, web search or related coverage for context. Sometimes only a headline and introduction are available. The source link leads to the publisher.</p>
+      <p>Royalhare collects headlines from publisher feeds and groups similar stories. Its editorial desk favors consequential developments, lasting changes, and genuine questions about human life and institutions over routine updates or sensational headlines. It may use an article excerpt, web search or related coverage for context. Sometimes only a headline and introduction are available. The source link leads to the publisher.</p>
       <h2>Why these thinkers?</h2>
       <p>An AI model compares the story with ideas from the Royalhare directory. It picks two thinkers whose ideas help explain the event and a third whose assumptions the event challenges. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
       <h2>Where does interpretation begin?</h2>
