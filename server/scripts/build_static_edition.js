@@ -1,5 +1,5 @@
 import { createBudget } from '../services/editorial_budget.js';
-import { canStartStory, selectEditorialStories } from '../services/editorial_selection.js';
+import { allowedStory, canStartStory, selectEditorialStories } from '../services/editorial_selection.js';
 import { version, generateStory } from '../services/editorial_pipeline_v2.js';
 /**
  * Builds and updates a persistent split-file archive for GitHub Pages:
@@ -159,6 +159,7 @@ function sanitizeStoryForEdition(story, selection, { addedAt, thinkerIds } = {})
     addedAt: addedAt || story.addedAt || new Date().toISOString(),
     snippet,
     category: story.category,
+    ...(story.editorial ? {editorial:story.editorial} : {}),
     ...(story.editorialEvent ? { editorialEvent: story.editorialEvent } : {}),
     thinkerIds: Array.isArray(thinkerIds) ? thinkerIds : story.thinkerIds || [],
   };
@@ -407,6 +408,7 @@ async function run() {
   for (const story of candidateBuffer) {
     if (budget.stopped || newlyAdded.length >= MAX_NEW_STORIES) break;
     if (budget.blocked(keys(story))) continue;
+    if (!allowedStory(story,[...newlyAdded].reverse().concat(archivedStories))) continue;
     if (version === 'v2' && !canStartStory(budget,story)) {
       console.log('[build_static_edition] Deferring before grounding/routing (estimated whole-story cost exceeds remaining allowance): '+story.title);
       continue;
@@ -532,7 +534,7 @@ async function run() {
     }
     return;
   }
-  const combinedStories = [...newlyAdded, ...archivedStories];
+  const combinedStories = [...newlyAdded.reverse(), ...archivedStories];
   const effectiveGeneratedAt =
     newlyAdded.length > 0 || !prevGeneratedAt ? batchTimestamp : prevGeneratedAt;
   const indexPayload = buildArchiveIndexPayload(combinedStories, {

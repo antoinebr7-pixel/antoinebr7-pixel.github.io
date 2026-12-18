@@ -51,7 +51,8 @@ test('previously rejected stories expire seven days after the last rejection',()
 
 test('hard cap cannot be increased by an override and optional isolated test ceilings still work',()=>{
   const b=createBudget({},morning,5);
-  assert.equal(b.remainingMicroUsd,3000000);
+  assert.equal(b.remainingMicroUsd,4000000);
+  assert.equal(createBudget({day:b.state.day,spent:2950000},morning,4).remainingMicroUsd,1050000);
   assert.equal(createBudget({},morning,3).remainingMicroUsd,3000000);
   assert.equal(createBudget({},morning,2).remainingMicroUsd,2000000);
   assert.equal(createBudget({},morning,3,300000).remainingMicroUsd,300000);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBudget } from '../services/editorial_budget.js';
-import { rankCandidates, canStartStory, estimatedStoryMicroUsd, selectEditorialStories } from '../services/editorial_selection.js';
+import { allowedStory, rankCandidates, canStartStory, estimatedStoryMicroUsd, selectEditorialStories } from '../services/editorial_selection.js';
 const news=[
   {id:'routine',title:'FT: Shares rise after earnings beat',source:'Financial Times',category:'Economy',snippet:'Routine price update.'},
   {id:'work',title:'New law gives workers rights over AI automation',source:'BBC News',category:'Society',snippet:'A new regulation will shift decisions about jobs and responsibility from employers to workers.'},
@@ -61,7 +61,7 @@ test('whole-story admission checks remaining allowance before starting, with che
 
 test('one supported discovery gets an early opportunity without forcing a weak one',()=>{
   const rows=news.map(s=>review(s.id,90,'society'));
-  Object.assign(rows[2],{stakes:10,future:20,overlooked:true});
+  Object.assign(rows[2],{stakes:10,future:20,overlooked:true,theme:'science'});
   assert.equal(rankCandidates(news,[],rows,{},3)[2].story.id,'science');
   rows[2].support=15;
   assert.ok(!rankCandidates(news,[],rows).some(s=>s.story.id==='science'));
@@ -102,4 +102,12 @@ test('a single affordable resumed story must undergo a new commissioning review'
   });
   assert.equal(calls,1);
   assert.equal(ranked.length,0);
+});
+test('topic spacing applies across sources, categories and refreshes',()=>{
+  const old=title=>({title,addedAt:new Date().toISOString()});
+  assert.equal(allowedStory(old('Huang testifies'),[old('AI at work'),old('Poetry'),old('Grok trading')]),false);
+  assert.equal(allowedStory(old('What is the House of Lords?'),[old('Reforming the House of Lords')]),false);
+  assert.equal(allowedStory(old('Dance'),[old('Nvidia'),old('AI')]),true);
+  const culture={editorial:{theme:'culture'}};
+  assert.equal(allowedStory(culture,[culture,culture]),false);
 });

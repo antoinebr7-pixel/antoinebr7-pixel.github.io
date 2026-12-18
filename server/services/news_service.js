@@ -24,6 +24,20 @@ let inFlightRefreshPromise = null;
 let schedulerStarted = false;
 
 const FEED_BUCKETS = [
+  ...[
+    ...['Arts','ArtandDesign','Books','FashionandStyle','Travel','Magazine'].map(section=>
+      ['Culture','New York Times','https://rss.nytimes.com/services/xml/rss/nyt/'+section+'.xml']),
+    ['Culture','BBC News','https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'],
+    ['Culture','The Guardian','https://www.theguardian.com/culture/rss'],
+    ['Culture','The Guardian','https://www.theguardian.com/lifeandstyle/rss'],
+    ['Culture','Smithsonian Magazine','https://www.smithsonianmag.com/rss/latest_articles/'],
+    ...['culture','societe'].map(section=>['Culture','Courrier International','https://www.courrierinternational.com/feed/rubrique/'+section+'/rss.xml']),
+    ['International','Courrier International','https://www.courrierinternational.com/feed/all/rss.xml'],
+    ['International','Le Monde','https://www.lemonde.fr/international/rss_full.xml'],
+    ['International','Rest of World','https://restofworld.org/feed/'],
+    ['International','Al Jazeera','https://www.aljazeera.com/xml/rss/all.xml'],
+    ...['africa','asia','latin_america','middle_east'].map(region=>['International','BBC News','https://feeds.bbci.co.uk/news/world/'+region+'/rss.xml']),
+  ].map(([category,defaultSource,url])=>({category,defaultSource,url})),
   {
     category: 'World',
     defaultSource: 'Financial Times',
@@ -659,6 +673,7 @@ async function fetchBucket(bucket, timeoutMs = 8000) {
   }
   const xml = await res.text();
   const parsed = parseRssXml(xml, bucket.category, bucket.defaultSource);
+  if(process.env.GITHUB_ACTIONS) console.log('RSS',bucket.defaultSource,bucket.category,parsed.length);
   parsed.sort(compareStoriesByDepthThenDate);
   return parsed.slice(0, 16);
 }
@@ -700,7 +715,7 @@ async function fetchAndCacheAllNews() {
       }
     }
 
-    const orderedCategories = ['World', 'Tech', 'Society', 'Economy'];
+    const orderedCategories = ['Culture','International','World','Tech','Society','Economy'];
     const balancedBuckets = orderedCategories.map((cat) => {
       const merged = byCategory.get(cat) || [];
       merged.sort(compareStoriesByDepthThenDate);
@@ -727,7 +742,9 @@ async function fetchAndCacheAllNews() {
     });
 
     const interleaved = interleaveBuckets(balancedBuckets);
-    const deduped = dedupeStories(interleaved).slice(0, 48);
+    const deduped = dedupeStories(interleaved).map(s=>({
+      ...s, desk:s.category, category:({Culture:'Society',International:'World'})[s.category] || s.category
+    }));
 
     const status = deduped.length > 0 ? 'live' : 'fallback';
     const stories = deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;
