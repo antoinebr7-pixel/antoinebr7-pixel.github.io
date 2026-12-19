@@ -1,0 +1,13 @@
+.behind { border-top: 1px solid var(--border); margin: 36px 0 16px; padding: 24px 0 0; color: var(--ink); }
+.behind .micro-label { color: var(--blind-ink); letter-spacing: .14em; }
+.behind h3 { margin: 12px 0; font: 550 23px/1.24 var(--serif); }
+.behind h3 em { color: var(--ink-muted); font-weight: 400; }
+.behind p, .behind li { font: 400 18px/1.5 var(--serif); color: var(--ink-secondary); margin: 0 0 12px; }
+.behind a { color: var(--ink-muted); font: 11px var(--font); white-space: nowrap; text-underline-offset: 3px; }
+.behind-foot { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; font: 13px/1.5 var(--font); color: var(--ink-muted); }
+.behind-foot strong { font-weight: 600; color: var(--ink); margin-right: 4px; }
+.behind-foot button { color: var(--blind-ink); padding: 7px 0; }
+.behind-directory { margin: 8px 0 18px; padding: 16px 4px 0; }
+.behind-directory ul { margin: 0; padding-left: 1.1em; }
+.behind-directory li { font-size: 16px; }
+.behind-directory h3 { font-size: 20px; }

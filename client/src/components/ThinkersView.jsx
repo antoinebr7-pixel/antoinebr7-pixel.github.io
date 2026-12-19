@@ -1,3 +1,4 @@
+import BehindThinker from "./BehindThinker.jsx";
 import StudyMode from './StudyMode.jsx';
 import { concepts } from './Editorial.jsx';
 import React, { useMemo, useState } from 'react';
@@ -137,6 +138,7 @@ export default function ThinkersView({
 
         </div>
       </button>
+      {isExpanded && <BehindThinker thinker={t} directory />}
       {isExpanded && essayCount > 0 && (
         <section className="thinker-articles" aria-label={t.name + ' articles'}>
           {articles.get(t.id).map(story => (

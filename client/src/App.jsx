@@ -735,6 +735,7 @@ export default function App() {
 
           {activeThinkerId ? (
             <ThinkerReadingPane
+              stories={stories}
               key={activeThinkerId}
               story={selectedStory}
               selection={selection}

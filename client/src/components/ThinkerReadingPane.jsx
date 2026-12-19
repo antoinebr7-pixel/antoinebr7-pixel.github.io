@@ -1,3 +1,4 @@
+import BehindThinker from "./BehindThinker.jsx";
 import { paragraphs, readingMinutes } from '../essayText.js';
 import { SourcePassage } from './Editorial.jsx';
 import React, { useState, useEffect } from 'react';
@@ -13,6 +14,7 @@ export default function ThinkerReadingPane({
   story,
   selection,
   activeThinker,
+  stories,
   activeRole,
   thinkerCount = 71,
   reading,
@@ -377,6 +379,7 @@ export default function ThinkerReadingPane({
                 )}
               </div>
             )}
+            <BehindThinker key={story?.id} thinker={activeThinker} story={story} stories={stories} />
           </article>
         )}
       </div>
