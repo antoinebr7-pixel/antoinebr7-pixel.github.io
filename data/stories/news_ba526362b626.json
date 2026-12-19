@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_ba526362b626",
+    "title": "China Pulls ‘Dune’ After Costume Designer Credits Dalai Lama",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/19/movies/dune-part-three-china-canceled.html",
+    "publishedAt": "2026-12-19T21:26:29.000Z",
+    "addedAt": "2026-12-19T23:44:20.576Z",
+    "snippet": "“Dune: Part Three” was to premiere in China next week. Its costume designer said one ensemble had been inspired by the Tibetan spiritual leader whom China views as a separatist.",
+    "category": "Society",
+    "editorial": {
+      "theme": "culture",
+      "topic": "cultural-censorship",
+      "region": "asia",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "dune-china-ban",
+    "thinkerIds": [
+      "mary_douglas",
+      "michel_foucault",
+      "albert_hirschman"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "The Chinese premiere of Dune: Part Three was canceled after costume designer Jacqueline West cited the Dalai Lama as an inspiration for a character robe. Regulators subsequently blocked screenings, citing the designer's association with a figure China officially classifies as a separatist.",
+    "recommended": [
+      {
+        "thinkerId": "mary_douglas",
+        "name": "Mary Douglas",
+        "lifespan": "1921–2007",
+        "discipline": "Anthropology",
+        "country": "United Kingdom",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/mary_douglas.jpg",
+        "hook": "When a movie costume brings political dirt into the theater",
+        "whySelected": "An unchanged movie costume became unacceptable only after an interview linked it to the Dalai Lama, blurring Beijing's strict political categories inside ordinary entertainment."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "An invisible watchtower stands inside every foreign press tour",
+        "whySelected": "Public overseas interviews meet opaque regulatory penalties hidden behind routine schedule notices, pressuring distributors to police staff remarks without seeing a written rulebook."
+      },
+      {
+        "thinkerId": "albert_hirschman",
+        "name": "Albert O. Hirschman",
+        "lifespan": "1915–2012",
+        "discipline": "Economics",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/albert_hirschman.jpg",
+        "hook": "Stay in the market only by speaking against your own crew",
+        "whySelected": "Because abandoning China's massive theater market costs too much and gatekeepers will not bend, the distributor turns voice inward by publicly disowning its own designer."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "All three thinkers examine how one overseas magazine remark triggered canceled screenings and an apology. Douglas explains why the robe became unacceptable once linked to a forbidden political figure, while Foucault shows how unwritten penalties behind bland schedule notices train studios to police overseas speech. Hirschman clarifies why the distributor complies: high exit costs turn corporate voice against its own crew, revealing how unyielding gatekeepers elsewhere make intermediaries discipline collaborators.",
+    "counterevidence": "These complementary accounts stop applying under different conditions. If regulators published explicit content rules and held open hearings before canceling screenings, Foucault's panoptic uncertainty would weaken, even if Douglas's category boundary remained intact. If distributors could profitably shift releases to rival markets without heavy losses, Hirschman's inward-turning voice would fade because companies could simply exit rather than disavow staff.",
+    "sharedBlindSpot": "All three essays overlook Chinese moviegoers and domestic theater workers, who absorb canceled tickets, lost box-office revenue, and abrupt schedule changes without having any voice in either the foreign interview or the regulatory ban."
+  },
+  "readings": {
+    "news_ba526362b626:mary_douglas": {
+      "thinkerId": "mary_douglas",
+      "editorialVersion": "v2",
+      "headline": "When a movie costume brings political dirt into the theater",
+      "textsReferenced": [
+        "Purity and Danger"
+      ],
+      "reading": [
+        "In mid-twentieth-century Britain, anthropologist Mary Douglas compared ancient religious dietary rules and Lele village rituals in the Belgian Congo with modern household hygiene. She wanted to know why every society forbids certain objects, mixtures, or words.\n\nDouglas concluded that nothing is inherently filthy. Instead, people reject whatever blurs the categories they use to organize their world, defining *dirt* simply as matter out of place. Calling something impure is not a reaction to its physical traits, but an active effort to patrol a social boundary and preserve an accepted order.",
+        "Nothing on the screen changed between the scheduling of the Beijing premiere for *Dune: Part Three* and its sudden cancellation. The film's science-fiction plot contained no mention of Tibet. The problem began only after costume designer Jacqueline West told *W Magazine* that a robe worn by the character Paul Atreides drew inspiration from a garment worn by the Dalai Lama.\n\nOfficial notices blamed routine schedule adjustments, while reports indicated regulators told theaters the designer had crossed a red line. Because Beijing classifies the Dalai Lama strictly as a separatist, linking him to a Hollywood hero smuggled a forbidden political figure into ordinary entertainment. The fabric itself did not offend anyone until the interview attached an unauthorized meaning to it.\n\nDistributor Legendary East tried to restore the boundary by apologizing and isolating West's remark as a personal artistic interpretation. Yet the state protected its official categories by excluding the screenings and canceling director Denis Villeneuve's promotional trip, pushing the financial cost onto theaters and the studio."
+      ],
+      "stickyNote": "An object becomes unacceptable the moment a public story places it across a guarded political line.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Treating the cancellation as a symbolic boundary ritual can obscure calculated state deterrence. Regulators may care far less about keeping cultural categories tidy than about imposing high financial penalties on foreign studios. Under that view, blocking screenings is a practical warning to global executives so future productions police every employee's public interviews before entering the Chinese market."
+      },
+      "passageKey": "study54"
+    },
+    "news_ba526362b626:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v2",
+      "headline": "An invisible watchtower stands inside every foreign press tour",
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "reading": [
+        "In 1970s Paris, Michel Foucault dug through eighteenth- and nineteenth-century prison blueprints, military manuals, and school schedules while campaigning with prison-reform activists. He wanted to understand how modern institutions moved away from public spectacles of punishment toward quiet, continuous administration.\n\nHe analyzed Jeremy Bentham's ring-shaped prison design, where a central tower lets an unseen guard watch every cell at any moment. Because inmates never know when eyes are on them, they adjust their behavior automatically. Foucault called this system *panopticism*: permanent visibility combined with opaque oversight trains people to become their own wardens.",
+        "Legendary East apologized shortly after the Beijing premiere and advance screenings of Dune: Part Three were canceled, framing costume designer Jacqueline West's W Magazine interview as a personal artistic view disconnected from the film's stance. Official Chinese notices blamed routine schedule adjustments, while reports indicated regulators privately told theaters that crediting the Dalai Lama had crossed a forbidden political boundary.\n\nNotice the asymmetry of sight. Every remark by a crew member in an overseas magazine remains fully exposed to scrutiny, yet the regulatory penalty arrives behind bland administrative phrasing without a public rulebook or hearing. In Foucault's model, the inspected person is observed without seeing the observer; in global film distribution, studios face one-way monitoring where an offhand comment triggers abrupt commercial losses.\n\nUnlike prisoners, distributors enter the market voluntarily. Still, opaque enforcement shifts compliance costs onto companies, which may preemptively vet interviews and disavow staff to protect market access."
+      ],
+      "stickyNote": "Opaque rules paired with total public visibility turn intermediaries into eager enforcers of boundaries they cannot fully see.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Foucault designed his surveillance model to explain how domestic institutions quietly mold habits every day, whereas abruptly pulling a blockbuster premiere and canceling director Denis Villeneuve's promotional trip resembles an old-fashioned sovereign display of force. If regulators simply wanted to punish one political slight, the move may reflect reactive censorship rather than a continuous system of behavioral training."
+      },
+      "passageKey": "study19"
+    },
+    "news_ba526362b626:albert_hirschman": {
+      "thinkerId": "albert_hirschman",
+      "editorialVersion": "v2",
+      "headline": "Stay in the market only by speaking against your own crew",
+      "textsReferenced": [
+        "Exit, Voice, and Loyalty"
+      ],
+      "reading": [
+        "Working as a development economist in the late 1960s, Albert O. Hirschman studied why declining public services like state railways sometimes failed to recover even when riders switched to rival trucking firms.\n\nHe observed that dissatisfied participants choose between leaving an organization, which he called *exit*, or staying to demand changes from within, which he named *voice*. Attachment or high switching costs, termed *loyalty*, normally keep members inside long enough to push for internal repair rather than walking out.",
+        "When China canceled the Beijing premiere and preview screenings of *Dune: Part Three*, distributor Legendary East did not abandon the Chinese market. Instead, the company apologized and separated the film from costume designer Jacqueline West, framing her *W Magazine* remark about a Dalai Lama-inspired robe as a personal artistic view. For a foreign distributor, walking away from a massive theater audience carries heavy commercial penalties.\n\nThose high stakes hold exit at bay and push the distributor to speak up, trying to salvage access after reports indicated regulators told theaters West had crossed a political red line. Yet Hirschman studied members using voice to challenge an authority's policy from within. Where regulators control market entry completely, the distributor cannot ask the gatekeeper to bend.\n\nVoice turns inward instead: to preserve its place, the intermediary publicly disowns its own collaborator while director Denis Villeneuve’s promotional trip disappears."
+      ],
+      "stickyNote": "When walking away costs too much and gatekeepers never bend, staying inside means disowning your own allies.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Legendary East’s apology may have nothing to do with rescuing *Dune: Part Three* through negotiation. Because reports state screenings were already blocked, the distributor could simply be performing routine corporate damage control to protect its broader business relationships in China, knowing no statement would reverse a finalized regulatory ban on this specific premiere."
+      },
+      "passageKey": "royal1"
+    }
+  }
+}

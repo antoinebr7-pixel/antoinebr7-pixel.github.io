@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_ea391c4edbe5",
+    "title": "This is how smaller nations can check the AI superpowers",
+    "source": "Rest of World",
+    "url": "https://restofworld.org/2026/ai-safety-verification-smaller-nations/",
+    "publishedAt": "2026-12-17T11:00:00.000Z",
+    "addedAt": "2026-12-19T23:44:20.576Z",
+    "snippet": "An independent international organization could help governments in Asia, Africa and Latin America verify the AI systems they buy from U.S. and Chinese companies.",
+    "category": "World",
+    "editorial": {
+      "theme": "technology",
+      "topic": "ai-governance",
+      "region": "global",
+      "ai": true,
+      "discovery": false
+    },
+    "editorialEvent": "international-ai-verification-proposal",
+    "thinkerIds": [
+      "karl_popper",
+      "michel_foucault",
+      "thomas_hobbes"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "The United States and China lack independent mechanisms to verify AI safety claims, leaving other nations dependent on corporate self-policing. An independent international organization could provide technical verification of model safety and compute usage to establish trust.",
+    "recommended": [
+      {
+        "thinkerId": "karl_popper",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "hook": "A promise no one can test protects only the promiser",
+        "whySelected": "Neutral compute verification could turn AI safety pledges from unfalsifiable assurances into claims that outside buyers can independently test without accessing proprietary code."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "Auditors do not just inspect machines; they train the builders",
+        "whySelected": "If foreign buyers demand neutral certification, continuous chip and safety monitoring might make frontier AI labs redesign daily engineering habits around audit metrics."
+      },
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "hook": "When rivals cannot check each other, fear speeds the race",
+        "whySelected": "Without neutral chip verification, rational fear of secret rival training keeps AI powers racing even when labs propose pauses, though international auditors lack coercive force."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "Around proposed international compute checks, Popper explains why voluntary AI pledges carry no evidentiary weight until independent tests can disprove them, while Hobbes shows how that missing proof fuels defensive racing between suspicious rivals. Foucault extends both by noting that once audits govern market access, monitoring may reshape how labs build models beforehand, revealing how neutral technical standards anywhere can quietly become tools of everyday governance.",
+    "counterevidence": "When neutral compute audits expose secret training runs yet superpowers continue racing unpunished, observable outcomes support Popper's falsifiability test and Hobbes's fear of unenforced restraint while rendering Foucault's normalization inconclusive. Conversely, if smaller nations lack alternative suppliers and buy unverified models anyway, Foucault's market-driven self-discipline is contradicted, and commercial restraint against Hobbesian diffidence fails to materialize.",
+    "sharedBlindSpot": "All three essays omit who funds, staffs, and governs the neutral international verifier, leaving unexamined the incentives and vulnerabilities of the auditors designing the chip checks."
+  },
+  "readings": {
+    "news_ea391c4edbe5:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v2",
+      "headline": "A promise no one can test protects only the promiser",
+      "textsReferenced": [
+        "Conjectures and Refutations"
+      ],
+      "reading": [
+        "In interwar Vienna, Karl Popper watched rival movements explain every political and psychological outcome as fresh proof of their doctrines, while Albert Einstein risked his theory of gravity on a single 1919 eclipse measurement that could have proved him wrong.\n\nPopper concluded that knowledge grows only when claims expose themselves to observable failure, a standard he called *falsifiability*. In science, an explanation earns credibility not by piling up reassuring examples, but by specifying in advance what independent observation would defeat it.",
+        "At their September White House summit, Donald Trump and Xi Jinping agreed to an AI incident channel, yet neither government nor any international body can check whether a model was actually withheld or whether a data center is secretly training a new one. Right now, Anthropic and OpenAI offer self-policing pledges and proposals to coordinate a slowdown, while asking the rest of the world to take corporate and superpower assurances on trust.\n\nAlthough Popper framed his rule for scientific theories rather than diplomacy, the same evidentiary trap appears when an assurance cannot fail an outside test. If a company claims a model passed a safety evaluation, buyers in Asia, Africa and Latin America currently bear the risk without seeing evidence that could contradict the statement. Proposed model and compute verification by a neutral international body would turn unfalsifiable pledges into testable claims—confirming what chips are running without requiring full access to proprietary code."
+      ],
+      "stickyNote": "Trust begins only when a promise comes with an independent way to prove it false.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Even a clean technical test only refutes a narrow claim about past evaluation or current chip usage. Unlike a physical law defeated by one counterexample, an AI system that passes a specific safety check today can still fail in unanticipated ways after deployment, and sovereign superpowers can ignore a neutral auditor's finding even when a violation is exposed."
+      },
+      "passageKey": "q10"
+    },
+    "news_ea391c4edbe5:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v2",
+      "headline": "Auditors do not just inspect machines; they train the builders",
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "reading": [
+        "In 1970s Paris, Michel Foucault researched the birth of modern prisons, schools, and hospitals during an era of prisoner-rights campaigns and state bureaucracy. He wanted to understand how modern institutions control people without relying on public violence.\n\nHe observed that architecture and record-keeping can make subjects constantly measurable to unseen inspectors. Because subjects never know precisely when an inspection is registering a fault, they alter their habits in advance to match the inspector's standards. Foucault called this routine, self-regulating visibility *panopticism*, originally describing how physical enclosures and files train individual human bodies.",
+        "Proposed compute verification aims to confirm whether data center chips are running an approved AI model rather than secretly training a new one, without giving auditors full access to the system. Right now, smaller nations must rely on unverifiable incident channels between Washington and Beijing or voluntary safety pledges from firms like OpenAI and Anthropic.\n\nIn Foucault's terms, an independent international verifier would do more than catch secret training runs after the fact. Whereas prison guards hold legal custody over individual inmates, international auditors lack direct enforcement over sovereign states or tech giants, yet control the certification that foreign buyers in Asia, Africa, and Latin America demand. Once chip telemetry and standardized safety evaluations determine market credibility, frontier labs may begin engineering models and scheduling hardware specifically to satisfy the audit metrics, turning external verification into daily self-discipline."
+      ],
+      "stickyNote": "What begins as a neutral check on behavior soon dictates what counts as normal practice.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Verification protocols might function strictly as narrow coordination tools rather than instruments of behavioral conditioning. If U.S. and Chinese labs value strategic dominance more than neutral certification, or if smaller nations lack alternative suppliers and must buy unverified systems anyway, visibility alone will not compel companies to change how they build."
+      },
+      "passageKey": "study19"
+    },
+    "news_ea391c4edbe5:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "When rivals cannot check each other, fear speeds the race",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "Exiled in Paris during the English Civil War, Thomas Hobbes saw how quickly laws and oaths dissolve when factions stop trusting anyone to protect them.\n\nHobbes argued that endless conflict does not require wicked rulers. When no higher authority can verify restraint or punish a cheater, each side faces *diffidence*—a rational fear that the other is preparing to strike or surge ahead. Under that uncertainty, even rivals who sincerely prefer peace feel forced to move first rather than risk falling behind.",
+        "Anthropic has proposed options to slow or pause frontier AI development, and OpenAI has backed an international body to coordinate such a slowdown. Yet neither firm nor their home governments will accept inspections designed by a rival, leaving every pledge unverified.\n\nHobbes explains why goodwill stalls here. Without a way to confirm how much computing power went into a data center run, restraining development looks perilous to Washington, Beijing, and their labs alike. Each actor must suspect the other might secretly train a stronger model while pretending to pause.\n\nAn independent international verifier could ease that defensive rush by confirming chip activity without demanding full access to proprietary systems. Still, Hobbes reminds us where the comparison to domestic order ends: a global body like the United Nations holds technical tools, not a sovereign sword over superpowers."
+      ],
+      "stickyNote": "Even rivals who want to slow down keep racing when neither can safely verify that the other has stopped.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Rivals sometimes cooperate without an overarching enforcer when restraint pays off directly. If buyers in Asia, Africa, and Latin America refuse to purchase AI systems that lack independent safety verification, commercial self-interest—rather than fear of a central authority—could motivate U.S. and Chinese companies to open their models to neutral checks."
+      },
+      "passageKey": "primary"
+    }
+  }
+}

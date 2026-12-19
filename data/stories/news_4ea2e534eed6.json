@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_4ea2e534eed6",
+    "title": "His stunning exam results sparked suspicions of AI cheating",
+    "source": "then he was found dead",
+    "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+    "publishedAt": "2026-12-19T23:05:29.000Z",
+    "addedAt": "2026-12-19T23:44:20.576Z",
+    "snippet": "Study coach Lee Jin-woo's death casts a spotlight on the huge role exams play in determining young Koreans' futures.",
+    "category": "World",
+    "editorial": {
+      "theme": "society",
+      "topic": "ai-education-pressure",
+      "region": "asia",
+      "ai": true,
+      "discovery": false
+    },
+    "editorialEvent": "korean-exam-ai-cheating-scandal",
+    "thinkerIds": [
+      "michel_foucault",
+      "erving_goffman",
+      "max_weber"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Lee Jin-woo, a South Korean exam coach who claimed to have mastered academic success, died by suicide amid allegations of AI-assisted cheating. His trajectory highlights the intense societal pressure placed on national exams as the primary determinant of professional futures.",
+    "recommended": [
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "A single test score makes people police their own bodies",
+        "whySelected": "When national exams license hundreds of careers, candidates internalize numeric benchmarks and voluntarily monitor their own sleep, workouts, and sugar intake like tunable machinery."
+      },
+      {
+        "thinkerId": "erving_goffman",
+        "name": "Erving Goffman",
+        "lifespan": "1922–1982",
+        "discipline": "Media Studies",
+        "country": "Canada",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/erving_goffman.jpg",
+        "hook": "The miracle recovery needs an invisible backstage",
+        "whySelected": "Official test scores acted as public props validating ordinary health tips, until unresolved AI-cheating allegations exposed how fragile an unseen preparation process makes a miracle persona."
+      },
+      {
+        "thinkerId": "max_weber",
+        "name": "Max Weber",
+        "lifespan": "1864–1920",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/max_weber.jpg",
+        "hook": "When a bureaucratic rulebook breeds its own miracle worker",
+        "whySelected": "Rigid exam bureaucracies generate demand for charismatic figures promising personal breakthroughs, yet borrowing authority from official scores makes that appeal vulnerable to mere suspicion."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "Around fifty hopefuls crowding a Seoul bookshop, Foucault shows how high-stakes licensing pushes candidates to police their daily physiology, while Goffman shows how Lee packaged ordinary habits behind verified scores whose hidden preparation later invited suspicion. Weber connects both dynamics: impersonal credentialing itself breeds hunger for a charismatic decoder, yet leaves any guru hostage to official metrics whenever rigid rankings spawn self-help prophets.",
+    "counterevidence": "These complementary accounts stop applying under distinct conditions. If candidates abandoned body-tuning regimens where career licensing relaxed, Foucault's internalization claim would hold, whereas persistent biohacking in low-stakes hobbies would show limits to exam-driven self-policing. If audiences kept buying Lee's routine despite transparent decade-long tutoring or confirmed AI assistance, Goffman's hidden-backstage vulnerability and Weber's fragile score-dependent charisma would lose explanatory reach.",
+    "sharedBlindSpot": "All three essays omit the testing administrators and commercial publishers responsible for exam security, proctoring vulnerabilities to AI tools, and profiting from unverified study-guru claims."
+  },
+  "readings": {
+    "news_4ea2e534eed6:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v2",
+      "headline": "A single test score makes people police their own bodies",
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "reading": [
+        "In 1970s Paris, Michel Foucault examined archives of prisons, barracks, and schools to understand how modern states maintain order without public spectacles of force.\n\nHe observed that institutions control behavior through continuous ranking, scoring, and observation. Because an individual never knows when an evaluator is looking, they internalize the standard and monitor their own daily habits—a condition he named *panopticism*. In this system, the exam does more than measure existing talent.\n\nIt turns a person into an object of numerical data, training them to reshape their routine to fit an official benchmark.",
+        "In South Korea, civil service exams select diplomats and police officers, while more than 700 other national tests license jobs from accountants to tour guides. Faced with those narrow gates, Lee Jin-woo spent a decade lifting his university entrance ranks from near the bottom to the very top, then achieved a rare perfect score on the five-hour law school admission test.\n\nNotice what his self-help book, Brain Accel, advised anxious candidates to control: cut sugar, run short intense workouts, and optimize sleep. Nobody ordered hopefuls like 21-year-old Hee-chan or a 40-something swimming instructor into a Seoul bookshop backroom to overhaul their diets. When a numeric rank decides professional survival, the test reaches deep into private life, inducing candidates to treat their own bodies as machinery to tune.\n\nPolice are still investigating allegations that Lee used artificial intelligence to cheat—claims he denied before his apparent suicide—leaving his actual methods unresolved."
+      ],
+      "stickyNote": "When an exam gates nearly every career, people start managing their diets and sleep like factory equipment.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Self-discipline is not purely a symptom of institutional coercion. Objective scarcity drives fierce competition: top universities and civil service posts have strictly limited seats. Standardized tests can also protect ordinary applicants by replacing family patronage with transparent rules, meaning candidates might embrace rigorous preparation as their fairest shot upward rather than blind submission."
+      },
+      "passageKey": "study19"
+    },
+    "news_4ea2e534eed6:erving_goffman": {
+      "thinkerId": "erving_goffman",
+      "editorialVersion": "v2",
+      "headline": "The miracle recovery needs an invisible backstage",
+      "textsReferenced": [
+        "The Presentation of Self in Everyday Life"
+      ],
+      "reading": [
+        "In the 1950s, Canadian sociologist Erving Goffman studied ordinary workplaces, including restaurant kitchens and dining rooms, during a boom in white-collar service jobs where professional advancement increasingly depended on poise.\n\nWhenever someone enters a room, observers immediately hunt for clues about their competence and status to establish what kind of encounter is taking place. People therefore shape appearances, speech, and credentials to steer that judgment—a daily effort Goffman called *impression management*. Yet maintaining a polished public role requires hidden preparation, messy trial, or concealed shortcuts out of the audience's sight.",
+        "At a bookshop launch in Seoul, fifty hopeful readers—from a 21-year-old student to a middle-aged swimming instructor—gathered to buy the persona Lee Jin-woo had assembled. By retaking national exams after scoring near the bottom in 2012 and eventually logging a rare perfect score on the five-hour law school admission test, Lee offered visible proof that anyone could unlock genius.\n\nNotice how his authority worked. Official test scores served as stage props that turned ordinary lifestyle advice—cutting sugar, sleeping better, doing brief workouts—into a repeatable formula. The audience could inspect the dramatic leap in grades, yet they could never observe the private hours that produced them.\n\nOnce police began investigating allegations of AI-assisted cheating—claims Lee denied before his apparent suicide—that unseen space became a liability. Whether a guru relies on grueling ten-year repetition or illicit tools, a miracle brand collapses the moment observers suspect the public script hides unacknowledged machinery."
+      ],
+      "stickyNote": "A flawless public credential invites scrutiny of every private hour required to build it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Focusing on stagecraft risks overlooking why the audience wanted a miracle in the first place. When national exams gate admission to top universities and license more than 700 professions, anxious candidates may buy a study guide not because a polished performance fooled them, but because any small tactical edge feels worth trying in an unforgiving bottleneck."
+      },
+      "passageKey": "royal1"
+    },
+    "news_4ea2e534eed6:max_weber": {
+      "thinkerId": "max_weber",
+      "editorialVersion": "v2",
+      "headline": "When a bureaucratic rulebook breeds its own miracle worker",
+      "textsReferenced": [
+        "Economy and Society"
+      ],
+      "reading": [
+        "In imperial Germany at the turn of the twentieth century, Max Weber watched the expanding Prussian state and modern corporations replace aristocratic privilege with standardized exams, files, and administrative ranks.\n\nWeber observed that modern institutions secure obedience not through custom or brute force, but through impersonal rules and verified credentials—a system he called *rational-legal authority*. Yet the more rigidly an administration reduces human worth to unambiguous numbers, the more people trapped outside the gates hunger for *charismatic authority*: an extraordinary figure who promises a personal breakthrough past the impersonal machinery.",
+        "More than 700 national exams in South Korea license trades from electricians to tour guides, while civil service tests select police officers and diplomats. When formal credentials govern so many livelihoods, the test score stops measuring narrow technical readiness and becomes the decisive verdict on a person's future.\n\nThat rigid standardization explains why fifty people—including a middle-aged swimming instructor holding onto a fading law-school dream—crowded a Seoul bookshop backroom to hear Lee Jin-woo. An impersonal metric created the exact demand for a personal savior. Yet Lee could not overturn the testing regime; he could only claim to have decoded it, retaking university and law entrance exams to prove his formula worked.\n\nBecause his charismatic promise rested entirely on the bureaucracy's own numbers, his authority became unusually fragile. Once police began investigating allegations of AI-assisted cheating—which Lee denied before his apparent suicide—mere suspicion surrounding the scores threatened his entire standing."
+      ],
+      "stickyNote": "The stricter an impersonal scoring system becomes, the stronger the market grows for someone claiming a secret key.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Bureaucratic gatekeeping alone may not explain why Lee's message drew a crowd. Modern test-prep markets are commercial industries built to monetize anxiety through books and events. Hopeful candidates might also seek out an unconventional coach not out of quasi-religious devotion to a charismatic figure, but as a low-cost gamble when conventional schooling fails to improve their odds."
+      },
+      "passageKey": "q7"
+    }
+  }
+}

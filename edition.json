@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T19:49:34.645Z",
+  "generatedAt": "2026-12-19T23:44:20.576Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 3,
-  "totalStories": 142,
+  "totalStories": 145,
   "categories": [
     "All",
     "World",
@@ -13,25 +13,26 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "mary_douglas",
+    "michel_foucault",
+    "albert_hirschman",
+    "erving_goffman",
+    "max_weber",
+    "karl_popper",
+    "thomas_hobbes",
     "rene_girard",
     "ibn_khaldun",
     "niccolo_machiavelli",
     "carl_von_clausewitz",
     "thomas_schelling",
     "james_c_scott",
-    "thomas_hobbes",
-    "michel_foucault",
     "marcel_mauss",
     "daniel_kahneman",
     "ester_boserup",
     "john_locke",
     "clifford_geertz",
     "claude_levi_strauss",
-    "karl_popper",
     "alexis_de_tocqueville",
-    "max_weber",
-    "albert_hirschman",
-    "erving_goffman",
     "bronislaw_malinowski",
     "friedrich_hayek",
     "rene_descartes",
@@ -46,7 +47,6 @@
     "laozi",
     "david_hume",
     "nagarjuna",
-    "mary_douglas",
     "john_stuart_mill",
     "plato",
     "thomas_aquinas",
@@ -67,6 +67,109 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "mary_douglas": [
+      "news_ba526362b626",
+      "news_265688612e7d",
+      "news_02c2637af5a5"
+    ],
+    "michel_foucault": [
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "albert_hirschman": [
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "erving_goffman": [
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
+    "max_weber": [
+      "news_4ea2e534eed6",
+      "news_b8ac8cb84ffb",
+      "news_cc6b9b0a3f66",
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "karl_popper": [
+      "news_ea391c4edbe5",
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "thomas_hobbes": [
+      "news_ea391c4edbe5",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
     "rene_girard": [
       "news_c1bbba7c6990",
       "news_4b6d7a829871",
@@ -157,42 +260,6 @@
       "news_02c2637af5a5",
       "news_e5607095ca14"
     ],
-    "thomas_hobbes": [
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
-    "michel_foucault": [
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
     "marcel_mauss": [
       "news_aacb1c1ec0f6"
     ],
@@ -233,62 +300,8 @@
       "news_d51bca0e9a9a",
       "news_2ba05b27d445"
     ],
-    "karl_popper": [
-      "news_6b076e27d8b9",
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "alexis_de_tocqueville": [
       "news_b8ac8cb84ffb"
-    ],
-    "max_weber": [
-      "news_b8ac8cb84ffb",
-      "news_cc6b9b0a3f66",
-      "news_6d2161ebfdea",
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
-    ],
-    "albert_hirschman": [
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
-    ],
-    "erving_goffman": [
-      "news_05f461b2e565"
     ],
     "bronislaw_malinowski": [
       "news_05f461b2e565",
@@ -430,10 +443,6 @@
     ],
     "nagarjuna": [
       "news_747527e5b3eb",
-      "news_02c2637af5a5"
-    ],
-    "mary_douglas": [
-      "news_265688612e7d",
       "news_02c2637af5a5"
     ],
     "john_stuart_mill": [
@@ -599,6 +608,75 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_ba526362b626",
+      "title": "China Pulls ‘Dune’ After Costume Designer Credits Dalai Lama",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/19/movies/dune-part-three-china-canceled.html",
+      "publishedAt": "2026-12-19T21:26:29.000Z",
+      "addedAt": "2026-12-19T23:44:20.576Z",
+      "snippet": "“Dune: Part Three” was to premiere in China next week. Its costume designer said one ensemble had been inspired by the Tibetan spiritual leader whom China views as a separatist.",
+      "category": "Society",
+      "editorial": {
+        "theme": "culture",
+        "topic": "cultural-censorship",
+        "region": "asia",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "dune-china-ban",
+      "thinkerIds": [
+        "mary_douglas",
+        "michel_foucault",
+        "albert_hirschman"
+      ]
+    },
+    {
+      "id": "news_4ea2e534eed6",
+      "title": "His stunning exam results sparked suspicions of AI cheating",
+      "source": "then he was found dead",
+      "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-19T23:05:29.000Z",
+      "addedAt": "2026-12-19T23:44:20.576Z",
+      "snippet": "Study coach Lee Jin-woo's death casts a spotlight on the huge role exams play in determining young Koreans' futures.",
+      "category": "World",
+      "editorial": {
+        "theme": "society",
+        "topic": "ai-education-pressure",
+        "region": "asia",
+        "ai": true,
+        "discovery": false
+      },
+      "editorialEvent": "korean-exam-ai-cheating-scandal",
+      "thinkerIds": [
+        "michel_foucault",
+        "erving_goffman",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_ea391c4edbe5",
+      "title": "This is how smaller nations can check the AI superpowers",
+      "source": "Rest of World",
+      "url": "https://restofworld.org/2026/ai-safety-verification-smaller-nations/",
+      "publishedAt": "2026-12-17T11:00:00.000Z",
+      "addedAt": "2026-12-19T23:44:20.576Z",
+      "snippet": "An independent international organization could help governments in Asia, Africa and Latin America verify the AI systems they buy from U.S. and Chinese companies.",
+      "category": "World",
+      "editorial": {
+        "theme": "technology",
+        "topic": "ai-governance",
+        "region": "global",
+        "ai": true,
+        "discovery": false
+      },
+      "editorialEvent": "international-ai-verification-proposal",
+      "thinkerIds": [
+        "karl_popper",
+        "michel_foucault",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_c1bbba7c6990",
       "title": "Philippines' Sara Duterte has been impeached",
@@ -2795,111 +2873,6 @@
   ],
   "editorialBudget": {
     "pending": {
-      "news_ea391c4edbe5": {
-        "expires": 1797767450103,
-        "fingerprint": "f1bc0898d868ad6daa786da4caab67f2a3545911559568677f0ca4d6e278eb5e",
-        "route": {
-          "newsSummary": "The United States and China lack independent mechanisms to verify AI safety claims, leaving other nations dependent on corporate self-policing. An independent international organization could provide technical verification of model safety and compute usage to establish trust.",
-          "tension": "How can international trust be established when the primary actors lack the means to verify each other's technical claims?",
-          "candidates": [
-            {
-              "id": "karl_popper",
-              "role": "recommended",
-              "hook": "What observation would defeat the explanation?",
-              "reason": "Popper emphasizes that a claim is only scientific if it is falsifiable. The current AI safety pledges are unfalsifiable because no external party can check the underlying data or compute usage, rendering the promises immune to evidence.",
-              "mechanism": 85,
-              "specificity": 90,
-              "originality": 75,
-              "contrast": 80
-            },
-            {
-              "id": "thomas_hobbes",
-              "role": "recommended",
-              "hook": "Which insecurity makes submission attractive?",
-              "reason": "Hobbes argues that without a common power to keep them in awe, parties remain in a state of nature where trust is impossible. The lack of verification forces nations to rely on their own strength or fear, necessitating a third-party arbiter.",
-              "mechanism": 80,
-              "specificity": 70,
-              "originality": 70,
-              "contrast": 85
-            },
-            {
-              "id": "james_c_scott",
-              "role": "recommended",
-              "hook": "What local knowledge disappears in the official measure?",
-              "reason": "Scott highlights how complex realities are simplified into legible metrics for state control. Verification attempts to turn opaque AI development into legible data, but this process may ignore the nuances of how models actually function.",
-              "mechanism": 75,
-              "specificity": 65,
-              "originality": 80,
-              "contrast": 90
-            },
-            {
-              "id": "michel_foucault",
-              "role": "recommended",
-              "hook": "Which conduct does routine surveillance produce?",
-              "reason": "Foucault examines how visibility and monitoring shape behavior. Establishing verification protocols creates a panoptic effect where AI companies modify their development practices specifically to satisfy the requirements of the monitoring body.",
-              "mechanism": 85,
-              "specificity": 75,
-              "originality": 85,
-              "contrast": 70
-            }
-          ]
-        },
-        "pool": [
-          {
-            "id": "karl_popper",
-            "role": "recommended",
-            "hook": "What observation would defeat the explanation?",
-            "reason": "Popper emphasizes that a claim is only scientific if it is falsifiable. The current AI safety pledges are unfalsifiable because no external party can check the underlying data or compute usage, rendering the promises immune to evidence.",
-            "mechanism": 85,
-            "specificity": 90,
-            "originality": 75,
-            "contrast": 80,
-            "rank": 77.86082721078597
-          },
-          {
-            "id": "michel_foucault",
-            "role": "recommended",
-            "hook": "Which conduct does routine surveillance produce?",
-            "reason": "Foucault examines how visibility and monitoring shape behavior. Establishing verification protocols creates a panoptic effect where AI companies modify their development practices specifically to satisfy the requirements of the monitoring body.",
-            "mechanism": 85,
-            "specificity": 75,
-            "originality": 85,
-            "contrast": 70,
-            "rank": 74.16907034446845
-          },
-          {
-            "id": "thomas_hobbes",
-            "role": "recommended",
-            "hook": "Which insecurity makes submission attractive?",
-            "reason": "Hobbes argues that without a common power to keep them in awe, parties remain in a state of nature where trust is impossible. The lack of verification forces nations to rely on their own strength or fear, necessitating a third-party arbiter.",
-            "mechanism": 80,
-            "specificity": 70,
-            "originality": 70,
-            "contrast": 85,
-            "rank": 71.54259452540664
-          }
-        ],
-        "approved": {
-          "karl_popper": {
-            "thinkerId": "karl_popper",
-            "editorialVersion": "v2",
-            "headline": "A promise no one can test protects only the promiser",
-            "textsReferenced": [
-              "Conjectures and Refutations"
-            ],
-            "reading": [
-              "In interwar Vienna, Karl Popper watched rival movements explain every political and psychological outcome as fresh proof of their doctrines, while Albert Einstein risked his theory of gravity on a single 1919 eclipse measurement that could have proved him wrong.\n\nPopper concluded that knowledge grows only when claims expose themselves to observable failure, a standard he called *falsifiability*. In science, an explanation earns credibility not by piling up reassuring examples, but by specifying in advance what independent observation would defeat it.",
-              "At their September White House summit, Donald Trump and Xi Jinping agreed to an AI incident channel, yet neither government nor any international body can check whether a model was actually withheld or whether a data center is secretly training a new one. Right now, Anthropic and OpenAI offer self-policing pledges and proposals to coordinate a slowdown, while asking the rest of the world to take corporate and superpower assurances on trust.\n\nAlthough Popper framed his rule for scientific theories rather than diplomacy, the same evidentiary trap appears when an assurance cannot fail an outside test. If a company claims a model passed a safety evaluation, buyers in Asia, Africa and Latin America currently bear the risk without seeing evidence that could contradict the statement. Proposed model and compute verification by a neutral international body would turn unfalsifiable pledges into testable claims—confirming what chips are running without requiring full access to proprietary code."
-            ],
-            "stickyNote": "Trust begins only when a promise comes with an independent way to prove it false.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Even a clean technical test only refutes a narrow claim about past evaluation or current chip usage. Unlike a physical law defeated by one counterexample, an AI system that passes a specific safety check today can still fail in unanticipated ways after deployment, and sovereign superpowers can ignore a neutral auditor's finding even when a violation is exposed."
-            },
-            "passageKey": "q10"
-          }
-        }
-      },
       "news_cdc65ada102b": {
         "expires": 1797796429239,
         "fingerprint": "6d428e4146a9c9a25065c41c019a15e1646b1e7ef6e035b6239c81c1a3ef2d8c",
@@ -3054,7 +3027,7 @@
       }
     },
     "day": "2026-12-19",
-    "spent": 934053,
+    "spent": 1427379,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -3098,7 +3071,10 @@
       "53aefe0e93796bfa8ebe6b29cf1297a7b87e72d3c903bb3cdf1a4b93bf7ef791": 1798257470192,
       "aed94f9501d68f8b20257ad1da94ce79dc495c96ffa7c1b505171d40cfe6dcba": 1798314562585,
       "5a1c77add4b6999d432a9754656f8dedd3b10bae52fa28f62150347a405babd7": 1798314562585,
-      "6072b60338f89d2cdb3ad35b154e16746b3706544c30acf4822fdf7587d7553e": 1798314562585
+      "6072b60338f89d2cdb3ad35b154e16746b3706544c30acf4822fdf7587d7553e": 1798314562585,
+      "43e2a6bbea68c924124f516db4a179acab86c3b0374c0d3bd16c551f660e9e7b": 1798328657118,
+      "b72ccfca91d7abc71e7f2ca94a99376ed6f349f98eda5ed8017d471a1e09325a": 1798328657118,
+      "f9133580b88b60d62cbf774cb60e8a4ef99a1f5adb5004ee90bf1c6dbf117f04": 1798328657118
     }
   }
 }
