@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_b22710d2efc7",
+    "title": "Au Liban, l’ONU acte le retrait d’une Finul affaiblie, laissant craindre un « vide sécuritaire » dans le sud du pays",
+    "source": "Le Monde",
+    "url": "https://www.lemonde.fr/international/article/2026/12/19/au-liban-l-onu-acte-le-retrait-d-une-finul-affaiblie-laissant-craindre-un-vide-securitaire-dans-le-sud-du-pays_6823391_3210.html",
+    "publishedAt": "2026-12-19T07:27:44.000Z",
+    "addedAt": "2026-12-19T11:49:24.706Z",
+    "snippet": "La résolution adoptée, vendredi, par le Conseil de sécurité des Nations unies réduit les prérogatives de la Force intérimaire déployée au Liban depuis 2006. Mais elle ne règle pas la question cruciale de son remplacement, alors que les Etats-Unis ont récemment proposé, en dehors du cadre onusien, une « Initiative pour la souveraineté du Liban ».",
+    "category": "World",
+    "editorial": {
+      "theme": "power",
+      "topic": "geopolitical-security",
+      "region": "middle-east",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "un-finul-withdrawal",
+    "thinkerIds": [
+      "ibn_khaldun",
+      "carl_von_clausewitz",
+      "thomas_hobbes"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "The UN Security Council approved Resolution 2844 to manage the withdrawal of the UN Interim Force in Lebanon by the end of 2027. The resolution significantly reduces the peacekeeping force's mandate while leaving the security vacuum in southern Lebanon unresolved.",
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "Borrowed peacekeepers cannot build local authority",
+        "whySelected": "Foreign peacekeepers can temporarily patrol southern Lebanon, yet lasting sovereignty holds only if domestic institutions command enough local solidarity to defend the territory after outside sponsors leave."
+      },
+      {
+        "thinkerId": "carl_von_clausewitz",
+        "name": "Carl von Clausewitz",
+        "lifespan": "1780–1831",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/carl_von_clausewitz.jpg",
+        "hook": "When diplomats split the difference, soldiers inherit the gap",
+        "whySelected": "Because major powers narrowed their political aim to avoiding a Security Council veto, UNIFIL's military mandate shrank to liaison and demining, leaving border residents exposed if clashes erupt."
+      },
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "hook": "Why quiet borders grow dangerous when nobody enforces the calm",
+        "whySelected": "When peacekeepers withdraw without an agreed enforcing replacement, mutual uncertainty can pressure armed rivals along the frontier to seize positions early even if neither side presently desires open conflict."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "All three thinkers examine UNIFIL's pared-back 2027 exit, connecting distant diplomacy to local danger. Clausewitz explains why great-power bargaining shrank the mission to liaison and demining, while Ibn Khaldun shows why decades of external patrolling could not generate domestic solidarity to fill the gap. Hobbes extends both: without local authority or external enforcement, mutual distrust alone could pressure quiet rivals to strike first, revealing how diplomatic exits elsewhere can trigger defensive escalation.",
+    "counterevidence": "Resolution 2844's reduced tasks after diplomatic revisions support Clausewitz, while an unsettled replacement leaves Ibn Khaldun and Hobbes inconclusive until 2027. Direct deterrence keeping the border calm without a third-party enforcer would contradict Hobbes's claim that preventing preemptive strikes requires superior power. External guarantees stabilizing weak local institutions would contradict Ibn Khaldun, whereas robust non-UN military backing would contradict Clausewitz.",
+    "sharedBlindSpot": "All three essays treat southern Lebanon's residents solely as passive bearers of security risk, omitting how civilian flight, local municipal arrangements, or economic survival shape armed actors' choices along the frontier."
+  },
+  "readings": {
+    "news_b22710d2efc7:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v2",
+      "headline": "Borrowed peacekeepers cannot build local authority",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "Fourteenth-century North Africa saw rival dynasties rise from desert frontiers and collapse within generations as urban courts outsourced their defense to hired soldiers. Writing amid this political instability, Ibn Khaldun asked why states lose the ability to protect their own borders.\n\nHe argued that durable rule rests on shared loyalty and willingness to sacrifice for one another, a bond he called *asabiyyah*, or group feeling. Hired or external guards can patrol a territory for a time, yet they lack the mutual commitment needed to forge real sovereign authority. When an outside protector leaves, any unbuilt domestic cohesion becomes immediately visible.",
+        "Through three diplomatic revisions among American, Chinese, Russian, and French negotiators, UN Resolution 2844 stripped the peacekeeping force in southern Lebanon down to a handful of transitional tasks for 2027. Peacekeepers will soon limit their work to demining, naval support, reporting major developments, and relaying messages between Lebanese and Israeli armies.\n\nFrench Foreign Minister Jean-Noël Barrot praised the vote as a way to organize an orderly withdrawal, yet the text leaves the replacement of the force unresolved. In Ibn Khaldun's terms, an international mission deployed since 2006 can hold a buffer zone without generating the shared internal allegiance required to govern it. Great-power bargaining sets the exit schedule in New York, while residents in southern Lebanon bear the risk of the resulting security vacuum.\n\nEven a recent US proposal outside the UN framework, titled an initiative for Lebanese sovereignty, faces this structural limit. External sponsors can fund liaison channels or maritime support, but sovereignty holds only if domestic institutions command enough local solidarity to defend the territory themselves."
+      ],
+      "stickyNote": "External guards can freeze a conflict, but they cannot manufacture the shared loyalty needed to govern after they leave.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Southern Lebanon's security depends not only on domestic cohesion, but on regional military balances and cross-border conflict with Israel. Even a unified national army can fail to secure a frontier when neighboring states or heavily armed actors exercise superior force, making international guarantees decisive regardless of local group feeling."
+      },
+      "passageKey": "primary"
+    },
+    "news_b22710d2efc7:carl_von_clausewitz": {
+      "thinkerId": "carl_von_clausewitz",
+      "editorialVersion": "v2",
+      "headline": "When diplomats split the difference, soldiers inherit the gap",
+      "textsReferenced": [
+        "On War"
+      ],
+      "reading": [
+        "After Revolutionary France shattered old European monarchies, Prussian officer Carl von Clausewitz spent years studying why armies with towering ambitions sometimes fought half-hearted campaigns while others waged total war.\n\nHe argued that military operations never follow an isolated logic of their own. Instead, a government's political goal sets both the target of an operation and the amount of effort, risk, and sacrifice it will spend—what he called the *political object*. When statesmen trim their political commitment, the military force on the ground shrinks to match that narrower purpose, regardless of what local dangers remain.",
+        "UN Security Council Resolution 2844 passed with thirteen votes and abstentions from China and Russia only after three French-drafted revisions whittled down the peacekeeping mandate in southern Lebanon. During its 2027 withdrawal phase, UNIFIL will mostly clear mines, assist the Lebanese navy, report major developments, and pass messages between Lebanese and Israeli armies.\n\nClausewitzian logic distinguishes between a coalition's diplomatic goal and a frontier's security needs. Here, the great powers' shared political aim was narrow: securing an orderly exit without triggering a veto in New York. Because the political agreement stopped at avoiding a diplomatic rupture, the military tool shrank to observation and liaison.\n\nThe resolution leaves UNIFIL's replacement unsettled, even as Washington floats a separate sovereignty initiative outside the UN. Residents and rival armies along the southern border bear the risk of that gap if a stripped-down force cannot deter clashes during its exit."
+      ],
+      "stickyNote": "A military mission rarely exceeds the narrowest political bargain that its sponsors are willing to fund and defend.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A narrow mandate might reflect deliberate restraint rather than muddled diplomacy. If major powers judge that lightly armed peacekeepers cannot stop determined combatants anyway, pulling troops back to liaison and demining avoids giving locals a false sense of protection while shifting responsibility to states willing to back a separate security arrangement."
+      },
+      "passageKey": "q1"
+    },
+    "news_b22710d2efc7:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "Why quiet borders grow dangerous when nobody enforces the calm",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "During the English Civil War of the 1640s, Thomas Hobbes fled to Paris as rival armies shattered royal authority at home. He sought to explain why ordinary neighbors turn violent when central power collapses.\n\nHobbes argued that violence need not start with malice or greed. When no superior power enforces agreements, people cannot be sure others will keep the peace. Mutual distrust, which Hobbes called *diffidence*, makes striking first look like the safest form of self-defense.\n\nWithout a credible enforcer, peaceful restraint risks becoming fatal exposure.",
+        "UN Resolution 2844 organizes an orderly exit for peacekeepers in southern Lebanon during 2027 without settling who replaces them. Meanwhile, the United States has proposed a separate Lebanese sovereignty initiative outside the United Nations framework.\n\nEven a reduced peacekeeping force retaining liaison channels between the Lebanese and Israeli armies alters how rivals calculate risk, though full details of any replacement remain unknown. Under Hobbes's logic, an unresolved security gap threatens peace even if neither side presently desires open conflict. Once observers pull back to reporting major developments and clearing mines, each armed actor along the frontier must guess what the other intends.\n\nIf neither a unified sovereign nor an agreed external guarantor can punish violations, rational commanders face pressure to seize tactical positions early rather than trust an unpoliced border. Residents near the frontier bear the steepest cost of that uncertainty."
+      ],
+      "stickyNote": "Peace fails not only from aggression, but when absent enforcement makes striking first seem like the safest defense.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Hobbes equates order among individuals under one ruler with stability across an international border, where no global sovereign exists. Cross-border calm often rests on direct deterrence between opposing militaries rather than third-party policing. If Israel and armed forces inside Lebanon already restrain each other through fear of costly retaliation, removing lightly armed UN monitors might leave the underlying balance intact."
+      },
+      "passageKey": "primary"
+    }
+  }
+}

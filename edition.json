@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T03:58:02.524Z",
+  "generatedAt": "2026-12-19T11:49:24.706Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 1,
-  "totalStories": 138,
+  "totalStories": 139,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,7 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "ibn_khaldun",
     "carl_von_clausewitz",
     "thomas_hobbes",
     "michel_foucault",
@@ -29,7 +30,6 @@
     "max_weber",
     "albert_hirschman",
     "james_c_scott",
-    "ibn_khaldun",
     "erving_goffman",
     "bronislaw_malinowski",
     "friedrich_hayek",
@@ -67,11 +67,37 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "ibn_khaldun": [
+      "news_b22710d2efc7",
+      "news_cc6b9b0a3f66",
+      "news_ea77a38d589a",
+      "news_c231dc40c468",
+      "news_f0d73489c9f7",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
     "carl_von_clausewitz": [
+      "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_73271f95b5f9"
     ],
     "thomas_hobbes": [
+      "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_e39b10e31a54",
       "news_2ca5f4a211e6",
@@ -231,29 +257,6 @@
       "news_1a527e21ae66",
       "news_02c2637af5a5",
       "news_e5607095ca14"
-    ],
-    "ibn_khaldun": [
-      "news_cc6b9b0a3f66",
-      "news_ea77a38d589a",
-      "news_c231dc40c468",
-      "news_f0d73489c9f7",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_1f6c9809066b",
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
     ],
     "erving_goffman": [
       "news_05f461b2e565"
@@ -587,6 +590,29 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_b22710d2efc7",
+      "title": "Au Liban, l’ONU acte le retrait d’une Finul affaiblie, laissant craindre un « vide sécuritaire » dans le sud du pays",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/au-liban-l-onu-acte-le-retrait-d-une-finul-affaiblie-laissant-craindre-un-vide-securitaire-dans-le-sud-du-pays_6823391_3210.html",
+      "publishedAt": "2026-12-19T07:27:44.000Z",
+      "addedAt": "2026-12-19T11:49:24.706Z",
+      "snippet": "La résolution adoptée, vendredi, par le Conseil de sécurité des Nations unies réduit les prérogatives de la Force intérimaire déployée au Liban depuis 2006. Mais elle ne règle pas la question cruciale de son remplacement, alors que les Etats-Unis ont récemment proposé, en dehors du cadre onusien, une « Initiative pour la souveraineté du Liban ».",
+      "category": "World",
+      "editorial": {
+        "theme": "power",
+        "topic": "geopolitical-security",
+        "region": "middle-east",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "un-finul-withdrawal",
+      "thinkerIds": [
+        "ibn_khaldun",
+        "carl_von_clausewitz",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_1b1771192c53",
       "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
@@ -2691,9 +2717,115 @@
     }
   ],
   "editorialBudget": {
-    "pending": {},
-    "day": "2026-12-18",
-    "spent": 3143138,
+    "pending": {
+      "news_ea391c4edbe5": {
+        "expires": 1797767450103,
+        "fingerprint": "f1bc0898d868ad6daa786da4caab67f2a3545911559568677f0ca4d6e278eb5e",
+        "route": {
+          "newsSummary": "The United States and China lack independent mechanisms to verify AI safety claims, leaving other nations dependent on corporate self-policing. An independent international organization could provide technical verification of model safety and compute usage to establish trust.",
+          "tension": "How can international trust be established when the primary actors lack the means to verify each other's technical claims?",
+          "candidates": [
+            {
+              "id": "karl_popper",
+              "role": "recommended",
+              "hook": "What observation would defeat the explanation?",
+              "reason": "Popper emphasizes that a claim is only scientific if it is falsifiable. The current AI safety pledges are unfalsifiable because no external party can check the underlying data or compute usage, rendering the promises immune to evidence.",
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "recommended",
+              "hook": "Which insecurity makes submission attractive?",
+              "reason": "Hobbes argues that without a common power to keep them in awe, parties remain in a state of nature where trust is impossible. The lack of verification forces nations to rely on their own strength or fear, necessitating a third-party arbiter.",
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "What local knowledge disappears in the official measure?",
+              "reason": "Scott highlights how complex realities are simplified into legible metrics for state control. Verification attempts to turn opaque AI development into legible data, but this process may ignore the nuances of how models actually function.",
+              "mechanism": 75,
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 90
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Which conduct does routine surveillance produce?",
+              "reason": "Foucault examines how visibility and monitoring shape behavior. Establishing verification protocols creates a panoptic effect where AI companies modify their development practices specifically to satisfy the requirements of the monitoring body.",
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 70
+            }
+          ]
+        },
+        "pool": [
+          {
+            "id": "karl_popper",
+            "role": "recommended",
+            "hook": "What observation would defeat the explanation?",
+            "reason": "Popper emphasizes that a claim is only scientific if it is falsifiable. The current AI safety pledges are unfalsifiable because no external party can check the underlying data or compute usage, rendering the promises immune to evidence.",
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 77.86082721078597
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Which conduct does routine surveillance produce?",
+            "reason": "Foucault examines how visibility and monitoring shape behavior. Establishing verification protocols creates a panoptic effect where AI companies modify their development practices specifically to satisfy the requirements of the monitoring body.",
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 85,
+            "contrast": 70,
+            "rank": 74.16907034446845
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "recommended",
+            "hook": "Which insecurity makes submission attractive?",
+            "reason": "Hobbes argues that without a common power to keep them in awe, parties remain in a state of nature where trust is impossible. The lack of verification forces nations to rely on their own strength or fear, necessitating a third-party arbiter.",
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 71.54259452540664
+          }
+        ],
+        "approved": {
+          "karl_popper": {
+            "thinkerId": "karl_popper",
+            "editorialVersion": "v2",
+            "headline": "A promise no one can test protects only the promiser",
+            "textsReferenced": [
+              "Conjectures and Refutations"
+            ],
+            "reading": [
+              "In interwar Vienna, Karl Popper watched rival movements explain every political and psychological outcome as fresh proof of their doctrines, while Albert Einstein risked his theory of gravity on a single 1919 eclipse measurement that could have proved him wrong.\n\nPopper concluded that knowledge grows only when claims expose themselves to observable failure, a standard he called *falsifiability*. In science, an explanation earns credibility not by piling up reassuring examples, but by specifying in advance what independent observation would defeat it.",
+              "At their September White House summit, Donald Trump and Xi Jinping agreed to an AI incident channel, yet neither government nor any international body can check whether a model was actually withheld or whether a data center is secretly training a new one. Right now, Anthropic and OpenAI offer self-policing pledges and proposals to coordinate a slowdown, while asking the rest of the world to take corporate and superpower assurances on trust.\n\nAlthough Popper framed his rule for scientific theories rather than diplomacy, the same evidentiary trap appears when an assurance cannot fail an outside test. If a company claims a model passed a safety evaluation, buyers in Asia, Africa and Latin America currently bear the risk without seeing evidence that could contradict the statement. Proposed model and compute verification by a neutral international body would turn unfalsifiable pledges into testable claims—confirming what chips are running without requiring full access to proprietary code."
+            ],
+            "stickyNote": "Trust begins only when a promise comes with an independent way to prove it false.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Even a clean technical test only refutes a narrow claim about past evaluation or current chip usage. Unlike a physical law defeated by one counterexample, an AI system that passes a specific safety check today can still fail in unanticipated ways after deployment, and sovereign superpowers can ignore a neutral auditor's finding even when a violation is exposed."
+            },
+            "passageKey": "q10"
+          }
+        }
+      }
+    },
+    "day": "2026-12-19",
+    "spent": 214453,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
