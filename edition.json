@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T23:47:56.116Z",
+  "generatedAt": "2026-12-19T03:58:02.524Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 1,
-  "totalStories": 137,
+  "totalStories": 138,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "carl_von_clausewitz",
+    "thomas_hobbes",
+    "michel_foucault",
     "marcel_mauss",
     "daniel_kahneman",
     "ester_boserup",
@@ -32,16 +35,13 @@
     "friedrich_hayek",
     "rene_descartes",
     "joseph_schumpeter",
-    "thomas_hobbes",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
     "gilles_deleuze",
     "adam_smith",
     "karl_marx",
     "edgar_morin",
-    "carl_von_clausewitz",
     "hannah_arendt",
-    "michel_foucault",
     "laozi",
     "david_hume",
     "nagarjuna",
@@ -67,6 +67,44 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "carl_von_clausewitz": [
+      "news_1b1771192c53",
+      "news_73271f95b5f9"
+    ],
+    "thomas_hobbes": [
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "michel_foucault": [
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
     "marcel_mauss": [
       "news_aacb1c1ec0f6"
     ],
@@ -264,23 +302,6 @@
       "news_e39b10e31a54",
       "news_4e5fa57ca4c8"
     ],
-    "thomas_hobbes": [
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "ludwig_wittgenstein": [
       "news_6d2161ebfdea",
       "news_370ae4eed8e9",
@@ -345,9 +366,6 @@
       "news_9992e0de1589",
       "news_082113cd4f5f"
     ],
-    "carl_von_clausewitz": [
-      "news_73271f95b5f9"
-    ],
     "hannah_arendt": [
       "news_73271f95b5f9",
       "news_dee42bd0a43f",
@@ -356,21 +374,6 @@
       "news_993fe8d63ef2",
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
-    ],
-    "michel_foucault": [
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "laozi": [
       "news_2b1212342fe2",
@@ -584,6 +587,29 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_1b1771192c53",
+      "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c804w4evprzko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-19T03:10:23.000Z",
+      "addedAt": "2026-12-19T03:58:02.524Z",
+      "snippet": "The plan said China was Japan's \"greatest strategic challenge\", prompting Beijing to accuse Tokyo of threatening regional peace.",
+      "category": "World",
+      "editorial": {
+        "theme": "power",
+        "topic": "defense-spending",
+        "region": "asia",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "japan-defense-spending-increase",
+      "thinkerIds": [
+        "carl_von_clausewitz",
+        "thomas_hobbes",
+        "michel_foucault"
+      ]
+    },
     {
       "id": "news_aacb1c1ec0f6",
       "title": "Indians are borrowing against their family gold",
@@ -2667,7 +2693,7 @@
   "editorialBudget": {
     "pending": {},
     "day": "2026-12-18",
-    "spent": 2921726,
+    "spent": 3143138,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -2705,7 +2731,10 @@
       "eadaf515caa496a7d2327bc5c656e39262de8db2e8a98482f6990794be1828b6": 1798222801204,
       "9736de0b7e46450262ea49803bcfc9f759df3eb2439a54163d8f72163f57a287": 1798231157282,
       "1e933adc0553ef878195353bd968f0ff01de3c0172eff4c4876a06012a1f1074": 1798231157282,
-      "b404f0e932155f935d750c5c07061169a64ed624ff2936158ae5b7fb54eda56b": 1798231157282
+      "b404f0e932155f935d750c5c07061169a64ed624ff2936158ae5b7fb54eda56b": 1798231157282,
+      "0d0431765add16403f955c2fc6e44fcfe2f6d087a3abfbc4fe57ec3d1723cec1": 1798257470192,
+      "4808f59f177b3bf74d19a5e7969553876bb8de7af79d1d3dc83c88404e5f11c3": 1798257470192,
+      "53aefe0e93796bfa8ebe6b29cf1297a7b87e72d3c903bb3cdf1a4b93bf7ef791": 1798257470192
     }
   }
 }

@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_1b1771192c53",
+    "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c804w4evprzko?at_medium=RSS&at_campaign=rss",
+    "publishedAt": "2026-12-19T03:10:23.000Z",
+    "addedAt": "2026-12-19T03:58:02.524Z",
+    "snippet": "The plan said China was Japan's \"greatest strategic challenge\", prompting Beijing to accuse Tokyo of threatening regional peace.",
+    "category": "World",
+    "editorial": {
+      "theme": "power",
+      "topic": "defense-spending",
+      "region": "asia",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "japan-defense-spending-increase",
+    "thinkerIds": [
+      "carl_von_clausewitz",
+      "thomas_hobbes",
+      "michel_foucault"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Japan approved a record 66.3 trillion yen defense spending increase, aiming to reach 3% of GDP by 2031. The strategy overhaul prioritizes domestic production of drones and AI to address perceived regional threats from China, Russia, and North Korea.",
+    "recommended": [
+      {
+        "thinkerId": "carl_von_clausewitz",
+        "name": "Carl von Clausewitz",
+        "lifespan": "1780–1831",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/carl_von_clausewitz.jpg",
+        "hook": "Defensive shields rarely look peaceful to the neighbor next door",
+        "whySelected": "Clausewitz shows how Japan's strictly defensive budget jump can still provoke neighborly counter-moves, because rivals react to expanding capabilities rather than peaceful official intentions."
+      },
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "hook": "When blurred peacetime lines ask citizens to prepare for scarcity",
+        "whySelected": "Hobbes explains why blurred wartime boundaries lead governments to warn of household shortages and claim larger budgets in exchange for protecting citizens during uneasy peace."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "How military targets quietly reshape factories and daily habits",
+        "whySelected": "Foucault highlights how a 75% domestic weapons target and scarcity warnings quietly steer civilian factories, engineers, and household habits years before any military crisis arrives."
+      }
+    ],
+    "relationship": "levels",
+    "disagreement": "Japan's 66.3 trillion yen defence overhaul works across three connected scales: Clausewitz tracks how defensive outlays can spark reciprocal regional tensions, while Hobbes explains why a permanent condition of war asks citizens to trade fiscal sacrifice and possible shortages for protection. Foucault clarifies how that domestic bargain actually operates, showing targets quietly steering factories and household habits—helping readers spot elsewhere how foreign deterrence plans gradually reorganize ordinary civilian life long before shots are fired.",
+    "counterevidence": "If Beijing responds to Japan's spending target with matching force deployments, that supports Clausewitz's reciprocal escalation, whereas steadier regional posture would suggest deterrence stabilized the status quo. Inside Japan, sustained voter backlash against devoting 3% of GDP to security would weaken Hobbes's expectation that external danger secures domestic consent. Finally, if commercial tech firms decline defence contracts despite the 75% domestic quota, Foucault's account of state targets steering civilian industry reaches its practical limit.",
+    "sharedBlindSpot": "All three essays overlook how alliance commitments and overseas arms suppliers shape Japan's choices, treating the 75% domestic production push and regional deterrence as purely national decisions rather than negotiations within existing international supply chains and security partnerships."
+  },
+  "readings": {
+    "news_1b1771192c53:carl_von_clausewitz": {
+      "thinkerId": "carl_von_clausewitz",
+      "editorialVersion": "v2",
+      "headline": "Defensive shields rarely look peaceful to the neighbor next door",
+      "textsReferenced": [
+        "On War"
+      ],
+      "reading": [
+        "Prussian officer Carl von Clausewitz fought through the Napoleonic Wars, watching mass armies shatter older, limited styles of European statecraft. He spent years analyzing why conflicts that began over narrow diplomatic goals could expand into exhausting struggles.\n\nClausewitz argued that a state's *political object* sets the initial value of a military effort and dictates how much leaders ask citizens to sacrifice. Yet strategy never unfolds against a passive target. Because an adversary reacts to every preparation with counter-moves, *reciprocal action* can push rivals toward greater outlays and sharper tensions than either government first intended.",
+        "When the Japanese government approved a 66.3 trillion yen defence plan—lifting security spending toward 3% of GDP by 2031—it framed the 54% budget jump as strictly defensive deterrence. Yet Beijing immediately accused Japan of threatening regional peace and violating its postwar constitution."
+      ],
+      "stickyNote": "A state designs military budgets around its own intentions, while neighbors react to its capabilities.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Clausewitz wrote primarily about active armed struggle, whereas peacetime deterrence aims to prevent fighting altogether. If a visible, costly build-up convinces regional rivals that coercion will fail, Japan's 66.3 trillion yen commitment could stabilize the status quo rather than provoke an upward spiral of counter-preparations."
+      },
+      "passageKey": "q1"
+    },
+    "news_1b1771192c53:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "When blurred peacetime lines ask citizens to prepare for scarcity",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "Thomas Hobbes wrote during the English Civil War of the 1640s, when fractured authority left communities exposed to unpredictable violence and requisition.\n\nHobbes argued that open combat does not define war alone. Whenever rivals lack a superior authority to enforce peace, the known readiness to fight creates a continuous *condition of war*, much as stormy weather persists between downpours. Inside a country, citizens grant a sovereign vast power to tax and command in exchange for physical protection, trading private comfort to escape collective vulnerability.",
+        "Japan's new security overhaul warns citizens directly about potential wartime shortages of fuel and daily necessities while asking for public resilience. Sanae Takaichi captured the shift behind that warning: the boundary separating wartime from peacetime has blurred."
+      ],
+      "stickyNote": "War begins in public budgets whenever blurred peacetime boundaries make future scarcity seem plausible.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Hobbes assumes external danger reliably rallies citizens behind greater state extraction, yet prolonged military spending can erode security from within. Diverting 3% of GDP toward domestic weapons production could strain public finances or household living standards in peacetime, weakening the economic vitality and public consent that sustain long-term national resilience."
+      },
+      "passageKey": "primary"
+    },
+    "news_1b1771192c53:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v2",
+      "headline": "How military targets quietly reshape factories and daily habits",
+      "textsReferenced": [
+        "Security, Territory, Population"
+      ],
+      "reading": [
+        "In 1978, lecturing at the Collège de France in Paris, Michel Foucault examined how modern European states moved beyond ruling simply through royal decrees and border armies. Officials increasingly governed by tracking grain harvests, epidemics, and economic statistics across society.\n\nHe realized that states exercise power by steering the collective habits, industrial capacity, and supply risks of an entire society—a practice he called *governmentality*. Instead of issuing blunt commands, security planners calculate future dangers and set targets that quietly reorganize how businesses invest and how citizens conduct their ordinary lives.",
+        "Japan's defence overhaul sets a target to manufacture 75% of its weapons domestically while prioritizing combat drones and artificial intelligence. Alongside this 66.3 trillion yen budget, the plan asks citizens for understanding and resilience while flagging potential wartime shortages of fuel and daily necessities. Foucault's framework highlights how military planning reaches far beyond soldiers and border patrols.\n\nMeeting a 75% domestic production quota requires civilian factories, software engineers, and supply chains to align their commercial decisions with defence priorities years before any conflict occurs. At the same time, official warnings about fuel and household shortages encourage the public to treat emergency preparedness as a routine civic habit. Security apparatuses govern here by steering domestic industry and public expectations around calculated future risks."
+      ],
+      "stickyNote": "National security plans reorganize civilian industry and household expectations long before a crisis arrives.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Foucault focuses on how state frameworks shape domestic conduct, which can downplay external physical realities. Japan faces expanding military cooperation among China, Russia, and North Korea, alongside territorial disputes. As an island nation dependent on imported energy, warning about fuel shortages and building domestic drone factories may be a practical hedge against physical blockade rather than an exercise in managing civilian habits."
+      },
+      "passageKey": "q6"
+    }
+  }
+}
