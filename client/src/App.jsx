@@ -103,13 +103,13 @@ function addedTime(story) {
 
 function sortStories(stories) {
   return [...stories].sort((a, b) => {
-    const primaryA = publicationTime(a);
-    const primaryB = publicationTime(b);
+    const primaryA = addedTime(a);
+    const primaryB = addedTime(b);
     if (!Number.isFinite(primaryA)) return Number.isFinite(primaryB) ? 1 : 0;
     if (!Number.isFinite(primaryB)) return -1;
     if (primaryB !== primaryA) return primaryB - primaryA;
-    const tieA = addedTime(a);
-    const tieB = addedTime(b);
+    const tieA = publicationTime(a);
+    const tieB = publicationTime(b);
     return Number.isFinite(tieA) && Number.isFinite(tieB) ? tieB - tieA : 0;
   });
 }
