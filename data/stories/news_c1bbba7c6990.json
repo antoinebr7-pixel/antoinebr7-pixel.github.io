@@ -1,0 +1,130 @@
+{
+  "story": {
+    "id": "news_c1bbba7c6990",
+    "title": "Philippines' Sara Duterte has been impeached",
+    "source": "what happens next?",
+    "url": "https://www.bbc.co.uk/news/videos/cr20vvnp85nzo?at_medium=RSS&at_campaign=rss",
+    "publishedAt": "2026-12-17T12:42:13.000Z",
+    "addedAt": "2026-12-19T19:49:34.645Z",
+    "snippet": "South East Asia correspondent Jonathan Head explains what could be next for Duterte as she is ousted as vice-president and banned from politics.",
+    "category": "World",
+    "editorial": {
+      "theme": "power",
+      "topic": "philippines-politics",
+      "region": "asia",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "sara-duterte-impeachment",
+    "thinkerIds": [
+      "rene_girard",
+      "ibn_khaldun",
+      "niccolo_machiavelli"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "The Philippine Senate voted to remove Vice President Sara Duterte from office and permanently ban her from public service. The decision followed a conviction for amassing unexplained wealth, effectively ending her candidacy for the 2028 presidential election.",
+    "recommended": [
+      {
+        "thinkerId": "rene_girard",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "hook": "Removing the frontrunner clears the race and reshapes every alliance",
+        "whySelected": "If rival factions aligned to bar the 2028 frontrunner, removing Duterte clears only a temporary obstacle before remaining contenders compete directly for the presidency."
+      },
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "How private wealth leaves a political leader standing alone",
+        "whySelected": "Being convicted of amassing unexplained wealth can erode the shared loyalty protecting a leader, raising the political cost for allies to defend her."
+      },
+      {
+        "thinkerId": "niccolo_machiavelli",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "hook": "Could public trials replace street battles for political survival?",
+        "whySelected": "Constitutional impeachment channels elite rivalry into formal verdicts, yet contains conflict only if losing factions accept the Senate's ban as final."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "Around the Senate's conviction of Duterte for unexplained wealth, Ibn Khaldun shows how private enrichment thins protective loyalty inside a movement, while Girard explains how outside rivals can temporarily converge to bar a 2028 frontrunner before fracturing anew. Machiavelli extends both by showing that channeling such factional pressure through a legal verdict keeps peace only if losing supporters accept the chamber's authority—a pattern visible whenever major political disqualifications test constitutional courts.",
+    "counterevidence": "Future events test each mechanism, leaving current reporting inconclusive. If Duterte's base rallies intact behind a new 2028 candidate, it contradicts Ibn Khaldun's decay of mutual loyalty, whereas fracturing supports it. Lasting Senate unity contradicts Girard's temporary scapegoat alliance, while infighting supports it. Extra-legal confrontation contradicts Machiavelli's institutional containment, while accepting the verdict supports it.",
+    "sharedBlindSpot": "All three essays focus on elite rivalry and factional loyalty while omitting ordinary Filipino citizens' stake in public funds and daily governance when Vice Presidential duties are disrupted."
+  },
+  "readings": {
+    "news_c1bbba7c6990:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v2",
+      "headline": "Removing the frontrunner clears the race and reshapes every alliance",
+      "textsReferenced": [
+        "The Scapegoat"
+      ],
+      "reading": [
+        "Working across French universities and Stanford in the late twentieth century, René Girard examined historical texts of plague panics and witch trials. He searched for the hidden social mechanics that turn divided communities into sudden coalitions.\n\nGirard observed that competing ambitions often fracture a group as rivals chase the same scarce prize. To restore order, divided factions frequently converge against a single prominent target, a unifying release he termed the *scapegoat mechanism*. Expelling one figure temporarily unites rival camps, even when the underlying competition remains.",
+        "According to the BBC, the Philippine Senate voted to oust Vice President Sara Duterte and ban her from public office after convicting her of amassing unexplained wealth. Because she was widely seen as a frontrunner for the 2028 presidency, Duterte bears the immediate cost of removal while the country enters what the BBC describes as uncharted political waters.\n\nIn Girard's ancient texts, crowds projected collective crises onto a single target to restore permanent calm. A modern impeachment trial differs because senators act through formal constitutional votes and specific legal charges rather than mob panic. Yet converging to bar a leading contender still reshapes the contest for an indivisible office.\n\nIf rival factions temporarily aligned to remove the 2028 frontrunner, that shared vote resolves only their immediate obstacle. Once a dominant figure leaves the race, remaining contenders must compete directly against one another for the same presidency, testing whether the senate coalition holds or fractures anew."
+      ],
+      "stickyNote": "Uniting to remove a shared rival often leaves the victors competing for the exact prize that divided them.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "This interpretation risks overlooking straightforward legal accountability. The BBC reports that the Senate found Duterte guilty of amassing unexplained wealth. Senators may have voted strictly on the evidentiary record presented during the landmark impeachment trial rather than acting out of shared political rivalry over the 2028 election.\n\nWithout details on individual senators' motives or voting blocs, routine institutional enforcement remains an equally credible explanation."
+      },
+      "passageKey": "q8"
+    },
+    "news_c1bbba7c6990:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v2",
+      "headline": "How private wealth leaves a political leader standing alone",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "In fourteenth-century North Africa, Ibn Khaldun served rival courts from Tunis to Cairo while watching dynasties rise and collapse around him. He set out to explain why fierce political movements so reliably decay once they take the palace.\n\nIn *The Muqaddimah*, he argues that groups win authority through tight mutual loyalty and shared sacrifice, a bond he calls *asabiyyah*. Once secure in office, however, leaders naturally drift toward private comfort and concentrate rewards at the top. That personal accumulation weakens the collective shield that originally protected them, leaving established figures exposed when tested.",
+        "The Philippine Senate found Vice President Sara Duterte guilty of amassing unexplained wealth, voting to oust her and ban her from public office. That conviction strikes directly at the vulnerability Ibn Khaldun diagnosed when political power turns inward toward private accumulation.\n\nUnlike medieval dynasts who fell to armed frontier challengers, modern elected officials answer to formal legislative votes and public scrutiny. Yet a comparable social dynamic can apply to a political camp's survival. Suppose a prominent leader—even a widely seen frontrunner for the 2028 presidency—becomes defined in an official trial by personal enrichment rather than shared purpose.\n\nAllies face higher political costs to stand in mutual defense, and institutional loyalty thins.\n\nDuterte bears the immediate penalty of a permanent ban from office, while the Philippines enters uncharted political waters. Whether her broader movement retains enough grassroots loyalty to rally behind another candidate in 2028 remains unknown from the reporting."
+      ],
+      "stickyNote": "Private accumulation does not just invite legal scrutiny; it hollows out the shared loyalty that keeps a leader protected.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Constitutional impeachment differs fundamentally from Ibn Khaldun's cycle of decaying royal households. Modern electoral coalitions regularly survive a leader's removal over unexplained wealth by rallying voters around economic grievances or regional identity rather than austere living. Furthermore, the reporting does not show whether Duterte's public backing actually eroded before the Senate vote, leaving open the possibility that her political base remains intact."
+      },
+      "passageKey": "primary"
+    },
+    "news_c1bbba7c6990:niccolo_machiavelli": {
+      "thinkerId": "niccolo_machiavelli",
+      "editorialVersion": "v2",
+      "headline": "Could public trials replace street battles for political survival?",
+      "textsReferenced": [
+        "Discourses on Livy"
+      ],
+      "reading": [
+        "In early sixteenth-century Florence, Niccolò Machiavelli watched foreign armies and shifting factions repeatedly topple unstable Italian governments. After losing his own diplomatic post when the Florentine republic fell in 1512, he turned to Roman history to ask how free states endure fierce ambition without collapsing into violence.\n\nMost observers feared political conflict as fatal disorder. Machiavelli argued instead that republics stay free by building formal, public arenas—like tribunes and impeachment trials—where citizens and elites vent grievances legally. When laws channel *institutionalized friction*, bitter rivalries play out through formal verdicts rather than private retaliation.",
+        "According to the BBC, the Philippine Senate voted to oust Vice President Sara Duterte and ban her from public office after finding her guilty of amassing unexplained wealth. That Thursday verdict dealt a serious blow to her plans for the 2028 presidential race, where the BBC notes she was widely seen as a frontrunner.\n\nMachiavelli designed his argument for ancient republics trying to keep competing elites and ordinary citizens from settling scores outside the law. Modern impeachment transfers that mechanism into constitutional procedure: senators hold the power to convict and disqualify an executive official through a public trial. Duterte bears the direct cost of removal and disqualification, yet the broader consequence lies in what the BBC calls uncharted political waters.\n\nFor Machiavelli's mechanism to hold, supporters and opponents alike must treat the Senate's legal ban as the final arena of dispute. If losing factions reject the chamber's authority, formal charges fail to contain political conflict."
+      ],
+      "stickyNote": "Constitutional trials contain political conflict only as long as losing factions still accept the courtroom as final.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Machiavelli evaluated public accusations primarily as safety valves for factional anger and elite ambition. That emphasis can obscure straightforward judicial duty. The BBC reports that the Senate convicted Duterte specifically of amassing unexplained wealth during a landmark impeachment trial.\n\nWithout evidence regarding individual senators' motives, strict enforcement of anti-corruption law explains the outcome without invoking republican pressure valves."
+      },
+      "passageKey": "q6"
+    }
+  }
+}

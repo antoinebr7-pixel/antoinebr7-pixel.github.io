@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T11:49:24.706Z",
+  "generatedAt": "2026-12-19T19:49:34.645Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 1,
-  "totalStories": 139,
+  "lastRefreshAdded": 3,
+  "totalStories": 142,
   "categories": [
     "All",
     "World",
@@ -13,15 +13,17 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "rene_girard",
     "ibn_khaldun",
+    "niccolo_machiavelli",
     "carl_von_clausewitz",
+    "thomas_schelling",
+    "james_c_scott",
     "thomas_hobbes",
     "michel_foucault",
     "marcel_mauss",
     "daniel_kahneman",
     "ester_boserup",
-    "niccolo_machiavelli",
-    "thomas_schelling",
     "john_locke",
     "clifford_geertz",
     "claude_levi_strauss",
@@ -29,7 +31,6 @@
     "alexis_de_tocqueville",
     "max_weber",
     "albert_hirschman",
-    "james_c_scott",
     "erving_goffman",
     "bronislaw_malinowski",
     "friedrich_hayek",
@@ -53,7 +54,6 @@
     "marshall_mcluhan",
     "margaret_mead",
     "friedrich_nietzsche",
-    "rene_girard",
     "immanuel_kant",
     "aristotle",
     "baruch_spinoza",
@@ -67,7 +67,30 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "rene_girard": [
+      "news_c1bbba7c6990",
+      "news_4b6d7a829871",
+      "news_e2fba54385df",
+      "news_8ec4b80c545f",
+      "news_c231dc40c468",
+      "news_4bb09ca6a90a",
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
     "ibn_khaldun": [
+      "news_c1bbba7c6990",
+      "news_0c0c7715bcc5",
       "news_b22710d2efc7",
       "news_cc6b9b0a3f66",
       "news_ea77a38d589a",
@@ -91,12 +114,51 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
+    "niccolo_machiavelli": [
+      "news_c1bbba7c6990",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_83cc098c403c",
+      "news_cc6b9b0a3f66",
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
     "carl_von_clausewitz": [
+      "news_896856b97b47",
       "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_73271f95b5f9"
     ],
+    "thomas_schelling": [
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_4aeeb1e36c83"
+    ],
+    "james_c_scott": [
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
     "thomas_hobbes": [
+      "news_0c0c7715bcc5",
       "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_e39b10e31a54",
@@ -141,33 +203,6 @@
     "ester_boserup": [
       "news_aacb1c1ec0f6",
       "news_2b1212342fe2"
-    ],
-    "niccolo_machiavelli": [
-      "news_7221fad8dffe",
-      "news_83cc098c403c",
-      "news_cc6b9b0a3f66",
-      "news_9366106f2fea",
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
-    ],
-    "thomas_schelling": [
-      "news_7221fad8dffe",
-      "news_4aeeb1e36c83"
     ],
     "john_locke": [
       "news_7221fad8dffe",
@@ -251,12 +286,6 @@
     "albert_hirschman": [
       "news_83cc098c403c",
       "news_6d2161ebfdea"
-    ],
-    "james_c_scott": [
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
     ],
     "erving_goffman": [
       "news_05f461b2e565"
@@ -460,26 +489,6 @@
       "news_c6d02b705737",
       "news_3bdfe4c0afce"
     ],
-    "rene_girard": [
-      "news_4b6d7a829871",
-      "news_e2fba54385df",
-      "news_8ec4b80c545f",
-      "news_c231dc40c468",
-      "news_4bb09ca6a90a",
-      "news_9187c1829f93",
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
     "immanuel_kant": [
       "news_e2812fc2da33",
       "news_565b8ed323a7",
@@ -590,6 +599,74 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_c1bbba7c6990",
+      "title": "Philippines' Sara Duterte has been impeached",
+      "source": "what happens next?",
+      "url": "https://www.bbc.co.uk/news/videos/cr20vvnp85nzo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-17T12:42:13.000Z",
+      "addedAt": "2026-12-19T19:49:34.645Z",
+      "snippet": "South East Asia correspondent Jonathan Head explains what could be next for Duterte as she is ousted as vice-president and banned from politics.",
+      "category": "World",
+      "editorial": {
+        "theme": "power",
+        "topic": "philippines-politics",
+        "region": "asia",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "sara-duterte-impeachment",
+      "thinkerIds": [
+        "rene_girard",
+        "ibn_khaldun",
+        "niccolo_machiavelli"
+      ]
+    },
+    {
+      "id": "news_896856b97b47",
+      "title": "U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
+      "publishedAt": "2026-12-19T19:27:45.000Z",
+      "addedAt": "2026-12-19T19:49:34.645Z",
+      "snippet": "The mysterious disaster at one of Europe’s largest TNT producers killed at least 14 people and injured more than 1,700.",
+      "category": "World",
+      "editorial": {
+        "theme": "power",
+        "topic": "espionage",
+        "region": "europe",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "serbian-factory-explosion",
+      "thinkerIds": [
+        "carl_von_clausewitz",
+        "niccolo_machiavelli",
+        "thomas_schelling"
+      ]
+    },
+    {
+      "id": "news_0c0c7715bcc5",
+      "title": "Au Mali, pourquoi devient-on djihadiste ? “On ne prend pas les armes pour un verset”",
+      "source": "Courrier International",
+      "url": "https://www.courrierinternational.com/article/analyse-au-mali-pourquoi-devient-on-djihadiste-on-ne-prend-pas-les-armes-pour-un-verset_295424",
+      "publishedAt": "2026-12-19T11:20:52.000Z",
+      "addedAt": "2026-12-19T19:49:34.645Z",
+      "snippet": "L’expansion du djihadisme au Mali et sa capacité renouvelée à recruter de jeunes hommes ne s’expliquent pas seulement par la pauvreté ou par l’idéologie religieuse. Dans “Sahel Horizon”, le journaliste malien Sambou Sissoko établit que c’est aussi une profonde aspiration à l’égalité et à la sécurité qui pousse ces jeunes hommes délaissés par l’État malien…",
+      "category": "World",
+      "editorial": {
+        "theme": "society",
+        "topic": "radicalization",
+        "region": "africa",
+        "ai": false,
+        "discovery": false
+      },
+      "thinkerIds": [
+        "ibn_khaldun",
+        "james_c_scott",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_b22710d2efc7",
       "title": "Au Liban, l’ONU acte le retrait d’une Finul affaiblie, laissant craindre un « vide sécuritaire » dans le sud du pays",
@@ -2822,10 +2899,162 @@
             "passageKey": "q10"
           }
         }
+      },
+      "news_cdc65ada102b": {
+        "expires": 1797796429239,
+        "fingerprint": "6d428e4146a9c9a25065c41c019a15e1646b1e7ef6e035b6239c81c1a3ef2d8c",
+        "route": {
+          "newsSummary": "French Prime Minister Sébastien Lecornu secured the 2027 state and social security budgets after surviving four no-confidence motions on December 18, 2026. Thousands protested the fiscal measures the following day amid a heavy police presence ahead of the April presidential election.",
+          "tension": "How does a minority government maintain fiscal authority while facing both legislative collapse and widespread public rejection?",
+          "candidates": [
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "What replenishes solidarity as power becomes secure?",
+              "reason": "The government survives legislative votes but faces street protests, illustrating the tension between formal state power and the loss of asabiyyah, or social cohesion, which is necessary for stable rule.",
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "albert_hirschman",
+              "role": "recommended",
+              "hook": "Who loses a voice when dissatisfied members leave?",
+              "reason": "Protesters are exercising voice against the budget, but the government's reliance on surviving no-confidence votes suggests a reliance on exit or institutional maneuvering rather than addressing the underlying grievances of the public.",
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "recommended",
+              "hook": "Which insecurity makes submission attractive?",
+              "reason": "The government's survival depends on the fear of total political collapse, forcing legislators to choose the budget over the chaos of a government fall, even if the public remains deeply dissatisfied.",
+              "mechanism": 75,
+              "specificity": 80,
+              "originality": 65,
+              "contrast": 70
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Which conduct does routine surveillance produce?",
+              "reason": "The heavy police presence during protests highlights how the state manages dissent through physical containment and visibility, reinforcing the government's authority despite its lack of broad electoral support.",
+              "mechanism": 70,
+              "specificity": 95,
+              "originality": 60,
+              "contrast": 75
+            }
+          ]
+        },
+        "pool": [
+          {
+            "id": "ibn_khaldun",
+            "role": "recommended",
+            "hook": "What replenishes solidarity as power becomes secure?",
+            "reason": "The government survives legislative votes but faces street protests, illustrating the tension between formal state power and the loss of asabiyyah, or social cohesion, which is necessary for stable rule.",
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 78.77455661042234
+          },
+          {
+            "id": "albert_hirschman",
+            "role": "recommended",
+            "hook": "Who loses a voice when dissatisfied members leave?",
+            "reason": "Protesters are exercising voice against the budget, but the government's reliance on surviving no-confidence votes suggests a reliance on exit or institutional maneuvering rather than addressing the underlying grievances of the public.",
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 75.98661283449125
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Which conduct does routine surveillance produce?",
+            "reason": "The heavy police presence during protests highlights how the state manages dissent through physical containment and visibility, reinforcing the government's authority despite its lack of broad electoral support.",
+            "mechanism": 70,
+            "specificity": 95,
+            "originality": 60,
+            "contrast": 75,
+            "rank": 70.2850407278435
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "recommended",
+            "hook": "Which insecurity makes submission attractive?",
+            "reason": "The government's survival depends on the fear of total political collapse, forcing legislators to choose the budget over the chaos of a government fall, even if the public remains deeply dissatisfied.",
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 65,
+            "contrast": 70,
+            "rank": 68.8023818096146
+          }
+        ],
+        "approved": {
+          "ibn_khaldun": {
+            "thinkerId": "ibn_khaldun",
+            "editorialVersion": "v2",
+            "headline": "Formal votes can pass a budget when shared consent fades",
+            "textsReferenced": [
+              "The Muqaddimah"
+            ],
+            "reading": [
+              "In fourteenth-century North Africa, Ibn Khaldun served and observed fractured dynasties from Tunis to Cairo as plagues, fiscal exhaustion, and shifting alliances repeatedly toppled established courts.\n\nHe argued that durable rule cannot rest on legal decrees or state machinery alone. Political authority begins in shared mutual commitment and willingness to sacrifice for one another, a bond he called *asabiyyah*, or group feeling. Once a regime centralizes administration and relies on formal command rather than active solidarity, rulers must spend heavily on paid enforcement to maintain order, accelerating fiscal strain.",
+              "On December 18, 2026, Prime Minister Sébastien Lecornu’s minority government survived four no-confidence motions to adopt France's 2027 state and social security budgets. The next day, thousands protested in the streets amid a heavy police presence.\n\nIbn Khaldun’s distinction separates surviving a parliamentary procedure from possessing social cohesion. A modern cabinet holds constitutional mechanisms that medieval dynasties lacked, yet fiscal crisis exposes a familiar dynamic: balancing state and social security accounts demands sacrifice, and citizens accept material burdens more readily when they trust a shared political project. When a minority government passes an election-year budget without broad public backing, it leans on institutional rules and policing to contain immediate unrest.\n\nTaxpayers and public-service recipients bear the cost of the fiscal adjustments, while the state absorbs the expense and political friction of policing crowds until the April 2027 presidential vote tests public allegiance."
+            ],
+            "stickyNote": "Procedural survival can secure a law while leaving the public trust needed to carry its burdens unbuilt.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Modern pluralistic democracies are designed to manage open conflict without collapsing like fourteenth-century dynasties. Street protests and no-confidence votes can function as routine safety valves before the April 2027 presidential election, allowing citizens to contest fiscal burdens peacefully and potentially renew political legitimacy at the ballot box rather than signaling irreversible decay."
+            },
+            "passageKey": "primary"
+          },
+          "michel_foucault": {
+            "thinkerId": "michel_foucault",
+            "editorialVersion": "v2",
+            "headline": "Budgets manage daily life while police patrol the boundary",
+            "textsReferenced": [
+              "Security, Territory, Population"
+            ],
+            "reading": [
+              "In 1978 Paris, Michel Foucault lectured to packed halls as European welfare states wrestled with economic stagnation, public administration, and persistent street dissent.\n\nHe argued that modern states rarely govern simply by issuing royal commands from above. Instead, they manage citizens in bulk—using economic calculations, welfare systems, and policing tools to keep collective life and risk within acceptable limits, an approach he called *governmentality*.",
+              "On Saturday, December 19, 2026, thousands marched in France amid a heavy police presence, one day after Prime Minister Sébastien Lecornu’s minority cabinet survived four no-confidence motions to pass the 2027 state and social security budgets.\n\nWhere headlines separate the parliamentary vote from the street demonstrations, Foucault links the accounting ledger to the security perimeter. State and social security budgets directly calibrate the conditions of daily life for an entire population during a fiscal crisis. When economic math alone cannot prevent civil unrest, physical security apparatuses step in—not necessarily to halt every march, but to contain disruption within manageable boundaries until the April 2027 presidential election.\n\nVoters and protesters bear the dual cost of fiscal strain and street containment, while ministers rely on administrative continuity when a clear legislative majority is absent."
+            ],
+            "stickyNote": "Economic ledgers and street policing often work together to keep public life inside tolerable bounds.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Foucault’s framework can make state administration look more coordinated and calculating than a crisis allows. Facing a severe fiscal crunch and four no-confidence votes, a minority cabinet may simply be scrambling to meet hard financial obligations and prevent immediate disorder, driven by brute fiscal scarcity rather than a unified technique of population management."
+            },
+            "passageKey": "q6"
+          },
+          "thomas_hobbes": {
+            "thinkerId": "thomas_hobbes",
+            "editorialVersion": "v2",
+            "headline": "Which fear keeps a fragile government standing?",
+            "textsReferenced": [
+              "Leviathan"
+            ],
+            "reading": [
+              "During the English Civil Wars of the 1640s, Thomas Hobbes fled to France as armed factions fought over taxation and sovereignty, shattering central rule into bloody disorder.\n\nHobbes observed that people do not need to be naturally wicked to fall into conflict; mutual distrust—what he called *diffidence*—makes rival camps fear what happens if no single authority decides. To avoid a worse spiral of unpredictability, wary competitors often accept an unpopular settlement from a standing sovereign rather than gamble on open breakdown.",
+              "Prime Minister Sébastien Lecornu’s minority cabinet survived four no-confidence motions on December 18, 2026, locking in France’s 2027 state and social security budgets despite lacking a governing majority.\n\nHobbes points to the incentive holding opposition lawmakers back from toppling the cabinet. In a legislature divided among competing blocs during a fiscal crisis, bringing down a government four months before the April 2027 presidential election risks administrative paralysis with no clear successor able to command a majority. Lawmakers need not endorse the Prime Minister's fiscal plan to let him survive; they only need to fear an unbudgeted state and electoral blame more than the current terms.\n\nThat bargain shifts the cost outside parliament. While deputies tolerate the minority cabinet to preserve basic fiscal continuity, aggrieved citizens—who gained no reassuring bargain from the survival vote—take their rejection into the streets, where thousands protested the next day."
+            ],
+            "stickyNote": "Rivals often tolerate an unpopular authority when bringing it down threatens a vacuum none of them can control.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Lawmakers might spare a minority cabinet out of tactical patience rather than dread of systemic collapse. With a scheduled presidential election arriving in April 2027, opposition parties may simply prefer to let the incumbent government own unpopular fiscal measures now while campaigning to replace it cleanly in four months."
+            },
+            "passageKey": "primary"
+          }
+        }
       }
     },
     "day": "2026-12-19",
-    "spent": 214453,
+    "spent": 934053,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -2866,7 +3095,10 @@
       "b404f0e932155f935d750c5c07061169a64ed624ff2936158ae5b7fb54eda56b": 1798231157282,
       "0d0431765add16403f955c2fc6e44fcfe2f6d087a3abfbc4fe57ec3d1723cec1": 1798257470192,
       "4808f59f177b3bf74d19a5e7969553876bb8de7af79d1d3dc83c88404e5f11c3": 1798257470192,
-      "53aefe0e93796bfa8ebe6b29cf1297a7b87e72d3c903bb3cdf1a4b93bf7ef791": 1798257470192
+      "53aefe0e93796bfa8ebe6b29cf1297a7b87e72d3c903bb3cdf1a4b93bf7ef791": 1798257470192,
+      "aed94f9501d68f8b20257ad1da94ce79dc495c96ffa7c1b505171d40cfe6dcba": 1798314562585,
+      "5a1c77add4b6999d432a9754656f8dedd3b10bae52fa28f62150347a405babd7": 1798314562585,
+      "6072b60338f89d2cdb3ad35b154e16746b3706544c30acf4822fdf7587d7553e": 1798314562585
     }
   }
 }

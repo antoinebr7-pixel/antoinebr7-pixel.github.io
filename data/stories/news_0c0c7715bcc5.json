@@ -1,0 +1,129 @@
+{
+  "story": {
+    "id": "news_0c0c7715bcc5",
+    "title": "Au Mali, pourquoi devient-on djihadiste ? “On ne prend pas les armes pour un verset”",
+    "source": "Courrier International",
+    "url": "https://www.courrierinternational.com/article/analyse-au-mali-pourquoi-devient-on-djihadiste-on-ne-prend-pas-les-armes-pour-un-verset_295424",
+    "publishedAt": "2026-12-19T11:20:52.000Z",
+    "addedAt": "2026-12-19T19:49:34.645Z",
+    "snippet": "L’expansion du djihadisme au Mali et sa capacité renouvelée à recruter de jeunes hommes ne s’expliquent pas seulement par la pauvreté ou par l’idéologie religieuse. Dans “Sahel Horizon”, le journaliste malien Sambou Sissoko établit que c’est aussi une profonde aspiration à l’égalité et à la sécurité qui pousse ces jeunes hommes délaissés par l’État malien…",
+    "category": "World",
+    "editorial": {
+      "theme": "society",
+      "topic": "radicalization",
+      "region": "africa",
+      "ai": false,
+      "discovery": false
+    },
+    "thinkerIds": [
+      "ibn_khaldun",
+      "james_c_scott",
+      "thomas_hobbes"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "Jihadist recruitment in Mali is driven by unmet needs for security and justice rather than religious ideology. Young men join these groups primarily because the state has failed to provide essential services and protection in their regions.",
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "When a distant state retreats, armed loyalty steps in",
+        "whySelected": "When Mali’s distant government leaves rural citizens unprotected, religious language can cement neglected young men into armed coalitions offering mutual defense and predictable local order."
+      },
+      {
+        "thinkerId": "james_c_scott",
+        "name": "James C. Scott",
+        "lifespan": "1936–2024",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/james_c_scott.jpg",
+        "hook": "Why a military map misses what recruits actually want",
+        "whySelected": "By classifying rural insurgents merely as ideological zealots, official military maps erase the missing courts and daily grievances that actually drive young men to enlist."
+      },
+      {
+        "thinkerId": "thomas_hobbes",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "hook": "Promises of safety mean nothing without an enforcing power",
+        "whySelected": "Where formal citizenship fails to deter predation or settle disputes, vulnerable young men can rationally trade freedom for obedience to whichever armed faction enforces predictable rules."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "All three thinkers explain why Malians rarely enlist for a verse: Hobbes traces an individual calculation for immediate deterrence where state protection vanishes, while Ibn Khaldun shows how religious language cements those exposed recruits into a cohesive defensive coalition. Scott clarifies why military campaigns persist anyway, noting that bureaucratic categories record enemy slogans while erasing local injustice. Whenever authorities treat governance failures purely as ideological threats, force alone may leave recruitment intact.",
+    "counterevidence": "Recruitment dropping where reliable courts and policing return would support Hobbesian deterrence, Ibn Khaldun’s protective solidarity, and Scott’s administrative legibility; steady enlistment in safe, fairly governed areas would contradict all three. If authorities accurately mapped grievances yet lacked resources to deliver security, Scott’s mechanism would be contradicted while Hobbes’s and Ibn Khaldun’s remained inconclusive.",
+    "sharedBlindSpot": "All three essays treat rural communities mainly as young men reacting to state absence, omitting how insurgent rule affects women and unarmed civilians who bear the daily human cost of harsh armed enforcement without gaining equal status."
+  },
+  "readings": {
+    "news_0c0c7715bcc5:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v2",
+      "headline": "When a distant state retreats, armed loyalty steps in",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "Across fourteenth-century North Africa, Ibn Khaldun served shifting dynasties while watching desert confederations challenge fading urban courts. Writing amid political upheaval and plague, he sought the practical rules governing how regimes gain and forfeit power.\n\nIn a dangerous environment, survival requires mutual defense. People bind themselves together through shared risk and strict reciprocity, forging a fierce group solidarity he called *asabiyyah*. This cohesion originally grows among kinship clans, yet religious calls can widen and sharpen it by uniting disparate outsiders under a common order.\n\nWhen a central government grows distant and stops protecting its outer regions, it creates an opening for tight-knit challengers offering tangible protection.",
+        "Malian journalist Sambou Sissoko reports that young men in Mali rarely pick up rifles for a single religious verse. Instead, jihadist groups draw recruits from communities neglected by the central government, tapping into unmet demands for basic security and equal treatment.\n\nIbn Khaldun’s concept clarifies why purely military campaigns struggle to stop this recruitment. When the Malian state fails to safeguard rural citizens or deliver fair dispute resolution, individuals still face daily threats and bear the full cost of lawlessness. Armed factions step into that vacuum by supplying a harsh, predictable structure of mutual defense.\n\nReligious language here serves less as an abstract theological lure than as a practical cement. It binds together young men who lack state protection into an armed coalition capable of enforcing order. Unless central authorities restore credible local justice and physical safety, defeating one militant band leaves intact the underlying demand for protective solidarity."
+      ],
+      "stickyNote": "People rarely trade their lives for abstract doctrine when what they actually lack is daily protection.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Ibn Khaldun modeled cohesion among existing kinship tribes hardening together on the frontier before seizing cities. Modern insurgents in the Sahel may instead recruit fragmented individuals through coercion, financial payment, or fear, creating armed networks that extract compliance without generating genuine mutual loyalty or durable social equality."
+      },
+      "passageKey": "primary"
+    },
+    "news_0c0c7715bcc5:james_c_scott": {
+      "thinkerId": "james_c_scott",
+      "editorialVersion": "v2",
+      "headline": "Why a military map misses what recruits actually want",
+      "textsReferenced": [
+        "Seeing Like a State"
+      ],
+      "reading": [
+        "In the late twentieth century, political scientist James C. Scott examined why ambitious modern governments repeatedly wrecked the communities they tried to organize, from monoculture forests in Prussia to planned villages in Tanzania.\n\nHe observed that central officials cannot govern complex societies directly. Instead, they create simplified administrative summaries that highlight only what the bureaucracy cares to count or police. Scott called this pursuit *legibility*.\n\nLike a specialized map, an official view brings taxes, borders, or enemy combatants into sharp focus while erasing the informal local arrangements and daily grievances that actually sustain social order.",
+        "Analyzing recruitment in Mali for *Sahel Horizon*, journalist Sambou Sissoko challenges the official fixation on religious extremism, noting that young men rarely take up arms for a verse. Instead, recruits often seek basic equality, justice, and daily security in regions neglected by the central government.\n\nScott's framework shows how a state's narrow administrative map can deepen the crisis it aims to solve. When authorities classify a rural insurgency primarily through an ideological or military category, they make the conflict easy for commanders to read: insurgents appear simply as zealots to defeat by force.\n\nThat simplified picture erases the lived social terrain. Young men abandoned by state institutions bear the cost of absent courts and missing protection, leaving non-state armed groups to offer a violent substitute for order. Because purely military campaigns target armed fighters without repairing the local absence of justice, the official response leaves the underlying engine of recruitment intact."
+      ],
+      "stickyNote": "Governments misread rebellions when their official categories record the enemy's slogans while erasing the citizens' daily grievances.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Scott focused on overreaching states that force rigid, top-down plans onto functioning communities. In Mali, the reported failure is state absence rather than intrusive standardization. Furthermore, religious doctrine or economic desperation could still drive certain recruits directly, meaning even an attentive government that accurately reads local grievances might lack the resources to outbid armed groups."
+      },
+      "passageKey": "q2"
+    },
+    "news_0c0c7715bcc5:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v2",
+      "headline": "Promises of safety mean nothing without an enforcing power",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "During the English Civil Wars of the 1640s, Thomas Hobbes fled to Paris as rival parliamentary and royalist armies fractured England's legal order. Watching neighbors turn on neighbors, he sought to explain why peaceful citizens suddenly submit to harsh masters.\n\nHobbes argued that law and civic duty vanish when no single authority can guarantee physical safety. Without an indisputable power to punish aggression, promises and rights remain empty words, leaving everyone in a condition of mutual fear he called *diffidence*. Rather than stay exposed to unpredictable violence, ordinary people rationally trade their freedom for obedience to whichever armed power actually enforces predictable rules.",
+        "In *Sahel Horizon*, Malian journalist Sambou Sissoko observes that young men rarely take up arms for a religious verse; they enlist seeking security and equal treatment in areas neglected by the state.\n\nHobbes's logic of enforcement explains why an armed insurgency can outcompete a recognized government without winning a theological debate. Formal citizenship offers a promise of legal protection, yet where the Malian state fails to guard rural communities or settle disputes fairly, that civic covenant loses practical force. Young men facing daily vulnerability confront Hobbesian diffidence: remaining unarmed invites predation, while joining the strongest local faction buys immediate deterrence.\n\nBy imposing harsh, predictable rules, jihadist groups act as functional arbiters where official institutions leave a void. A purely military campaign that kills fighters without restoring reliable daily policing and impartial courts leaves the underlying calculation untouched, ensuring vulnerable residents still bear the cost of exposure until another authority reliably holds the peace."
+      ],
+      "stickyNote": "People rarely obey laws out of abstract principle once those laws stop keeping them alive.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Hobbes assumes submission brings a unified peace, whereas rival jihadist factions often multiply violence by fighting both the state and neighboring communities. Moreover, Sissoko highlights an aspiration for social equality—a demand for fair status that raw coercion alone cannot satisfy if insurgent commanders simply establish new hierarchies of privilege and abuse."
+      },
+      "passageKey": "primary"
+    }
+  }
+}
