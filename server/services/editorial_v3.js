@@ -38,14 +38,29 @@ export function preferredStructure(recent,meta={}){
 
 // Enumerate feasible completions before paying for the next draft. A backup
 // must fit the open position without changing any previously approved role.
+export function exposure(recent){
+  const counts=new Map(Object.keys(domains).map(id=>[id,{ten:0,month:0,long:0}]));
+  recent.slice(0,90).forEach((s,i)=>{
+    for(const id of new Set(s.thinkerIds||[])){
+      const c=counts.get(id);
+      if(c){if(i<9)c.ten++;if(i<30)c.month++;c.long++;}
+    }
+  });
+  return counts;
+}
 export function planTrio(pool,recent,prefix=[],used=new Set(),approved={}){
   const last=new Set(recent.slice(0,3).flatMap(s=>s.thinkerIds||[]));
+  const frequency=exposure(recent);
   let best, bestScore=-Infinity;
   function extend(picks){
     if(picks.length===3){
       if(!picks.some(p=>p.human)) return;
       const score=picks.reduce((sum,p,i)=>sum+p.rank+(approved[p.id]?.position===i+1?150:0)
-        -(last.has(p.id)?1000:0)-i*p.rank*.01,0);
+        -(last.has(p.id)?1000:0)-(frequency.get(p.id).ten>=2?4000:0)
+        -Math.min(24,frequency.get(p.id).month*4+frequency.get(p.id).long)
+        -i*p.rank*.01,0)
+        + (picks.some(p=>p.underused)?18:0)
+        + (picks.some(p=>p.originality>=85 && p.specificity>=80)?8:0);
       if(score>bestScore){best=picks;bestScore=score;}
       return;
     }
