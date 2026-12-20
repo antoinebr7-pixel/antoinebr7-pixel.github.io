@@ -52,6 +52,11 @@ function beat({theme,structural,discovery,emerging}) {
   if(['economy','technology','science','environment'].includes(theme)) return 'scienceEconomy';
   return theme==='power'?'statecraft':'other';
 }
+function sectionTheme(title,theme,topic){
+  if(/^(space-exploration|lunar-exploration|space-science)$/.test(topic||'') ||
+    /\b(?:NASA|Artemis)\b.*\b(?:moon|lunar|spaceflight|mission|program)\b/i.test(title||'')) return 'science';
+  return theme==='environment'?'science':theme;
+}
 function tags(s) {
   const title=s.title||'';
   const meta=s.editorial || {};
@@ -59,7 +64,7 @@ function tags(s) {
   const topic=/house of lords|chambre des lords|lifelong peerages/i.test(title)?'uk-lords':
     /huang|nvidia/i.test(title)?'nvidia':meta.topic;
   const ai=meta.ai===true || /\b(ai|a\.i\.|artificial intelligence|intelligence artificielle|chatgpt|openai|anthropic|grok|nvidia|huang)\b/i.test(title);
-  return {...meta,theme,topic,ai};
+  return {...meta,theme:sectionTheme(title,theme,topic),topic,ai};
 }
 export function allowedStory(story,recent,now=Date.now()){
   const t=tags(story);
@@ -143,13 +148,14 @@ export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12,in
         !validReview(row)) continue;
     const emerging=changes.has(row.change) && validScore(row.consequence) &&
       row.consequence>=75 && row.mechanism>=75 && row.support>=75 && row.novelty>=70;
-    const score=investigation?.random ? deskScore(row) : weighted(row);
+    const report=stories.find(s=>s.id===row.id);
+    const theme=sectionTheme(report.title,row.theme,row.topic);
+    const score=investigation?.random ? deskScore({...row,theme}) : weighted(row);
     const discovery=!emerging && row.overlooked===true && row.novelty>=80 && row.support>=75 && row.teaching>=80 && !lowDepth.test(stories.find(s=>s.id===row.id).title);
     const tier=score>=80-1e-8?'exceptional':score>=72-1e-8?'strong':'promising';
-    const editorial={...(row.lensId?{lensId:row.lensId}:{}),energy:row.energy===true,theme:row.theme==='environment'?'science':row.theme,topic:eventKey(row.topic),
+    const editorial={...(row.lensId?{lensId:row.lensId}:{}),energy:row.energy===true,theme,topic:eventKey(row.topic),
       region:eventKey(row.region),ai:row.ai===true,structural:row.structural===true,discovery,
       ...(emerging?{emerging:true,change:row.change}:{})};
-    const report=stories.find(s=>s.id===row.id);
     const mixed=!!(investigation?.random && report.source && report.url);
     byId.set(row.id,{mixed,tier,desk:desk(editorial),editorial,consequence:row.consequence,supported:row.support>=60 && (mixed
       ? row.promotion===false
@@ -213,7 +219,7 @@ export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12,in
   return selected;
 }
 
-const instruction=`Choose the best teachable examples for Royalhare. Judge each story only against its own desk:
+const instruction=`Choose the best teachable examples for Royalhare. Assign each desk from the actual subject, ignoring feed labels. Return exact input IDs, numeric scores and lowercase theme codes. Judge each story only against its own desk:
 society: everyday life, relationships, family, ethics, psychology. Reward a specific choice, norm or conflict between ordinary people.
 culture: art, religion, folklore, rituals and anthropology. Reward symbolic meaning, custom and competing interpretations.
 science: nature, technology, environment. Reward evidence that changes understanding or practice.
@@ -277,7 +283,7 @@ async function commission(stories,recent,budget,ask,recover=false,expanded=false
     if(candidates.length>=30) break;
     if(!candidates.includes(story)) candidates.push(story);
   }
-  const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,expanded?1800:350),editorial:s.editorial,category:s.category,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
+  const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,expanded?1800:350),editorial:s.editorial,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
   const stats={calls:0,input:0,output:0,story:'edition',stage:'commission',charges:[],budget};
   const reviews=new Map();
   async function score(group,retry=false) {
