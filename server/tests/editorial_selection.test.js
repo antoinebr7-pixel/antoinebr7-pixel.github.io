@@ -170,3 +170,18 @@ test('investigations fill all six desks and stop after twelve failed stories',as
     async()=>({data:{reviews:rows}}))) ids.push(s.id);
   assert.deepEqual([0,1,2,3,4,5].map(k=>ids.filter(id=>id.startsWith(k+'-')).length),[2,3,2,2,2,1]);
 });
+
+test('revisit the best overlooked story per desk with fuller reporting and retain evidence gates',async()=>{
+  const items=['bird','song','dance'].map(id=>({id,title:id,url:'https://example.org/'+id}));
+  const fetched=[],seen=[];
+  const ask=async({userPrompt})=>({data:{reviews:JSON.parse(userPrompt).candidates.map(s=>{
+    const full=s.snippet.length>350;
+    const row=review(s.id,full?82:s.id==='dance'?48:58,s.id==='bird'?'science':'culture');
+    return full && s.id==='bird'?{...row,support:30}:row;
+  })}});
+  for await(const s of editionQueue(items,[],[],createBudget({},Date.now()),5,ask,async url=>{
+    fetched.push(url.split('/').pop());return {ok:true,excerpt:'Reporting. '.repeat(80)};
+  })) seen.push(s.id);
+  assert.deepEqual(fetched.sort(),['bird','song']);
+  assert.deepEqual(seen,['song']);
+});
