@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T20:29:01.708Z",
+  "generatedAt": "2026-12-20T20:46:00.996Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 1,
   "lastRefreshAdded": 1,
-  "totalStories": 159,
+  "totalStories": 160,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "erving_goffman",
+    "thomas_hobbes",
+    "stanley_milgram",
     "niccolo_machiavelli",
     "albert_hirschman",
     "james_c_scott",
@@ -34,10 +37,8 @@
     "john_locke",
     "carl_von_clausewitz",
     "max_weber",
-    "thomas_hobbes",
     "friedrich_nietzsche",
     "mary_douglas",
-    "erving_goffman",
     "rene_girard",
     "ibn_khaldun",
     "marcel_mauss",
@@ -69,6 +70,38 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "erving_goffman": [
+      "news_fa053249b66f",
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
+    "thomas_hobbes": [
+      "news_fa053249b66f",
+      "news_ba3c8ccb5fea",
+      "news_cdc65ada102b",
+      "news_ea391c4edbe5",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "stanley_milgram": [
+      "news_fa053249b66f"
+    ],
     "niccolo_machiavelli": [
       "news_282c61c56294",
       "news_5e66b60de2ff",
@@ -327,29 +360,6 @@
       "news_80c73472b5e0",
       "news_49f821c44566"
     ],
-    "thomas_hobbes": [
-      "news_ba3c8ccb5fea",
-      "news_cdc65ada102b",
-      "news_ea391c4edbe5",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "friedrich_nietzsche": [
       "news_d8e0f8434b59",
       "news_6b3a340a1969",
@@ -369,10 +379,6 @@
       "news_ba526362b626",
       "news_265688612e7d",
       "news_02c2637af5a5"
-    ],
-    "erving_goffman": [
-      "news_4ea2e534eed6",
-      "news_05f461b2e565"
     ],
     "rene_girard": [
       "news_c1bbba7c6990",
@@ -656,6 +662,34 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_fa053249b66f",
+      "title": "NASA Restructures Artemis Program Timeline Following Technical and Commercial Challenges",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/2026-was-a-landmark-year-for-nasas-return-to-the-moon-5-essential-reads-on-why-297016",
+      "publishedAt": "2026-12-18T14:33:46.000Z",
+      "addedAt": "2026-12-20T20:46:00.996Z",
+      "snippet": "NASA shifted its crewed lunar landing from the Artemis III mission to Artemis IV, prioritizing an Earth-orbit test flight in 2027. This adjustment follows the integration of commercial partners SpaceX and Blue Origin into the program's long-term lunar exploration strategy.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "space-exploration",
+        "region": "global",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "editorialEvent": "artemis-ii-mission",
+      "thinkerIds": [
+        "erving_goffman",
+        "thomas_hobbes",
+        "stanley_milgram"
+      ]
+    },
     {
       "id": "news_282c61c56294",
       "title": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
@@ -3820,7 +3854,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 2592452,
+    "spent": 2915250,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
