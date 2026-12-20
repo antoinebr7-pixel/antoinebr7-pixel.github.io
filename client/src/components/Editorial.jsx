@@ -19,22 +19,20 @@ export const concepts = [
 export function Debate({ selection }) {
   const v2 = ['v2','v3'].includes(selection.editorialVersion);
   const { disagreement, counterevidence, historicalParallel, investmentThesis: note } = selection;
-  if (!disagreement && !counterevidence && !historicalParallel && !selection.sharedBlindSpot && !note) return null;
+  const economicNote = note?.thesis && note.watch && note.breaks ? note : null;
+  const hasWatch = selection.watch || counterevidence || economicNote;
+  if (!disagreement && !hasWatch && !historicalParallel && !selection.sharedBlindSpot) return null;
   return (
     <section className="debate" aria-label="Compare the interpretations">
       {selection.editorialVersion !== 'v3' && disagreement && <><h2>In dialogue</h2><p>{disagreement}</p></>}
-      {counterevidence && <details open={v2 || undefined}><summary>Developments to watch</summary>{
+      {hasWatch && <details open={v2 || !!economicNote || undefined}><summary>Developments to watch</summary>{
         selection.watch ? <>
           <p><strong>Would support</strong> · {selection.watch.supports}</p>
           <p><strong>Would weaken</strong> · {selection.watch.weakens}</p>
-        </> : <p>{counterevidence}</p>}</details>}
-      {v2 && selection.sharedBlindSpot && <details open><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
-      {note?.thesis && note.watch && note.breaks && <details open>
-        <summary>Investment thesis</summary>
-        <p>{note.thesis}</p>
-        <p><strong>What to track</strong> · {note.watch}</p>
-        <p><strong>What would break it</strong> · {note.breaks}</p>
+        </> : counterevidence && <p>{counterevidence}</p>}
+        {economicNote && <p>{economicNote.thesis} {economicNote.watch} {economicNote.breaks}</p>}
       </details>}
+      {v2 && selection.sharedBlindSpot && <details open><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
       {historicalParallel && <details><summary>Historical parallel</summary><p>{historicalParallel} {selection.parallelUrl?.startsWith("https://") && <a href={selection.parallelUrl} target="_blank" rel="noreferrer">Source</a>}</p></details>}
     </section>
   );
@@ -64,8 +62,8 @@ export function Methodology({ onBack }) {
       <p>An AI model compares the story with ideas from the Royalhare directory. For new editions it selects three different fields, including one perspective on everyday consequences. The essays trace a chain of events, compare rival explanations or connect individual choices to wider effects. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
       <h2>Where does interpretation begin?</h2>
       <p>Royalhare uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
-      <h2>What is the investment thesis?</h2>
-      <p>When something becomes cheaper or more abundant, we ask what remains scarce, who controls it and whether they can keep earning from it. This optional hypothesis pairs a business implication with signs that could support or undermine it. It does not influence story selection or recommend a trade.</p>
+      <h2>How do we choose developments to watch?</h2>
+      <p>We look for events that could strengthen or weaken an interpretation. When something becomes cheaper or more abundant, we ask what remains scarce, who controls it and whether they can keep earning from it. This optional hypothesis pairs a business implication with signs that could support or undermine it. It does not influence story selection or recommend a trade.</p>
       <h2>How are quotations checked?</h2>
       <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. A quotation may be a short excerpt. Royalhare uses editorial selections or matches concepts in the interpretation with passages by the same thinker, favoring the work discussed. A related work is identified in the citation. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
     </main>
