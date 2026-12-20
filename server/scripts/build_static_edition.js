@@ -380,7 +380,7 @@ async function run() {
   if (process.env.GITHUB_ACTIONS && (version!=='v3' || !process.env.GEMINI_API_KEY))
     throw Error('Scheduled editions require metered Gemini v3');
   console.log('[build_static_edition] Fetching live news across World, Economy, Society, Tech (incl. Quanta Magazine & Financial Times)...');
-  const liveNews = await getLiveNews({ category: 'All', forceRefresh: true, includeReserve:singleStory });
+  const liveNews = await getLiveNews({ category: 'All', forceRefresh: true, includeReserve:true });
   const liveStories = (liveNews.stories || []).map((s) => ({
     ...s,
     url: canonicalizeNewsUrl(s.url || '') || '',
@@ -410,17 +410,17 @@ async function run() {
 
   async function* candidates(){
     yield* editionQueue(unseen,archivedStories,newlyAdded,budget,MAX_NEW_STORIES);
-    if(!singleStory || newlyAdded.length || budget.stopped) return;
+    if(attempted>=12 || newlyAdded.length || budget.stopped) return;
     const reserve=(liveNews.reserve||[]).filter(s=>!budget.blocked(keys(s)) &&
       !isAlreadyArchived(s,archivedStories,skippedSet));
-    for(let offset=0;offset<Math.min(reserve.length,180) && !newlyAdded.length && !budget.stopped;offset+=90){
+    for(let offset=0;attempted<12 && offset<Math.min(reserve.length,180) && !newlyAdded.length && !budget.stopped;offset+=90){
       const batch=reserve.slice(offset,offset+90);
-      console.log('Additional reporting for one-story edition',batch.length);
+      console.log('Additional reporting after empty first pass',batch.length);
       yield* editionQueue(batch,archivedStories,newlyAdded,budget,MAX_NEW_STORIES);
     }
   }
   for await (const story of candidates()) {
-    if(singleStory && attempted>=12) break;
+    if(attempted>=12) break;
     if (budget.blocked(keys(story)) || isAlreadyArchived(story,newlyAdded)) continue;
     attempted++;
     console.log(
