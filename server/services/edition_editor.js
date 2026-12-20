@@ -25,8 +25,8 @@ export function marketNote(candidate,source){
 }
 
 const levels=['first','second','third'];
-const writerReasons=['no_economic_link','weak_evidence','speculative_chain','no_durable_advantage','untestable'];
-const editorReasons=['unsupported_premise','speculative_chain','no_durable_advantage','untestable','promotional_language'];
+const writerReasons=['no_economic_link','weak_evidence','speculative_chain','untestable'];
+const editorReasons=['unsupported_premise','speculative_chain','untestable','promotional_language'];
 
 // Only fixed labels go to the log. Neither rejected hypotheses nor evidence
 // excerpts are part of the reader-facing bundle.
@@ -51,7 +51,7 @@ fit: Each essay must apply the thinker's actual mechanism and use a relevant exc
 distinct: The reader should grasp a broader change and why it matters. Reject substantial repeated recaps or three parallel essays. Ensure at least one concrete everyday consequence, using a reported human example where available. 
 logic: Check the card summaries, dialogue, blind spot and both future tests against the essays. For each test identify the specific hypothesis, prediction and rival. Fail if support actually favors the rival, or a weakening test merely confirms the original prediction.
 Request changes only for material issues. If any check fails, give specific short advice and list ONLY exact IDs whose essay text needs rewriting in reviseIds. Leave it empty for comparison, cards, watch or summary problems. Supply a corrected factual English headline or a complete two-sentence summary only when needed, otherwise null. Never introduce outside facts. If an alleged blind spot is a normal prediction, set removeBlindSpot=true and include that thinker in reviseIds.
-Review the selected level against the three private economic effects. The starting premise must come from reporting. Accept indirect consequences beyond the source only as explicitly conditional, plausible links. Reject unsupported leaps or implied commitments. If a proposed thesis fails, set thesisReason to unsupported_premise, speculative_chain, no_durable_advantage, untestable or promotional_language. Otherwise use null. Independently set thesisPass true ONLY if the optional investmentThesis identifies a concrete change grounded in the reporting, identifies the new constraint, explains who controls it and how they could keep earning from it despite competition, and names a measurable confirmation and a distinct reason it could fail. Reject generic trends, securities, recommendations, invented figures or predictions of returns. Absence or failure of a thesis never fails the article.`;
+Review the selected level against the three private economic effects. The starting premise must come from reporting. Accept indirect consequences beyond the source only as explicitly conditional, plausible links. Reject unsupported leaps or implied commitments. If a proposed thesis fails, set thesisReason to unsupported_premise, speculative_chain, untestable or promotional_language. Otherwise use null. Independently set thesisPass true ONLY if the optional investmentThesis identifies a concrete change grounded in the reporting, explains who might be affected and why through emerging scarcity, infrastructure dependencies, shifting bargaining power, disruption of established industries or overlooked commercial opportunities, and names a measurable confirmation and a distinct reason it could fail. Temporary effects and widely shared benefits qualify. Never require a durable advantage, exclusive control or persistent profits. Require plain English and an insight distinct from the two existing watch sentences. Reject generic trends, securities, recommendations, invented figures or predictions of returns. Absence or failure of a thesis never fails the article.`;
 
 const sentences=new Intl.Segmenter('en',{granularity:'sentence'});
 export function assessEditor(review,ids){
