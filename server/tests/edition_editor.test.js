@@ -90,3 +90,17 @@ test('an absent blindsided role cannot trigger a rewrite or excuse a failed chec
     assert.equal(!!output,facts);
   }
 });
+
+test('a temporary shortage can qualify without a durable advantage',async()=>{
+  const source={articleExcerpt:evidence};
+  const candidate={evidence,
+    thesis:'A second order could leave local installers temporarily short of staff.',
+    watch:'Longer waits for installation would support that explanation.',
+    breaks:'If equipment arrives late while crews sit idle, deliveries would explain the delays.'};
+  const investment=screenInvestment({...scan,first:candidate.thesis,selected:'first'},candidate,source);
+  assert.equal(investment.stage,'candidate');
+  const out=await editStory(()=>({...result(),selection:{investmentThesis:investment.note},investment}),
+    async()=>ok,source,state(),noop);
+  assert.equal(out.selection.investmentThesis.thesis,candidate.thesis);
+  assert.ok(!('evidence' in out.selection.investmentThesis));
+});
