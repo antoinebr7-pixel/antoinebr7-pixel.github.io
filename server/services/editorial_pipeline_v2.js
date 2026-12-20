@@ -318,9 +318,13 @@ export async function routeFromQuestions(input,ask){
        (input.feedback?.structure && input.feedback.structure!==frame.structure) ||
        !Array.isArray(frame.questions) || frame.questions.length!==3 ||
        !frame.questions.every(q=>clean(q)&&complete(q)) || new Set(frame.questions).size!==3) continue;
-    const response=await ask('route',{...input,directory:routingDirectory,frame});
-    if(response?.structure!==frame.structure) continue;
-    return {...response,questions:frame.questions};
+    // The question planner owns the structure. Give the matcher only
+    // these numbered tasks, never competing menus or a second choice.
+    const {structures:menu,preferred,...packet}=input;
+    const response=await ask('route',{...packet,directory:routingDirectory,
+      frame:{...frame,tasks:structures[frame.structure]}});
+    if(!response) continue;
+    return {...response,structure:frame.structure,questions:frame.questions};
   }
   throw new ProviderFailure('Invalid question frame');
 }
@@ -551,7 +555,10 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
       }
       // The brief is private model context. Never persist it in an article or checkpoint.
       if(storyBrief && stage!=='evidence') input={...input,storyBrief};
-      const instruction=stage==='comparison' && input.feedback?.dialogue
+      const instruction=stage==='route'
+        ? prompts.route.replace('tension,structure,candidates','tension,candidates')+
+          ' Assign steps strictly by the positions of frame.questions and frame.tasks. The structure is fixed. Omit structure from the output.'
+        : stage==='comparison' && input.feedback?.dialogue
         ? 'Repair only the supplied dialogue using the essays and editor advice. Return JSON {disagreement}. Use one 55 to 65 word paragraph. Open with at most 30 words connecting the three surnames in order. Avoid quotes, roleplay, first person and repetition. Preserve qualifications.'
         : stage==='editor' ? editorPrompt : stage==='evidence'
         ? 'Return {"evidenceId": number} selecting the numbered sourcePassages entry supporting the factual application and claims. If unsupported use null.'
