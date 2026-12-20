@@ -82,3 +82,11 @@ test('log distinct omission reasons without losing the article or exposing priva
     assert.ok(!JSON.stringify([out,events]).includes('private text'));
   }
 });
+
+test('an absent blindsided role cannot trigger a rewrite or excuse a failed check',async()=>{
+  const make=()=>{const draft=result();delete draft.selection.blindsided;return draft;};
+  for(const facts of [true,false]){
+    const output=await editStory(make,async()=>({...ok,removeBlindSpot:true,checks:{...ok.checks,facts},advice:'Check the factual claim.'}),{},state(),noop);
+    assert.equal(!!output,facts);
+  }
+});
