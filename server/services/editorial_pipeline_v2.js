@@ -1,5 +1,5 @@
 import {prepareBrief} from './story_brief.js';
-import {editorPrompt,editStory,marketNote} from './edition_editor.js';
+import {editorPrompt,editStory,screenInvestment} from './edition_editor.js';
 import {domains,structures,preferredStructure,planTrio,complete,appliedTags,directionsChecked} from './editorial_v3.js';
 import { createHash } from 'node:crypto';
 import { lite, flash, BudgetStop } from './editorial_budget.js';
@@ -505,12 +505,12 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     pick[pick===selection.blindsided?'whyBlindsided':'whySelected']=c.cards[pick.thinkerId];
   }
   selection.watch={supports:c.watch.supports,weakens:c.watch.weakens};
-  const thesis=marketNote(c.investmentThesis,source);
-  if(thesis) selection.investmentThesis=thesis;
+  const investment=screenInvestment(c.investmentScan,c.investmentThesis,source);
+  if(investment.note) selection.investmentThesis=investment.note;
   selection.relationship=c.relationship;
   selection.disagreement=c.disagreement;
   for(const k of ['counterevidence','sharedBlindSpot']) if(clean(c[k])) selection[k]=c[k];
-  return {selection,readings};
+  return {selection,readings,investment};
 }
 
 export async function generateStory(news,recent,budget,onReject=()=>{},diagnostics={}) {
