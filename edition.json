@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T14:26:26.853Z",
+  "generatedAt": "2026-12-20T14:56:51.920Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 3,
-  "totalStories": 154,
+  "lastRefreshAdded": 2,
+  "totalStories": 156,
   "categories": [
     "All",
     "World",
@@ -13,21 +13,24 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "michel_serres",
+    "james_c_scott",
+    "albert_hirschman",
+    "marshall_mcluhan",
+    "joseph_schumpeter",
+    "daniel_kahneman",
     "gilles_deleuze",
     "adam_smith",
     "michel_foucault",
     "laozi",
     "bronislaw_malinowski",
     "edgar_morin",
-    "james_c_scott",
     "ester_boserup",
     "karl_popper",
     "thomas_schelling",
-    "michel_serres",
     "john_stuart_mill",
     "john_locke",
     "niccolo_machiavelli",
-    "albert_hirschman",
     "carl_von_clausewitz",
     "max_weber",
     "thomas_hobbes",
@@ -37,13 +40,11 @@
     "rene_girard",
     "ibn_khaldun",
     "marcel_mauss",
-    "daniel_kahneman",
     "clifford_geertz",
     "claude_levi_strauss",
     "alexis_de_tocqueville",
     "friedrich_hayek",
     "rene_descartes",
-    "joseph_schumpeter",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
     "karl_marx",
@@ -53,7 +54,6 @@
     "plato",
     "thomas_aquinas",
     "john_rawls",
-    "marshall_mcluhan",
     "margaret_mead",
     "immanuel_kant",
     "aristotle",
@@ -68,6 +68,42 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "michel_serres": [
+      "news_fe541884152b",
+      "news_6a70e6fd2eeb"
+    ],
+    "james_c_scott": [
+      "news_fe541884152b",
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "albert_hirschman": [
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "marshall_mcluhan": [
+      "news_81582fa7ba10",
+      "news_e5607095ca14"
+    ],
+    "joseph_schumpeter": [
+      "news_81582fa7ba10",
+      "news_e39b10e31a54",
+      "news_4e5fa57ca4c8"
+    ],
+    "daniel_kahneman": [
+      "news_81582fa7ba10",
+      "news_aacb1c1ec0f6",
+      "news_1c3b2d69c72f"
+    ],
     "gilles_deleuze": [
       "news_a6bbd9e4c3bc",
       "news_2ca5f4a211e6",
@@ -157,15 +193,6 @@
       "news_9992e0de1589",
       "news_082113cd4f5f"
     ],
-    "james_c_scott": [
-      "news_b95d23b86cd5",
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
     "ester_boserup": [
       "news_b95d23b86cd5",
       "news_aacb1c1ec0f6",
@@ -205,9 +232,6 @@
       "news_896856b97b47",
       "news_7221fad8dffe",
       "news_4aeeb1e36c83"
-    ],
-    "michel_serres": [
-      "news_6a70e6fd2eeb"
     ],
     "john_stuart_mill": [
       "news_6a70e6fd2eeb",
@@ -261,13 +285,6 @@
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
-    ],
-    "albert_hirschman": [
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
     ],
     "carl_von_clausewitz": [
       "news_f736ddc8abd9",
@@ -395,10 +412,6 @@
     "marcel_mauss": [
       "news_aacb1c1ec0f6"
     ],
-    "daniel_kahneman": [
-      "news_aacb1c1ec0f6",
-      "news_1c3b2d69c72f"
-    ],
     "clifford_geertz": [
       "news_6b076e27d8b9",
       "news_370ae4eed8e9",
@@ -432,10 +445,6 @@
       "news_64fa7f19dff3",
       "news_8592ab5b8b06",
       "news_1423b7d86862"
-    ],
-    "joseph_schumpeter": [
-      "news_e39b10e31a54",
-      "news_4e5fa57ca4c8"
     ],
     "ludwig_wittgenstein": [
       "news_6d2161ebfdea",
@@ -515,9 +524,6 @@
       "news_7d4f04b336b0",
       "news_e4266384f927",
       "news_9b646e5d89c7"
-    ],
-    "marshall_mcluhan": [
-      "news_e5607095ca14"
     ],
     "margaret_mead": [
       "news_6b3a340a1969",
@@ -638,6 +644,58 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_fe541884152b",
+      "title": "Community-Based Social Care Models in the Scottish Borders",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/792291d3-82b2-4286-82ef-129d3ff0767f",
+      "publishedAt": "2026-12-20T05:00:11.000Z",
+      "addedAt": "2026-12-20T14:56:51.920Z",
+      "snippet": "The Scottish Borders region has implemented What Matters Hubs within local supermarkets to provide preventative social care support. This decentralized approach has successfully reduced waiting lists and statutory service reliance by focusing on individual strengths rather than crisis management.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "public-services",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "everyday"
+      },
+      "editorialEvent": "scottish-borders-social-care-model",
+      "thinkerIds": [
+        "michel_serres",
+        "james_c_scott",
+        "albert_hirschman"
+      ]
+    },
+    {
+      "id": "news_81582fa7ba10",
+      "title": "Streaming platforms like Tidal have implemented AI music bans, even as some listeners embrace AI-generated tracks",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/streaming-platforms-like-tidal-have-implemented-ai-music-bans-even-as-some-listeners-embrace-ai-generated-tracks-298325",
+      "publishedAt": "2026-12-18T18:14:29.000Z",
+      "addedAt": "2026-12-20T14:56:51.920Z",
+      "snippet": "Streaming platforms are removing millions of AI-generated tracks to manage an unprecedented influx of low-engagement content and address industry resistance. Research indicates that while listeners often express disdain for AI music, they may still find the tracks enjoyable when unaware of their origin.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "technology",
+        "topic": "ai-music-perception",
+        "region": "global",
+        "ai": true,
+        "structural": false,
+        "discovery": false,
+        "structure": "technology"
+      },
+      "editorialEvent": "ai-music-preference-shift",
+      "thinkerIds": [
+        "marshall_mcluhan",
+        "joseph_schumpeter",
+        "daniel_kahneman"
+      ]
+    },
     {
       "id": "news_a6bbd9e4c3bc",
       "title": "The Weaponization of Artex AI Framework",
@@ -3327,7 +3385,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 748182,
+    "spent": 1144852,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

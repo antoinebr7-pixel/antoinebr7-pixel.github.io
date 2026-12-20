@@ -1,0 +1,160 @@
+{
+  "story": {
+    "id": "news_81582fa7ba10",
+    "title": "Streaming platforms like Tidal have implemented AI music bans, even as some listeners embrace AI-generated tracks",
+    "source": "The Conversation",
+    "url": "https://theconversation.com/streaming-platforms-like-tidal-have-implemented-ai-music-bans-even-as-some-listeners-embrace-ai-generated-tracks-298325",
+    "publishedAt": "2026-12-18T18:14:29.000Z",
+    "addedAt": "2026-12-20T14:56:51.920Z",
+    "snippet": "Streaming platforms are removing millions of AI-generated tracks to manage an unprecedented influx of low-engagement content and address industry resistance. Research indicates that while listeners often express disdain for AI music, they may still find the tracks enjoyable when unaware of their origin.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "technology",
+      "topic": "ai-music-perception",
+      "region": "global",
+      "ai": true,
+      "structural": false,
+      "discovery": false,
+      "structure": "technology"
+    },
+    "editorialEvent": "ai-music-preference-shift",
+    "thinkerIds": [
+      "marshall_mcluhan",
+      "joseph_schumpeter",
+      "daniel_kahneman"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Streaming platforms like Tidal have implemented AI music bans, even as some listeners embrace AI-generated tracks",
+    "structure": "technology",
+    "newsSummary": "Streaming platforms are removing millions of AI-generated tracks to manage an unprecedented influx of low-engagement content and address industry resistance. Research indicates that while listeners often express disdain for AI music, they may still find the tracks enjoyable when unaware of their origin.",
+    "recommended": [
+      {
+        "thinkerId": "marshall_mcluhan",
+        "domain": "Media and culture",
+        "name": "Marshall McLuhan",
+        "lifespan": "1911–1980",
+        "discipline": "Media Studies",
+        "country": "Canada",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/marshall_mcluhan.jpg",
+        "hook": "Instant song generators turn recording catalogs into lottery pools",
+        "whySelected": "Instant AI song generators erase traditional recording thresholds, flooding streaming catalogs with millions of mostly unheard uploads and turning music libraries into high-speed lotteries."
+      },
+      {
+        "thinkerId": "joseph_schumpeter",
+        "domain": "Political economy",
+        "name": "Joseph Schumpeter",
+        "lifespan": "1883–1950",
+        "discipline": "Economics",
+        "country": "Austria",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/joseph_schumpeter.jpg",
+        "hook": "Incumbents block the tracks they cannot profit from selling",
+        "whySelected": "Because cheap AI hits threaten the scarcity protecting traditional labels and studios, Tidal's ban acts as an incumbent barrier even though listeners can seek machine-made tracks elsewhere."
+      },
+      {
+        "thinkerId": "daniel_kahneman",
+        "domain": "Psychology",
+        "name": "Daniel Kahneman",
+        "lifespan": "1934–2024",
+        "discipline": "Psychology",
+        "country": "United States",
+        "school": "Psychological Inquiry",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/daniel_kahneman.jpg",
+        "hook": "What makes a catchy song feel worse once its maker is named?",
+        "whySelected": "Listeners often enjoy unlabeled AI tunes by focusing on immediate sound, leaving subscribers who care about human authorship dependent on platform screening."
+      }
+    ],
+    "watch": {
+      "supports": "If subscribers consistently stop replaying catchy songs the moment clear AI origin badges appear during playback, that drop would favor Kahneman's shift in accessible judgment cues.",
+      "weakens": "If Tidal later welcomes chart-topping AI tracks from partner labels while charging upload fees that eliminate zero-play submissions, infrastructure housekeeping would undercut Schumpeter's incumbent-protection account."
+    },
+    "investmentThesis": {
+      "thesis": "Vendors of automated audio-detection and fraud-filtering software could gain pricing power if streaming services must screen tens of thousands of daily uploads to block synthetic floods and protect royalty pools.",
+      "watch": "Multi-year enterprise contracts between major streaming platforms and AI-detection providers accompanied by rising software gross margins.",
+      "breaks": "Industry-wide adoption of upload fees or open cryptographic watermarks that stop mass synthetic submissions without specialized third-party scanning."
+    },
+    "relationship": "complementary",
+    "disagreement": "McLuhan tracks how instant generators flood catalogs, Schumpeter explains why incumbents block cheap supply, and Kahneman shows why listeners rely on platform screening when ears cannot tell origins. Read together around Tidal's 29-million-track purge, instant creation first overwhelms libraries and strips away traditional recording scarcity, while human ears still enjoy unlabeled melodies; any platform selling authenticity must therefore replace personal taste with automated gatekeeping.",
+    "counterevidence": "If subscribers consistently stop replaying catchy songs the moment clear AI origin badges appear during playback, that drop would favor Kahneman's shift in accessible judgment cues. If Tidal later welcomes chart-topping AI tracks from partner labels while charging upload fees that eliminate zero-play submissions, infrastructure housekeeping would undercut Schumpeter's incumbent-protection account.",
+    "sharedBlindSpot": "None of the essays examines copyright law and training-data disputes, where uncompensated musicians and legal liability could force platforms to remove AI tracks regardless of catalog size or listener taste."
+  },
+  "readings": {
+    "news_81582fa7ba10:marshall_mcluhan": {
+      "thinkerId": "marshall_mcluhan",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "medium as message"
+      ],
+      "headline": "Instant song generators turn recording catalogs into lottery pools",
+      "textsReferenced": [
+        "Understanding Media"
+      ],
+      "reading": [
+        "In 1960s North America, television and instant electric networks were overtaking print culture, prompting critics to worry mainly about violent or shallow broadcasts. Teaching literature in Toronto, Marshall McLuhan noticed that these arguments missed how technology physically reorganizes daily habits.\n\nElectric light carries no words or melodies, yet it alters factory shifts and night sports simply by existing. A new technology changes human affairs by shifting the speed, volume, or arrangement of everyday activity rather than by delivering specific opinions or artworks. McLuhan compressed this structural shift into the concept of the *medium as message*.\n\nPeople fixate on what is being transmitted while the delivery tool quietly redesigns the surrounding environment.",
+        "Suno generates a convincing song from a written prompt in seconds, erasing the old thresholds of studio equipment, money, and musical skill. Critics and listeners mostly debate the output—asking whether machine-made tracks sound pleasant or threaten human artistry—while the real shock hits the pace and volume of distribution.\n\nApplying the medium as message reveals why individual song quality is almost beside the point. When production speed jumps from weeks to seconds, creation mutates from crafting singular works into flooding a catalog. Researchers studying Spotify attributed low play counts partly to a few prolific uploaders releasing waves of tracks hoping one lands a hit.\n\nOn Tidal, 96% of identified AI songs sat completely unheard over three months.\n\nEven though experiments suggest listeners can enjoy individual AI tracks, the generator restructures the platform into a high-speed lottery. Tidal's ban targets the AI-generated tracks, yet it is actually fighting a shift in scale that turns a music library into automated storage."
+      ],
+      "stickyNote": "When creation becomes instantaneous, the catalog stops acting like an archive and starts acting like a slot machine.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Platform economics, rather than technological scale alone, may drive the flood. Deezer reported widespread fraudulent streaming alongside its daily AI uploads. If royalty rules or upload fees changed so zero-play tracks cost uploaders money, the same instant generators might produce far fewer submissions, showing that payment incentives govern the volume more than the tool itself."
+      },
+      "passageKey": "study39",
+      "position": 1
+    },
+    "news_81582fa7ba10:joseph_schumpeter": {
+      "thinkerId": "joseph_schumpeter",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "creative destruction"
+      ],
+      "headline": "Incumbents block the tracks they cannot profit from selling",
+      "textsReferenced": [
+        "Capitalism, Socialism and Democracy"
+      ],
+      "reading": [
+        "Writing in the United States during World War II, the Austrian-born economist Joseph Schumpeter watched giant industrial corporations replace the Victorian world of family firms and stagecoaches.\n\nStandard economics treated competition as rival shopkeepers shaving pennies off the same product. Schumpeter argued that capitalism actually moves when a new method, machine, or business model attacks an established industry's very foundation, a turnover he called *creative destruction*. Faced with an invention that makes old skills and investments worthless, threatened incumbents rarely compete on price alone; they also try to slow or block the newcomer to protect existing assets.",
+        "Why turn away a product after listeners prove they will consume it? Some AI-generated songs have already drawn millions of streams and earned their creators lucrative record deals, and consumer experiments suggest listeners often enjoy machine-made tracks despite claiming to dislike them.\n\nFor Schumpeter, consumer appetite is exactly what makes an innovation dangerous to the old order. Tidal expects to purge roughly 29 million tracks because AI generators attack the scarcity that gives traditional labels, studios, and human musicians their economic leverage. In creative destruction, the decisive threat comes not from a rival streaming service charging a dollar less, but from a production method that renders conventional recording investments obsolete.\n\nBecause Tidal depends on established industry partnerships, adopting a ban functions as a defensive barrier. Yet blocking files on one service leaves the underlying cost revolution intact, meaning listeners and rival outlets can still route around the gatekeeper."
+      ],
+      "stickyNote": "When a new tool makes old expertise cheap, gatekeepers often defend scarcity rather than follow audience taste.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Tidal's ban could be infrastructure management rather than incumbent protection. Because 96% of identified AI tracks received zero plays, storing millions of ignored files creates deadweight costs. If Tidal welcomed high-performing AI hits while deleting unplayed uploads, housekeeping would better explain the purge."
+      },
+      "passageKey": "royal1",
+      "position": 2
+    },
+    "news_81582fa7ba10:daniel_kahneman": {
+      "thinkerId": "daniel_kahneman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "bounded rationality",
+        "cognitive accessibility"
+      ],
+      "headline": "What makes a catchy song feel worse once its maker is named?",
+      "textsReferenced": [
+        "Maps of Bounded Rationality"
+      ],
+      "reading": [
+        "In late twentieth-century American psychology and economics, textbook models routinely assumed that people evaluate choices with steady, detached calculation. Working with Amos Tversky, Daniel Kahneman ran simple decision experiments showing how systematically real human judgments depart from those clean assumptions.\n\nInstead of computing everything from scratch, people rely on fast mental shortcuts, a condition known as *bounded rationality*. Quick intuitive reactions depend on *cognitive accessibility*—which attributes come effortlessly to mind at the moment of judgment. Change what is immediately noticeable about an option, and the very same experience can trigger an opposite verdict.",
+        "Consumer psychology research published in September 2026 highlights a sharp split: listeners who voice disdain for machine-made music often enjoy AI-generated songs once they actually hear them. In bounded rationality, evaluation shifts depending on which attribute sits in focus. While a track plays unlabeled, cognitive accessibility favors immediate sensory cues—melody, beat, and vocal texture—so the listener simply enjoys a catchy tune.\n\nAsk beforehand whether someone wants AI music, and the label itself becomes the most accessible feature, evoking the loss of a human artist rather than the sound. Because automated uploads make origin impossible to hear directly, subscribers who care about human authorship lose the ability to trust their own ears and must depend on platform screening. Tidal's ban absorbs that burden for those listeners, though its blanket removal also takes away choices from subscribers who would happily replay an enjoyable machine-made hit."
+      ],
+      "stickyNote": "We rarely judge an experience pure and simple; we judge whichever detail happens to stand out first.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Social desirability in surveys could explain the gap without relying on shifting accessibility during playback. People may publicly condemn AI music to signal support for working musicians while privately streaming catchy tracks without hesitation. If listeners continued replaying songs even after seeing clear AI labels, social signaling would fit better than an intuitive shift."
+      },
+      "passageKey": "royal1",
+      "position": 3
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_fe541884152b",
+    "title": "Community-Based Social Care Models in the Scottish Borders",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/792291d3-82b2-4286-82ef-129d3ff0767f",
+    "publishedAt": "2026-12-20T05:00:11.000Z",
+    "addedAt": "2026-12-20T14:56:51.920Z",
+    "snippet": "The Scottish Borders region has implemented What Matters Hubs within local supermarkets to provide preventative social care support. This decentralized approach has successfully reduced waiting lists and statutory service reliance by focusing on individual strengths rather than crisis management.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "public-services",
+      "region": "europe",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "structure": "everyday"
+    },
+    "editorialEvent": "scottish-borders-social-care-model",
+    "thinkerIds": [
+      "michel_serres",
+      "james_c_scott",
+      "albert_hirschman"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Community-Based Social Care Models in the Scottish Borders",
+    "structure": "everyday",
+    "newsSummary": "The Scottish Borders region has implemented What Matters Hubs within local supermarkets to provide preventative social care support. This decentralized approach has successfully reduced waiting lists and statutory service reliance by focusing on individual strengths rather than crisis management.",
+    "recommended": [
+      {
+        "thinkerId": "michel_serres",
+        "domain": "Media and culture",
+        "name": "Michel Serres",
+        "lifespan": "1930–2019",
+        "discipline": "Media Studies",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/michel_serres.jpg",
+        "hook": "A noisy supermarket café lets care begin before crisis",
+        "whySelected": "Everyday supermarket bustle interrupts clinical routines, letting Galashiels shoppers raise minor struggles early with co-located staff until statutory safeguarding or medical liability rules step in."
+      },
+      {
+        "thinkerId": "james_c_scott",
+        "domain": "Society and institutions",
+        "name": "James C. Scott",
+        "lifespan": "1936–2024",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/james_c_scott.jpg",
+        "hook": "What the official care checklist leaves out",
+        "whySelected": "Open conversations bypass rigid deficit checklists, uncovering informal local strengths that reportedly reduced statutory support reliance by 32 percent without tightening council eligibility."
+      },
+      {
+        "thinkerId": "albert_hirschman",
+        "domain": "Political economy",
+        "name": "Albert O. Hirschman",
+        "lifespan": "1915–2012",
+        "discipline": "Economics",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/albert_hirschman.jpg",
+        "hook": "Early conversation spares older residents the loss of home",
+        "whySelected": "Cutting assessment waitlists by 80 percent lowers the cost of speaking up early, helping older residents repair daily routines before decline forces them out of independent living."
+      }
+    ],
+    "watch": {
+      "supports": "If drop-in teams hosted inside busy supermarkets attract significantly earlier enquiries from mobile older shoppers than identical multi-agency teams stationed inside quiet council offices, that outcome would favor Serres's claim that everyday noise reorganizes help-seeking.",
+      "weakens": "If follow-up records show hub visitors returning months later with severe unrecorded impairments at higher rates than form-assessed applicants, that result would weaken Scott's account of uncovered local capacity and suggest informal chats delayed statutory entitlements."
+    },
+    "relationship": "complementary",
+    "disagreement": "Serres shows supermarket bustle inviting casual contact, Scott explains how open talk escapes rigid deficit forms, and Hirschman clarifies how early voice prevents forced loss of home. Together they trace one chain from an everyday errand to lower council spending: casual errands open the door, unscripted listening finds practical local help, and prompt fixes spare older residents deteriorating on waiting lists. Readers can spot whenever rigid intake gates turn manageable strain into institutional crisis.",
+    "counterevidence": "If drop-in teams hosted inside busy supermarkets attract significantly earlier enquiries from mobile older shoppers than identical multi-agency teams stationed inside quiet council offices, that outcome would favor Serres's claim that everyday noise reorganizes help-seeking. If follow-up records show hub visitors returning months later with severe unrecorded impairments at higher rates than form-assessed applicants, that result would weaken Scott's account of uncovered local capacity and suggest informal chats delayed statutory entitlements.",
+    "sharedBlindSpot": "None of the essays examines whether local charities and unpaid neighbors receive extra funding or support to absorb the care work diverted away from the council's £1.9 million statutory budget."
+  },
+  "readings": {
+    "news_fe541884152b:michel_serres": {
+      "thinkerId": "michel_serres",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "noise",
+        "the parasite"
+      ],
+      "headline": "A noisy supermarket café lets care begin before crisis",
+      "textsReferenced": [
+        "The Parasite"
+      ],
+      "reading": [
+        "Writing in late-twentieth-century France, Michel Serres connected information theory with literature to challenge engineers and administrators who treated frictionless efficiency as the highest ideal. He examined how telephone lines, biological hosts, and dinner tables actually hold together.\n\nPure, uninterrupted transmission rarely creates anything new. When static or an uninvited guest interrupts an exchange, the participants must adapt and invent a fresh way to connect. Serres called this productive disruption *the parasite*—a French word meaning biological freeloader, social guest, and static *noise* all at once.\n\nFar from merely breaking systems, small disturbances keep them flexible and open to reorganization.",
+        "Buying groceries in Galashiels normally sits completely apart from requesting state social care. By hosting a weekly drop-in hub inside an Asda café, Scottish Borders staff deliberately merge a routine errand with public administration.\n\nA traditional council office filters out everything except declared emergencies, forcing a resident to wait until daily life breaks down before booking a formal appointment. The supermarket introduces productive *noise* into that rigid routine. Clattering trays, passing neighbors, and the casual habit of shopping interrupt the clinical script.\n\nActing as *the parasite* between separate channels—health workers, social care staff, and local charities—the café setting reorganizes how residents seek help. A shopper can mention a minor struggle over tea without declaring a formal crisis, and staff sitting together can answer across rigid departmental boundaries on the spot. Unlike a telephone line, however, public care carries statutory duties, so informal café conversations still hit a clear boundary whenever legal safeguarding or medical liability begins."
+      ],
+      "stickyNote": "Everyday errands make asking for help ordinary when public services step out of sterile offices and into shared noise.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Location and background bustle may matter far less than simply putting health, charity, and social workers at the same table with immediate authority to act. If an identical drop-in team inside a quiet municipal clinic reduced statutory care reliance by the same 32 percent, co-located staffing rather than supermarket interference would explain the shift in resident behavior."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_fe541884152b:james_c_scott": {
+      "thinkerId": "james_c_scott",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "legibility"
+      ],
+      "headline": "What the official care checklist leaves out",
+      "textsReferenced": [
+        "Seeing Like a State"
+      ],
+      "reading": [
+        "Writing in the late 1990s after decades studying failed twentieth-century agricultural schemes and planned cities, American political scientist James C. Scott asked why sweeping government reforms so often backfired on the populations they meant to govern.\n\nA large bureaucracy cannot manage messy, idiosyncratic lives directly. To tax land, harvest timber, or distribute welfare, officials first strip away irregular local realities until only standardized, countable categories remain. Scott called this administrative drive *legibility*.\n\nLike a simplified map, an official grid shows clerks precisely what their rules are built to measure, while blinding them to the informal habits and practical resources that actually keep a household running.",
+        "Asking a resident what matters to them instead of what is wrong bypasses the state's usual sorting grid. Traditional social care relies on legibility: standardized deficit forms record measurable failures—an inability to climb stairs or cook safely—because only documented crises fit statutory funding categories.\n\nThat official checklist erases informal capacities that have no box on the form, such as a neighbor willing to help or a charity activity that keeps someone mobile. Once a problem must be translated into a recognized deficit to get attention, minor difficulties either go unaddressed until they worsen or get routed straight into expensive state packages.\n\nIn the Scottish Borders, council figures show residents assessed through the hubs were 32 percent less likely to need statutory support, trimming roughly £1.9 million in annual costs without tightening eligibility rules. When staff listen before categorizing, practical local fixes surface that a rigid intake form would never see."
+      ],
+      "stickyNote": "Bureaucracies often create expensive crises because their forms only record problems big enough to fit an official budget category.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Informal conversations can also mask unmet entitlements. If residents understate serious impairments during a chat about personal strengths, or accept charity referrals where formal rights would guarantee steadier care, statutory demand drops because legitimate claims go unrecorded rather than solved. Tracking whether hub visitors return later in deeper crisis would test whether open dialogue reveals local capacity or quietly rations state support."
+      },
+      "passageKey": "q2",
+      "position": 2
+    },
+    "news_fe541884152b:albert_hirschman": {
+      "thinkerId": "albert_hirschman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "voice",
+        "exit"
+      ],
+      "headline": "Early conversation spares older residents the loss of home",
+      "textsReferenced": [
+        "Exit, Voice, and Loyalty"
+      ],
+      "reading": [
+        "Studying struggling Nigerian state railways in the late 1960s, the German-born economist Albert O. Hirschman puzzled over why competition from private trucking failed to spur public rail managers to improve. Instead of fixing delays, the railway lost its most vocal shippers and kept deteriorating.\n\nFrom that puzzle, Hirschman distinguished two ways people respond when an arrangement begins to fail. Someone can walk away from a declining firm or community, a departure he called *exit*, or stay and speak up to repair what is slipping, an effort he called *voice*. When speaking up requires high effort or long waits, people remain silent until conditions collapse and departure becomes unavoidable.",
+        "Cutting social care assessment waiting lists by 80 percent in the Scottish Borders changes who absorbs the cost of getting older. On a long municipal queue, an older resident in Galashiels often has neither a quick way to buy private help nor an easy channel to adjust daily routines before small difficulties compound.\n\nHirschman's concept of voice explains why lowering the effort required to speak up alters the human outcome. In his commercial cases, dissatisfied customers freely chose exit; in elder care, leaving independent living for statutory or residential support is usually a last resort forced by unaddressed decline. A weekly drop-in table where health, charity, and social workers listen immediately lets residents flag minor strains early and repair daily life in place.\n\nWaiters on formal queues pay in lost autonomy while conditions worsen. Early voice gives older residents a practical chance to keep living on their own terms, while the council saves £1.9 million a year without tightening eligibility."
+      ],
+      "stickyNote": "Giving people an easy way to speak up early can prevent the forced departures caused by long neglect.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Waitlists may have shrunk largely because charity staff absorbed mild enquiries that previously clogged statutory intake queues, rather than because residents spoke up earlier in their decline. Comparing the health and mobility of first-time hub visitors against past waitlist applicants would show whether the drop-in format genuinely catches needs sooner or simply redirects lighter cases away from council assessors."
+      },
+      "passageKey": "royal1",
+      "position": 3
+    }
+  }
+}
