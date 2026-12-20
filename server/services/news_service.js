@@ -746,6 +746,7 @@ async function fetchAndCacheAllNews() {
     }
 
     const orderedCategories = ['Culture','International','World','Tech','Society','Economy','Discovery','Ideas'];
+    const reserveBuckets=[];
     const balancedBuckets = orderedCategories.map((cat) => {
       const merged = byCategory.get(cat) || [];
       merged.sort(compareStoriesByDepthThenDate);
@@ -768,6 +769,7 @@ async function fetchAndCacheAllNews() {
         if (picked.length >= 14) break;
         picked.push(story);
       }
+      reserveBuckets.push(unique.filter(story=>!picked.includes(story)).slice(0,36));
       return picked;
     });
 
@@ -776,6 +778,9 @@ async function fetchAndCacheAllNews() {
       ...s, desk:s.category, category:({Culture:'Society',International:'World',Discovery:'Tech',Ideas:'Society'})[s.category] || s.category
     }));
 
+    // Keep the public feed unchanged. Manual one-story editions may exhaust
+    // the front page and request other reports from these same feed responses.
+    const reserve=interleaveBuckets(reserveBuckets);
     const status = deduped.length > 0 ? 'live' : 'fallback';
     const stories = deduped.length > 0 ? deduped : OFFLINE_FALLBACK_STORIES;
     const nowMs = Date.now();
@@ -786,6 +791,7 @@ async function fetchAndCacheAllNews() {
       refreshIntervalMinutes: NEWS_REFRESH_MINUTES,
       status,
       errors,
+      reserve,
       stories,
     };
     NEWS_CACHE.set('live_news_all', payload);
@@ -802,7 +808,7 @@ async function fetchAndCacheAllNews() {
 /**
  * Fetches live non-sports news across World, Economy, Society, and Tech.
  */
-export async function getLiveNews({ category = 'All', forceRefresh = false } = {}) {
+export async function getLiveNews({ category = 'All', forceRefresh = false, includeReserve = false } = {}) {
   const normalizedCategory = NEWS_CATEGORIES.includes(category) ? category : 'All';
 
   let payload = null;
@@ -830,6 +836,7 @@ export async function getLiveNews({ category = 'All', forceRefresh = false } = {
     categories: NEWS_CATEGORIES,
     activeCategory: normalizedCategory,
     stories: filteredStories,
+    ...(includeReserve && normalizedCategory==='All' ? {reserve:additionalReporting(payload.stories,payload.reserve||[])} : {}),
   };
 }
 
@@ -1764,4 +1771,17 @@ export async function buildCustomNewsItem(rawInput) {
     articleExcerpt: '',
     category: 'Custom',
   };
+}
+
+export function additionalReporting(primary,reserve,now=Date.now()){
+  const recent=reserve.filter(s=>Date.parse(s.publishedAt)>=now-14*86400000 && Date.parse(s.publishedAt)<=now);
+  const ids=new Set(primary.map(s=>s.id));
+  const urls=new Set(primary.map(s=>canonicalizeNewsUrl(s.url)));
+  return dedupeStories([...primary,...recent]).filter(s=>{
+    const url=canonicalizeNewsUrl(s.url);
+    if(!url || ids.has(s.id) || urls.has(url)) return false;
+    ids.add(s.id);
+    urls.add(url);
+    return true;
+  }).map(s=>({...s,desk:s.category,category:({Culture:'Society',International:'World',Discovery:'Tech',Ideas:'Society'})[s.category] || s.category}));
 }

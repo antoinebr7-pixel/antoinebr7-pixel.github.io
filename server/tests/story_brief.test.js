@@ -23,3 +23,14 @@ test('retry bad source references once and never draft without reporting',async(
   assert.equal(await prepareBrief('Music',rows,ask),null);
   assert.equal(n,4);
 });
+
+import {additionalReporting} from '../services/news_service.js';
+test('the manual reserve excludes stale, future, duplicate and already sampled reports',()=>{
+  const now=Date.parse('2026-12-20T15:00:00Z');
+  const item=(id,title,days=1)=>({id,title,category:'Culture',url:'https://example.org/'+id,publishedAt:new Date(now-days*86400000).toISOString()});
+  const primary=[item('a','Local gardens open')];
+  const reserve=[item('b','Local gardens open'),item('c','Mining patents',22),item('d','Ocean data',-1),
+    item('a','A different title'),item('e','Poetry on the railway')];
+  const result=additionalReporting(primary,reserve,now);
+  assert.deepEqual(result.map(s=>[s.id,s.desk,s.category]),[['e','Culture','Society']]);
+});
