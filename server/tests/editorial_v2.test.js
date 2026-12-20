@@ -53,6 +53,7 @@ function simulation(reject,options=candidates) {
   const ask=async(stage,x)=>{
     calls++;
     if(stage==='logicReview') return logicPass(x);
+    if(stage==='replacement') return {candidates:[]};
     if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates:options};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:critique(x);
@@ -62,7 +63,7 @@ function simulation(reject,options=candidates) {
 }
 test('one rewrite before one replacement, no repeated successful slot',async()=>{
   const {result,calls}=await simulation(x=>x.hook==='plato')('Test');
-  assert.equal(calls,13);
+  assert.equal(calls,14);
   assert.equal(Object.keys(result.readings).length,3);
   assert.ok(result.readings['demo:john_locke']);
   assert.ok(!JSON.stringify(result).includes('scores'));
@@ -70,7 +71,7 @@ test('one rewrite before one replacement, no repeated successful slot',async()=>
 test('withhold after both attempts fail',async()=>{
   const {result,calls}=await simulation(()=>true)('Test');
   assert.equal(result,null);
-  assert.equal(calls,9);
+  assert.equal(calls,10);
 });
 test('ten offline smoke fixtures with nine stages per story',async()=>{
   for(const topic of ['banks','software','AI regulation','agriculture','social media','reform','cities','negotiations','consumers','aid']) {
@@ -197,6 +198,7 @@ test('evidence repairs reuse essays and invented evidence still fails',async()=>
     const result=await compose(news,[],async(stage,x)=>{
       if(stage==='logicReview') return logicPass(x);
       if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
+      if(stage==='replacement') return {candidates:[]};
       if(stage==='writer'){writes++;return {...writeFixture(x)};}
       if(stage==='critic') return {...critique(x),checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
       if(stage==='evidence'){repairs++;return {evidence:valid?news.articleExcerpt:'This is invented.'};}
@@ -390,4 +392,28 @@ test('reversed inference repairs only the evidence and withholds if still wrong'
     assert.equal(stages.filter(x=>x==='comparison').length,1);
     assert.equal(stages.filter(x=>x==='repairEvidence').length,recover?1:2);
   }
+});
+
+test('a rejected third thinker stays excluded across runs and only a new third essay is written',async()=>{
+  const checkpoint={},writes=[];
+  let replacements=0;
+  const ask=async(stage,x)=>{
+    if(stage==='route')return {englishTitle:'A vote',newsSummary:'Officials met. A vote followed.',structure:'chain',
+      candidates:[candidates[0],candidates[1],candidates[3]]};
+    if(stage==='writer'){writes.push(x.hook);return writeFixture(x);}
+    if(stage==='critic')return x.hook==='david_hume'?{...critique(x),criticalFailures:['fabrication']}:critique(x);
+    if(stage==='replacement'){
+      assert.equal(x.position,3);
+      assert.equal(x.approved.length,2);
+      assert.ok(!x.directory.some(([id])=>id==='david_hume'));
+      return {candidates:++replacements===1?[]:[candidates[2]]};
+    }
+    if(stage==='logicReview')return logicPass(x);
+    return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.anchors[0].id]))};
+  };
+  assert.equal(await compose(news,[],ask,undefined,checkpoint),null);
+  assert.deepEqual(checkpoint.rejectedIds,['david_hume']);
+  const out=await compose(news,[],ask,undefined,structuredClone(checkpoint));
+  assert.ok(out.readings['demo:john_locke']);
+  assert.deepEqual(writes,['aristotle','plato','david_hume','john_locke']);
 });

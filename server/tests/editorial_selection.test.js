@@ -111,3 +111,29 @@ test('topic spacing applies across sources, categories and refreshes',()=>{
   const culture={editorial:{theme:'culture'}};
   assert.equal(allowedStory(culture,[culture,culture]),false);
 });
+
+import { editionQueue } from '../services/editorial_selection.js';
+test('only publication unlocks deferred AI stories after a failed first attempt',async()=>{
+  const archive=Array.from({length:9},(_,i)=>({title:'Old '+i,editorial:{ai:i>=7}}));
+  const added=[],seen=[];
+  const items=[{id:'bbc',title:'Family homes'},{id:'tax',title:'AI tax warning'},{id:'art',title:'New gallery'}];
+  const ask=async()=>({data:{reviews:[review('bbc',96,'society'),review('tax',95,'economy'),review('art',80,'culture')]}});
+  for await(const story of editionQueue(items,archive,added,createBudget({},Date.parse('2026-12-20T12:00Z')),5,ask)){
+    seen.push(story.id);
+    if(story.id!=='bbc')added.push(story);
+  }
+  assert.deepEqual(seen,['bbc','art','tax']);
+});
+test('three disjoint rounds backfill failed attempts and stop at five publications',async()=>{
+  const items=Array.from({length:94},(_,i)=>({id:String(i),title:'Report'+i}));
+  const submitted=[],added=[];
+  const ask=async({userPrompt})=>{
+    const batch=JSON.parse(userPrompt).candidates;
+    submitted.push(batch.map(x=>x.id));
+    return {data:{reviews:batch.map((s,i)=>review(s.id,submitted.length===3?90:40,i%2?'power':'culture'))}};
+  };
+  for await(const story of editionQueue(items,[],added,createBudget({},Date.parse('2026-12-20T12:00Z')),5,ask))added.push(story);
+  assert.equal(added.length,5);
+  assert.deepEqual(submitted.map(b=>b.length),[30,30,30]);
+  assert.equal(new Set(submitted.flat()).size,90);
+});

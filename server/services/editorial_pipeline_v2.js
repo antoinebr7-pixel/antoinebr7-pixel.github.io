@@ -271,6 +271,7 @@ export function validLogic(review,paragraph,essays) {
       directions.includes(t.claimed) && t.claimed===t.expected);
 }
 
+const replacementPrompt=`Choose three fresh recommended thinkers for the single missing position in Royalhare's dialogue. Use only supplied directory rows [id,name,question,domain]. Keep approved angles intact. Each proposal must explain the assigned task through a specific reported detail and fit the remaining positions. If needsHuman, include a concrete ordinary person's perspective. Never invent a fact, force a challenge or relax scoring to fill a slot. Return fewer if needed. Return {candidates:[{id,role:"recommended",steps:[position],human,hook,reason,mechanism,specificity,originality,contrast}]}. Use the integer position supplied, boolean human, short English hook and specific English reason without quotes or URLs. Last four fields score 0–100 for mechanism fit, event specificity, originality and contrast. Preserve qualifications and attribution.`;
 const directory=Object.entries(profiles).map(([id,p])=>[id,p.name,p.centralQuestion,domains[id]]);
 export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   function stop(stage,reason,details={}) {
@@ -284,7 +285,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   const source={title,publisher:news.source,articleExcerpt,factBrief,snippet,refs};
   const fingerprint=createHash('sha256').update('royalhare-3').update(JSON.stringify(source)).digest('hex');
   if(checkpoint.fingerprint!==fingerprint) {
-    Object.assign(checkpoint,{fingerprint,route:null,pool:[],approved:{}});
+    Object.assign(checkpoint,{fingerprint,route:null,pool:[],approved:{},rejectedIds:[]});
   }
   let {route,pool}=checkpoint;
   let feedback;
@@ -314,15 +315,54 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   // Resume only approved slots against identical source material and the same shortlist.
   const selection={editorialVersion:'v3',englishTitle:route.englishTitle.trim(),structure:route.structure,
     newsSummary:route.newsSummary,recommended:[]};
-  const readings={},used=new Set(),essays=[],prefix=[];
+  // Older checkpoints did not track failed attempts. Refresh the unfinished
+  // position once rather than sending the same sole option back to the critic.
+  const legacyPartial=!checkpoint.rejectedIds && Object.keys(checkpoint.approved).length===2;
+  checkpoint.rejectedIds ??= [];
+  const readings={},used=new Set(checkpoint.rejectedIds),essays=[],prefix=[];
+  async function replace(position,role) {
+    const excluded=new Set([...used,...pool.map(p=>p.id)]);
+    const occupied=new Set(prefix.map(p=>domains[p.id]));
+    const alternatives=await ask('replacement',{
+      ...source,structure:route.structure,newsSummary:route.newsSummary,position,task:role,
+      recent_thinkers,needsHuman:!prefix.some(p=>p.human),
+      approved:essays.map(e=>({name:e.name,angle:e.stickyNote})),
+      remaining:pool.filter(p=>!used.has(p.id)&&p.steps.some(n=>n>position)).map(p=>({id:p.id,steps:p.steps,reason:p.reason})),
+      directory:directory.filter(([id,,,domain])=>!excluded.has(id)&&!occupied.has(domain))
+    });
+    const proposals=Array.isArray(alternatives?.candidates)?alternatives.candidates:[];
+    const backups=shortlist(proposals.slice(0,3),recent,trace).filter(p=>
+      !excluded.has(p.id) && !occupied.has(domains[p.id]) && p.role==='recommended' && p.steps.includes(position));
+    pool.push(...backups);
+    trace({stage:'replacement',position,eligible:backups.length});
+  }
   for(const role of structures[route.structure]) {
-    let accepted=false;
-    for(let n=0;n<2;n++) {
-      const plan=planTrio(pool,recent,prefix,used,checkpoint.approved);
-      const pick=plan?.[prefix.length];
+    let accepted=false,requested=false,attemptLimit=2;
+    const position=prefix.length+1;
+    // A partial checkpoint may no longer have a complete trio after rejection.
+    // Preserve its reviewed prefix until the missing slot can be routed.
+    const savedPick=pool.find(p=>checkpoint.approved[p.id]?.position===position && !used.has(p.id));
+    for(let n=0;n<attemptLimit;n++) {
+      let plan=planTrio(pool,recent,prefix,used,checkpoint.approved);
+      let pick=plan?.[prefix.length];
+      if(savedPick && n===0) pick=savedPick;
+      const refreshLegacy=legacyPartial && position===3 && !savedPick;
+      if(!requested && (!pick || refreshLegacy || (n>0 && checkpoint.rejectedIds.length))) {
+        requested=true;
+        if(refreshLegacy && pick) { used.add(pick.id); checkpoint.rejectedIds.push(pick.id); }
+        const before=pool.length;
+        try {
+          await replace(position,role);
+        } catch(error) {
+          if(!(error instanceof ProviderFailure)) throw error;
+          trace({stage:'replacement',position,reason:'provider_unavailable'});
+        }
+        attemptLimit=Math.max(2,n+pool.length-before);
+        plan=planTrio(pool,recent,prefix,used,checkpoint.approved);
+        pick=plan?.[prefix.length];
+      }
       if (!pick) return stop('route','no_distinct_candidate',{role,completed:essays.length});
       used.add(pick.id);
-      const position=prefix.length+1;
       const saved=checkpoint.approved[pick.id];
       let reading=saved?.position===position ? saved : null;
       if(reading) trace({stage:'writer',reason:'reuse_approved',id:pick.id});
@@ -338,7 +378,10 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
           continue;
         }
       }
-      if (!reading) continue;
+      if (!reading) {
+        checkpoint.rejectedIds.push(pick.id);
+        continue;
+      }
       prefix.push(pick);
       reading.position=position;
       const {name,lifespan,discipline,country,school,isPolymath,isGiant,portrait}=THINKER_MAP[pick.id];
@@ -428,7 +471,7 @@ export async function generateStory(news,recent,budget,onReject=()=>{}) {
       }
       const instruction=stage==='evidence'
         ? 'Return {"evidenceId": number} selecting the numbered sourcePassages entry supporting the factual application and claims. If unsupported use null.'
-        : prompts[stage==='seniorCritic'?'critic':stage];
+        : stage==='replacement' ? replacementPrompt : prompts[stage==='seniorCritic'?'critic':stage];
       for(let retry=0;retry<=(stage==='seniorCritic'?0:1);retry++) {
         if(retry) await wait(4000);
         const result=await callLlmJson({

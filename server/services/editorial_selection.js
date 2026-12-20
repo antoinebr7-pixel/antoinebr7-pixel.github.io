@@ -125,11 +125,11 @@ const instruction=`You are Royalhare's editorial commissioning editor, not a new
 For each story ask what a real experiment or change in practice makes possible for others. Set change to ONE of repurpose (an unexpected new use), access (a steep cost or access barrier falls), adoption (ordinary people change habits before institutions), intermediary (a middleman becomes unnecessary), scarcity (an abundant input becomes scarce), dependency (a different industry starts relying on an obscure tool), experiment (a small community demonstrates a replicable practice), or none. Score consequence 0–100 for a surprising downstream effect grounded in the supplied evidence. Give zero for none. A forecast, product launch or claim of a breakthrough alone is insufficient. Explain the observed shift in reason. These patterns can occur in any field. Keep unusual cultural and natural observations eligible for overlooked even without a practical invention. Ignore publisher prestige, stock returns and market sentiment. Set promotion=true for investment pitches, stock picking, speculative price commentary, affiliate shopping, product roundups or sponsored material, otherwise false. Economic reporting on real changes is welcome.
 Return JSON {reviews:[{id,change,consequence,promotion,mechanism,paradox,stakes,teaching,novelty,support,diversity,structural,overlooked,theme,topic,ai,region,event,duplicateOf,reason}]}. For each input candidate give its exact id and integer scores 0–100: mechanism (specific non-obvious cause or rule behind events), paradox (unexpected consequence, conflicting incentives or broken expectation), stakes (everyday human consequences), teaching (transferable idea a classic text clarifies), novelty (originality), support (specificity and quality of evidence), diversity (adds a missing subject, region or source to recent coverage). Scores 90+ exceptional, 75 strong, 50 routine. Scale of violence or a press quote alone earns no mechanism points. Set structural=true for slower features or local investigations revealing a persistent pattern independent of today's headline. Never assume an unsupported causal link. theme must be one of power,economy,technology,society,science,environment,culture,other. Use English for all fields. Classify by the event location, never publisher. region is us, europe, asia, africa, middle-east, latin-america, oceania, other-americas, global or unknown. ai is a boolean for primarily AI-related stories including model makers, chip suppliers and their hearings. topic is a stable narrow English slug shared across follow-ups and languages, matching recent editorial.topic where relevant. Compare stories within the batch too. Give the same short event key only to articles about the same specific event; null if uncertain. duplicateOf is an exact id of a recent published article only if it covers the same specific event, else null. Reason: one sentence of at most 18 words explaining the educational value or reason to skip. Provide every candidate row. Avoid inferring facts beyond supplied data.`;
 
-export async function selectEditorialStories(stories,recent,budget,max=12,ask=callLlmJson) {
-  if (!stories.length) return [];
+async function commission(stories,recent,budget,ask) {
+  if (!stories.length) return null;
   const pending=budget.state.pending || {};
   const affordable=stories.some(s=>canStartStory(budget,s));
-  if (!affordable) return [];
+  if (!affordable) return null;
   // Keep the six original desks and reserve up to three of the remaining
   // sampling positions for specialist reporting. Review at most
   // 30 items; one bounded Flash Lite request scores that shortlist; no expensive writing model, sourcing or search is used.
@@ -186,8 +186,40 @@ export async function selectEditorialStories(stories,recent,budget,max=12,ask=ca
       for(const c of stats.charges) console.log('Atlas cost',JSON.stringify(c));
     }
   }
-  if(!reviews.length) return [];
-  const selected=rankCandidates(candidates,recent,reviews,pending,max).filter(x=>x.reviewed);
-  for (const p of selected) console.log('Editorial commission',JSON.stringify({id:p.story.id,title:p.story.title,score:Math.round(p.score),theme:p.theme,reason:p.reason,method:p.reviewed?'flash-lite':'local',resume:p.resume}));
-  return selected;
+  const ids=new Set(candidates.map(s=>s.id));
+  return {candidates,reviews:reviews.filter(r=>ids.has(r?.id))};
+}
+
+export async function selectEditorialStories(stories,recent,budget,max=12,ask=callLlmJson) {
+  const batch=await commission(stories,recent,budget,ask);
+  if(!batch?.reviews.length) return [];
+  return rankCandidates(batch.candidates,recent,batch.reviews,budget.state.pending,max).filter(x=>x.reviewed);
+}
+
+// Re-rank after the caller has either saved the complete bundle in added
+// or withheld it. A tentative placement must never unlock a later story.
+export async function* editionQueue(stories,archive,added,budget,max,ask=callLlmJson) {
+  const unseen=new Map(stories.map(s=>[s.id,s]));
+  const reviewed=new Map(), rows=[];
+  const history=()=>[...added].reverse().concat(archive);
+  for(let round=1;round<=3 && !budget.stopped && added.length<max;round++){
+    if(round===2 && added.length>=3) return;
+    const batch=await commission([...unseen.values()],history(),budget,ask);
+    if(!batch) return;
+    for(const story of batch.candidates) {
+      unseen.delete(story.id);
+      reviewed.set(story.id,story);
+    }
+    rows.push(...batch.reviews);
+    console.log('Editorial round',{round,submitted:batch.candidates.length,reviews:batch.reviews.length,remaining:unseen.size});
+    while(!budget.stopped && added.length<max && rows.length){
+      const eligible=[...reviewed.values()].filter(s=>canStartStory(budget,s));
+      const [next]=rankCandidates(eligible,history(),rows,budget.state.pending,1);
+      if(!next?.reviewed) break;
+      reviewed.delete(next.story.id);
+      console.log('Editorial commission',JSON.stringify({round,id:next.story.id,title:next.story.title,
+        score:Math.round(next.score),theme:next.theme,reason:next.reason,resume:next.resume}));
+      yield {...next.story,editorialEvent:next.event};
+    }
+  }
 }

@@ -1,5 +1,5 @@
 import { createBudget } from '../services/editorial_budget.js';
-import { allowedStory, canStartStory, selectEditorialStories } from '../services/editorial_selection.js';
+import { editionQueue } from '../services/editorial_selection.js';
 import { version, generateStory } from '../services/editorial_pipeline_v2.js';
 /**
  * Builds and updates a persistent split-file archive for GitHub Pages:
@@ -400,19 +400,13 @@ async function run() {
     `[build_static_edition] Archive currently holds ${archivedStories.length} stories (${skippedSet.size} skipped keys tracked); ${unseen.length}/${liveStories.length} live stories are new.`
   );
 
-  const ranked = await selectEditorialStories(unseen, archivedStories, budget, Math.min(15, MAX_NEW_STORIES*3));
-  const candidateBuffer = ranked.map(x=>({...x.story, editorialEvent:x.event}));
+  let attempted=0;
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
 
-  for (const story of candidateBuffer) {
-    if (budget.stopped || newlyAdded.length >= MAX_NEW_STORIES) break;
-    if (budget.blocked(keys(story))) continue;
-    if (!allowedStory(story,[...newlyAdded].reverse().concat(archivedStories))) continue;
-    if (version === 'v3' && !canStartStory(budget,story)) {
-      console.log('[build_static_edition] Deferring before grounding/routing (estimated whole-story cost exceeds remaining allowance): '+story.title);
-      continue;
-    }
+  for await (const story of editionQueue(unseen,archivedStories,newlyAdded,budget,MAX_NEW_STORIES)) {
+    if (budget.blocked(keys(story)) || isAlreadyArchived(story,newlyAdded)) continue;
+    attempted++;
     console.log(
       `[build_static_edition] [new ${newlyAdded.length + 1}/${MAX_NEW_STORIES}] Selecting thinkers for (${story.source}): ${story.title}`
     );
@@ -528,9 +522,9 @@ async function run() {
 
   console.log('Atlas daily estimated USD including reserves',budget.state.spent/1e6);
   if (!newlyAdded.length && archivedStories.length && version === 'v3') {
-    if (candidateBuffer.length) {
+    if (attempted) {
       console.warn('::warning title=Atlas refresh withheld::No stories accepted from ' +
-        candidateBuffer.length + ' candidates. See Editorial diagnostic entries. Previous edition preserved.');
+        attempted + ' candidates. See Editorial diagnostic entries. Previous edition preserved.');
     } else {
       console.log('[build_static_edition] No eligible new stories. Previous edition preserved.');
     }
