@@ -10,7 +10,7 @@ const news=[
   {id:'fear',title:'Terrifying AI apocalypse: should we panic?',source:'Other',category:'Tech',snippet:'A speculative viral column without a new development.'},
 ];
 function review(id,score,theme,event=null,duplicateOf=null) {
-  return {id,stakes:score,future:score,tension:score,novelty:score,support:score,theme,event,duplicateOf,reason:'Editorial test'};
+  return {id,stakes:score,mechanism:score,teaching:score,paradox:score,diversity:score,novelty:score,support:score,theme,event,duplicateOf,reason:'Editorial test'};
 }
 test('consequential changes outrank routine and sensational headlines; duplicate events excluded',()=>{
   const results=rankCandidates(news,[],[
@@ -61,7 +61,7 @@ test('whole-story admission checks remaining allowance before starting, with che
 
 test('one supported discovery gets an early opportunity without forcing a weak one',()=>{
   const rows=news.map(s=>review(s.id,90,'society'));
-  Object.assign(rows[2],{stakes:10,future:20,overlooked:true,theme:'science'});
+  Object.assign(rows[2],{stakes:10,paradox:65,overlooked:true,theme:'science'});
   assert.equal(rankCandidates(news,[],rows,{},3)[2].story.id,'science');
   rows[2].support=15;
   assert.ok(!rankCandidates(news,[],rows).some(s=>s.story.id==='science'));

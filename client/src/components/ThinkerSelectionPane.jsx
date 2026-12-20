@@ -100,6 +100,12 @@ export default function ThinkerSelectionPane({
 
         {selection && !loadingSelection && (
           <>
+            {selection.editorialVersion === 'v3' && (
+              <section className="debate">
+                <h2>In dialogue</h2>
+                <p>{selection.disagreement}</p>
+              </section>
+            )}
             <div className="section-heading-row">
               <h2 className="micro-label">Perspectives</h2>
             </div>

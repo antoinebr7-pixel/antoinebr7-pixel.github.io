@@ -374,8 +374,8 @@ async function run() {
     console.log('Royalhare daily allowance exhausted',budget.state.day);
     return;
   }
-  if (process.env.GITHUB_ACTIONS && (version!=='v2' || !process.env.GEMINI_API_KEY))
-    throw Error('Scheduled editions require metered Gemini v2');
+  if (process.env.GITHUB_ACTIONS && (version!=='v3' || !process.env.GEMINI_API_KEY))
+    throw Error('Scheduled editions require metered Gemini v3');
   console.log('[build_static_edition] Fetching live news across World, Economy, Society, Tech (incl. Quanta Magazine & Financial Times)...');
   const liveNews = await getLiveNews({ category: 'All', forceRefresh: true });
   const liveStories = (liveNews.stories || []).map((s) => ({
@@ -409,7 +409,7 @@ async function run() {
     if (budget.stopped || newlyAdded.length >= MAX_NEW_STORIES) break;
     if (budget.blocked(keys(story))) continue;
     if (!allowedStory(story,[...newlyAdded].reverse().concat(archivedStories))) continue;
-    if (version === 'v2' && !canStartStory(budget,story)) {
+    if (version === 'v3' && !canStartStory(budget,story)) {
       console.log('[build_static_edition] Deferring before grounding/routing (estimated whole-story cost exceeds remaining allowance): '+story.title);
       continue;
     }
@@ -419,7 +419,7 @@ async function run() {
 
     const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
     let selection, storyReadings;
-    if (version === 'v2') {
+    if (version === 'v3') {
       const result = await generateStory(story, recentStories,budget,()=>budget.reject(keys(story)));
       if (!result) continue;
       ({selection, readings:storyReadings} = result);
@@ -501,6 +501,11 @@ async function run() {
 
     }
     const thinkerIds = extractThinkerIds(selection, storyReadings);
+    if (selection.editorialVersion==='v3') {
+      story.title=selection.englishTitle;
+      story.snippet=selection.newsSummary;
+      story.editorial={...story.editorial,structure:selection.structure};
+    }
     const cleanStory = sanitizeStoryForEdition(story, selection, {
       addedAt: batchTimestamp,
       thinkerIds,
@@ -522,7 +527,7 @@ async function run() {
   }
 
   console.log('Atlas daily estimated USD including reserves',budget.state.spent/1e6);
-  if (!newlyAdded.length && archivedStories.length && version === 'v2') {
+  if (!newlyAdded.length && archivedStories.length && version === 'v3') {
     if (candidateBuffer.length) {
       console.warn('::warning title=Atlas refresh withheld::No stories accepted from ' +
         candidateBuffer.length + ' candidates. See Editorial diagnostic entries. Previous edition preserved.');

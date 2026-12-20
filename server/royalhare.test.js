@@ -33,7 +33,7 @@ test('full daily allowance is available at any hour in Chicago, including across
   }
 });
 test('copy checks apply after critic edits, including verified quote and takeaway',()=>{
-  const d={headline:'A crown buys silence in the square',work:'The City of God',
+  const d={keyConcepts:['ambition'],headline:'A crown buys silence in the square',work:'The City of God',
     idea:'Rome was sacked in 410. Augustine heard the accusations in North Africa.\n\nTwo cities grow from two loves.',
     application:'Public order can hide a private ambition.',objection:'Fear alone could explain the silence.',
     stickyNote:'The quietest square may conceal a fierce struggle over public honor.'};
@@ -50,29 +50,29 @@ test('cards follow approved essays and incomplete comparisons are withheld',asyn
   const {compose}=await import('./services/editorial_pipeline_v2.js');
   const articleExcerpt='The assembly met at noon to consider the proposed change.';
   const ids=['isaiah_berlin','leo_tolstoy','augustine'];
-  const candidates=ids.map((id,i)=>({id,role:i===2?'blindsided':'recommended',hook:'Question '+id,
+  const candidates=ids.map((id,i)=>({id,human:i===1,steps:[i+1],role:i===2?'blindsided':'recommended',hook:'Question '+id,
     reason:'Examine '+id,mechanism:100-i*5,specificity:95,originality:95,contrast:95}));
   const checkpoint={};
   let comparisons=0, drafts=0;
   const ask=async(stage,input)=>{
-    if(stage==='route') return {newsSummary:articleExcerpt,candidates};
+    if(stage==='route') return {englishTitle:'A vote',structure:'levels',newsSummary:articleExcerpt+' A vote followed.',candidates};
     if(stage==='writer') {
       assert.equal(input.priorAngles.length,drafts++);
       const name=input.profile.name.split(' ').at(-1);
       return {work:input.passages[0].work,headline:'Six concrete words to test '+name,
         idea:'The city faced a crisis. The council met.\n\nA second paragraph explains the concept.',
-        application:articleExcerpt,objection:'A competing explanation for '+name+'.',stickyNote:'A separate takeaway for '+name+'.'};
+        keyConcepts:['assembly'],application:articleExcerpt,objection:'A competing explanation for '+name+'.',stickyNote:'A separate takeaway for '+name+'.'};
     }
     if(stage==='critic') return {criticalFailures:[],claims:[{claim:articleExcerpt,supported:true,support:articleExcerpt,type:'fact'}],
       checks:{grounding:{pass:true,certaintyPreserved:true,evidence:articleExcerpt,reason:'reported'},
         scope:{pass:true,mode:'direct',mechanism:'Voting records preferences',boundary:'Private preferences may differ',reason:'bounded'},blindSpot:{pass:true,fit:'challenges',reply:'defense',reason:'challenge'}},
       objections:[],passageKey:input.passages[0].key,passageReason:'Relevant.',
       scores:{fidelity:95,relevance:95,accuracy:95,originality:95,counterargument:95,writing:95}};
-    if(stage==='logicReview') return {pass:true,complete:true,tests:[{thinkerId:input.essays[0].thinkerId,
-      outcome:input.counterevidence,claimed:'inconclusive',expected:'inconclusive',reason:'Cannot show motive.'}]};
+    if(stage==='logicReview') return {pass:true,complete:true,tests:Object.entries(input.watch).map(([direction,outcome])=>({thinkerId:input.essays[0].thinkerId,
+      outcome,claimed:direction,expected:direction,reason:'Test the claim.'}))};
     assert.equal(stage,'comparison');
     assert.equal(drafts,3);
-    const c={cards:{},anchors:{},relationship:'levels',disagreement:lesson,counterevidence:'Observe a vote.',sharedBlindSpot:'Missing voices.'};
+    const c={cards:{},anchors:{},relationship:'levels',disagreement:lesson,watch:{supports:'Observe a vote.',weakens:'Observe a boycott.'},sharedBlindSpot:'Missing voices.'};
     for (const e of input.essays) {
       c.cards[e.thinkerId]=e.stickyNote;
       c.anchors[e.thinkerId]=e.anchors[0].id;

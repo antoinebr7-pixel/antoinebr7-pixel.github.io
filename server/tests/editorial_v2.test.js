@@ -9,7 +9,7 @@ const decision=(r,d)=>evaluate(r,d,news);
 const checks={grounding:{pass:true,certaintyPreserved:true,reason:'Event reported',evidence:'A documented event.'},scope:{pass:true,mode:'direct',mechanism:'Voting records preferences',boundary:'Private preferences may differ',reason:'Original domain'},blindSpot:{pass:true,fit:'challenges',reply:'Strongest defense',reason:'Constraint remains'}};
 const review={passageKey:'primary',passageReason:'persistence',checks,scores:{fidelity:95,relevance:95,accuracy:95,originality:90,counterargument:90,writing:95},
   claims:[{claim:'Example',type:'article',support:'excerpt',supported:true}],criticalFailures:[],objections:[]};
-const draft={headline:'These six words test the mechanism',idea:'A dispute arose. Courts intervened.\n\nAn idea.',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
+const draft={keyConcepts:['event'],headline:'These six words test the mechanism',idea:'A dispute arose. Courts intervened.\n\nAn idea.',application:'This application tests an event.',objection:'A competing explanation.',stickyNote:'What would change this judgment?',work:'Ethics'};
 test('catalog is complete and unique',()=>{
   assert.equal(Object.keys(profiles).length,71);
   assert.throws(()=>profilesFor([...THINKERS,THINKERS[0]]));
@@ -31,8 +31,8 @@ test('mandatory passages and parallels require reviewed provenance',()=>{
 });
 const news={id:'demo',articleExcerpt:'A documented event.'};
 const candidates=['aristotle','plato','john_locke','david_hume'].map((id,i)=>({
-  id,role:i===3?'blindsided':'recommended',reason:'A specific reason',hook:id,
-  mechanism:99-i*8,specificity:95,originality:92,contrast:94
+  id,steps:[[1],[1,2],[2,3],[3]][i],human:i<2,role:i===3?'blindsided':'recommended',reason:'A specific reason',hook:id,
+  mechanism:[99,94,75,90][i],specificity:95,originality:92,contrast:94
 }));
 function writeFixture(x) {
   return {...draft,work:x.passages[0].work,headline:'These six words test the mechanism of '+x.hook,
@@ -40,11 +40,12 @@ function writeFixture(x) {
 }
 function critique(x) { return {...review,passageKey:x.passages[0].key}; }
 function logicPass(x) {
-  return {pass:true,complete:true,tests:[{thinkerId:x.essays[0].thinkerId,outcome:x.counterevidence,
-    claimed:'inconclusive',expected:'inconclusive',reason:'The vote cannot establish intent.'}]};
+  return {pass:true,complete:true,tests:Object.entries(x.watch).map(([direction,outcome])=>({
+    thinkerId:x.essays[0].thinkerId,outcome,claimed:direction,expected:direction,reason:'Checks the prediction.'
+  }))};
 }
 function comparison(x) {
-  return {counterevidence:'Check the vote.',sharedBlindSpot:'Absent voters.',
+  return {watch:{supports:'Check the vote.',weakens:'Check the abstentions.'},sharedBlindSpot:'Absent voters.',
     cards:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.stickyNote]))};
 }
 function simulation(reject,options=candidates) {
@@ -52,7 +53,7 @@ function simulation(reject,options=candidates) {
   const ask=async(stage,x)=>{
     calls++;
     if(stage==='logicReview') return logicPass(x);
-    if(stage==='route') return {newsSummary:'Summary',candidates:options};
+    if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates:options};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return reject(x)?{...review,objections:[{requiredChange:'revise'}]}:critique(x);
     return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
@@ -101,7 +102,7 @@ test('comparison retries reuse approved readings and stop after three attempts',
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
       if(stage==='logicReview') return logicPass(x);
-      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
       const anchors=succeed && x.feedback ? Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]])) : {};
@@ -121,7 +122,7 @@ test('repair incomplete trio before drafting or withhold without spending on ess
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
       if(stage==='logicReview') return logicPass(x);
-      if(stage==='route') return {newsSummary:'Summary',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,2)};
+      if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates:x.feedback && repair?[candidates[3]]:candidates.slice(0,2)};
       if(stage==='writer') return {...writeFixture(x)};
       if(stage==='critic') return critique(x);
       return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.reading[1]]))};
@@ -167,14 +168,14 @@ test('a failed blind spot reaches the writer and requires a second review',async
   const failed={...checks,blindSpot:{pass:false,reason:'Opacity alone is insufficient',reply:'Outputs remain testable'}};
   const result=await compose({...news,title:'Oversight'},[],async(stage,x)=>{
     if(stage==='logicReview') return logicPass(x);
-    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
     if(stage==='writer'){
       if(x.feedback){
         assert.deepEqual(x.feedback.checks,failed);
         assert.match(x.feedback.issues,/blindSpot/);
         rewrites++;
       }
-      return {...writeFixture(x),application:x.feedback?'Correction may come too late.':draft.application};
+      return {...writeFixture(x),keyConcepts:[x.feedback?'Correction':'event'],application:x.feedback?'Correction may come too late.':draft.application};
     }
     if(stage==='critic'){
       if(x.role==='blindsided'){
@@ -195,7 +196,7 @@ test('evidence repairs reuse essays and invented evidence still fails',async()=>
     let writes=0,repairs=0;
     const result=await compose(news,[],async(stage,x)=>{
       if(stage==='logicReview') return logicPass(x);
-      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
       if(stage==='writer'){writes++;return {...writeFixture(x)};}
       if(stage==='critic') return {...critique(x),checks:{...checks,grounding:{...checks.grounding,evidence:''}}};
       if(stage==='evidence'){repairs++;return {evidence:valid?news.articleExcerpt:'This is invented.'};}
@@ -230,7 +231,7 @@ test('approved slots survive an interrupted story and expire on source change',a
   let drafts=0,fail=true;
   const ask=async(stage,x)=>{
     if(stage==='logicReview') return logicPass(x);
-    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
     if(stage==='writer'){
       if(++drafts===2 && fail) throw Error('interrupted');
       return {...writeFixture(x)};
@@ -250,7 +251,7 @@ test('comparison accepts numbered passages only from each finished essay',async(
   let comparisons=0;
   const result=await compose(news,[],async(stage,x)=>{
     if(stage==='logicReview') return logicPass(x);
-    if(stage==='route') return {newsSummary:'Summary',candidates};
+    if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
     if(stage==='writer') return {...writeFixture(x)};
     if(stage==='critic') return critique(x);
     comparisons++;
@@ -275,7 +276,7 @@ test('punchy headlines are flexible and exact copy failures are reported',async(
   const result=finalize('baruch_spinoza',{...draft,
     headline:'Power outlives the gate',
     idea:'Rome faced uncertainty.\n\nInstitutions endure through shared practices.',
-    application:'A decision was made. A vote followed. One objection arose. The council responded. The outcome remained uncertain.',
+    keyConcepts:['decision'],application:'A decision was made. A vote followed. One objection arose. The council responded. The outcome remained uncertain.',
     stickyNote:'We should ask what makes the decision endure.'
   },review,[]);
   assert.ok(result);
@@ -313,7 +314,7 @@ test('a technically failed senior review uses the initial critique and still req
     const ask=async(stage,x)=>{
       stages.push([stage,x.hook]);
       if(stage==='logicReview') return logicPass(x);
-      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
       if(stage==='writer') {
         if(x.hook==='aristotle' && x.feedback)
           assert.match(x.feedback.issues,/accuracy/);
@@ -369,7 +370,7 @@ test('reversed inference repairs only the evidence and withholds if still wrong'
     const stages=[];
     const result=await compose(news,[],async(stage,x)=>{
       stages.push(stage);
-      if(stage==='route') return {newsSummary:'Summary',candidates};
+      if(stage==='route') return {englishTitle:'A council votes',structure:'chain',newsSummary:'A council met. Members voted.',candidates};
       if(stage==='writer'){
         assert.ok(x.passages.every(p=>p.chapter && p.concepts.length));
         return writeFixture(x);
@@ -377,10 +378,10 @@ test('reversed inference repairs only the evidence and withholds if still wrong'
       if(stage==='critic') return critique(x);
       if(stage==='logicReview'){
         const r=logicPass(x);
-        if(!recover || x.counterevidence==='Check the vote.') r.tests[0].claimed='supports';
+        if(!recover || x.watch.supports==='Check the vote.') r.tests[0].claimed='weakens';
         return r;
       }
-      if(stage==='repairEvidence') return {counterevidence:'A public vote alone cannot reveal private motives.',disagreement:'Discard this.'};
+      if(stage==='repairEvidence') return {watch:{supports:'Participation rises.',weakens:'Participation falls.'},disagreement:'Discard this.'};
       return {...comparison(x),relationship:'levels',disagreement:lesson,anchors:Object.fromEntries(x.essays.map(e=>[e.thinkerId,e.anchors[0].id]))};
     });
     assert.equal(!!result,recover);

@@ -1,3 +1,4 @@
+import {domains,structures,preferredStructure,planTrio,complete,appliedTags,directionsChecked} from './editorial_v3.js';
 import { createHash } from 'node:crypto';
 import { lite, flash, BudgetStop } from './editorial_budget.js';
 import { THINKER_MAP } from '../config/thinkers.js';
@@ -8,8 +9,8 @@ import { callLlmJson, usageContext } from './llm_client.js';
 import * as prompts from '../prompts/editorial_v2.js';
 import { setTimeout as wait } from 'node:timers/promises';
 
-export const version = process.env.EDITORIAL_ENGINE_VERSION || 'v2';
-if (!['v1','v2'].includes(version)) throw Error('Unknown editorial version');
+export const version = process.env.EDITORIAL_ENGINE_VERSION || 'v3';
+if (!['v1','v3'].includes(version)) throw Error('Unknown editorial version');
 const rubric = /\b(?:the vulnerable assumption is|the constraint remaining|the shared mechanism is|the analogy hits a firm boundary|what remains unknown from the reporting|(?:his|her|their) reply:)/i;
 const clean = s => typeof s === 'string' && s.trim().length > 0 && !rubric.test(s) && !/https?:|www\.|[“”"]/i.test(s);
 const score = n => Number.isFinite(n) && n>=0 && n<=100;
@@ -66,6 +67,8 @@ function shortlist(candidates,recent,trace) {
     let reason;
     if (!c || !Object.hasOwn(profiles,c.id)) reason='unknown_profile';
     else if (!['recommended','blindsided'].includes(c.role)) reason='invalid_role';
+    else if (!Array.isArray(c.steps) || !c.steps.some(n=>[1,2,3].includes(n)) ||
+      typeof c.human!=='boolean' || !domains[c.id]) reason='missing_position_or_domain';
     else if (!clean(c.reason) || !clean(c.hook)) reason='invalid_copy';
     else if (![c.mechanism,c.specificity,c.originality,c.contrast].every(score)) reason='invalid_scores';
     else if (c.mechanism<70) reason='mechanism';
@@ -82,7 +85,7 @@ function shortlist(candidates,recent,trace) {
 }
 
 function registry(id) {
-  return candidatesFor(id).filter(p=>p.text.trim().split(/\s+/).length>=6 && p.url?.startsWith('https://'))
+  return candidatesFor(id).filter(p=>complete(p.chapter) && complete(p.work) && p.text.trim().split(/\s+/).length>=6 && p.url?.startsWith('https://'))
     .map(({key,work,chapter,concepts,text})=>({key,work,chapter,concepts,text,verified:true}));
 }
 const segmenter = new Intl.Segmenter('en',{granularity:'sentence'});
@@ -122,6 +125,7 @@ export function copyIssues(d,prior=[]) {
   if(issues.length) return issues;
   const words=d.headline.trim().split(/\s+/).filter(w=>/\p{L}|\d/u.test(w)).length;
   const idea=blocks(d.idea);
+  if(count(d.headline)!==1 || fields.some(k=>!complete(d[k]))) issues.push('unfinished_copy_or_multiple_headlines');
   if(words<4 || words>12) issues.push('headline_word_count (4–12)');
   if(idea.length<2) issues.push('idea_needs_separate_historical_and_concept_paragraphs');
   if(count(idea[0])<1 || count(idea[0])>3) issues.push('historical_opening_sentence_count (1–3)');
@@ -144,7 +148,8 @@ function correctedCopy(draft,review){
 }
 function finalIssues(id,d,review,prior){
   const invalid=copyIssues(d,prior);
-  if(!registry(id).some(p=>p.work===d.work)) invalid.push('unverified_work');
+  if(!appliedTags(d)) invalid.push('keyConcepts must contain 1–2 concepts used verbatim in application');
+  if(!registry(id).some(p=>p.work===d.work && p.key===review.passageKey)) invalid.push('unverified_work');
   const passage=passageFor(id,review.passageKey,[d.work]);
   if(!nonempty(review.passageReason) || !passage || passage.text.trim().split(/\s+/).length<6) invalid.push('missing_verified_passage');
   return invalid;
@@ -152,7 +157,7 @@ function finalIssues(id,d,review,prior){
 export function finalize(id,draft,review,refs,prior=[]) {
   const d=correctedCopy(draft,review);
   if(finalIssues(id,d,review,prior).length) return null;
-  const out = {thinkerId:id,editorialVersion:'v2',headline:d.headline,textsReferenced:[d.work],
+  const out = {thinkerId:id,editorialVersion:'v3',keyConcepts:appliedTags(d),headline:d.headline,textsReferenced:[d.work],
     reading:[d.idea,d.application],stickyNote:d.stickyNote,
     blindsidedNote:{heading:'Where this interpretation could fail',text:d.objection}};
   const passage=passageFor(id,review.passageKey,[d.work]);
@@ -205,6 +210,7 @@ async function write(candidate,context,ask,trace) {
     const draft=normalizeCopy(await ask('writer',{...input,feedback}));
     const log=(stage,details)=>trace({stage,id,role,attempt:attempt+1,...details});
     const invalid=copyIssues(draft,context.priorAngles);
+    if(!appliedTags(draft)) invalid.push('keyConcepts: use 1–2 exact phrases from application');
     if (!profile.works.includes(draft?.work)) invalid.push('work');
     if (invalid.length) {
       log('writer',{reason:'invalid_fields',invalid});
@@ -265,7 +271,7 @@ export function validLogic(review,paragraph,essays) {
       directions.includes(t.claimed) && t.claimed===t.expected);
 }
 
-const directory=Object.entries(profiles).map(([id,p])=>[id,p.name,p.centralQuestion]);
+const directory=Object.entries(profiles).map(([id,p])=>[id,p.name,p.centralQuestion,domains[id]]);
 export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   function stop(stage,reason,details={}) {
     trace({stage,reason,...details});
@@ -275,55 +281,57 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   if (!articleExcerpt.trim() && !factBrief.trim()) return stop('grounding','no_evidence');
   const refs=[];
   if (articleExcerpt && /^https:\/\//.test(url) && URL.canParse(url)) refs.push({sourceId:0,url,excerpt:articleExcerpt});
-  const source={title,articleExcerpt,factBrief,snippet,refs};
-  const fingerprint=createHash('sha256').update('royalhare-2').update(JSON.stringify(source)).digest('hex');
+  const source={title,publisher:news.source,articleExcerpt,factBrief,snippet,refs};
+  const fingerprint=createHash('sha256').update('royalhare-3').update(JSON.stringify(source)).digest('hex');
   if(checkpoint.fingerprint!==fingerprint) {
     Object.assign(checkpoint,{fingerprint,route:null,pool:[],approved:{}});
   }
   let {route,pool}=checkpoint;
   let feedback;
-  const distinct=(a,b)=>a.id!==b.id && a.hook.trim().toLowerCase()!==b.hook.trim().toLowerCase();
-  const canLead=(a,items)=>a.role==='recommended' &&
-    items.some(b=>b.role==='recommended' && distinct(a,b) &&
-      items.some(c=>distinct(a,c) && distinct(b,c)));
+  const recent_thinkers=[...new Set(recent.slice(0,3).flatMap(s=>s.thinkerIds||[]))];
+  const preferred=preferredStructure(recent);
   for(let attempt=1;!checkpoint.route && attempt<=2;attempt++) {
-    const batch=await ask('route',{directory,...source,feedback});
-    if(!clean(batch?.newsSummary) || !Array.isArray(batch.candidates))
-      return stop('route','invalid_summary_or_candidates');
+    const batch=await ask('route',{directory,recent_thinkers,preferred,structures,...source,feedback});
+    if(!clean(batch?.newsSummary) || !complete(batch.newsSummary) || count(batch.newsSummary)!==2 ||
+       !clean(batch.englishTitle) || !complete(batch.englishTitle) ||
+       !Object.hasOwn(structures,batch.structure) || (route && batch.structure!==route.structure) ||
+       !Array.isArray(batch.candidates)) {
+      if(attempt===2) return stop('route','invalid_summary_or_candidates');
+      feedback={...feedback,repair:'Supply a complete English title, two sentences of summary, structure and candidates.'};
+      continue;
+    }
     route ??= batch;
-    pool=pool.concat(shortlist(batch.candidates,recent,trace)).sort((a,b)=>b.rank-a.rank);
+    pool=pool.concat(shortlist(batch.candidates.slice(0,8),recent,trace)).sort((a,b)=>b.rank-a.rank);
     const recommended=pool.filter(c=>c.role==='recommended').length;
     const blindsided=pool.filter(c=>c.role==='blindsided').length;
     trace({stage:'route',attempt,proposed:batch.candidates.length,eligible:pool.length,recommended,blindsided});
-    if(pool.some(a=>canLead(a,pool))) break;
+    if(planTrio(pool,recent)) break;
     if(attempt===2) return stop('route','incomplete_trio');
-    feedback={newsSummary:route.newsSummary,excludeIds:pool.map(c=>c.id),
-      needed:recommended<2?'recommended':'distinct thinkers and concepts'};
+    feedback={structure:route.structure,newsSummary:route.newsSummary,existing:pool.map(({id,steps,human})=>({id,steps,human})),
+      needed:recommended<2?'recommended':'three distinct domains with steps 1,2,3 and at least one everyday human angle'};
   }
   Object.assign(checkpoint,{route,pool});
   // Resume only approved slots against identical source material and the same shortlist.
-  pool=[...pool].sort((a,b)=>Number(!!checkpoint.approved[b.id])-Number(!!checkpoint.approved[a.id]));
-  const selection={editorialVersion:'v2',newsSummary:route.newsSummary,recommended:[]};
-  const readings={},used=new Set(),essays=[];
-  for(const role of ['recommended','recommended','third']) {
+  const selection={editorialVersion:'v3',englishTitle:route.englishTitle.trim(),structure:route.structure,
+    newsSummary:route.newsSummary,recommended:[]};
+  const readings={},used=new Set(),essays=[],prefix=[];
+  for(const role of structures[route.structure]) {
     let accepted=false;
     for(let n=0;n<2;n++) {
-      const available=pool.filter(p=>!used.has(p.id) &&
-        selection.recommended.every(x=>distinct(p,{id:x.thinkerId,hook:x.hook})));
-      // Prefer a vetted challenge. A replacement must pass its own review.
-      const pick=role==='third'
-        ? (available.find(p=>checkpoint.approved[p.id]) ??
-           available.find(p=>p.role==='blindsided') ?? available[0])
-        : available.find(p=>p.role==='recommended' && (essays.length===0
-          ? canLead(p,available) : available.some(q=>distinct(p,q))));
+      const plan=planTrio(pool,recent,prefix,used,checkpoint.approved);
+      const pick=plan?.[prefix.length];
       if (!pick) return stop('route','no_distinct_candidate',{role,completed:essays.length});
       used.add(pick.id);
-      let reading=checkpoint.approved[pick.id];
+      const position=prefix.length+1;
+      const saved=checkpoint.approved[pick.id];
+      let reading=saved?.position===position ? saved : null;
       if(reading) trace({stage:'writer',reason:'reuse_approved',id:pick.id});
       else {
         try {
           const priorAngles=essays.map(e=>({headline:e.headline,angle:e.stickyNote,counterargument:e.blindsidedNote.text,application:e.reading[1].slice(0,450)}));
-          reading=await write(pick,{...source,newsSummary:route.newsSummary,priorAngles},ask,trace);
+          const dialogue=plan.map(({id,reason,human},i)=>({id,reason,human,task:structures[route.structure][i]}));
+          reading=await write(pick,{...source,englishTitle:selection.englishTitle,newsSummary:route.newsSummary,
+            dialogue,task:role,human:pick.human,priorAngles},ask,trace);
         } catch(error) {
           if(!(error instanceof ProviderFailure)) throw error;
           trace({stage:'writer',reason:'candidate_unavailable',id:pick.id,completed:essays.length});
@@ -331,8 +339,10 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
         }
       }
       if (!reading) continue;
+      prefix.push(pick);
+      reading.position=position;
       const {name,lifespan,discipline,country,school,isPolymath,isGiant,portrait}=THINKER_MAP[pick.id];
-      const meta={thinkerId:pick.id,name,lifespan,discipline,country,school,isPolymath,isGiant,portrait,hook:pick.hook};
+      const meta={thinkerId:pick.id,domain:domains[pick.id],name,lifespan,discipline,country,school,isPolymath,isGiant,portrait,hook:pick.hook};
       if(pick.role==='recommended') selection.recommended.push({...meta,whySelected:pick.reason});
       else selection.blindsided={...meta,whyBlindsided:pick.reason};
       readings[news.id+':'+pick.id]=reading;
@@ -349,17 +359,22 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   let c,comparisonFeedback;
   for(let attempt=1;attempt<=3;attempt++) {
     const repairOnly=!!comparisonFeedback?.previous;
-    const response=await ask(repairOnly?'repairEvidence':'comparison',{title,essays:comparisonEssays,feedback:comparisonFeedback});
-    c=repairOnly ? {...c,counterevidence:response?.counterevidence} : response;
+    const response=await ask(repairOnly?'repairEvidence':'comparison',{title:selection.englishTitle,structure:route.structure,essays:comparisonEssays,feedback:comparisonFeedback});
+    c=repairOnly ? {...c,watch:response?.watch} : response;
     const invalid=[];
     if (!['competing','complementary','levels','limitation'].includes(c?.relationship)) invalid.push('relationship');
-    for (const key of ['disagreement','counterevidence','sharedBlindSpot'])
-      if (!clean(c?.[key])) invalid.push(key);
+    for (const key of ['disagreement','sharedBlindSpot'])
+      if (!clean(c?.[key]) || !complete(c[key])) invalid.push(key);
     if(!validSynthesis(c?.disagreement)) invalid.push('disagreement: one 45–75 word paragraph, no repeated sentences, first-person voices or roleplay');
+    if(clean(c?.disagreement) && [...segmenter.segment(c.disagreement)][0].segment.trim().split(/\s+/).length>30)
+      invalid.push('open with one sentence of at most 30 words');
+    const watch=c?.watch;
+    if(!['supports','weakens'].every(k=>clean(watch?.[k]) && complete(watch[k]) && count(watch[k])===1)
+       || same(watch.supports,watch.weakens)) invalid.push('watch.supports and watch.weakens: two distinct single sentences');
     const cards=[];
     for(const e of comparisonEssays) {
       const card=c?.cards?.[e.thinkerId];
-      if (!clean(card) || count(card)!==1 || cards.some(x=>same(x,card))) invalid.push('cards.'+e.thinkerId);
+      if (!clean(card) || !complete(card) || count(card)!==1 || cards.some(x=>same(x,card))) invalid.push('cards.'+e.thinkerId);
       else cards.push(card);
       const choice=c?.anchors?.[e.thinkerId];
       const anchor=e.anchors.find(a=>a.id===choice)?.text ?? choice;
@@ -367,15 +382,16 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
         invalid.push('anchors.'+e.thinkerId);
     }
     if(!invalid.length) {
-      const logic=await ask('logicReview',{counterevidence:c.counterevidence,
+      c.counterevidence=watch.supports+' '+watch.weakens;
+      const logic=await ask('logicReview',{counterevidence:c.counterevidence,watch,
         essays:essays.map(({thinkerId,name,reading,blindsidedNote})=>({
           thinkerId,name,idea:reading[0],application:reading[1],limit:blindsidedNote.text
         }))});
-      if(validLogic(logic,c.counterevidence,essays)) break;
+      if(validLogic(logic,c.counterevidence,essays) && directionsChecked(logic,watch)) break;
       const mismatch=Array.isArray(logic?.tests) ? logic.tests.find(t=>t?.claimed!==t?.expected) : undefined;
       const advice=[logic?.repair,mismatch?.reason].filter(nonempty).join(' ').slice(0,400);
       comparisonFeedback={invalid:['counterevidence'],previous:c.counterevidence,advice,
-        instruction:'Return only {counterevidence} with the corrected reasoning. Keep the rest unchanged.'};
+        instruction:'Return only {watch:{supports,weakens}} with the corrected reasoning. Keep the rest unchanged.'};
       trace({stage:'logicReview',attempt,reason:'unverified_or_inconsistent'});
       if(attempt===3) return stop('comparison','logic_retries_exhausted');
       continue;
@@ -388,6 +404,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     pick.hook=readings[news.id+':'+pick.thinkerId].headline;
     pick[pick===selection.blindsided?'whyBlindsided':'whySelected']=c.cards[pick.thinkerId];
   }
+  selection.watch={supports:c.watch.supports,weakens:c.watch.weakens};
   selection.relationship=c.relationship;
   selection.disagreement=c.disagreement;
   for(const k of ['counterevidence','sharedBlindSpot']) if(clean(c[k])) selection[k]=c[k];

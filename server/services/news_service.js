@@ -34,6 +34,10 @@ const FEED_BUCKETS = [
     ...['culture','societe'].map(section=>['Culture','Courrier International','https://www.courrierinternational.com/feed/rubrique/'+section+'/rss.xml']),
     ['International','Courrier International','https://www.courrierinternational.com/feed/all/rss.xml'],
     ['International','Le Monde','https://www.lemonde.fr/international/rss_full.xml'],
+    ['International','Rappler','https://www.rappler.com/feed/'],
+    ['International','Premium Times','https://www.premiumtimesng.com/feed'],
+    ['International','Agência Pública','https://apublica.org/feed/'],
+    ['International','Global Voices','https://globalvoices.org/feed/'],
     ['International','Rest of World','https://restofworld.org/feed/'],
     ['International','Al Jazeera','https://www.aljazeera.com/xml/rss/all.xml'],
     ...['africa','asia','latin_america','middle_east'].map(region=>['International','BBC News','https://feeds.bbci.co.uk/news/world/'+region+'/rss.xml']),
@@ -473,7 +477,7 @@ function splitTitleAndPublisher(rawTitle, explicitSource, defaultSource = 'News 
     const candidateHead = title.slice(0, lastDashIdx).trim();
     const candidatePub = title.slice(lastDashIdx + 3).trim();
     if (candidatePub && candidatePub.length <= 64) {
-      if (!sourceClean || candidatePub.toLowerCase() === sourceClean.toLowerCase()) {
+      if (candidatePub.toLowerCase() === (sourceClean || defaultSource).toLowerCase()) {
         return {
           title: candidateHead,
           source: sourceClean || candidatePub,

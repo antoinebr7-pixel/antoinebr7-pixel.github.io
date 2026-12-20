@@ -85,7 +85,7 @@ export default function ThinkerReadingPane({
 
   const isBlindsided = activeRole === 'blindsided' && !selection?.thirdPerspective;
   const isHighRetention = Boolean(reading?.stickyNote);
-  const v2 = reading?.editorialVersion === 'v2';
+  const v2 = ['v2','v3'].includes(reading?.editorialVersion);
   const hasModernTwist = Boolean(reading?.modernTwist?.text);
   const latestStep = readingSteps[readingSteps.length - 1];
 

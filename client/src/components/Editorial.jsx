@@ -17,13 +17,17 @@ export const concepts = [
 ];
 
 export function Debate({ selection }) {
-  const v2 = selection.editorialVersion === 'v2';
+  const v2 = ['v2','v3'].includes(selection.editorialVersion);
   const { disagreement, counterevidence, historicalParallel } = selection;
   if (!disagreement && !counterevidence && !historicalParallel && !selection.sharedBlindSpot) return null;
   return (
     <section className="debate" aria-label="Compare the interpretations">
-      {disagreement && <><h2>In dialogue</h2><p>{disagreement}</p></>}
-      {counterevidence && <details open={v2 || undefined}><summary>Developments to watch</summary><p>{counterevidence}</p></details>}
+      {selection.editorialVersion !== 'v3' && disagreement && <><h2>In dialogue</h2><p>{disagreement}</p></>}
+      {counterevidence && <details open={v2 || undefined}><summary>Developments to watch</summary>{
+        selection.watch ? <>
+          <p><strong>Would support</strong> · {selection.watch.supports}</p>
+          <p><strong>Would weaken</strong> · {selection.watch.weakens}</p>
+        </> : <p>{counterevidence}</p>}</details>}
       {v2 && selection.sharedBlindSpot && <details open><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
       {historicalParallel && <details><summary>Historical parallel</summary><p>{historicalParallel} {selection.parallelUrl?.startsWith("https://") && <a href={selection.parallelUrl} target="_blank" rel="noreferrer">Source</a>}</p></details>}
     </section>
@@ -51,7 +55,7 @@ export function Methodology({ onBack }) {
       <h2>What happened?</h2>
       <p>Royalhare collects headlines from publisher feeds and groups similar stories. Its editorial desk favors consequential developments, lasting changes, and genuine questions about human life and institutions over routine updates or sensational headlines. It may use an article excerpt, web search or related coverage for context. Sometimes only a headline and introduction are available. The source link leads to the publisher.</p>
       <h2>Why these thinkers?</h2>
-      <p>An AI model compares the story with ideas from the Royalhare directory. It picks two thinkers whose ideas help explain the event and a third whose assumptions the event challenges. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
+      <p>An AI model compares the story with ideas from the Royalhare directory. For new editions it selects three different fields, including one perspective on everyday consequences. The essays trace a chain of events, compare rival explanations or connect individual choices to wider effects. If the model is unavailable, the live reader can use a simpler rule-based selection.</p>
       <h2>Where does interpretation begin?</h2>
       <p>Royalhare uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
       <h2>How are quotations checked?</h2>
