@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T03:57:51.482Z",
+  "generatedAt": "2026-12-20T05:19:22.570Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 5,
-  "totalStories": 150,
+  "lastRefreshAdded": 1,
+  "totalStories": 151,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "thomas_schelling",
+    "michel_serres",
+    "john_stuart_mill",
     "john_locke",
     "niccolo_machiavelli",
     "albert_hirschman",
@@ -27,7 +30,6 @@
     "karl_popper",
     "rene_girard",
     "ibn_khaldun",
-    "thomas_schelling",
     "marcel_mauss",
     "daniel_kahneman",
     "ester_boserup",
@@ -48,7 +50,6 @@
     "laozi",
     "david_hume",
     "nagarjuna",
-    "john_stuart_mill",
     "plato",
     "thomas_aquinas",
     "john_rawls",
@@ -67,6 +68,26 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "thomas_schelling": [
+      "news_6a70e6fd2eeb",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_4aeeb1e36c83"
+    ],
+    "michel_serres": [
+      "news_6a70e6fd2eeb"
+    ],
+    "john_stuart_mill": [
+      "news_6a70e6fd2eeb",
+      "news_265688612e7d",
+      "news_e2fba54385df",
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
     "john_locke": [
       "news_e60af591080b",
       "news_7221fad8dffe",
@@ -296,11 +317,6 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
-    "thomas_schelling": [
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_4aeeb1e36c83"
-    ],
     "marcel_mauss": [
       "news_aacb1c1ec0f6"
     ],
@@ -473,16 +489,6 @@
       "news_747527e5b3eb",
       "news_02c2637af5a5"
     ],
-    "john_stuart_mill": [
-      "news_265688612e7d",
-      "news_e2fba54385df",
-      "news_8067c6c3f340",
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "plato": [
       "news_c82eef00548e",
       "news_f0e1c23f0868",
@@ -623,6 +629,31 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_6a70e6fd2eeb",
+      "title": "In Space, the Acceleration of the Star Wars: Everyone is Flexing Their Muscles",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/20/dans-l-espace-l-acceleration-de-la-guerre-des-etoiles-tout-le-monde-montre-ses-muscles_6823687_3210.html",
+      "publishedAt": "2026-12-20T05:00:47.000Z",
+      "addedAt": "2026-12-20T05:19:22.570Z",
+      "snippet": "Major powers are shifting from militarizing space to weaponizing it by developing tools to jam or spy on satellites. The 2022 cyberattack on the Viasat satellite network during the Ukraine invasion demonstrates how critical space infrastructure has become a primary target for paralyzing adversaries.",
+      "category": "World",
+      "editorial": {
+        "theme": "power",
+        "topic": "space-militarization",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "chain"
+      },
+      "editorialEvent": "space-militarization-escalation",
+      "thinkerIds": [
+        "thomas_schelling",
+        "michel_serres",
+        "john_stuart_mill"
+      ]
+    },
     {
       "id": "news_e60af591080b",
       "title": "Trump Family’s Emirati Business Partner Accused of Getting a Leg Up in Fight for Venezuelan Gold Mine",
@@ -3001,9 +3032,217 @@
     }
   ],
   "editorialBudget": {
-    "pending": {},
+    "pending": {
+      "news_352ac15eac8c": {
+        "expires": 1797830423481,
+        "fingerprint": "34a8098ea829c92c4c9ac635ea81f9b26c001560b483085cdffc12c1a9d4c0ff",
+        "route": {
+          "englishTitle": "Living with young offenders in a German open prison",
+          "newsSummary": "The Seehaus program in Germany allows young offenders to serve sentences in a family-style environment rather than a conventional prison. While advocates report lower reoffending rates, the model faces political resistance and has struggled to expand beyond two sites.",
+          "tension": "Does rehabilitation require the strict isolation of traditional punishment, or does immersion in domestic responsibility provide a more effective deterrent?",
+          "structure": "chain",
+          "candidates": [
+            {
+              "id": "aristotle",
+              "role": "recommended",
+              "hook": "Virtue is built through repeated daily practice.",
+              "reason": "Aristotle argues that moral character is formed by habituation. By placing offenders in a domestic setting, the program forces them to practice social cooperation and responsibility, which are necessary for virtuous living.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 70,
+              "originality": 60,
+              "contrast": 75
+            },
+            {
+              "id": "erving_goffman",
+              "role": "recommended",
+              "hook": "Total institutions strip away the individual self.",
+              "reason": "Goffman describes how prisons act as total institutions that isolate individuals from society, often hindering their ability to function outside. Seehaus attempts to avoid this by maintaining a domestic, non-isolated environment.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 90,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 85
+            },
+            {
+              "id": "jane_jacobs",
+              "role": "recommended",
+              "hook": "Informal social networks maintain order better than force.",
+              "reason": "Jacobs emphasizes that safety and order in communities arise from informal, everyday interactions rather than top-down policing. Seehaus replaces institutional surveillance with the natural oversight of a family structure.",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "blindsided",
+              "hook": "Security requires the visible threat of force.",
+              "reason": "Hobbes assumes that without the constant, visible threat of sovereign power, individuals will revert to disorder. The assumption is that only fear of severe punishment prevents crime, which struggles to explain why offenders in an open, low-security environment might choose to comply.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 90
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Discipline shifts from the body to the soul.",
+              "reason": "Foucault observes that modern punishment seeks to normalize behavior through constant observation. Seehaus represents a shift where the domestic environment itself becomes the tool for internalizing social norms.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Solidarity is the foundation of social stability.",
+              "reason": "Ibn Khaldun argues that social cohesion is necessary for any group to function. The Seehaus model attempts to build this cohesion by integrating offenders into a family unit, fostering a sense of belonging that replaces criminal subcultures.",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 60,
+              "originality": 75,
+              "contrast": 80
+            }
+          ]
+        },
+        "pool": [
+          {
+            "id": "erving_goffman",
+            "role": "recommended",
+            "hook": "Total institutions strip away the individual self.",
+            "reason": "Goffman describes how prisons act as total institutions that isolate individuals from society, often hindering their ability to function outside. Seehaus attempts to avoid this by maintaining a domestic, non-isolated environment.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 90,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 79.83159196903539
+          },
+          {
+            "id": "aristotle",
+            "role": "recommended",
+            "hook": "Virtue is built through repeated daily practice.",
+            "reason": "Aristotle argues that moral character is formed by habituation. By placing offenders in a domestic setting, the program forces them to practice social cooperation and responsibility, which are necessary for virtuous living.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 60,
+            "contrast": 75,
+            "rank": 79.02498598152455
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "blindsided",
+            "hook": "Security requires the visible threat of force.",
+            "reason": "Hobbes assumes that without the constant, visible threat of sovereign power, individuals will revert to disorder. The assumption is that only fear of severe punishment prevents crime, which struggles to explain why offenders in an open, low-security environment might choose to comply.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 90,
+            "rank": 74.46874513510514
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Discipline shifts from the body to the soul.",
+            "reason": "Foucault observes that modern punishment seeks to normalize behavior through constant observation. Seehaus represents a shift where the domestic environment itself becomes the tool for internalizing social norms.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 71.75106327415978
+          }
+        ],
+        "approved": {
+          "erving_goffman": {
+            "thinkerId": "erving_goffman",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "definition of the situation",
+              "impression management"
+            ],
+            "headline": "A breakfast table demands a harder performance than a locked cell",
+            "textsReferenced": [
+              "The Presentation of Self in Everyday Life"
+            ],
+            "reading": [
+              "In the 1950s, Canadian sociologist Erving Goffman observed everyday workplaces and communities across Britain and North America, tracking how ordinary conversations hold social order together.\n\nHe noticed that whenever people meet, they read small cues to understand what kind of encounter is happening and what behavior is expected, establishing a shared *definition of the situation*. Participants then adjust their speech, posture, and manners to maintain a credible public role, a constant effort he called *impression management*. Change the setting and audience, and the required performance shifts completely.",
+              "At Seehaus, three young men serving criminal sentences drink morning coffee beside a five-year-old girl before heading to a carpentry workshop. Removing bars, locked doors, and uniforms alters the *definition of the situation* from a standoff with guards to an ordinary household routine.\n\nThat shift creates a demanding social incentive. In a conventional prison, projecting toughness or withdrawal can help an inmate navigate peers and officers. At a family table, the audience includes house parents and a young child who reportedly gets treated like a little sister.\n\nSustaining *impression management* here requires continuous politeness, self-control, and domestic cooperation from 8am onward.\n\nAdvocates call the open house tougher than regular prison because an unlocked door removes the passive script of confinement. When nobody forces compliance behind concrete walls, offenders must actively perform trustworthiness every hour to keep their place at the table."
+            ],
+            "stickyNote": "Changing the room changes the social role a person must work to sustain.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Selection bias rather than the household setting could explain why Seehaus reports lower reoffending rates. If officials only admit young men already motivated to cooperate and unlikely to flee an unlocked house, those participants might avoid future crime even after serving time in a conventional prison."
+            },
+            "passageKey": "royal1",
+            "position": 1
+          },
+          "aristotle": {
+            "thinkerId": "aristotle",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "habituation"
+            ],
+            "headline": "Can an open door train a habit that a cage cannot?",
+            "textsReferenced": [
+              "Nicomachean Ethics"
+            ],
+            "reading": [
+              "In fourth-century BCE Athens, Aristotle taught citizens at the Lyceum who debated whether good laws could shape trustworthy neighbors or merely punish bad deeds after the fact.\n\nHe argued in *Nicomachean Ethics* that moral character is built the way a builder or musician learns a craft: by performing the action repeatedly until a durable disposition, or *habituation*, forms. No lecture makes someone restrained or fair. Institutions train character by giving people real choices where restraint and cooperation must be practiced day after day.",
+              "When Debbie and Carsten moved into the Seehaus complex with their daughter, they accepted daily exposure to risk inside an attachable home while one spouse drew a salary. In exchange, the offenders gained a chance to practice self-government rather than passive obedience.\n\nAristotle’s *habituation* explains why advocates call an unlocked house tougher than a cell. Bars remove the choice to walk out or disrupt a child's routine, so an inmate rarely exercises restraint under ordinary conditions. Sharing a household and working in a carpentry shop require each young man to regulate his temper, keep hours, and treat a child gently when nobody forces his hand.\n\nNotice who absorbs the cost of that training. Residents who protested outside the facility and politicians demanding harsher penalties after a 2024 youth killing react to a visible gamble: neighbors and house parents carry the immediate vulnerability while offenders practice living freely."
+            ],
+            "stickyNote": "You cannot practice self-control in a room that makes every choice for you.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Vocational skills and post-release employability, rather than moral *habituation* inside a family routine, could drive any drop in reoffending that Seehaus reports. If conventional prisons offering equivalent carpentry apprenticeships and job placement achieved similar outcomes without live-in house parents, economic opportunity after release would outweigh domestic character training."
+            },
+            "passageKey": "q5",
+            "position": 2
+          }
+        }
+      }
+    },
     "day": "2026-12-19",
-    "spent": 2053174,
+    "spent": 2269403,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
@@ -3050,7 +3289,10 @@
       "6072b60338f89d2cdb3ad35b154e16746b3706544c30acf4822fdf7587d7553e": 1798314562585,
       "43e2a6bbea68c924124f516db4a179acab86c3b0374c0d3bd16c551f660e9e7b": 1798328657118,
       "b72ccfca91d7abc71e7f2ca94a99376ed6f349f98eda5ed8017d471a1e09325a": 1798328657118,
-      "f9133580b88b60d62cbf774cb60e8a4ef99a1f5adb5004ee90bf1c6dbf117f04": 1798328657118
+      "f9133580b88b60d62cbf774cb60e8a4ef99a1f5adb5004ee90bf1c6dbf117f04": 1798328657118,
+      "25ced7f5d796d5cd20acefef5442b9afdf2de1644d4b5ca6d15fbaa9fd92c978": 1798348756158,
+      "1f63028e5623db23d3545eba73916f4cfbb9ae9bd31bb97d5927e8a7a5de3272": 1798348756158,
+      "a38edf5224df5c445eafa3522343e5dfa67fb5079a7fd9ded49839516df29a76": 1798348756158
     }
   }
 }

@@ -1,0 +1,154 @@
+{
+  "story": {
+    "id": "news_6a70e6fd2eeb",
+    "title": "In Space, the Acceleration of the Star Wars: Everyone is Flexing Their Muscles",
+    "source": "Le Monde",
+    "url": "https://www.lemonde.fr/international/article/2026/12/20/dans-l-espace-l-acceleration-de-la-guerre-des-etoiles-tout-le-monde-montre-ses-muscles_6823687_3210.html",
+    "publishedAt": "2026-12-20T05:00:47.000Z",
+    "addedAt": "2026-12-20T05:19:22.570Z",
+    "snippet": "Major powers are shifting from militarizing space to weaponizing it by developing tools to jam or spy on satellites. The 2022 cyberattack on the Viasat satellite network during the Ukraine invasion demonstrates how critical space infrastructure has become a primary target for paralyzing adversaries.",
+    "category": "World",
+    "editorial": {
+      "theme": "power",
+      "topic": "space-militarization",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "structure": "chain"
+    },
+    "editorialEvent": "space-militarization-escalation",
+    "thinkerIds": [
+      "thomas_schelling",
+      "michel_serres",
+      "john_stuart_mill"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "In Space, the Acceleration of the Star Wars: Everyone is Flexing Their Muscles",
+    "structure": "chain",
+    "newsSummary": "Major powers are shifting from militarizing space to weaponizing it by developing tools to jam or spy on satellites. The 2022 cyberattack on the Viasat satellite network during the Ukraine invasion demonstrates how critical space infrastructure has become a primary target for paralyzing adversaries.",
+    "recommended": [
+      {
+        "thinkerId": "thomas_schelling",
+        "domain": "Strategy and politics",
+        "name": "Thomas Schelling",
+        "lifespan": "1921–2016",
+        "discipline": "Economics",
+        "country": "United States",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_schelling.jpg",
+        "hook": "Why better eyes in orbit tempt armies to strike first",
+        "whySelected": "Fragile yet indispensable orbital networks tempt nervous commanders to strike rival satellites first rather than risk total battlefield paralysis in a crisis."
+      },
+      {
+        "thinkerId": "michel_serres",
+        "domain": "Media and culture",
+        "name": "Michel Serres",
+        "lifespan": "1930–2019",
+        "discipline": "Media Studies",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/michel_serres.jpg",
+        "hook": "Cutting a signal builds a new network around the static",
+        "whySelected": "Jamming a battlefield network rarely ends communication; instead, interference forces armies to reroute signals and hands leverage to whoever supplies the detour."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "john_stuart_mill",
+      "domain": "Ethics and freedom",
+      "name": "John Stuart Mill",
+      "lifespan": "1806–1873",
+      "discipline": "Philosophy",
+      "country": "United Kingdom",
+      "school": "Enlightenment, Liberalism & Justice",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/john_stuart_mill.jpg",
+      "hook": "Sharing a signal with soldiers turns homes into collateral targets",
+      "whyBlindsided": "Dual-use commercial satellites collapse the boundary around private life, pulling peaceful broadband subscribers directly into military targets without their consent."
+    },
+    "watch": {
+      "supports": "If future crises begin with sudden cyberattacks on exposed satellites that rapidly pull additional private telecom firms into defense roles, Schelling's preemptive trap and Serres's rerouting shift would gain clear support.",
+      "weakens": "If sprawling constellations make disabling strikes futile and let militaries settle into low-level jamming against isolated defense partitions without crashing home routers, Schelling's first-strike pressure and Mill's civilian exposure would fade."
+    },
+    "relationship": "complementary",
+    "disagreement": "Schelling shows why fragile satellites invite opening strikes, Serres tracks how jamming pushes armies onto commercial detours, and Mill reveals how that shared hardware exposes private homes. An attack like the Viasat hack forces commanders onto private constellations like Starlink, defeating Mill's assumption that peaceful personal life can stay walled off from public defense. Whenever militaries rent everyday civilian infrastructure for survival, ordinary customers inherit wartime targets simply by logging on.",
+    "counterevidence": "If future crises begin with sudden cyberattacks on exposed satellites that rapidly pull additional private telecom firms into defense roles, Schelling's preemptive trap and Serres's rerouting shift would gain clear support. If sprawling constellations make disabling strikes futile and let militaries settle into low-level jamming against isolated defense partitions without crashing home routers, Schelling's first-strike pressure and Mill's civilian exposure would fade.",
+    "sharedBlindSpot": "None of the three essays examines the commercial incentives or legal obligations of private satellite executives who decide whether to accept military contracts without warning or compensating ordinary household subscribers."
+  },
+  "readings": {
+    "news_6a70e6fd2eeb:thomas_schelling": {
+      "thinkerId": "thomas_schelling",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "reciprocal fear of surprise attack"
+      ],
+      "headline": "Why better eyes in orbit tempt armies to strike first",
+      "textsReferenced": [
+        "Arms and Influence"
+      ],
+      "reading": [
+        "During the Cold War, American nuclear planners faced adversaries across oceans with bombers and missiles minutes away from launch. In 1966, Thomas Schelling examined how weapons shape decisions long before anyone pulls a trigger.\n\nHe observed that military tools can destabilize peace when they reward attacking early and stay fragile under attack. That trap generates a *reciprocal fear of surprise attack*. Even if neither rival wants war, each knows the other gains a massive advantage by striking first, pushing both toward preemptive action simply to avoid being blinded or disarmed.",
+        "Hours before Russian tanks crossed into Ukraine, military intelligence hackers crippled the Viasat KA-SAT network, severing Ukrainian battlefield communications. That opening move illustrates how modern commanders treat orbital networks.\n\nSatellites paired with fast data processing give armies unprecedented sight and precision, yet they remain exposed in predictable orbits or vulnerable ground links. When losing satellites paralyzes an entire force, any tools designed to approach, spy on, or jam rival spacecraft change peacetime incentives. A reciprocal fear of surprise attack takes hold in a crisis: if commanders suspect an opponent is preparing to blind their orbital sensors, waiting to confirm the attack risks total paralysis.\n\nFrench President Emmanuel Macron's warning that future wars will begin in space reflects this structural pressure. The more indispensable and exposed orbital eyes become, the harder it is for nervous rivals to wait out a tense standoff."
+      ],
+      "stickyNote": "Indispensable systems that cannot survive a first blow reward the side that strikes before thinking twice.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Redundant commercial constellations could weaken the temptation to strike early. In Ukraine, Starlink quickly restored communications after the Viasat outage. If distributed networks of thousands of satellites prove impossible to disable in a single opening blow, blinding an adversary fails, and the pressure for a preemptive orbital strike fades in favor of steady, low-level jamming."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_6a70e6fd2eeb:michel_serres": {
+      "thinkerId": "michel_serres",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "the parasite"
+      ],
+      "headline": "Cutting a signal builds a new network around the static",
+      "textsReferenced": [
+        "The Parasite"
+      ],
+      "reading": [
+        "Writing in late-twentieth-century France as information theory reshaped philosophy and science, Michel Serres examined how messages travel across vulnerable physical channels.\n\nIn French, one word names a biological freeloader, a social guest, and static on a wire: *the parasite*. Serres observed that no exchange happens in a vacuum. Static or an intruder inevitably enters the line.\n\nInstead of merely breaking the system, that interference forces senders and receivers to reorganize around the disruption, creating a more complex network and shifting power toward whoever manages the new path.",
+        "When Russian hackers severed Viasat's KA-SAT links, Ukrainian forces did not remain offline; Elon Musk's Starlink network stepped in to restore battlefield traffic. That rapid handoff shows how interference reshapes military alliances rather than simply ending communication. In Serres's terms, the cyberattack acted as the parasite on the channel.\n\nBy jamming the existing link between commanders and front-line units, the attack forced Kiev to route essential military signals through a private American constellation. The disruption did not stay a temporary technical outage. It drew a commercial operator directly into war-fighting infrastructure and pushed states, including France with its Toulouse space command base, to reorganize defense planning around orbital jamming and espionage.\n\nLooking past the tanks reveals the shift: an attack on a signal compels the target to build a new network, granting leverage to whoever supplies the replacement."
+      ],
+      "stickyNote": "Jamming a vital channel rarely ends communication; it hands power to whoever provides the detour.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "State capacity and industrial concentration may explain the shift better than communication dynamics alone. If militaries moved to Starlink simply because only one firm already had thousands of low-orbit satellites deployed—and would readily revert to state-owned systems once built—then capital bottlenecks, rather than the reorganizing force of interference, drive who holds power."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_6a70e6fd2eeb:john_stuart_mill": {
+      "thinkerId": "john_stuart_mill",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "harm principle",
+        "individual sovereignty"
+      ],
+      "headline": "Sharing a signal with soldiers turns homes into collateral targets",
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "reading": [
+        "In mid-nineteenth-century Britain, industrial railways, expanding newspapers, and growing state bureaucracies pressed citizens closer together than ever before. John Stuart Mill wrote *On Liberty* in 1859 to carve out a clear legal and social boundary around private life.\n\nMill argued that governments and majorities may restrict personal conduct only when it directly injures other people, a rule later called the *harm principle*. Everything strictly private belongs under *individual sovereignty*. That bright boundary assumes society can cleanly separate personal daily affairs from collective conflict and public defense.",
+        "Tens of thousands of European households and businesses lost internet service when Russian military hackers struck Viasat's KA-SAT network. Those ordinary subscribers had no part in the fighting, yet their home router ran through the same commercial satellite feeding Ukrainian military units.\n\nMill's framework builds on the premise that peaceful private life can be cordoned off from state power and public danger, leaving noncombatants free to manage their own affairs unless their actions injure others. A defender of Mill might urge governments to wall off military traffic onto dedicated defense systems so commercial customers preserve their *individual sovereignty*.\n\nDual-use orbital hardware defeats that separation. Because armies now purchase bandwidth and precision data directly from commercial operators, civilian subscribers share the exact physical bottleneck an enemy wants to paralyze. Under the *harm principle*, bystanders did nothing to provoke coercion, yet buying ordinary broadband places European families inside a battlefield target."
+      ],
+      "stickyNote": "When armies rent commercial networks, ordinary customers inherit the risks of a military target without ever choosing a side.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Commercial network design, rather than shared military-civilian ownership, might explain the civilian outage. If satellite operators can isolate defense traffic onto encrypted virtual partitions that adversaries can jam without crashing broader consumer routers, households could share orbital hardware with armies without losing daily internet access during wartime strikes."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}
