@@ -112,7 +112,7 @@ test('topic spacing applies across sources, categories and refreshes',()=>{
   assert.equal(allowedStory(culture,[culture,culture]),false);
 });
 
-import { editionQueue } from '../services/editorial_selection.js';
+import { editionQueue, mixedPick, chooseDesk } from '../services/editorial_selection.js';
 test('only publication unlocks deferred AI stories after a failed first attempt',async()=>{
   const archive=Array.from({length:9},(_,i)=>({title:'Old '+i,editorial:{ai:i>=7}}));
   const added=[],seen=[];
@@ -187,18 +187,31 @@ test('revisit the best overlooked story per desk with fuller reporting and retai
 });
 
 test('four commissioning paths have the intended weights and random can pick ordinary reporting',()=>{
-  const recent=[{title:'Earlier',editorial:{theme:'power',region:'us'}}];
-  const rows=[review('high',95,'power'),review('local',42,'culture'),review('quiet',20,'power'),review('shift',65,'power'),
+  const recent=[{title:'Earlier',editorial:{theme:'power',region:'us'}},{title:'Past',editorial:{theme:'economy',region:'us'}}];
+  const rows=[review('high',95,'power'),review('local',42,'culture'),review('quiet',20,'power'),review('shift',65,'economy'),
     review('advert',99,'power'),review('thin',99,'power'),review('duplicate',99,'power')].map(r=>({...r,
     promotion:r.id==='advert',support:r.id==='thin'?30:85,region:r.id==='local'?'asia':'us',structural:r.id==='shift'}));
   const stories=rows.map(({id})=>({id,title:id==='duplicate'?'Earlier':id,source:'News',url:'https://example.org/'+id}));
   const totals={};
   for(let i=0;i<100;i++){
     const draws=[(i+.5)/100,.999];
-    const [pick]=rankCandidates(stories,recent,rows,{},1,{random:()=>draws.shift(),used:{},counts:{}});
+    const pool=rankCandidates(stories,recent,rows,{},9,{random:()=>0,used:{},counts:{}});
+    assert.equal(pool.length,4);
+    const pick=mixedPick(pool.sort((a,b)=>b.score-a.score),recent,()=>draws.shift());
     const path=pick.story.editorial.selectionPath;
     totals[path]=(totals[path]||0)+1;
     assert.equal(pick.story.id,{editorial:'high',diversity:'local',random:'quiet',emerging:'shift'}[path]);
   }
   assert.deepEqual(totals,{editorial:35,diversity:25,random:25,emerging:15});
+});
+
+test('twenty published selections balance five desks even when politics scores highest',()=>{
+  const recent=[],counts={};
+  const pool=['power','economy','culture','science','society'].map(theme=>({editorial:{theme},score:theme==='power'?100:25}));
+  for(let i=0;i<20;i++){
+    const theme=chooseDesk(pool,recent);
+    counts[theme]=(counts[theme]||0)+1;
+    recent.unshift({editorial:{theme}});
+  }
+  assert.deepEqual(counts,{society:5,culture:4,science:4,economy:3,power:4});
 });
