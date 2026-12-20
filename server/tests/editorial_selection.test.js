@@ -152,3 +152,21 @@ test('partial reviews retry only omitted or malformed IDs once in groups of thre
   assert.deepEqual(calls.slice(1),[calls[0].slice(3,6),calls[0].slice(6)]);
   assert.deepEqual(seen.sort(),[calls[1][0],calls[2][0]].sort());
 });
+test('investigate promising work after stronger reports with all evidence and spacing gates intact',async()=>{
+  const rows=[review('edge',60,'culture'),review('skip',59,'culture'),review('high',80,'economy'),
+    review('strong',72,'power'),{...review('thin',69,'science'),support:59},
+    {...review('sale',69,'culture'),promotion:true},review('repeat',68,'society',null,'old')];
+  const items=rows.map(({id})=>({id,title:'Report'+id}));
+  const ids=[];
+  for await(const s of editionQueue(items,[{id:'old',title:'Earlier'}],[],createBudget({},Date.parse('2026-12-20T12:00Z')),5,
+    async()=>({data:{reviews:rows}}))) ids.push(s.id);
+  assert.deepEqual(ids,['high','strong','edge']);
+});
+test('investigations fill all six desks and stop after twelve failed stories',async()=>{
+  const rows=['power','culture','science','economy','other','society'].flatMap((theme,k)=>
+    Array.from({length:5},(_,i)=>({...review(k+'-'+i,90,theme),structural:k===4,overlooked:k===5})));
+  const ids=[];
+  for await(const s of editionQueue(rows.map(({id})=>({id,title:'Report'+id})),[],[],createBudget({},Date.parse('2026-12-20T12:00Z')),5,
+    async()=>({data:{reviews:rows}}))) ids.push(s.id);
+  assert.deepEqual([0,1,2,3,4,5].map(k=>ids.filter(id=>id.startsWith(k+'-')).length),[2,3,2,2,2,1]);
+});

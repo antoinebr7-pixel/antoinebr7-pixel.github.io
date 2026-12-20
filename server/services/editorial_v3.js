@@ -17,10 +17,19 @@ export const domains=Object.fromEntries(Object.entries(groups).flatMap(([domain,
 
 export const structures={
   chain:['condition or incentive','reaction','consequence or bottleneck'],
+  science:['established belief','observed anomaly','what people must reconsider'],
+  technology:['innovation','adoption','new dependency'],
+  culture:['social convention','departure from the norm','changing expectations'],
+  economy:['scarcity','adaptation','who receives the gains or bears the costs'],
+  everyday:['everyday habit','hidden mechanism','human consequence'],
   competing:['proposed cause','rival explanation','distinguishing consequence'],
   levels:['individual choice','institutional response','wider consequence']
 };
-export function preferredStructure(recent){
+export function preferredStructure(recent,meta={}){
+  if(meta.energy) return 'economy';
+  const fit={power:'chain',environment:'science',science:'science',technology:'technology',
+    culture:'culture',economy:'economy',society:'everyday'}[meta.theme];
+  if(fit) return fit;
   const history=recent.slice(0,19).map(s=>s.editorial?.structure);
   const gap=(k,n)=>n-history.filter(x=>x===k).length;
   return Object.entries({chain:12,competing:5,levels:3})

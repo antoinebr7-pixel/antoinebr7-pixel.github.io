@@ -24,8 +24,21 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
   // One daily allowance, shared across scheduled and manual runs; reset at
   // Chicago midnight. Only explicit isolated test runs may set runCeiling.
   const available = day < config.resumeOn ? 0 : Math.min(limit, state.spent + runCeiling);
+  // Report planning shares without locking money in separate allowances.
+  const runCharges=[];
   return {
     state,
+    spendingReport(){
+      const targetPct={discovery:10,matching:15,writing:50,review:25};
+      const microUsd={discovery:0,matching:0,writing:0,review:0};
+      for(const {stage,microUsd:cost} of runCharges){
+        const group=['grounding','commission'].includes(stage)?'discovery':
+          ['questions','route','replacement'].includes(stage)?'matching':
+          ['writer','comparison'].includes(stage)?'writing':'review';
+        microUsd[group]+=cost;
+      }
+      return {targetPct,microUsd};
+    },
     stopped: state.spent>=available,
     get remainingMicroUsd() { return Math.max(0, available-state.spent); },
     blocked(keys) { return keys.some(k=>state.rejected[digest(k)]>now); },
@@ -44,6 +57,7 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
       state.spent+=estimate;
       const event={story:stats.story,stage:stats.stage,model,microUsd:estimate,status:'reserved'};
       stats.charges.push(event);
+      runCharges.push(event);
       return data=>{
         const u=data.usage, n=data.usageMetadata;
         const input=u?.prompt_tokens ?? n?.promptTokenCount;

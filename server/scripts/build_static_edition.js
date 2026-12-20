@@ -400,6 +400,7 @@ async function run() {
     `[build_static_edition] Archive currently holds ${archivedStories.length} stories (${skippedSet.size} skipped keys tracked); ${unseen.length}/${liveStories.length} live stories are new.`
   );
 
+  const diagnostics={};
   let attempted=0;
   const newlyAdded = [];
   const batchTimestamp = new Date().toISOString();
@@ -414,7 +415,7 @@ async function run() {
     const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
     let selection, storyReadings;
     if (version === 'v3') {
-      const result = await generateStory(story, recentStories,budget,()=>budget.reject(keys(story)));
+      const result = await generateStory(story, recentStories,budget,()=>budget.reject(keys(story)),diagnostics);
       if (!result) continue;
       ({selection, readings:storyReadings} = result);
     } else {
@@ -520,6 +521,8 @@ async function run() {
     );
   }
 
+  console.log('Editorial spending',JSON.stringify(budget.spendingReport()));
+  console.log('Editorial outcomes',JSON.stringify({attempted,published:newlyAdded.length,events:diagnostics}));
   console.log('Atlas daily estimated USD including reserves',budget.state.spent/1e6);
   if (!newlyAdded.length && archivedStories.length && version === 'v3') {
     if (attempted) {

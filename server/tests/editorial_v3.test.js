@@ -52,3 +52,26 @@ test('a dash in a headline does not turn its ending into a publisher',()=>{
   assert.equal(item.title,title);
   assert.equal(item.source,'Rappler');
 });
+
+import { routeFromQuestions, ProviderFailure } from '../services/editorial_pipeline_v2.js';
+test('the three questions precede thinker selection and invalid frames never reach routing',async()=>{
+  const stages=[];
+  const questions=['What changed?','Who reacted?','Who paid?'];
+  const result=await routeFromQuestions({directory:[],preferred:'economy'},async(stage,x)=>{
+    stages.push(stage);
+    if(stage==='questions'){
+      assert.equal(x.directory,undefined);
+      return {structure:'economy',questions:stages.length===1?['Same?','Same?','Same?']:questions};
+    }
+    assert.deepEqual(x.frame.questions,questions);
+    assert.ok(x.directory.some(row=>row[4].length));
+    return {structure:'economy',candidates:[]};
+  });
+  assert.deepEqual(stages,['questions','questions','route']);
+  assert.deepEqual(result.questions,questions);
+  await assert.rejects(routeFromQuestions({},async()=>null),ProviderFailure);
+});
+test('story type guides the form of the dialogue',()=>{
+  assert.deepEqual(['power','science','technology','culture','economy','society'].map(theme=>preferredStructure([],{theme})),
+    ['chain','science','technology','culture','economy','everyday']);
+});
