@@ -341,7 +341,7 @@ export async function routeFromQuestions(input,ask){
         const other=await ask('alternatives',{...evidence,frame,considerIfGrounded,directory:options});
         if(Array.isArray(other?.candidates)) for(const c of other.candidates){
           if(options.some(([id])=>c?.id===id)&&!seen.has(c.id)&&candidates.length<18){
-            candidates.push(c);seen.add(c.id);
+            candidates.push({...c,role:'recommended'});seen.add(c.id);
           }
         }
       }catch(error){if(!(error instanceof ProviderFailure))throw error;}
@@ -582,7 +582,7 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
       // The brief is private model context. Never persist it in an article or checkpoint.
       if(storyBrief && stage!=='evidence') input={...input,storyBrief};
       const instruction=stage==='alternatives'
-        ? 'Return {candidates:[{id,role,steps,human,hook,reason,mechanism,specificity,originality,contrast}]}. Find up to nine distinct credible alternatives from this less-used directory, ideally three per frame question. Seek unexpected but textually supported applications, including one everyday human angle. Rows: id,name,question,domain,verified topics,mechanisms. Use exact IDs. role recommended, steps array of suitable 1-based question positions, human boolean, hook and reason short English strings without quotes. Ground each reason in a reported detail and an available passage topic. Last four scores 0-100. Omit poor fits.'
+        ? 'Return {candidates:[{id,steps,human,hook,reason,mechanism,specificity,originality,contrast}]}. Find up to nine distinct credible alternatives from this less-used directory, ideally three per frame question. Seek unexpected but textually supported applications, including one everyday human angle. Rows: id,name,question,domain,verified topics,mechanisms. Use exact IDs. Omit role. Use steps array of suitable 1-based question positions, human boolean, hook and reason short English strings without quotes. Ground each reason in a reported detail and an available passage topic. Last four scores 0-100. Omit poor fits.'
         : stage==='route'
         ? prompts.route.replace('tension,structure,candidates','tension,candidates')+
           ' Directory also includes a sixth column of additional mechanisms. Consider all verified topics, including those outside the central question. Aim for nine distinct genuine fits. Assign steps strictly by the positions of frame.questions and frame.tasks. The structure is fixed. Omit structure from the output.'
