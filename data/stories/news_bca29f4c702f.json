@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_bca29f4c702f",
+    "title": "The super El Niño is spurring an unprecedented surge of CO2 in Earth’s atmosphere",
+    "source": "Nature",
+    "url": "https://www.nature.com/articles/d41586-026-04094-9",
+    "publishedAt": "2026-12-18T00:00:00.000Z",
+    "addedAt": "2026-12-20T15:34:14.519Z",
+    "snippet": "Atmospheric carbon dioxide accumulation rates have doubled since August 2026 as extreme heat and drought from a super El Niño event impair global carbon sinks. This surge is driven by reduced tropical photosynthesis and increased peatland fire emissions rather than a spike in fossil fuel usage.",
+    "category": "Tech",
+    "editorial": {
+      "energy": true,
+      "theme": "science",
+      "topic": "carbon-cycle-feedback",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "structure": "economy"
+    },
+    "editorialEvent": "el-nino-co2-surge",
+    "thinkerIds": [
+      "thomas_malthus",
+      "edgar_morin",
+      "john_stuart_mill"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The super El Niño is spurring an unprecedented surge of CO2 in Earth’s atmosphere",
+    "structure": "economy",
+    "newsSummary": "Atmospheric carbon dioxide accumulation rates have doubled since August 2026 as extreme heat and drought from a super El Niño event impair global carbon sinks. This surge is driven by reduced tropical photosynthesis and increased peatland fire emissions rather than a spike in fossil fuel usage.",
+    "recommended": [
+      {
+        "thinkerId": "thomas_malthus",
+        "domain": "Political economy",
+        "name": "Thomas Malthus",
+        "lifespan": "1766–1834",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Population & Development",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_malthus.jpg",
+        "hook": "Steady factories still overflow a shrinking natural drain",
+        "whySelected": "Even when fossil fuel output stays relatively steady, extreme drought can shrink the biological absorption ceiling of forests and soils, causing atmospheric carbon to accumulate rapidly."
+      },
+      {
+        "thinkerId": "edgar_morin",
+        "domain": "Knowledge and reasoning",
+        "name": "Edgar Morin",
+        "lifespan": "1921–2026",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/edgar_morin.jpg",
+        "hook": "How can carbon budgets hold when forests become emitters?",
+        "whySelected": "Treating industrial emissions and biological absorption as separate accounting columns hides the feedback loop where drought-stressed forests release carbon and alter the budget itself, though lasting impacts remain uncertain."
+      },
+      {
+        "thinkerId": "john_stuart_mill",
+        "domain": "Ethics and freedom",
+        "name": "John Stuart Mill",
+        "lifespan": "1806–1873",
+        "discipline": "Philosophy",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_stuart_mill.jpg",
+        "hook": "Unchanged pollution becomes newly harmful when nature stops absorbing it",
+        "whySelected": "Unchanged energy use inflicts greater public harm once drought disables tropical carbon sinks, leaving heavy emitters with cheap power while tropical residents and the wider public absorb the spillover."
+      }
+    ],
+    "watch": {
+      "supports": "If hotter future seasons repeatedly trigger peatland fires and weaker tropical photosynthesis even after this El Niño fades, carbon planners would face Morin's recursive feedback eroding historical sink budgets.",
+      "weakens": "If cooler, wetter post-El Niño weather rapidly restores tropical photosynthesis so regrowing vegetation reabsorbs the surplus carbon, the land sink would act as a temporary buffer rather than Malthus's hard physical ceiling."
+    },
+    "relationship": "complementary",
+    "disagreement": "Malthus shows how moisture scarcity lowers nature's carbon ceiling, Morin explains how siloed budgets miss stressed forests amplifying buildup, and Mill reveals how unchanged pollution newly harms unconsenting communities. During the 2026–2027 El Niño, steady emissions doubled atmospheric carbon growth because dry Amazonian forests and burning Indonesian peatlands stopped buffering industrial output. Read together, they show why any steady habit relying on an unpriced buffer can become an uncounted injury whenever physical limits tighten.",
+    "counterevidence": "If hotter future seasons repeatedly trigger peatland fires and weaker tropical photosynthesis even after this El Niño fades, carbon planners would face Morin's recursive feedback eroding historical sink budgets. If cooler, wetter post-El Niño weather rapidly restores tropical photosynthesis so regrowing vegetation reabsorbs the surplus carbon, the land sink would act as a temporary buffer rather than Malthus's hard physical ceiling.",
+    "sharedBlindSpot": "All three essays omit the local land-use incentives, agricultural drainage, and fire-management institutions in Indonesia and the Amazon that shape how severely drought turns tropical ecosystems into carbon sources."
+  },
+  "readings": {
+    "news_bca29f4c702f:thomas_malthus": {
+      "thinkerId": "thomas_malthus",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "subsistence"
+      ],
+      "headline": "Steady factories still overflow a shrinking natural drain",
+      "textsReferenced": [
+        "An Essay on the Principle of Population"
+      ],
+      "reading": [
+        "In late eighteenth-century Britain, industrial towns expanded while poor harvests and rising bread prices strained rural parishes. Thomas Malthus wrote against optimistic thinkers who believed human society could outgrow material limits indefinitely.\n\nHe observed that populations multiply rapidly when unchecked, whereas farms expand slowly acre by acre. What sustains life—which he called *subsistence*—faces hard physical ceilings of soil, water, and acreage. Whenever demands outpace that physical base, harsh constraints force the system back within what the land can support.",
+        "Fossil fuel emissions stayed relatively steady during late 2026, yet atmospheric carbon dioxide still surged at nearly double the previous decade's average pace. Satellite and ground measurements explain why: extreme heat and drought reduced tropical photosynthesis in regions like the Amazon and fueled peatland fires in Indonesia.\n\nMalthus measured harvests feeding human mouths, while climate scientists measure vegetation absorbing industrial gas. The comparison holds where biological capacity meets a physical bottleneck. Forests and soils offer a finite ecological subsistence base—a natural budget for absorbing waste—governed by moisture and temperature.\n\nWhen drought withholds water, that biological ceiling drops abruptly. Even without burning extra coal or oil, steady industrial output overwhelms a shrinking land sink.\n\nUnlike an expanding population that starves when crops fail, atmospheric carbon simply accumulates when trees stop absorbing it. Yet if policy budgets assume nature provides a reliable margin for industrial waste, a dry season can erase that margin overnight."
+      ],
+      "stickyNote": "Holding output steady cannot prevent a surplus when the natural system absorbing it suddenly shrinks.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Temporary weather swings rather than fixed physical limits may explain the spike. If cooler, wetter years restore tropical photosynthesis and allow regrowing forests to absorb the excess carbon quickly, the land sink functions like an elastic buffer rather than a rigid Malthusian ceiling."
+      },
+      "passageKey": "royal1",
+      "position": 1
+    },
+    "news_bca29f4c702f:edgar_morin": {
+      "thinkerId": "edgar_morin",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "fragmented learning",
+        "recursive feedback"
+      ],
+      "headline": "How can carbon budgets hold when forests become emitters?",
+      "textsReferenced": [
+        "Seven Complex Lessons in Education for the Future"
+      ],
+      "reading": [
+        "Working in late twentieth-century Paris as ecological, financial, and technological crises collided across borders, Edgar Morin questioned why modern institutions struggled to anticipate cascading planetary shocks.\n\nHe traced the failure to *fragmented learning*: splitting living systems into isolated academic compartments. When experts treat economics, biology, and physics as separate ledgers, they sever the *recursive feedback* where an effect loops back to alter its own cause. Understanding a changing system requires tracking how human actions reshape the background conditions that institutions quietly assume will stay stable.",
+        "Climate policy typically divides carbon accounting into two separate columns: human industrial output and a natural background sink expected to absorb a predictable share. Satellite and ground observations led by Sudhanshu Pandey and Eric Morgan show how quickly that boundary blurs when heat and drought strike tropical peatlands and forests. Here, fragmented learning risks turning a dynamic living process into a fixed planning assumption.\n\nIf hotter conditions dry out soils and trigger fires, the land sink does not simply sit neutral while ministries count smokestacks; stressed ecosystems release stored carbon and weaken future absorption, feeding the atmospheric buildup through recursive feedback. Researchers and planners must adapt carbon budgets by treating biological absorption not as a guaranteed discount on industrial emissions, but as a fragile variable that changes alongside temperature. Whether this El Niño marks a lasting shift or a brief disruption remains uncertain, yet targets built on historical sink averages risk underestimating the necessary cuts."
+      ],
+      "stickyNote": "Separating human budgets from living ecosystems hides the moment the background starts changing the math.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Existing climate science already couples atmospheric and biological models rather than ignoring feedback loops. If Sudhanshu Pandey and Eric Morgan detected the drop in tropical photosynthesis promptly through established satellite and Keeling Curve monitoring, the surprise reflects an unusually severe El Niño oscillation rather than blind disciplinary silos."
+      },
+      "passageKey": "q5",
+      "position": 2
+    },
+    "news_bca29f4c702f:john_stuart_mill": {
+      "thinkerId": "john_stuart_mill",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "individual sovereignty",
+        "harm to others"
+      ],
+      "headline": "Unchanged pollution becomes newly harmful when nature stops absorbing it",
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "reading": [
+        "In mid-nineteenth-century Britain, industrial expansion, dense cities, and growing democratic authority forced lawmakers to ask where personal freedom ends and public duty begins. John Stuart Mill wrote *On Liberty* in 1859 to prevent both parliaments and public majorities from policing private life.\n\nMill drew a clear boundary around *individual sovereignty*: people govern their own choices so long as their actions stay strictly self-regarding. The moment conduct inflicts demonstrable *harm to others*, freedom yields to regulation. Crucially, whether an act crosses into outward injury depends on surrounding physical conditions, not merely on the actor's unchanged routine.",
+        "Holding fossil fuel output steady looks harmless only while tropical forests quietly scrub a large share of that gas from the sky. When extreme heat and drought cripple photosynthesis in the Amazon and ignite Indonesian peatlands, the same baseline industrial routine inflicts far greater atmospheric damage. Here, *harm to others* multiplies without factories burning a single extra ton of fuel.\n\nConsider who captures the gains and who pays the price. Energy producers and heavy consumers retain the immediate opportunity to operate at unchanged rates, enjoying cheap power while treating a living carbon sink as guaranteed storage. Meanwhile, residents near burning Indonesian peatlands or drought-stressed Amazonian watersheds face smoke, parched soil, and lost livelihoods right away, while everyone later inherits a 430.93 ppm atmosphere.\n\nWhere no global sovereign enforces Mill's boundary across borders, eroding shared ecological buffers infringes on the *individual sovereignty* of people who never consented to absorb that spillover."
+      ],
+      "stickyNote": "An unchanged habit can cross into public injury the moment the environment stops cushioning its impact.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Assigning moral responsibility for a sudden spike requires showing that human choices, rather than an extreme Pacific Ocean cycle, drove the failure. If the 2026–2027 El Niño operates primarily as an acute natural disaster—whose cumulative duration remains uncertain—treating steady energy users as newly culpable tortfeasors stretches Mill's standard for direct, preventable injury."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}

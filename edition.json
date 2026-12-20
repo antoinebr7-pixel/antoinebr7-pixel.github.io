@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T14:56:51.920Z",
+  "generatedAt": "2026-12-20T15:34:14.519Z",
   "refreshIntervalHours": 8,
-  "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 2,
-  "totalStories": 156,
+  "maxNewPerRefresh": 1,
+  "lastRefreshAdded": 1,
+  "totalStories": 157,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "thomas_malthus",
+    "edgar_morin",
+    "john_stuart_mill",
     "michel_serres",
     "james_c_scott",
     "albert_hirschman",
@@ -24,11 +27,9 @@
     "michel_foucault",
     "laozi",
     "bronislaw_malinowski",
-    "edgar_morin",
     "ester_boserup",
     "karl_popper",
     "thomas_schelling",
-    "john_stuart_mill",
     "john_locke",
     "niccolo_machiavelli",
     "carl_von_clausewitz",
@@ -68,6 +69,29 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "thomas_malthus": [
+      "news_bca29f4c702f"
+    ],
+    "edgar_morin": [
+      "news_bca29f4c702f",
+      "news_4fda262cc2a9",
+      "news_65798aafe7c5",
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "john_stuart_mill": [
+      "news_bca29f4c702f",
+      "news_6a70e6fd2eeb",
+      "news_265688612e7d",
+      "news_e2fba54385df",
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
     "michel_serres": [
       "news_fe541884152b",
       "news_6a70e6fd2eeb"
@@ -186,13 +210,6 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "edgar_morin": [
-      "news_4fda262cc2a9",
-      "news_65798aafe7c5",
-      "news_c82eef00548e",
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
-    ],
     "ester_boserup": [
       "news_b95d23b86cd5",
       "news_aacb1c1ec0f6",
@@ -232,17 +249,6 @@
       "news_896856b97b47",
       "news_7221fad8dffe",
       "news_4aeeb1e36c83"
-    ],
-    "john_stuart_mill": [
-      "news_6a70e6fd2eeb",
-      "news_265688612e7d",
-      "news_e2fba54385df",
-      "news_8067c6c3f340",
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "john_locke": [
       "news_e60af591080b",
@@ -644,6 +650,32 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_bca29f4c702f",
+      "title": "The super El Niño is spurring an unprecedented surge of CO2 in Earth’s atmosphere",
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04094-9",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "addedAt": "2026-12-20T15:34:14.519Z",
+      "snippet": "Atmospheric carbon dioxide accumulation rates have doubled since August 2026 as extreme heat and drought from a super El Niño event impair global carbon sinks. This surge is driven by reduced tropical photosynthesis and increased peatland fire emissions rather than a spike in fossil fuel usage.",
+      "category": "Tech",
+      "editorial": {
+        "energy": true,
+        "theme": "science",
+        "topic": "carbon-cycle-feedback",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "economy"
+      },
+      "editorialEvent": "el-nino-co2-surge",
+      "thinkerIds": [
+        "thomas_malthus",
+        "edgar_morin",
+        "john_stuart_mill"
+      ]
+    },
     {
       "id": "news_fe541884152b",
       "title": "Community-Based Social Care Models in the Scottish Borders",
@@ -3385,7 +3417,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 1176211,
+    "spent": 1562203,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
