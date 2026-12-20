@@ -83,7 +83,10 @@ export async function editStory(build,ask,source,checkpoint,trace){
     const ids=essays.map(e=>e.thinkerId);
     let verdict;
     for(let attempt=0;attempt<2 && !verdict;attempt++){
-      verdict=assessEditor(await ask('editor',{source,selection,essays,economicReview,previousAdvice:checkpoint.edit?.advice}),ids);
+      const review=await ask('editor',{source,selection,essays,economicReview,previousAdvice:checkpoint.edit?.advice});
+      // A request to remove a role that was never assigned is a no-op.
+      verdict=assessEditor(review && !selection.blindsided?.thinkerId
+        ? {...review,removeBlindSpot:false} : review,ids);
     }
     if(!verdict){trace({stage:'editor',reason:'invalid_review'});return null;}
     if(verdict.pass){
