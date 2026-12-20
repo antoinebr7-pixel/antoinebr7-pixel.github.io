@@ -185,3 +185,20 @@ test('revisit the best overlooked story per desk with fuller reporting and retai
   assert.deepEqual(fetched.sort(),['bird','song']);
   assert.deepEqual(seen,['song']);
 });
+
+test('four commissioning paths have the intended weights and random can pick ordinary reporting',()=>{
+  const recent=[{title:'Earlier',editorial:{theme:'power',region:'us'}}];
+  const rows=[review('high',95,'power'),review('local',42,'culture'),review('quiet',20,'power'),review('shift',65,'power'),
+    review('advert',99,'power'),review('thin',99,'power'),review('duplicate',99,'power')].map(r=>({...r,
+    promotion:r.id==='advert',support:r.id==='thin'?30:85,region:r.id==='local'?'asia':'us',structural:r.id==='shift'}));
+  const stories=rows.map(({id})=>({id,title:id==='duplicate'?'Earlier':id,source:'News',url:'https://example.org/'+id}));
+  const totals={};
+  for(let i=0;i<100;i++){
+    const draws=[(i+.5)/100,.999];
+    const [pick]=rankCandidates(stories,recent,rows,{},1,{random:()=>draws.shift(),used:{},counts:{}});
+    const path=pick.story.editorial.selectionPath;
+    totals[path]=(totals[path]||0)+1;
+    assert.equal(pick.story.id,{editorial:'high',diversity:'local',random:'quiet',emerging:'shift'}[path]);
+  }
+  assert.deepEqual(totals,{editorial:35,diversity:25,random:25,emerging:15});
+});
