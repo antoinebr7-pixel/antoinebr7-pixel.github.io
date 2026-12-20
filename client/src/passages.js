@@ -113,6 +113,14 @@ function legacy(p,key,concepts) {
 export function candidatesFor(id) {
   if (!Object.hasOwn(quotations,id)) return [];
   const list=[...quotations[id]];
+  if(id==='thomas_aquinas') list.push(
+    {key:'lawConscience',work:'Summa Theologiae',chapter:'I–II, q. 96, art. 4',
+      text:'If they be just, they have the power of binding in conscience',
+      concepts:['law','conscience','common good','authority'],url:'https://www.newadvent.org/summa/2096.htm#article4'},
+    {key:'truthIntention',work:'Summa Theologiae',chapter:'II–II, q. 110, art. 1',
+      text:'the will to tell a falsehood, and finally the intention to deceive',
+      concepts:['truth','lying','intention','deception'],url:'https://www.newadvent.org/summa/3110.htm#article1'}
+  );
   if (passages[id]) list.push(legacy(passages[id],'primary',tags[id]));
   if (id==='friedrich_nietzsche') list.push(legacy(lastMan,'lastMan','comfort complacency happiness'));
   return [...list,...(studyPassages[id] || [])];
