@@ -319,7 +319,7 @@ export async function routeFromQuestions(input,ask){
        !Array.isArray(frame.questions) || frame.questions.length!==3 ||
        !frame.questions.every(q=>clean(q)&&complete(q)) || new Set(frame.questions).size!==3) continue;
     const response=await ask('route',{...input,directory:routingDirectory,frame});
-    if(response?.structure!==frame.structure) return null;
+    if(response?.structure!==frame.structure) continue;
     return {...response,questions:frame.questions};
   }
   throw new ProviderFailure('Invalid question frame');
@@ -344,12 +344,15 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   const preferred=preferredStructure(recent,news.editorial);
   for(let attempt=1;!checkpoint.route && attempt<=2;attempt++) {
     const batch=await ask('route',{directory,recent_thinkers,preferred,structures,...source,feedback});
-    if(!clean(batch?.newsSummary) || !complete(batch.newsSummary) || count(batch.newsSummary)!==2 ||
-       !clean(batch.englishTitle) || !complete(batch.englishTitle) ||
-       !Object.hasOwn(structures,batch.structure) || (route && batch.structure!==route.structure) ||
-       !Array.isArray(batch.candidates)) {
-      if(attempt===2) return stop('route','invalid_summary_or_candidates');
-      feedback={...feedback,repair:'Supply a complete English title, two sentences of summary, structure and candidates.'};
+    const invalid=[];
+    if(!clean(batch?.newsSummary)||!complete(batch.newsSummary)||count(batch.newsSummary)!==2) invalid.push('two complete factual sentences without quotes or abbreviated initials');
+    if(!clean(batch?.englishTitle)||!complete(batch.englishTitle)) invalid.push('complete English title without quotes');
+    if(!Object.hasOwn(structures,batch?.structure)||(route && batch.structure!==route.structure)) invalid.push('unchanged structure');
+    if(!Array.isArray(batch?.candidates)) invalid.push('candidates array');
+    if(invalid.length){
+      trace({stage:'route',attempt,invalid});
+      if(attempt===2) return stop('route','invalid_summary_or_candidates',{invalid});
+      feedback={...feedback,repair:'Correct these fields: '+invalid.join('; ')+'. Return the full object.'};
       continue;
     }
     route ??= batch;
@@ -456,11 +459,13 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   // Reuse the three approved essays. Only the comparison gets regenerated.
   const comparisonEssays=essays.map(essay=>({...essay,
     anchors:sourcePassages({articleExcerpt:essay.reading[1]})}));
-  let c,comparisonFeedback;
+  let c,comparisonFeedback,repairDialogue=false;
   for(let attempt=1;attempt<=3;attempt++) {
     const repairOnly=!!comparisonFeedback?.previous;
     const response=await ask(repairOnly?'repairEvidence':'comparison',{title:selection.englishTitle,structure:route.structure,tasks:structures[route.structure],questions:route.questions,essays:comparisonEssays,editorAdvice:checkpoint.edit?.advice,reporting:{articleExcerpt,factBrief},feedback:comparisonFeedback});
-    c=repairOnly ? {...c,watch:response?.watch} : response;
+    c=repairOnly ? {...c,watch:response?.watch} :
+      repairDialogue ? {...c,disagreement:response?.disagreement} : response;
+    repairDialogue=false;
     const invalid=[];
     if (!['competing','complementary','levels','limitation'].includes(c?.relationship)) invalid.push('relationship');
     for (const key of ['disagreement','sharedBlindSpot'])
@@ -498,6 +503,11 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     }
     trace({stage:'comparison',attempt,reason:'invalid_fields',invalid});
     if(attempt===3) return stop('comparison','retries_exhausted');
+    repairDialogue=invalid.every(k=>k.startsWith('disagreement')||k.startsWith('open with'));
+    if(repairDialogue){
+      comparisonFeedback={invalid,dialogue:c.disagreement,instruction:'Repair only disagreement. Return {disagreement} with 55 to 65 words in one paragraph.'};
+      continue;
+    }
     comparisonFeedback={invalid,instruction:'Regenerate the comparison. Select one numeric anchor id from each thinker’s own anchors array.'};
   }
   for (const pick of [...selection.recommended, selection.blindsided].filter(Boolean)) {
@@ -541,7 +551,9 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
       }
       // The brief is private model context. Never persist it in an article or checkpoint.
       if(storyBrief && stage!=='evidence') input={...input,storyBrief};
-      const instruction=stage==='editor' ? editorPrompt : stage==='evidence'
+      const instruction=stage==='comparison' && input.feedback?.dialogue
+        ? 'Repair only the supplied dialogue using the essays and editor advice. Return JSON {disagreement}. Use one 55 to 65 word paragraph. Open with at most 30 words connecting the three surnames in order. Avoid quotes, roleplay, first person and repetition. Preserve qualifications.'
+        : stage==='editor' ? editorPrompt : stage==='evidence'
         ? 'Return {"evidenceId": number} selecting the numbered sourcePassages entry supporting the factual application and claims. If unsupported use null.'
         : stage==='replacement' ? replacementPrompt : prompts[stage==='seniorCritic'?'critic':stage];
       for(let retry=0;retry<=(stage==='seniorCritic'?0:1);retry++) {
