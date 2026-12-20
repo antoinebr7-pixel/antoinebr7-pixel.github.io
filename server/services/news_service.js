@@ -23,7 +23,22 @@ const NEWS_CACHE = new TTLCache(NEWS_REFRESH_INTERVAL_MS);
 let inFlightRefreshPromise = null;
 let schedulerStarted = false;
 
+// Separate intake desks keep specialist feeds from replacing the existing
+// culture or science shortlist. Only the established public categories escape.
 const FEED_BUCKETS = [
+  ...[
+    ['Discovery','MIT Technology Review','https://www.technologyreview.com/feed/'],
+    ['Discovery','WIRED','https://www.wired.com/feed/category/science/latest/rss'],
+    ['Discovery','IEEE Spectrum','https://spectrum.ieee.org/feeds/feed.rss'],
+    ['Discovery','Ars Technica','https://feeds.arstechnica.com/arstechnica/index'],
+    ['Discovery','Popular Mechanics','https://www.popularmechanics.com/rss/science.xml/'],
+    ['Discovery','Knowable Magazine','https://knowablemagazine.org/rss'],
+    ['Discovery','Nautilus','https://nautil.us/feed/'],
+    ['Ideas','Aeon','https://aeon.co/feed.rss'],
+    ['Ideas','Works in Progress','https://worksinprogress.co/rss.xml'],
+    ['Ideas','Noema','https://www.noemamag.com/feed/'],
+    ['Ideas','The Conversation','https://theconversation.com/us/articles.atom'],
+  ].map(([category,defaultSource,url])=>({category,defaultSource,url})),
   ...[
     ...['Arts','ArtandDesign','Books','FashionandStyle','Travel','Magazine'].map(section=>
       ['Culture','New York Times','https://rss.nytimes.com/services/xml/rss/nyt/'+section+'.xml']),
@@ -180,6 +195,8 @@ const FEED_BUCKETS = [
 ];
 
 const EXCLUDED_NEWS_PATTERNS = [
+  /\b(stock picks?|top stocks|stocks? to (?:buy|sell|watch)|buy these (?:stocks|shares)|multibagger|price targets?|next 10x|crypto picks?|best (?:investments|etfs|cryptos)|dividend picks?)\b/i,
+  /\b(buying guide|gift guide|best deals|coupon codes?|promo codes?|black friday deals|cyber monday deals|deals of the day)\b/i,
   /\b(nba|nfl|mlb|nhl|wnba|ncaa|ufc|pga|nascar|f1|formula 1|premier league|champions league|la liga|serie a|bundesliga|fifa|uefa)\b/i,
   /\b(touchdown|quarterback|playoffs|super bowl|world series|stanley cup|grand slam|hat trick|box score|batting average|free agency|draft pick|injury report)\b/i,
   /\b(kardashian|red carpet|box office|grammys|oscars|emmys|bachelor|love island|billboard hot 100)\b/i,
@@ -556,6 +573,9 @@ export function parseRssXml(xml, category = 'World', defaultSource = 'News Wire'
         : '';
 
     if (isNonSubstantiveNews(title, snippet, source, categoriesText)) continue;
+    if (['Discovery','Ideas'].includes(category) &&
+        (/\/(?:gear|deals|shopping|coupons|videos)\//i.test(url) ||
+         /^(?:the download:|the best |\d+ best )/i.test(title))) continue;
 
     items.push({
       id: makeStoryId(title, url, category),
@@ -644,7 +664,7 @@ function scoreEditorialDepth(story) {
     }
   }
 
-  if (EDITORIAL_SOURCE_PATTERN.test(story.source || '')) {
+  if (!['Discovery','Ideas'].includes(story.category) && EDITORIAL_SOURCE_PATTERN.test(story.source || '')) {
     weight += 3;
   }
 
@@ -678,6 +698,12 @@ async function fetchBucket(bucket, timeoutMs = 8000) {
   const xml = await res.text();
   const parsed = parseRssXml(xml, bucket.category, bucket.defaultSource);
   if(process.env.GITHUB_ACTIONS) console.log('RSS',bucket.defaultSource,bucket.category,parsed.length);
+  // Some journals return their entire back catalogue. Consider recent issues
+  // before depth sorting so an old headline cannot displace fresh reporting.
+  if (['Discovery','Ideas'].includes(bucket.category)) {
+    parsed.sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));
+    parsed.splice(16);
+  }
   parsed.sort(compareStoriesByDepthThenDate);
   return parsed.slice(0, 16);
 }
@@ -719,7 +745,7 @@ async function fetchAndCacheAllNews() {
       }
     }
 
-    const orderedCategories = ['Culture','International','World','Tech','Society','Economy'];
+    const orderedCategories = ['Culture','International','World','Tech','Society','Economy','Discovery','Ideas'];
     const balancedBuckets = orderedCategories.map((cat) => {
       const merged = byCategory.get(cat) || [];
       merged.sort(compareStoriesByDepthThenDate);
@@ -747,7 +773,7 @@ async function fetchAndCacheAllNews() {
 
     const interleaved = interleaveBuckets(balancedBuckets);
     const deduped = dedupeStories(interleaved).map(s=>({
-      ...s, desk:s.category, category:({Culture:'Society',International:'World'})[s.category] || s.category
+      ...s, desk:s.category, category:({Culture:'Society',International:'World',Discovery:'Tech',Ideas:'Society'})[s.category] || s.category
     }));
 
     const status = deduped.length > 0 ? 'live' : 'fallback';
