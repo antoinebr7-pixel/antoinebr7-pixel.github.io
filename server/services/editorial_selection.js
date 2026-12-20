@@ -1,5 +1,6 @@
 // A low-cost editorial desk: rank the reported event, not the publisher or
 // how alarming its headline sounds. Every model call uses the same daily meter.
+import { fetchArticleContext } from './news_service.js';
 import { BudgetStop, lite } from './editorial_budget.js';
 import { callLlmJson, usageContext } from './llm_client.js';
 
@@ -65,6 +66,7 @@ export function allowedStory(story,recent,now=Date.now()){
   return !recent.some(s=>t.topic && tags(s).topic===t.topic &&
     now-Date.parse(s.addedAt||s.publishedAt)<48*3600000);
 }
+const weighted=row=>Object.entries(dimensions).reduce((n,[k,w])=>n+row[k]*w,0);
 const validReview = row => row && Object.keys(dimensions).every(k=>validScore(row[k])) &&
   themes.includes(row.theme) && typeof row.reason==='string';
 
@@ -87,7 +89,7 @@ export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12,in
         !validReview(row)) continue;
     const emerging=changes.has(row.change) && validScore(row.consequence) &&
       row.consequence>=75 && row.mechanism>=75 && row.support>=75 && row.novelty>=70;
-    const score=Object.entries(dimensions).reduce((n,[k,w])=>n+row[k]*w,0);
+    const score=weighted(row);
     const discovery=!emerging && row.overlooked===true && row.novelty>=80 && row.support>=75 && row.teaching>=80 && !lowDepth.test(stories.find(s=>s.id===row.id).title);
     const tier=score>=80-1e-8?'exceptional':score>=72-1e-8?'strong':'promising';
     const editorial={energy:row.energy===true,theme:row.theme==='environment'?'science':row.theme,topic:eventKey(row.topic),
@@ -110,6 +112,9 @@ export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12,in
     else if(investigation && !allowedStory(x.story,recent)) reason='spacing';
     if(investigation){
       const key=reason||x.tier;
+      if(investigation.audit) console.log('Editorial candidate',JSON.stringify({
+        id:x.story.id,title:x.story.title.slice(0,180),desk:x.desk,score:x.reviewed?+x.score.toFixed(2):null,
+        decision:key,reason:x.reviewed?x.reason:'missing valid review'}));
       investigation.counts[key]=(investigation.counts[key]||0)+1;
     }
     return !reason;
@@ -151,7 +156,7 @@ const instruction=`You are Royalhare's editorial commissioning editor, not a new
 For each story ask what a real experiment or change in practice makes possible for others. Set change to ONE of repurpose (an unexpected new use), access (a steep cost or access barrier falls), adoption (ordinary people change habits before institutions), intermediary (a middleman becomes unnecessary), scarcity (an abundant input becomes scarce), dependency (a different industry starts relying on an obscure tool), experiment (a small community demonstrates a replicable practice), or none. Score consequence 0–100 for a surprising downstream effect grounded in the supplied evidence. Give zero for none. A forecast, product launch or claim of a breakthrough alone is insufficient. Explain the observed shift in reason. These patterns can occur in any field. Keep unusual cultural and natural observations eligible for overlooked even without a practical invention. Ignore publisher prestige, stock returns and market sentiment. Set promotion=true for investment pitches, stock picking, speculative price commentary, affiliate shopping, product roundups or sponsored material, otherwise false. Economic reporting on real changes is welcome.
 Return JSON {reviews:[{id,change,consequence,promotion,mechanism,paradox,stakes,teaching,novelty,support,diversity,structural,overlooked,theme,topic,ai,energy,region,event,duplicateOf,reason}]}. For each input candidate give its exact id and integer scores 0–100: mechanism (specific non-obvious cause or rule behind events), paradox (unexpected consequence, conflicting incentives or broken expectation), stakes (everyday human consequences), teaching (transferable idea a classic text clarifies), novelty (originality), support (specificity and quality of evidence), diversity (adds a missing subject, region or source to recent coverage). Scores 90+ exceptional, 75 strong, 50 routine. Scale of violence or a press quote alone earns no mechanism points. Set structural=true for slower features or local investigations revealing a persistent pattern independent of today's headline. Never assume an unsupported causal link. theme must be one of power,economy,technology,society,science,environment,culture,other. Set energy=true for energy markets, fuel supply and electric grids. Use English for all fields. Classify by the event location, never publisher. region is us, europe, asia, africa, middle-east, latin-america, oceania, other-americas, global or unknown. ai is a boolean for primarily AI-related stories including model makers, chip suppliers and their hearings. topic is a stable narrow English slug shared across follow-ups and languages, matching recent editorial.topic where relevant. Compare stories within the batch too. Give the same short event key only to articles about the same specific event; null if uncertain. duplicateOf is an exact id of a recent published article only if it covers the same specific event, else null. Reason: one sentence of at most 18 words explaining the educational value or reason to skip. Provide every candidate row. Avoid inferring facts beyond supplied data.`;
 
-async function commission(stories,recent,budget,ask,recover=false) {
+async function commission(stories,recent,budget,ask,recover=false,expanded=false) {
   if (!stories.length) return null;
   const pending=budget.state.pending || {};
   const affordable=stories.some(s=>canStartStory(budget,s));
@@ -197,7 +202,7 @@ async function commission(stories,recent,budget,ask,recover=false) {
     if(candidates.length>=30) break;
     if(!candidates.includes(story)) candidates.push(story);
   }
-  const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,350),editorial:s.editorial,category:s.category,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
+  const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,expanded?1800:350),editorial:s.editorial,category:s.category,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
   const stats={calls:0,input:0,output:0,story:'edition',stage:'commission',charges:[],budget};
   const reviews=new Map();
   async function score(group,retry=false) {
@@ -223,6 +228,10 @@ async function commission(stories,recent,budget,ask,recover=false) {
           const group=missing.slice(i,i+3);
           if(!group.some(s=>canStartStory(budget,s))) continue;
           await score(group,true);
+          // A malformed batch should not silently eliminate a whole desk.
+          if(ask===callLlmJson && group.length>1){
+            for(const s of group) if(!reviews.has(s.id) && canStartStory(budget,s)) await score([s],true);
+          }
         }
       }
     } catch(error) {
@@ -242,7 +251,7 @@ export async function selectEditorialStories(stories,recent,budget,max=12,ask=ca
 
 // Re-rank after the caller has either saved the complete bundle in added
 // or withheld it. A tentative placement must never unlock a later story.
-export async function* editionQueue(stories,archive,added,budget,max,ask=callLlmJson) {
+export async function* editionQueue(stories,archive,added,budget,max,ask=callLlmJson,fetchContext=fetchArticleContext) {
   const unseen=new Map(stories.map(s=>[s.id,s]));
   const reviewed=new Map(), rows=[];
   const history=()=>[...added].reverse().concat(archive);
@@ -259,12 +268,38 @@ export async function* editionQueue(stories,archive,added,budget,max,ask=callLlm
   }
   // Compare all desks before spending on drafts. Unfilled slots can migrate
   // to another desk. Only published stories affect repetition checks.
+  // Give the best overlooked reports in each desk a second reading with
+  // primary text. Require the same evidence and quality gates on rescore.
+  const desks=new Map();
+  for(const row of rows){
+    const s=reviewed.get(row.id);
+    if(!s?.url || row.promotion || row.duplicateOf || lowDepth.test(s.title) ||
+       !allowedStory(s,history()) || !canStartStory(budget,s)) continue;
+    if(weighted(row)>=60 && row.support>=60 && row.mechanism>=60) continue;
+    const key=desk(row);
+    if(!desks.has(key)||weighted(row)>weighted(desks.get(key))) desks.set(key,row);
+  }
+  const expanded=[];
+  for(const row of desks.values()){
+    const s=reviewed.get(row.id);
+    const article=await fetchContext(s.url,{timeoutMs:4500}).catch(()=>null);
+    if(article?.ok && article.excerpt?.length>Math.max(350,s.snippet?.length||0))
+      expanded.push({...s,snippet:article.excerpt});
+  }
+  if(expanded.length){
+    const second=await commission(expanded,history(),budget,ask,true,true);
+    for(const row of second?.reviews||[]){
+      const i=rows.findIndex(x=>x.id===row.id);
+      console.log('Editorial rescore',JSON.stringify({id:row.id,before:weighted(rows[i]),after:weighted(row)}));
+      rows[i]=row;
+    }
+  }
   const used={};
   let attempts=0;
   while(!budget.stopped && added.length<max && attempts<12){
     const eligible=[...reviewed.values()].filter(s=>canStartStory(budget,s));
     const counts={};
-    const [next]=rankCandidates(eligible,history(),rows,budget.state.pending,1,{used,counts});
+    const [next]=rankCandidates(eligible,history(),rows,budget.state.pending,1,{used,counts,audit:!attempts});
     if(!attempts) console.log('Editorial screening',JSON.stringify(counts));
     if(!next) break;
     reviewed.delete(next.story.id);
