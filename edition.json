@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T23:44:20.576Z",
+  "generatedAt": "2026-12-20T03:57:51.482Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 3,
-  "totalStories": 145,
+  "lastRefreshAdded": 5,
+  "totalStories": 150,
   "categories": [
     "All",
     "World",
@@ -13,23 +13,24 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "mary_douglas",
-    "michel_foucault",
+    "john_locke",
+    "niccolo_machiavelli",
     "albert_hirschman",
-    "erving_goffman",
+    "carl_von_clausewitz",
     "max_weber",
-    "karl_popper",
+    "michel_foucault",
+    "james_c_scott",
     "thomas_hobbes",
+    "friedrich_nietzsche",
+    "mary_douglas",
+    "erving_goffman",
+    "karl_popper",
     "rene_girard",
     "ibn_khaldun",
-    "niccolo_machiavelli",
-    "carl_von_clausewitz",
     "thomas_schelling",
-    "james_c_scott",
     "marcel_mauss",
     "daniel_kahneman",
     "ester_boserup",
-    "john_locke",
     "clifford_geertz",
     "claude_levi_strauss",
     "alexis_de_tocqueville",
@@ -53,7 +54,6 @@
     "john_rawls",
     "marshall_mcluhan",
     "margaret_mead",
-    "friedrich_nietzsche",
     "immanuel_kant",
     "aristotle",
     "baruch_spinoza",
@@ -67,40 +67,64 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
-    "mary_douglas": [
-      "news_ba526362b626",
-      "news_265688612e7d",
-      "news_02c2637af5a5"
-    ],
-    "michel_foucault": [
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
+    "john_locke": [
+      "news_e60af591080b",
+      "news_7221fad8dffe",
+      "news_b8ac8cb84ffb",
       "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
       "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
       "news_eaebce610c0e",
-      "news_421a357d538a",
+      "news_9860c284886b",
+      "news_c3020f8df528",
       "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
+      "news_e4e0c536b220"
+    ],
+    "niccolo_machiavelli": [
+      "news_e60af591080b",
+      "news_f736ddc8abd9",
+      "news_cdc65ada102b",
+      "news_c1bbba7c6990",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_83cc098c403c",
+      "news_cc6b9b0a3f66",
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
       "news_10c8d488984e"
     ],
     "albert_hirschman": [
+      "news_e60af591080b",
+      "news_cdc65ada102b",
       "news_ba526362b626",
       "news_83cc098c403c",
       "news_6d2161ebfdea"
     ],
-    "erving_goffman": [
-      "news_4ea2e534eed6",
-      "news_05f461b2e565"
+    "carl_von_clausewitz": [
+      "news_f736ddc8abd9",
+      "news_896856b97b47",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_73271f95b5f9"
     ],
     "max_weber": [
+      "news_f736ddc8abd9",
       "news_4ea2e534eed6",
       "news_b8ac8cb84ffb",
       "news_cc6b9b0a3f66",
@@ -120,6 +144,82 @@
       "news_8592ab5b8b06",
       "news_80c73472b5e0",
       "news_49f821c44566"
+    ],
+    "michel_foucault": [
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "james_c_scott": [
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "thomas_hobbes": [
+      "news_ba3c8ccb5fea",
+      "news_cdc65ada102b",
+      "news_ea391c4edbe5",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "friedrich_nietzsche": [
+      "news_d8e0f8434b59",
+      "news_6b3a340a1969",
+      "news_c2295ad9baef",
+      "news_ea77a38d589a",
+      "news_7b19124d3a38",
+      "news_8aa2c56dfd89",
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "mary_douglas": [
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_265688612e7d",
+      "news_02c2637af5a5"
+    ],
+    "erving_goffman": [
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
     ],
     "karl_popper": [
       "news_ea391c4edbe5",
@@ -148,27 +248,6 @@
       "news_0b8d2f355d61",
       "news_ed470ac94601",
       "news_680f66eaa28b"
-    ],
-    "thomas_hobbes": [
-      "news_ea391c4edbe5",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "rene_girard": [
       "news_c1bbba7c6990",
@@ -217,48 +296,10 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
-    "niccolo_machiavelli": [
-      "news_c1bbba7c6990",
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_83cc098c403c",
-      "news_cc6b9b0a3f66",
-      "news_9366106f2fea",
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
-    ],
-    "carl_von_clausewitz": [
-      "news_896856b97b47",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_73271f95b5f9"
-    ],
     "thomas_schelling": [
       "news_896856b97b47",
       "news_7221fad8dffe",
       "news_4aeeb1e36c83"
-    ],
-    "james_c_scott": [
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
     ],
     "marcel_mauss": [
       "news_aacb1c1ec0f6"
@@ -270,19 +311,6 @@
     "ester_boserup": [
       "news_aacb1c1ec0f6",
       "news_2b1212342fe2"
-    ],
-    "john_locke": [
-      "news_7221fad8dffe",
-      "news_b8ac8cb84ffb",
-      "news_e2aca2abddcc",
-      "news_c5b7fd78c6fe",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
     ],
     "clifford_geertz": [
       "news_6b076e27d8b9",
@@ -485,19 +513,6 @@
       "news_9cf552e23663",
       "news_c6d02b705737"
     ],
-    "friedrich_nietzsche": [
-      "news_6b3a340a1969",
-      "news_c2295ad9baef",
-      "news_ea77a38d589a",
-      "news_7b19124d3a38",
-      "news_8aa2c56dfd89",
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
-    ],
     "immanuel_kant": [
       "news_e2812fc2da33",
       "news_565b8ed323a7",
@@ -608,6 +623,120 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_e60af591080b",
+      "title": "Trump Family’s Emirati Business Partner Accused of Getting a Leg Up in Fight for Venezuelan Gold Mine",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/world/americas/trump-familys-emirati-business-partner-accused-of-getting-a-leg-up-in-fight-for-venezuelan-gold-mine-1acad80e?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-19T18:43:00.000Z",
+      "addedAt": "2026-12-20T03:57:51.482Z",
+      "snippet": "A mining firm alleges the Trump administration is favoring a company linked to a U.A.E. royal in a dispute over a site with potentially more than $100 billion of gold.",
+      "category": "Economy",
+      "editorial": {
+        "theme": "economy",
+        "topic": "political-influence",
+        "region": "middle-east",
+        "ai": false,
+        "discovery": false
+      },
+      "thinkerIds": [
+        "john_locke",
+        "niccolo_machiavelli",
+        "albert_hirschman"
+      ]
+    },
+    {
+      "id": "news_f736ddc8abd9",
+      "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-19T19:12:38.000Z",
+      "addedAt": "2026-12-20T03:57:51.482Z",
+      "snippet": "The US Department of State says it will sell $7.8bn (£6.1bn) in weapons to four allies.",
+      "category": "World",
+      "editorial": {
+        "theme": "power",
+        "topic": "arms-sales",
+        "region": "us",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "us-arms-sales-israel",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "carl_von_clausewitz",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_ba3c8ccb5fea",
+      "title": "Canadian Supreme Court Says Random Traffic Stops Constitute Racial Discrimination",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/19/world/canada/canada-supreme-court-traffic-stops-unconstitutional.html",
+      "publishedAt": "2026-12-20T01:07:41.000Z",
+      "addedAt": "2026-12-20T03:57:51.482Z",
+      "snippet": "The court’s ruling, which overturned a nearly four-decade precedent, could have broad implications across the country.",
+      "category": "World",
+      "editorial": {
+        "theme": "society",
+        "topic": "racial-discrimination",
+        "region": "other-americas",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "canada-traffic-stop-ruling",
+      "thinkerIds": [
+        "michel_foucault",
+        "james_c_scott",
+        "thomas_hobbes"
+      ]
+    },
+    {
+      "id": "news_d8e0f8434b59",
+      "title": "India Is Turning New Delhi's Sprawling Colonial-Era Government Complex Into the World's Largest Museum, Telling 5,000 Years of History",
+      "source": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/smart-news/india-is-turning-new-delhis-colonial-era-government-complex-into-the-worlds-largest-museum-telling-5000-years-of-history-180990087/",
+      "publishedAt": "2026-12-18T21:53:20.000Z",
+      "addedAt": "2026-12-20T03:57:51.482Z",
+      "snippet": "Set to open its first gallery in late 2027, the Yuge Yugeen Bharat National Museum will surpass the Louvre and the British Museum in display space, drawing its collection of roughly 1.8 million artifacts from across the country",
+      "category": "Society",
+      "editorial": {
+        "theme": "culture",
+        "topic": "museum-development",
+        "region": "asia",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "yuge-yugeen-bharat-museum",
+      "thinkerIds": [
+        "michel_foucault",
+        "friedrich_nietzsche",
+        "mary_douglas"
+      ]
+    },
+    {
+      "id": "news_cdc65ada102b",
+      "title": "France, Besieged by Protests and Fiscal Crisis, Gets an Election-Year Budget",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/19/world/europe/france-budget-protests-crisis.html",
+      "publishedAt": "2026-12-19T19:21:33.000Z",
+      "addedAt": "2026-12-20T03:57:51.482Z",
+      "snippet": "Prime Minister Sébastien Lecornu survived several no-confidence votes on Friday to ensure the budget’s passage. On Saturday, thousands turned out to protest, amid a heavy police presence.",
+      "category": "World",
+      "editorial": {
+        "theme": "economy",
+        "topic": "fiscal-crisis",
+        "region": "europe",
+        "ai": false,
+        "discovery": false
+      },
+      "editorialEvent": "france-budget-passage",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "albert_hirschman",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_ba526362b626",
       "title": "China Pulls ‘Dune’ After Costume Designer Credits Dalai Lama",
@@ -2872,162 +3001,9 @@
     }
   ],
   "editorialBudget": {
-    "pending": {
-      "news_cdc65ada102b": {
-        "expires": 1797796429239,
-        "fingerprint": "6d428e4146a9c9a25065c41c019a15e1646b1e7ef6e035b6239c81c1a3ef2d8c",
-        "route": {
-          "newsSummary": "French Prime Minister Sébastien Lecornu secured the 2027 state and social security budgets after surviving four no-confidence motions on December 18, 2026. Thousands protested the fiscal measures the following day amid a heavy police presence ahead of the April presidential election.",
-          "tension": "How does a minority government maintain fiscal authority while facing both legislative collapse and widespread public rejection?",
-          "candidates": [
-            {
-              "id": "ibn_khaldun",
-              "role": "recommended",
-              "hook": "What replenishes solidarity as power becomes secure?",
-              "reason": "The government survives legislative votes but faces street protests, illustrating the tension between formal state power and the loss of asabiyyah, or social cohesion, which is necessary for stable rule.",
-              "mechanism": 85,
-              "specificity": 90,
-              "originality": 75,
-              "contrast": 80
-            },
-            {
-              "id": "albert_hirschman",
-              "role": "recommended",
-              "hook": "Who loses a voice when dissatisfied members leave?",
-              "reason": "Protesters are exercising voice against the budget, but the government's reliance on surviving no-confidence votes suggests a reliance on exit or institutional maneuvering rather than addressing the underlying grievances of the public.",
-              "mechanism": 80,
-              "specificity": 85,
-              "originality": 70,
-              "contrast": 85
-            },
-            {
-              "id": "thomas_hobbes",
-              "role": "recommended",
-              "hook": "Which insecurity makes submission attractive?",
-              "reason": "The government's survival depends on the fear of total political collapse, forcing legislators to choose the budget over the chaos of a government fall, even if the public remains deeply dissatisfied.",
-              "mechanism": 75,
-              "specificity": 80,
-              "originality": 65,
-              "contrast": 70
-            },
-            {
-              "id": "michel_foucault",
-              "role": "recommended",
-              "hook": "Which conduct does routine surveillance produce?",
-              "reason": "The heavy police presence during protests highlights how the state manages dissent through physical containment and visibility, reinforcing the government's authority despite its lack of broad electoral support.",
-              "mechanism": 70,
-              "specificity": 95,
-              "originality": 60,
-              "contrast": 75
-            }
-          ]
-        },
-        "pool": [
-          {
-            "id": "ibn_khaldun",
-            "role": "recommended",
-            "hook": "What replenishes solidarity as power becomes secure?",
-            "reason": "The government survives legislative votes but faces street protests, illustrating the tension between formal state power and the loss of asabiyyah, or social cohesion, which is necessary for stable rule.",
-            "mechanism": 85,
-            "specificity": 90,
-            "originality": 75,
-            "contrast": 80,
-            "rank": 78.77455661042234
-          },
-          {
-            "id": "albert_hirschman",
-            "role": "recommended",
-            "hook": "Who loses a voice when dissatisfied members leave?",
-            "reason": "Protesters are exercising voice against the budget, but the government's reliance on surviving no-confidence votes suggests a reliance on exit or institutional maneuvering rather than addressing the underlying grievances of the public.",
-            "mechanism": 80,
-            "specificity": 85,
-            "originality": 70,
-            "contrast": 85,
-            "rank": 75.98661283449125
-          },
-          {
-            "id": "michel_foucault",
-            "role": "recommended",
-            "hook": "Which conduct does routine surveillance produce?",
-            "reason": "The heavy police presence during protests highlights how the state manages dissent through physical containment and visibility, reinforcing the government's authority despite its lack of broad electoral support.",
-            "mechanism": 70,
-            "specificity": 95,
-            "originality": 60,
-            "contrast": 75,
-            "rank": 70.2850407278435
-          },
-          {
-            "id": "thomas_hobbes",
-            "role": "recommended",
-            "hook": "Which insecurity makes submission attractive?",
-            "reason": "The government's survival depends on the fear of total political collapse, forcing legislators to choose the budget over the chaos of a government fall, even if the public remains deeply dissatisfied.",
-            "mechanism": 75,
-            "specificity": 80,
-            "originality": 65,
-            "contrast": 70,
-            "rank": 68.8023818096146
-          }
-        ],
-        "approved": {
-          "ibn_khaldun": {
-            "thinkerId": "ibn_khaldun",
-            "editorialVersion": "v2",
-            "headline": "Formal votes can pass a budget when shared consent fades",
-            "textsReferenced": [
-              "The Muqaddimah"
-            ],
-            "reading": [
-              "In fourteenth-century North Africa, Ibn Khaldun served and observed fractured dynasties from Tunis to Cairo as plagues, fiscal exhaustion, and shifting alliances repeatedly toppled established courts.\n\nHe argued that durable rule cannot rest on legal decrees or state machinery alone. Political authority begins in shared mutual commitment and willingness to sacrifice for one another, a bond he called *asabiyyah*, or group feeling. Once a regime centralizes administration and relies on formal command rather than active solidarity, rulers must spend heavily on paid enforcement to maintain order, accelerating fiscal strain.",
-              "On December 18, 2026, Prime Minister Sébastien Lecornu’s minority government survived four no-confidence motions to adopt France's 2027 state and social security budgets. The next day, thousands protested in the streets amid a heavy police presence.\n\nIbn Khaldun’s distinction separates surviving a parliamentary procedure from possessing social cohesion. A modern cabinet holds constitutional mechanisms that medieval dynasties lacked, yet fiscal crisis exposes a familiar dynamic: balancing state and social security accounts demands sacrifice, and citizens accept material burdens more readily when they trust a shared political project. When a minority government passes an election-year budget without broad public backing, it leans on institutional rules and policing to contain immediate unrest.\n\nTaxpayers and public-service recipients bear the cost of the fiscal adjustments, while the state absorbs the expense and political friction of policing crowds until the April 2027 presidential vote tests public allegiance."
-            ],
-            "stickyNote": "Procedural survival can secure a law while leaving the public trust needed to carry its burdens unbuilt.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Modern pluralistic democracies are designed to manage open conflict without collapsing like fourteenth-century dynasties. Street protests and no-confidence votes can function as routine safety valves before the April 2027 presidential election, allowing citizens to contest fiscal burdens peacefully and potentially renew political legitimacy at the ballot box rather than signaling irreversible decay."
-            },
-            "passageKey": "primary"
-          },
-          "michel_foucault": {
-            "thinkerId": "michel_foucault",
-            "editorialVersion": "v2",
-            "headline": "Budgets manage daily life while police patrol the boundary",
-            "textsReferenced": [
-              "Security, Territory, Population"
-            ],
-            "reading": [
-              "In 1978 Paris, Michel Foucault lectured to packed halls as European welfare states wrestled with economic stagnation, public administration, and persistent street dissent.\n\nHe argued that modern states rarely govern simply by issuing royal commands from above. Instead, they manage citizens in bulk—using economic calculations, welfare systems, and policing tools to keep collective life and risk within acceptable limits, an approach he called *governmentality*.",
-              "On Saturday, December 19, 2026, thousands marched in France amid a heavy police presence, one day after Prime Minister Sébastien Lecornu’s minority cabinet survived four no-confidence motions to pass the 2027 state and social security budgets.\n\nWhere headlines separate the parliamentary vote from the street demonstrations, Foucault links the accounting ledger to the security perimeter. State and social security budgets directly calibrate the conditions of daily life for an entire population during a fiscal crisis. When economic math alone cannot prevent civil unrest, physical security apparatuses step in—not necessarily to halt every march, but to contain disruption within manageable boundaries until the April 2027 presidential election.\n\nVoters and protesters bear the dual cost of fiscal strain and street containment, while ministers rely on administrative continuity when a clear legislative majority is absent."
-            ],
-            "stickyNote": "Economic ledgers and street policing often work together to keep public life inside tolerable bounds.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Foucault’s framework can make state administration look more coordinated and calculating than a crisis allows. Facing a severe fiscal crunch and four no-confidence votes, a minority cabinet may simply be scrambling to meet hard financial obligations and prevent immediate disorder, driven by brute fiscal scarcity rather than a unified technique of population management."
-            },
-            "passageKey": "q6"
-          },
-          "thomas_hobbes": {
-            "thinkerId": "thomas_hobbes",
-            "editorialVersion": "v2",
-            "headline": "Which fear keeps a fragile government standing?",
-            "textsReferenced": [
-              "Leviathan"
-            ],
-            "reading": [
-              "During the English Civil Wars of the 1640s, Thomas Hobbes fled to France as armed factions fought over taxation and sovereignty, shattering central rule into bloody disorder.\n\nHobbes observed that people do not need to be naturally wicked to fall into conflict; mutual distrust—what he called *diffidence*—makes rival camps fear what happens if no single authority decides. To avoid a worse spiral of unpredictability, wary competitors often accept an unpopular settlement from a standing sovereign rather than gamble on open breakdown.",
-              "Prime Minister Sébastien Lecornu’s minority cabinet survived four no-confidence motions on December 18, 2026, locking in France’s 2027 state and social security budgets despite lacking a governing majority.\n\nHobbes points to the incentive holding opposition lawmakers back from toppling the cabinet. In a legislature divided among competing blocs during a fiscal crisis, bringing down a government four months before the April 2027 presidential election risks administrative paralysis with no clear successor able to command a majority. Lawmakers need not endorse the Prime Minister's fiscal plan to let him survive; they only need to fear an unbudgeted state and electoral blame more than the current terms.\n\nThat bargain shifts the cost outside parliament. While deputies tolerate the minority cabinet to preserve basic fiscal continuity, aggrieved citizens—who gained no reassuring bargain from the survival vote—take their rejection into the streets, where thousands protested the next day."
-            ],
-            "stickyNote": "Rivals often tolerate an unpopular authority when bringing it down threatens a vacuum none of them can control.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Lawmakers might spare a minority cabinet out of tactical patience rather than dread of systemic collapse. With a scheduled presidential election arriving in April 2027, opposition parties may simply prefer to let the incumbent government own unpopular fiscal measures now while campaigning to replace it cleanly in four months."
-            },
-            "passageKey": "primary"
-          }
-        }
-      }
-    },
+    "pending": {},
     "day": "2026-12-19",
-    "spent": 1427379,
+    "spent": 2053174,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

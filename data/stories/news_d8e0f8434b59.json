@@ -1,0 +1,142 @@
+{
+  "story": {
+    "id": "news_d8e0f8434b59",
+    "title": "India Is Turning New Delhi's Sprawling Colonial-Era Government Complex Into the World's Largest Museum, Telling 5,000 Years of History",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/india-is-turning-new-delhis-colonial-era-government-complex-into-the-worlds-largest-museum-telling-5000-years-of-history-180990087/",
+    "publishedAt": "2026-12-18T21:53:20.000Z",
+    "addedAt": "2026-12-20T03:57:51.482Z",
+    "snippet": "Set to open its first gallery in late 2027, the Yuge Yugeen Bharat National Museum will surpass the Louvre and the British Museum in display space, drawing its collection of roughly 1.8 million artifacts from across the country",
+    "category": "Society",
+    "editorial": {
+      "theme": "culture",
+      "topic": "museum-development",
+      "region": "asia",
+      "ai": false,
+      "discovery": false
+    },
+    "editorialEvent": "yuge-yugeen-bharat-museum",
+    "thinkerIds": [
+      "michel_foucault",
+      "friedrich_nietzsche",
+      "mary_douglas"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v2",
+    "newsSummary": "India is converting its historic North and South Block government buildings in New Delhi into the Yuge Yugeen Bharat National Museum. The project will repurpose former colonial administrative offices into the world's largest museum, scheduled for completion by 2031.",
+    "recommended": [
+      {
+        "thinkerId": "michel_foucault",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "When imperial offices learn to curate the past",
+        "whySelected": "Converting vacated colonial ministries into a five-millennia museum keeps classification power on Raisina Hill while placing Queen Victoria's 1858 Proclamation inside a new state-ordered timeline."
+      },
+      {
+        "thinkerId": "friedrich_nietzsche",
+        "name": "Friedrich Nietzsche",
+        "lifespan": "1844–1900",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/friedrich_nietzsche.jpg",
+        "hook": "Why tearing down an old empire feels smaller than outbuilding it",
+        "whySelected": "Keeping British sandstone walls and texts while filling them with Indian craft points toward cultural confidence, though galleries opening by 2031 might still favor moralized grievance."
+      },
+      {
+        "thinkerId": "mary_douglas",
+        "name": "Mary Douglas",
+        "lifespan": "1921–2007",
+        "discipline": "Anthropology",
+        "country": "United Kingdom",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/mary_douglas.jpg",
+        "hook": "When a colonial office becomes a national vault",
+        "whySelected": "Turning administrative offices and horse stables into a national heritage vault makes imperial inscriptions jarring anomalies until curators reclassify them as one dated layer inside a larger inventory."
+      }
+    ],
+    "relationship": "complementary",
+    "disagreement": "All three ideas converge on planners leaving Queen Victoria's 1858 Proclamation intact inside New Delhi's converted ministries. Foucault sees curators shifting imperial commands into a new state-ordered timeline, while Nietzsche reads preserving the sandstone shell as potential vitality rather than reactive erasure, pending the exhibitions opening between 2027 and 2031. Douglas clarifies how both happen: redrawing cultural boundaries neutralizes out-of-place remnants, showing elsewhere how institutions absorb rival monuments simply by reclassifying the room.",
+    "counterevidence": "These symbolic readings stop applying where practical, physical, or visitor realities override curatorial framing. If archival records show planners kept the colonial walls strictly for routine heritage compliance and cost control within the $345 million budget, Nietzsche's psychological vitality lesson weakens. If tourists ignore wall texts to admire the peacock glass entryway, Foucault's classification grid loses sway, while moisture or heat damage inside the converted stables would show material limits overriding Douglas's symbolic order.",
+    "sharedBlindSpot": "All three accounts overlook the regional museums, communities, and caretakers supplying the roughly 1.8 million artifacts and how centralizing those objects in New Delhi affects local access and stewardship."
+  },
+  "readings": {
+    "news_d8e0f8434b59:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v2",
+      "headline": "When imperial offices learn to curate the past",
+      "textsReferenced": [
+        "The Order of Things"
+      ],
+      "reading": [
+        "In 1960s Paris, Michel Foucault examined European intellectual history to understand how institutions decide what counts as official truth.\n\nHe argued that physical displays and filing systems do more than store neutral facts. Every era relies on underlying rules of arrangement—what Foucault called an *episteme*—to sort objects, create categories, and determine which stories appear authoritative. Whoever controls the grid of classification shapes what an observer accepts as natural history.",
+        "In New Delhi's North Block, an excerpt from Queen Victoria's 1858 Proclamation still stands inside the main rotunda. Rather than chiseling out these colonial inscriptions, planners are keeping the red sandstone halls while bringing in artisans from across India and roughly 1.8 million artifacts to create the Yuge Yugeen Bharat National Museum, a name meaning Eternal India in Sanskrit, with completion expected in 2031.\n\nFollowing Foucault's logic, vacating the Prime Minister's Office and Defense Ministry does not remove classification power from Raisina Hill; it changes the instrument. British administrators built these corridors and horse stables to catalog and govern a colony. By roofing seven courtyards in glass and grouping five millennia of objects under a continuous national timeline, curators place Queen Victoria's words inside a new grid.\n\nVisitors will no longer encounter the proclamation as an active imperial command, yet they still enter a state-ordered sequence that defines which regional crafts and eras belong together."
+      ],
+      "stickyNote": "Changing who curates a historic building shifts old monuments from active commands into exhibits within someone else's timeline.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A museum visitor is not a colonial subject or a clerk under orders. Curators may select and frame the 1.8 million artifacts, yet tourists can ignore wall texts, argue with the timeline, or simply admire the peacock-themed glass entryway. Architectural staging guides public attention without dictating what people actually believe."
+      },
+      "passageKey": "q7",
+      "modernTwist": {
+        "text": "France moved its Ministry of Finance out of the Louvre's Richelieu wing in 1989 and opened those state offices as museum galleries in 1993. Both projects turn spaces of bureaucratic calculation into curated cultural displays, though Paris converted a domestic ministry rather than offices built by a foreign empire.",
+        "url": "https://www.smithsonianmag.com/smart-news/india-is-turning-new-delhis-colonial-era-government-complex-into-the-worlds-largest-museum-telling-5000-years-of-history-180990087/"
+      }
+    },
+    "news_d8e0f8434b59:friedrich_nietzsche": {
+      "thinkerId": "friedrich_nietzsche",
+      "editorialVersion": "v2",
+      "headline": "Why tearing down an old empire feels smaller than outbuilding it",
+      "textsReferenced": [
+        "On the Genealogy of Morality"
+      ],
+      "reading": [
+        "Writing in Sils Maria during the 1880s, Friedrich Nietzsche dissected the triumphant nationalism and moralizing scholarship of newly unified European states.\n\nHe distinguished between cultural confidence that affirms its own strength and a reactive bitterness he called *ressentiment*. When a wounded group defines itself primarily by condemning an oppressor, its values remain tethered to that enemy. An assertive power does not obsess over erasing old wounds or prosecuting yesterday's rulers; it absorbs or overwrites their forms from an active sense of capability, treating the rival past as secondary background rather than a defining grievance.",
+        "Architect Kulapat Yantrasast rejects stripping away the British architecture of New Delhi's century-old North and South Blocks, proposing instead to decolonize the former imperial offices by filling their interiors with Indian artisans and craft. From Nietzsche's perspective, demolishing the red sandstone halls or chiseling out colonial texts would express reactive grievance, granting the departed British Raj enduring power as the villain of the story. Leaving the old administrative shell intact while converting the former Viceroy's horse stables behind North Block into an artifact vault and installing a peacock-themed glass entryway over Gate No. 8 points toward an affirmative impulse.\n\nChoosing a Sanskrit name meaning Eternal India for the $345 million project spanning 5,000 years introduces a subtle tension. Until the galleries open between late 2027 and 2031, observers cannot tell whether the curation will express confident vitality or lean on moralized contrast with colonial rule."
+      ],
+      "stickyNote": "True confidence absorbs an old rival's monuments instead of defining itself by destroying them.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Preserving historic sandstone walls and colonial inscriptions may reflect pragmatic museum standards and cost discipline rather than psychological vitality. Reusing vacated ministries after offices move out is an established architectural solution, and hiring local artisans can stem from routine heritage policy without encoding any grand emotional stance toward a former empire."
+      },
+      "passageKey": "q7",
+      "modernTwist": {
+        "text": "Between 1989 and 1993, France converted the Louvre's Richelieu wing into museum galleries after its Ministry of Finance vacated the rooms. Both states repurposed outdated administrative halls into cultural showcases, though France reclaimed a domestic palace wing rather than reframing buildings constructed by a foreign colonial ruler.",
+        "url": "https://www.smithsonianmag.com/smart-news/india-is-turning-new-delhis-colonial-era-government-complex-into-the-worlds-largest-museum-telling-5000-years-of-history-180990087/"
+      }
+    },
+    "news_d8e0f8434b59:mary_douglas": {
+      "thinkerId": "mary_douglas",
+      "editorialVersion": "v2",
+      "headline": "When a colonial office becomes a national vault",
+      "textsReferenced": [
+        "Purity and Danger"
+      ],
+      "reading": [
+        "Teaching anthropology in post-war Britain during the 1960s, Mary Douglas questioned why modern Western scholars treated ancient cleanliness taboos as primitive superstition while treating their own household hygiene as pure science.\n\nShe argued that nothing is dirty in itself. Shoes are clean on the floor and filthy on the dining table because societies maintain order by assigning everything a proper category. When an object crosses those lines, it becomes *matter out of place*.\n\nGroups reveal their deepest boundaries by decidingwhether to scrub away an anomaly or redraw the map around it.",
+        "Behind New Delhi's North Block, planners intend to convert the former British Viceroy's horse stables into an artifact vault for a museum celebrating 5,000 years of Eternal India. Inside the main building, officials are exploring how to recontextualize Queen Victoria's 1858 Proclamation rather than erase it, while covering open courtyards with glass roofs.\n\nIn Douglas's terms, imperial inscriptions and colonial stables become jarring anomalies once a building's classification shifts from administrative workspace to sacred storehouse of national heritage. Yet wiping a stone wall blank is only one way to restore symbolic order.\n\nBy keeping the British texts in place and bringing Indian artisans to rework the interiors, the designers reclassify the colonial remnants. What once stood as foreign rule on domestic soil ceases to register as symbolic contamination once a new category absorbs it as one dated layer inside a larger cultural inventory."
+      ],
+      "stickyNote": "Changing the purpose of a space turns yesterday's fixtures into clutter until a new story gives them a place.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Symbolic categories cannot override physical limits. Turning century-old horse stables into an artifact vault and roofing seven open courtyards in glass depend on humidity control, structural loads, and security for roughly 1.8 million objects. If the old sandstone shells leak or bake in Delhi's heat, curatorial framing will not protect the collection from measurable material damage."
+      },
+      "passageKey": "q6",
+      "modernTwist": {
+        "text": "Between 1989 and 1993, France converted the Louvre's Richelieu wing into museum galleries after the Ministry of Finance moved out. Like New Delhi's vacated ministries, administrative offices crossed into sacred exhibition space. Yet French planners reclaimed a royal palace from domestic clerks rather than reconciling inscriptions left by a foreign colonial power.",
+        "url": "https://www.smithsonianmag.com/smart-news/india-is-turning-new-delhis-colonial-era-government-complex-into-the-worlds-largest-museum-telling-5000-years-of-history-180990087/"
+      }
+    }
+  }
+}
