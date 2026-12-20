@@ -3414,10 +3414,354 @@
             "position": 2
           }
         }
+      },
+      "news_1d0e699b4898": {
+        "expires": 1797882792867,
+        "fingerprint": "881ba424fb8c4d7ebc8e7dc093d38d65296decf4211bc401f0cc1fe42958efbc",
+        "route": {
+          "englishTitle": "A 26-Year-Old Thinks He’s Solved the West’s Water Crisis",
+          "newsSummary": "Augustus Doricko and his company, Rainmaker, are deploying drone-based cloud seeding to mitigate drought by dispersing silver-iodide particles into the atmosphere. While the startup claims significant potential for large-scale water production, the technology faces intense local opposition and skepticism regarding its proven efficacy.",
+          "tension": "The conflict between the technological ambition to engineer climate solutions and the democratic right of local communities to reject environmental interventions.",
+          "structure": "science",
+          "candidates": [
+            {
+              "id": "karl_popper",
+              "role": "recommended",
+              "hook": "What observation would defeat the explanation?",
+              "reason": "Popper argues that for a theory to be scientific, it must be falsifiable. Rainmaker claims their technology can restore the Colorado River, but they have yet to provide a rigorous, independent verification that their specific drone-based method causes the observed precipitation rather than natural weather patterns.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "bronislaw_malinowski",
+              "role": "recommended",
+              "hook": "What continuing relationship does exchange sustain?",
+              "reason": "Malinowski observed that magic and ritual are often employed to manage uncertainty in high-stakes environments. Rainmaker’s intervention acts as a modern ritual, where the promise of rain serves to manage the existential anxiety of drought, even when the technical efficacy remains unproven.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 70
+            },
+            {
+              "id": "mary_douglas",
+              "role": "recommended",
+              "hook": "Which boundary does a classification protect?",
+              "reason": "Douglas explains that dirt is matter out of place; when Rainmaker seeds clouds over Homer, Alaska, they violate the boundary between the natural environment and human-controlled space. The residents' outrage stems from the perception that the chemicals are a pollutant, regardless of the intended benefit.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 95,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "blindsided",
+              "hook": "Which insecurity makes submission attractive?",
+              "reason": "Hobbes assumes that individuals will trade autonomy for security in the face of existential threats like drought. However, the residents of Homer reject this trade, demonstrating that they prioritize local sovereignty and environmental integrity over the potential security provided by the intervention.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "david_hume",
+              "role": "recommended",
+              "hook": "Which repeated experience warrants this causal expectation?",
+              "reason": "Hume warns against assuming causation from mere correlation. Rainmaker’s claim that their seeding caused the rain in Homer lacks the repeated, controlled observation necessary to distinguish their intervention from natural meteorological events.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 65,
+              "contrast": 75
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Which conduct does routine surveillance produce?",
+              "reason": "Foucault’s work on governmentality suggests that the state and corporations use technical measures to manage populations. Rainmaker’s attempt to control the weather is an extension of this desire to make the environment legible and manageable, which inevitably triggers resistance from those being managed.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "laozi",
+              "role": "recommended",
+              "hook": "How might intervention intensify disorder?",
+              "reason": "Laozi suggests that aggressive attempts to force outcomes often produce the opposite effect. By forcing rain in one location, Rainmaker may inadvertently disrupt regional weather patterns, creating new, unforeseen ecological imbalances.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 65,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "john_locke",
+              "role": "recommended",
+              "hook": "When does delegated authority exceed its trust?",
+              "reason": "Locke argues that authority is held in trust for the public good. When Rainmaker experiments on local clouds without community consent, they violate this trust, as the residents have not delegated the right to alter their local environment to a private corporation.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "edgar_morin",
+              "role": "recommended",
+              "hook": "What feedback disappears when we separate the parts?",
+              "reason": "Morin emphasizes that complex systems cannot be understood by isolating variables. Rainmaker treats the atmosphere as a machine to be tweaked, ignoring the complex, non-linear feedback loops that connect local weather to global climate systems.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 85
+            }
+          ],
+          "questions": [
+            "What is the established scientific consensus regarding the efficacy of cloud seeding as a reliable method for large-scale drought mitigation?",
+            "What anomaly in Rainmaker's recent performance or methodology challenges the historical view that cloud seeding produces only modest or negligible results?",
+            "What must the scientific community and the public reconsider regarding the ethics and environmental safety of geoengineering when local populations, such as those in Homer, Alaska, reject the intervention?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "mary_douglas",
+            "role": "recommended",
+            "hook": "Which boundary does a classification protect?",
+            "reason": "Douglas explains that dirt is matter out of place; when Rainmaker seeds clouds over Homer, Alaska, they violate the boundary between the natural environment and human-controlled space. The residents' outrage stems from the perception that the chemicals are a pollutant, regardless of the intended benefit.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 95,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 83.83333333333333
+          },
+          {
+            "id": "david_hume",
+            "role": "recommended",
+            "hook": "Which repeated experience warrants this causal expectation?",
+            "reason": "Hume warns against assuming causation from mere correlation. Rainmaker’s claim that their seeding caused the rain in Homer lacks the repeated, controlled observation necessary to distinguish their intervention from natural meteorological events.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 65,
+            "contrast": 75,
+            "rank": 83
+          },
+          {
+            "id": "karl_popper",
+            "role": "recommended",
+            "hook": "What observation would defeat the explanation?",
+            "reason": "Popper argues that for a theory to be scientific, it must be falsifiable. Rainmaker claims their technology can restore the Colorado River, but they have yet to provide a rigorous, independent verification that their specific drone-based method causes the observed precipitation rather than natural weather patterns.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 80.75
+          },
+          {
+            "id": "edgar_morin",
+            "role": "recommended",
+            "hook": "What feedback disappears when we separate the parts?",
+            "reason": "Morin emphasizes that complex systems cannot be understood by isolating variables. Rainmaker treats the atmosphere as a machine to be tweaked, ignoring the complex, non-linear feedback loops that connect local weather to global climate systems.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 76.33333333333333
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "What continuing relationship does exchange sustain?",
+            "reason": "Malinowski observed that magic and ritual are often employed to manage uncertainty in high-stakes environments. Rainmaker’s intervention acts as a modern ritual, where the promise of rain serves to manage the existential anxiety of drought, even when the technical efficacy remains unproven.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 70,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 70,
+            "rank": 74.58333333333333
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "blindsided",
+            "hook": "Which insecurity makes submission attractive?",
+            "reason": "Hobbes assumes that individuals will trade autonomy for security in the face of existential threats like drought. However, the residents of Homer reject this trade, demonstrating that they prioritize local sovereignty and environmental integrity over the potential security provided by the intervention.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 73.25
+          },
+          {
+            "id": "john_locke",
+            "role": "recommended",
+            "hook": "When does delegated authority exceed its trust?",
+            "reason": "Locke argues that authority is held in trust for the public good. When Rainmaker experiments on local clouds without community consent, they violate this trust, as the residents have not delegated the right to alter their local environment to a private corporation.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 80,
+            "rank": 72.25
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Which conduct does routine surveillance produce?",
+            "reason": "Foucault’s work on governmentality suggests that the state and corporations use technical measures to manage populations. Rainmaker’s attempt to control the weather is an extension of this desire to make the environment legible and manageable, which inevitably triggers resistance from those being managed.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 70,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 71.5
+          }
+        ],
+        "approved": {
+          "david_hume": {
+            "thinkerId": "david_hume",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "custom",
+              "constant conjunction"
+            ],
+            "headline": "Rain falls after the particles, yet the cloud keeps its secret",
+            "textsReferenced": [
+              "An Enquiry Concerning Human Understanding"
+            ],
+            "reading": [
+              "In eighteenth-century Edinburgh, philosophers debated whether human reason could penetrate the hidden powers of nature amid rapid advances in experimental science. David Hume argued that even the sharpest observer never sees one event force another into existence.\n\nAn observer sees one billiard ball strike a second, and the second rolls away. Only after witnessing the same sequence across many trials does the mind form an expectation through *custom*. Because nobody directly perceives a secret bond tying cause to effect, a single dramatic sequence cannot establish causation.\n\nReliable causal claims require *constant conjunction*: repeated observations across varied conditions showing that the outcome regularly tracks the intervention.",
+              "Decades of agricultural cloud seeding have yielded modest or negligible effects because weather refuses to sit still as a clean control group. When Rainmaker laces clouds with silver-iodide particles and downpours follow—or when local critics see withered vegetables after an August test—both sides encounter Hume's trap of *custom*.\n\nBecause an observer cannot watch an untouched version of the exact same cloud, attributing a three-hour storm or a ruined garden to a single flight mistakes temporal succession for proven cause. Without *constant conjunction* across comparable atmospheric conditions, neither the company's reported 1,000 acre-feet of water nor the residents' suspected crop damage separates human intervention from ordinary meteorological variation.\n\nPublic agencies funding drought relief bear the cost of this uncertainty. Scaling drone fleets toward hundreds of thousands of acre-feet before establishing repeatable baselines risks committing scarce water budgets to well-timed natural rain."
+            ],
+            "stickyNote": "When nobody can observe what a system would have done alone, a dramatic result after an intervention proves timing, not control.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Physical microphysics might verify the effect directly. If radar or chemical tracing tracks silver-iodide nuclei forming ice crystals in real time, scientists could distinguish seeded precipitation from natural rainfall without waiting for years of statistical trials."
+            },
+            "passageKey": "q4",
+            "position": 1
+          },
+          "john_locke": {
+            "thinkerId": "john_locke",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "fiduciary trust"
+            ],
+            "headline": "Public money backs the cloud experiment while townspeople lose a vote",
+            "textsReferenced": [
+              "Second Treatise of Government"
+            ],
+            "reading": [
+              "In seventeenth-century England, monarchs claimed the right to tax subjects and seize estates by royal prerogative alone. Writing amid conflicts over arbitrary Stuart rule, John Locke asked what makes public power legitimate rather than mere force.\n\nPeople enter political society, he argued, to secure their lives, liberty and possessions under predictable, shared rules. Officials hold power only as a conditional *fiduciary trust* granted by the governed for that protective purpose. Whenever authorities—or agents empowered by them—impose unconsented burdens outside standing public assent, they step beyond delegated right, even when they promise a grander collective benefit.",
+              "State governments and the State Department have helped fund Rainmaker's push to turn a modest agricultural tool into large-scale weather engineering, while townspeople in Homer, Alaska, discovered only afterward that an August test had laced their sky with particles and coincided with three hours of heavy rain. In Locke's view of fiduciary trust, public agencies cannot hand a private startup discretion over shared local conditions that residents never agreed to place at risk. Rainmaker gains a live proving ground and government backing for its drought ambitions, whereas Homer residents lose any prior choice over experiments above their gardens and bear the anxiety of uncertain chemical exposure.\n\nEven if the downpour resulted from the drones—an unverified leap beyond cloud seeding's historically negligible record—a technical result cannot substitute for local consent. When officials bankroll atmospheric trials without transparent rules and municipal voice, neighbors predictably answer with cease-and-desist letters rather than gratitude."
+            ],
+            "stickyNote": "Funding an experiment with public authority does not grant consent to test it over an unasked town's sky.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Watersheds and moving weather systems cross town borders, so municipal consent could paralyze regional drought relief. If state officials acted under valid statutory authority to test emergency water supplies for millions downstream, a utilitarian or regional-governance view would treat Homer's zero local supporters as a foreseeable local friction rather than a breach of delegated authority."
+            },
+            "passageKey": "primary",
+            "position": 2
+          },
+          "mary_douglas": {
+            "thinkerId": "mary_douglas",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "matter out of place"
+            ],
+            "headline": "Engineered rain turns weather into dirt out of place",
+            "textsReferenced": [
+              "Purity and Danger"
+            ],
+            "reading": [
+              "Writing in London in 1966 after fieldwork in central Africa, Mary Douglas challenged the assumption that ancient purity rules were mere superstitions while modern hygiene rested solely on germ theory.\n\nIn *Purity and Danger*, she argued that every society maintains order by sorting the world into strict categories. Anything that blurs those boundaries threatens the shared map of reality. People reject offending material not for its intrinsic traits, she showed, but because it crosses a social border—a violation she famously defined as *matter out of place*.",
+              "When residents in Homer suspected that chemical seeding killed their garden vegetables and urged the mayor to intervene, they were reacting to a crossed category as much as an untested aerosol. In daily life, rain belongs to unscripted nature, while industrial compounds belong inside factories or regulated farms. Dispersing particles overhead turns ordinary precipitation into *matter out of place*.\n\nScientists and climate startups must reconsider the belief that toxicological safety charts alone win public acceptance. Once rain becomes an engineered product, every bruised tomato or sudden downpour ceases to be bad luck and starts looking like corporate contamination. Local gardeners bear the anxiety of eating from skies they no longer trust, while founders lose the freedom to treat the atmosphere as a neutral laboratory.\n\nGeoengineering changes the social meaning of weather before anyone proves whether it cures a drought."
+            ],
+            "stickyNote": "Turning weather into an engineered product makes every storm feel like someone else's spill.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Residents might reject cloud seeding over measurable chemical exposure rather than violated categories. If soil tests showed toxic silver-iodide accumulation in gardens—or if transparent safety testing before any flight eliminated local opposition—material hazard assessment, not boundary defense, would explain why neighbors fought the experiment."
+            },
+            "passageKey": "q6",
+            "position": 3
+          }
+        },
+        "rejectedIds": [],
+        "edit": {
+          "pass": false,
+          "removeBlindSpot": true,
+          "failed": [],
+          "ids": [],
+          "advice": "The essays are well-structured and apply the thinkers effectively. Ensure that future iterations focus on the distinction between the company's stated goals and the actual, limited results reported.",
+          "englishTitle": "A 26-Year-Old Thinks He’s Solved the West’s Water Crisis",
+          "newsSummary": "Augustus Doricko and his company, Rainmaker, are deploying drone-based cloud seeding to mitigate drought by dispersing silver-iodide particles into the atmosphere. While the startup claims significant potential for large-scale water production, the technology faces intense local opposition and skepticism regarding its proven efficacy."
+        }
       }
     },
     "day": "2026-12-20",
-    "spent": 1562203,
+    "spent": 1938096,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
