@@ -29,7 +29,7 @@ export function Debate({ selection }) {
           <p><strong>Would weaken</strong> · {selection.watch.weakens}</p>
         </> : <p>{counterevidence}</p>}</details>}
       {v2 && selection.sharedBlindSpot && <details open><summary>Shared blind spot</summary><p>{selection.sharedBlindSpot}</p></details>}
-      {note?.thesis && note.watch && note.breaks && <details>
+      {note?.thesis && note.watch && note.breaks && <details open>
         <summary>Investment thesis</summary>
         <p>{note.thesis}</p>
         <p><strong>What to track</strong> · {note.watch}</p>
@@ -65,7 +65,7 @@ export function Methodology({ onBack }) {
       <h2>Where does interpretation begin?</h2>
       <p>Royalhare uses AI to draft summaries and essays. A second AI pass checks the argument against the supplied reporting and thinker profile, considers a rival reading and edits the draft. For new editions, the critic can request a rewrite or reject an interpretation. Comparisons follow the finished essays. A modern parallel appears only with a supporting source. AI cannot independently verify every fact. Archive essays were revised separately using saved story summaries and drafts. The comparisons are editorial readings of the thinkers’ work. They can be mistaken. The questions about evidence ask how a particular reading might fail. Historical parallels highlight one similarity and where it ends.</p>
       <h2>What is the investment thesis?</h2>
-      <p>Some stories suggest a change in who earns revenue or bears costs. This optional hypothesis pairs a business implication with signs that could support or undermine it. It does not influence story selection or recommend a trade.</p>
+      <p>When something becomes cheaper or more abundant, we ask what remains scarce, who controls it and whether they can keep earning from it. This optional hypothesis pairs a business implication with signs that could support or undermine it. It does not influence story selection or recommend a trade.</p>
       <h2>How are quotations checked?</h2>
       <p>Only passages checked against a linked edition appear in quotation blocks. Each links to the work and identifies the passage. A quotation may be a short excerpt. Royalhare uses editorial selections or matches concepts in the interpretation with passages by the same thinker, favoring the work discussed. A related work is identified in the citation. The daily concept rotates through a curated list, with links to thinkers who approach it from different angles.</p>
     </main>

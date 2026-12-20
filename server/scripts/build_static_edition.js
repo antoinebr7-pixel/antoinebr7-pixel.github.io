@@ -40,7 +40,10 @@ const IF_CONFIGURED = args.includes('--if-configured');
 const maxAgeIdx = args.indexOf('--max-age-hours');
 const MAX_AGE_HOURS =
   maxAgeIdx !== -1 && args[maxAgeIdx + 1] ? Number(args[maxAgeIdx + 1]) : null;
-const MAX_NEW_STORIES = Math.min(5, Math.max(
+// A marked manual push can request a single publication without changing the schedule.
+const singleStory = !SKIP_REFRESH && process.env.GITHUB_EVENT_NAME==='push' && process.env.GITHUB_EVENT_PATH &&
+  JSON.parse(await fs.readFile(process.env.GITHUB_EVENT_PATH,'utf8')).head_commit?.message?.includes('[one story]');
+const MAX_NEW_STORIES = singleStory ? 1 : Math.min(5, Math.max(
   1,
   Number(process.env.EDITION_MAX_NEW || process.env.EDITION_STORY_LIMIT || 5) || 5
 ));

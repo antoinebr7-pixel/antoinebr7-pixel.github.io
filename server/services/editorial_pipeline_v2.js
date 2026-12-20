@@ -1,3 +1,4 @@
+import {prepareBrief} from './story_brief.js';
 import {editorPrompt,editStory,marketNote} from './edition_editor.js';
 import {domains,structures,preferredStructure,planTrio,complete,appliedTags,directionsChecked} from './editorial_v3.js';
 import { createHash } from 'node:crypto';
@@ -527,6 +528,7 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
   };
   let activeStage='grounding';
   return usageContext.run(stats,async()=>{
+    let storyBrief;
     async function ask(stage,input) {
       if(stage==='route' && !input.frame) return routeFromQuestions(input,ask);
       activeStage=stats.stage=stage;
@@ -537,6 +539,8 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
         const {articleExcerpt,factBrief,refs,...rest}=input;
         input={...rest,sourcePassages:rows};
       }
+      // The brief is private model context. Never persist it in an article or checkpoint.
+      if(storyBrief && stage!=='evidence') input={...input,storyBrief};
       const instruction=stage==='editor' ? editorPrompt : stage==='evidence'
         ? 'Return {"evidenceId": number} selecting the numbered sourcePassages entry supporting the factual application and claims. If unsupported use null.'
         : stage==='replacement' ? replacementPrompt : prompts[stage==='seniorCritic'?'critic':stage];
@@ -566,6 +570,12 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
       let result;
       try {
         const {title,articleExcerpt,factBrief,snippet}=enriched.news;
+        storyBrief=await prepareBrief(title,sourcePassages({articleExcerpt,factBrief}),ask);
+        if(!storyBrief){
+          trace({stage:'brief',reason:'missing_or_invalid_source_record'});
+          return null;
+        }
+        trace({stage:'brief',facts:storyBrief.facts.length,study:!!storyBrief.study});
         const reviewAsk=(stage,packet)=>ask(stage,{...packet,essays:packet.essays.map(e=>({
           ...e,passage:registry(e.thinkerId).find(p=>p.key===e.passageKey)
         }))});
