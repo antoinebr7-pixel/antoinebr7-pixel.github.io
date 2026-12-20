@@ -1,0 +1,162 @@
+{
+  "story": {
+    "id": "news_f1a8d9a6aed3",
+    "title": "The Push for Americans to Buy Homes on Israel’s Most Contested Land",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/us-news/the-push-for-americans-to-buy-homes-on-israels-most-contested-land-5dfbb6bc?mod=rss_worldnews",
+    "publishedAt": "2026-12-20T10:30:00.000Z",
+    "addedAt": "2026-12-20T21:00:18.524Z",
+    "snippet": "Israeli real estate firms are shifting from public expos to private, vetted seminars to market properties in the West Bank and East Jerusalem to American buyers. This strategy aims to bypass public protests and scrutiny that previously disrupted larger, open-access real estate gatherings.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "settlement-real-estate",
+      "region": "middle-east",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "editorial",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "editorialEvent": "israel-settlement-real-estate-marketing",
+    "thinkerIds": [
+      "peter_sloterdijk",
+      "albert_hirschman",
+      "jane_jacobs"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The Push for Americans to Buy Homes on Israel’s Most Contested Land",
+    "structure": "everyday",
+    "newsSummary": "Israeli real estate firms are shifting from public expos to private, vetted seminars to market properties in the West Bank and East Jerusalem to American buyers. This strategy aims to bypass public protests and scrutiny that previously disrupted larger, open-access real estate gatherings.",
+    "recommended": [
+      {
+        "thinkerId": "peter_sloterdijk",
+        "domain": "Media and culture",
+        "name": "Peter Sloterdijk",
+        "lifespan": "born 1947",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/peter_sloterdijk.jpg",
+        "hook": "A living room seminar cannot erase the conflict, only mute its noise",
+        "whySelected": "Moving contested property pitches into vetted living rooms lets informed buyers browse floor plans and financing comfortably by keeping political confrontation outside the door."
+      },
+      {
+        "thinkerId": "albert_hirschman",
+        "domain": "Political economy",
+        "name": "Albert O. Hirschman",
+        "lifespan": "1915–2012",
+        "discipline": "Economics",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/albert_hirschman.jpg",
+        "hook": "When sellers retreat indoors, public protest loses its leverage",
+        "whySelected": "By retreating from open halls into invitation-only gatherings, sellers exit the public square so outside protesters lose street-level leverage, though regulatory inquiries can still reach them."
+      },
+      {
+        "thinkerId": "jane_jacobs",
+        "domain": "Society and institutions",
+        "name": "Jane Jacobs",
+        "lifespan": "1916–2006",
+        "discipline": "Political Theory",
+        "country": "Canada",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/jane_jacobs.jpg",
+        "hook": "What happens when a public market hides inside a private guest list?",
+        "whySelected": "Trading open public venues for pre-screened guest lists strips neighbors of casual oversight, pushing disputes over excluded access from the sidewalk into formal civil-rights complaints."
+      }
+    ],
+    "watch": {
+      "supports": "If firms keep shifting sales indoors specifically in cities where protests disrupted open expos while running public halls elsewhere, that pattern would favor Hirschman's view of escaping activist pressure.",
+      "weakens": "If brokers adopt small, pre-screened living-room seminars equally for uncontested Israeli coastal apartments because intimate events close more sales, marketing efficiency would undercut Sloterdijk's buffer against controversy and Hirschman's protest-avoidance mechanism."
+    },
+    "investmentThesis": {
+      "thesis": "U.S. real estate brokerages partnering on vetted overseas property seminars could face higher compliance costs or tighten franchise rules if state civil-rights inquiries examine how invitation-only guest lists screen attendees.",
+      "watch": "Watch for national real estate franchises issuing new fair-housing policies for international listings or stepping back from co-hosting closed synagogue and living-room showcases.",
+      "breaks": "If state inquiries close without restrictions and domestic brokerages expand co-branded private seminars across more cities, compliance pressure would not constrain the model."
+    },
+    "relationship": "complementary",
+    "disagreement": "Sloterdijk analyzes how buyers buffer controversy indoors, Hirschman tracks how sellers exit public pressure, and Jacobs weighs the neighborhood cost of closed guest lists. While Sloterdijk emphasizes everyday insulation from political arguments and Hirschman highlights the strategic retreat disarming street demonstrators, Jacobs identifies the civic backlash: shutting out unscreened neighbors does not end conflict, because excluded outsiders redirect sidewalk scrutiny into formal state civil-rights inquiries.",
+    "counterevidence": "If firms keep shifting sales indoors specifically in cities where protests disrupted open expos while running public halls elsewhere, that pattern would favor Hirschman's view of escaping activist pressure. If brokers adopt small, pre-screened living-room seminars equally for uncontested Israeli coastal apartments because intimate events close more sales, marketing efficiency would undercut Sloterdijk's buffer against controversy and Hirschman's protest-avoidance mechanism.",
+    "sharedBlindSpot": "All three essays focus on American buyers, brokers and neighborhood critics while omitting the Palestinian residents and local communities in the West Bank and East Jerusalem directly affected by the land transactions."
+  },
+  "readings": {
+    "news_f1a8d9a6aed3:peter_sloterdijk": {
+      "thinkerId": "peter_sloterdijk",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "cynical reason"
+      ],
+      "headline": "A living room seminar cannot erase the conflict, only mute its noise",
+      "textsReferenced": [
+        "Critique of Cynical Reason"
+      ],
+      "reading": [
+        "In early 1980s West Germany, amid Cold War nuclear standoffs and fading student radicalism, Peter Sloterdijk asked why exposing political contradictions no longer changed how educated citizens acted.\n\nEarlier critics assumed people obeyed flawed systems out of ignorance, so revealing the truth would break the spell. Sloterdijk observed a modern shift: educated people often see the moral or legal disputes surrounding their choices, yet proceed anyway by managing their surroundings. He called this clear-eyed, self-protective habit *cynical reason*.\n\nInstead of relying on naive illusion, people arrange everyday routines that buffer uncomfortable realities so they can act without friction.",
+        "Moving sales pitches from public halls into vetted living rooms changes how prospective American buyers experience a contested purchase. Demonstrators in cities like Teaneck and Brooklyn previously forced attendees at open real estate expos to walk past loud arguments over international law. By shifting the pitch into private homes and closed synagogue gatherings, firms such as CapitIL spare buyers that public confrontation while keeping critics locked outside.\n\nThis setup illustrates cynical reason in an everyday financial decision. Buyers shopping for West Bank or East Jerusalem property do not need to be ignorant of the geopolitical dispute; they gain an unhindered opportunity to browse floor plans and financing without answering protestors at the door. Uninvited neighbors and activists lose the chance to challenge the sale face-to-face.\n\nExposing a controversy rarely stops a transaction once participants build a routine that keeps the argument out of earshot."
+      ],
+      "stickyNote": "Exposing a controversy loses its power when buyers can move the transaction into a quiet living room.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Buyers and hosts may act from sincere religious or ideological conviction rather than detached self-protection. If vetted living rooms serve simply to prevent physical disruption at events where participants already believe settlement expansion is rightful, then logistical security—not a buffer against moral discomfort—explains the shift indoors."
+      },
+      "passageKey": "study12",
+      "position": 1
+    },
+    "news_f1a8d9a6aed3:albert_hirschman": {
+      "thinkerId": "albert_hirschman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "voice",
+        "exit"
+      ],
+      "headline": "When sellers retreat indoors, public protest loses its leverage",
+      "textsReferenced": [
+        "Exit, Voice, and Loyalty"
+      ],
+      "reading": [
+        "Working as a development economist in the late 1960s, Albert O. Hirschman studied why declining public services like state railways sometimes failed to improve even when better roads offered travelers a clear alternative.\n\nHe observed two distinct ways people respond to dissatisfaction or dispute. Some try to change an objectionable situation directly by speaking up, petitioning or protesting, a pressure mechanism he called *voice*. Others simply walk away to an alternative venue or provider, a quiet market move he called *exit*.\n\nWhen an easy escape route opens, public pressure loses its power to force a change in conduct.",
+        "Shifting settlement property pitches into invitation-only gatherings turns Hirschman’s mechanism inside out: here, the sellers take the *exit* so outside critics cannot exercise *voice*. Activist groups such as Jewish Voice for Peace and Pal-Awda rely on open venues to confront firms publicly, raise reputational costs and pressure sellers to halt controversial offerings. When event organizers like Gidon Katz move these real estate showcases from open-access expos into vetted seminars, they escape the public square rather than contest the criticism within it.\n\nThat retreat strips public protest of its immediate operational leverage. Demonstrators can disrupt a public hall, yet they have no seat inside a closed house unless hosts invite them. Unlike dissatisfied railway passengers leaving a single shared service, however, critics here are outsiders rather than paying customers.\n\nMoving sales out of public view dulls street-level disruption, though it does not automatically insulate firms from formal scrutiny such as the inquiries initiated by the New Jersey Civil Rights Division."
+      ],
+      "stickyNote": "Public protest loses its leverage whenever the target of criticism can simply move the transaction out of public reach.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Intimate sales formats can simply outperform large expos on conversion rates for high-price cross-border real estate. If brokers find that small, pre-screened gatherings close more deals per dollar spent than rented halls—even for uncontested properties—then targeted marketing efficiency, rather than escaping public protest, would better explain the shift indoors."
+      },
+      "passageKey": "royal1",
+      "position": 2
+    },
+    "news_f1a8d9a6aed3:jane_jacobs": {
+      "thinkerId": "jane_jacobs",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "eyes on the street"
+      ],
+      "headline": "What happens when a public market hides inside a private guest list?",
+      "textsReferenced": [
+        "The Death and Life of Great American Cities"
+      ],
+      "reading": [
+        "In mid-twentieth-century New York, urban planners tore down dense city blocks to build isolated towers, convinced that clean design and private turf would bring order. Jane Jacobs pushed back against those demolitions, arguing that city life depends on lively, open sidewalks rather than walled-off enclaves.\n\nShe observed that safety and public trust grow from repeated, casual contact among strangers and neighbors going about daily errands. Those unscripted encounters create *eyes on the street*, a shared watchfulness maintained by ordinary people who feel responsible for a common space without needing to know or exclude one another.",
+        "When brokers replace open venues with vetted guest lists in private homes and synagogues, they trade open neighborhood watchfulness for pre-screened loyalty. On an open sidewalk, shopkeepers, passersby and local residents observe what happens in public view without sharing beliefs or social circles. In the sales events facilitated alongside U.S. brokerages such as Keller Williams, organizers reverse that urban logic: instead of relying on *eyes on the street* among strangers, they restrict entry to pre-approved acquaintances.\n\nThat shift carries direct consequences for the surrounding community. Screened attendees gain a frictionless opportunity to browse overseas listings among trusted peers, while excluded neighbors and non-vetted buyers lose the choice to attend or inspect who is being served. Those locked out cannot rely on informal public scrutiny anymore; instead, disputes over access move from the sidewalk into formal complaints, reflected in reported inquiries by the New Jersey Civil Rights Division."
+      ],
+      "stickyNote": "Replacing open public spaces with vetted guest lists turns everyday neighborly trust into a tool of exclusion.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Cross-border home buying rarely resembles casual sidewalk commerce, even without political controversy. If overseas developers rely on synagogue lists and home hosts simply because diaspora buyers lack credit histories or local contacts in Israel and need personal referrals to navigate foreign paperwork, then solving cross-border buyer uncertainty—not closing off community oversight—would explain the invitation-only format."
+      },
+      "passageKey": "study50",
+      "position": 3
+    }
+  }
+}

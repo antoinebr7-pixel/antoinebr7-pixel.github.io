@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T20:46:00.996Z",
+  "generatedAt": "2026-12-20T21:00:18.524Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 1,
   "lastRefreshAdded": 1,
-  "totalStories": 160,
+  "totalStories": 161,
   "categories": [
     "All",
     "World",
@@ -13,11 +13,13 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "peter_sloterdijk",
+    "albert_hirschman",
+    "jane_jacobs",
     "erving_goffman",
     "thomas_hobbes",
     "stanley_milgram",
     "niccolo_machiavelli",
-    "albert_hirschman",
     "james_c_scott",
     "laozi",
     "gilles_deleuze",
@@ -60,7 +62,6 @@
     "immanuel_kant",
     "aristotle",
     "baruch_spinoza",
-    "peter_sloterdijk",
     "simone_weil",
     "frantz_fanon",
     "franz_boas",
@@ -70,6 +71,26 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "peter_sloterdijk": [
+      "news_f1a8d9a6aed3",
+      "news_b50b506ce6da",
+      "news_e2fba54385df",
+      "news_60e65a36dd50",
+      "news_7ec9ad69672d"
+    ],
+    "albert_hirschman": [
+      "news_f1a8d9a6aed3",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "jane_jacobs": [
+      "news_f1a8d9a6aed3"
+    ],
     "erving_goffman": [
       "news_fa053249b66f",
       "news_4ea2e534eed6",
@@ -131,15 +152,6 @@
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
-    ],
-    "albert_hirschman": [
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
     ],
     "james_c_scott": [
       "news_282c61c56294",
@@ -596,12 +608,6 @@
       "news_ee3d09541a0a",
       "news_1ae395fb05ad"
     ],
-    "peter_sloterdijk": [
-      "news_b50b506ce6da",
-      "news_e2fba54385df",
-      "news_60e65a36dd50",
-      "news_7ec9ad69672d"
-    ],
     "simone_weil": [
       "news_b50b506ce6da",
       "news_d51bca0e9a9a",
@@ -662,6 +668,34 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_f1a8d9a6aed3",
+      "title": "The Push for Americans to Buy Homes on Israel’s Most Contested Land",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/us-news/the-push-for-americans-to-buy-homes-on-israels-most-contested-land-5dfbb6bc?mod=rss_worldnews",
+      "publishedAt": "2026-12-20T10:30:00.000Z",
+      "addedAt": "2026-12-20T21:00:18.524Z",
+      "snippet": "Israeli real estate firms are shifting from public expos to private, vetted seminars to market properties in the West Bank and East Jerusalem to American buyers. This strategy aims to bypass public protests and scrutiny that previously disrupted larger, open-access real estate gatherings.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "settlement-real-estate",
+        "region": "middle-east",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "editorialEvent": "israel-settlement-real-estate-marketing",
+      "thinkerIds": [
+        "peter_sloterdijk",
+        "albert_hirschman",
+        "jane_jacobs"
+      ]
+    },
     {
       "id": "news_fa053249b66f",
       "title": "NASA Restructures Artemis Program Timeline Following Technical and Commercial Challenges",
@@ -3854,7 +3888,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 2915250,
+    "spent": 3219128,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
