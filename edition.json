@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T15:34:14.519Z",
+  "generatedAt": "2026-12-20T20:20:22.886Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 1,
   "lastRefreshAdded": 1,
-  "totalStories": 157,
+  "totalStories": 158,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "laozi",
+    "gilles_deleuze",
+    "niccolo_machiavelli",
     "thomas_malthus",
     "edgar_morin",
     "john_stuart_mill",
@@ -22,16 +25,13 @@
     "marshall_mcluhan",
     "joseph_schumpeter",
     "daniel_kahneman",
-    "gilles_deleuze",
     "adam_smith",
     "michel_foucault",
-    "laozi",
     "bronislaw_malinowski",
     "ester_boserup",
     "karl_popper",
     "thomas_schelling",
     "john_locke",
-    "niccolo_machiavelli",
     "carl_von_clausewitz",
     "max_weber",
     "thomas_hobbes",
@@ -69,6 +69,63 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "laozi": [
+      "news_5e66b60de2ff",
+      "news_4fda262cc2a9",
+      "news_2b1212342fe2",
+      "news_e5607095ca14",
+      "news_8ec4b80c545f",
+      "news_a02ab9a738d3",
+      "news_993fe8d63ef2",
+      "news_18b5a17372f2",
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
+    "gilles_deleuze": [
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "niccolo_machiavelli": [
+      "news_5e66b60de2ff",
+      "news_e60af591080b",
+      "news_f736ddc8abd9",
+      "news_cdc65ada102b",
+      "news_c1bbba7c6990",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_83cc098c403c",
+      "news_cc6b9b0a3f66",
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
     "thomas_malthus": [
       "news_bca29f4c702f"
     ],
@@ -128,19 +185,6 @@
       "news_aacb1c1ec0f6",
       "news_1c3b2d69c72f"
     ],
-    "gilles_deleuze": [
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "adam_smith": [
       "news_a6bbd9e4c3bc",
       "news_4e5fa57ca4c8",
@@ -170,19 +214,6 @@
       "news_bb2459fb926e",
       "news_d2f38201745d",
       "news_10c8d488984e"
-    ],
-    "laozi": [
-      "news_4fda262cc2a9",
-      "news_2b1212342fe2",
-      "news_e5607095ca14",
-      "news_8ec4b80c545f",
-      "news_a02ab9a738d3",
-      "news_993fe8d63ef2",
-      "news_18b5a17372f2",
-      "news_d55007c7ea03",
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
     ],
     "bronislaw_malinowski": [
       "news_4fda262cc2a9",
@@ -263,34 +294,6 @@
       "news_c3020f8df528",
       "news_8b8560e11635",
       "news_e4e0c536b220"
-    ],
-    "niccolo_machiavelli": [
-      "news_e60af591080b",
-      "news_f736ddc8abd9",
-      "news_cdc65ada102b",
-      "news_c1bbba7c6990",
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_83cc098c403c",
-      "news_cc6b9b0a3f66",
-      "news_9366106f2fea",
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
     ],
     "carl_von_clausewitz": [
       "news_f736ddc8abd9",
@@ -650,6 +653,32 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_5e66b60de2ff",
+      "title": "Wildland managers shift from resistance to adaptation as climate change alters landscapes",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/how-wildland-managers-in-us-and-europe-are-adapting-to-a-changing-climate-293416",
+      "publishedAt": "2026-12-18T13:32:26.000Z",
+      "addedAt": "2026-12-20T20:20:22.886Z",
+      "snippet": "Land managers in the U.S. and Europe are moving away from rigid efforts to maintain historical landscapes in favor of accepting or directing inevitable ecological shifts. This transition responds to the failure of traditional methods to withstand increasingly severe wildfires and flooding.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "climate-adaptation",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "science"
+      },
+      "editorialEvent": "climate-adaptation-management",
+      "thinkerIds": [
+        "laozi",
+        "gilles_deleuze",
+        "niccolo_machiavelli"
+      ]
+    },
     {
       "id": "news_bca29f4c702f",
       "title": "The super El Niño is spurring an unprecedented surge of CO2 in Earth’s atmosphere",
@@ -3761,7 +3790,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 2168119,
+    "spent": 2376797,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
