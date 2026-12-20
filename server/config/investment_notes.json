@@ -1,0 +1,26 @@
+{
+  "news_a6bbd9e4c3bc": {
+    "thinkers": ["gilles_deleuze","adam_smith","michel_foucault"],
+    "investmentThesis": {
+      "thesis": "If attacks move faster than human review, banks may pay more for identity systems that can revoke access automatically. Vendors already managing employee permissions could have an advantage.",
+      "watch": "Look for banks renewing paid response modules after pilots show shorter containment times.",
+      "breaks": "If existing platforms include the same controls at no extra charge, adoption could rise without creating new revenue."
+    }
+  },
+  "news_6a70e6fd2eeb": {
+    "thinkers": ["thomas_schelling","michel_serres","john_stuart_mill"],
+    "investmentThesis": {
+      "thesis": "If defense agencies need backup links on short notice, satellite operators with spare capacity and compatible terminals could earn recurring fees for keeping that capacity available.",
+      "watch": "Look for emergency purchases turning into multiyear contracts that pay for standby capacity.",
+      "breaks": "Government networks or interchangeable providers could eliminate the premium for an immediate backup."
+    }
+  },
+  "news_b95d23b86cd5": {
+    "thinkers": ["james_c_scott","ester_boserup","karl_popper"],
+    "investmentThesis": {
+      "thesis": "If farms must cover the cost of excess nutrients, equipment suppliers that make manure cheaper to transport could gain customers beyond the largest producers.",
+      "watch": "Look for repeat orders from farms that can cover equipment costs through fertilizer sales or lower disposal bills.",
+      "breaks": "If local spreading remains cheaper, pilot projects may never turn into repeat orders."
+    }
+  }
+}

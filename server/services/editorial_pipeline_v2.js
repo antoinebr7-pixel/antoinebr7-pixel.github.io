@@ -1,3 +1,4 @@
+import {editorPrompt,editStory,marketNote} from './edition_editor.js';
 import {domains,structures,preferredStructure,planTrio,complete,appliedTags,directionsChecked} from './editorial_v3.js';
 import { createHash } from 'node:crypto';
 import { lite, flash, BudgetStop } from './editorial_budget.js';
@@ -334,7 +335,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   const source={title,publisher:news.source,articleExcerpt,factBrief,snippet,refs};
   const fingerprint=createHash('sha256').update('royalhare-3').update(JSON.stringify(source)).digest('hex');
   if(checkpoint.fingerprint!==fingerprint) {
-    Object.assign(checkpoint,{fingerprint,route:null,pool:[],approved:{},rejectedIds:[]});
+    Object.assign(checkpoint,{fingerprint,route:null,pool:[],approved:{},rejectedIds:[],edit:null});
   }
   let {route,pool}=checkpoint;
   let feedback;
@@ -400,7 +401,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     for(let n=0;n<attemptLimit;n++) {
       let plan=planTrio(pool,recent,prefix,used,checkpoint.approved);
       let pick=plan?.[prefix.length];
-      if(savedPick && n===0) pick=savedPick;
+      if(savedPick && n===0 && (!plan || plan[prefix.length].id===savedPick.id)) pick=savedPick;
       const refreshLegacy=legacyPartial && position===3 && !savedPick;
       if(!requested && (!pick || refreshLegacy || (n>0 && checkpoint.rejectedIds.length))) {
         requested=true;
@@ -426,7 +427,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
           const priorAngles=essays.map(e=>({headline:e.headline,angle:e.stickyNote,counterargument:e.blindsidedNote.text,application:e.reading[1].slice(0,450)}));
           const dialogue=plan.map(({id,reason,human},i)=>({id,reason,human,task:structures[route.structure][i],question:route.questions?.[i]}));
           reading=await write(pick,{...source,englishTitle:selection.englishTitle,newsSummary:route.newsSummary,
-            dialogue,task:role,human:pick.human,priorAngles},ask,trace);
+            dialogue,task:role,human:pick.human,priorAngles,editorAdvice:checkpoint.edit?.advice},ask,trace);
         } catch(error) {
           if(!(error instanceof ProviderFailure)) throw error;
           trace({stage:'writer',reason:'candidate_unavailable',id:pick.id,completed:essays.length});
@@ -457,7 +458,7 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
   let c,comparisonFeedback;
   for(let attempt=1;attempt<=3;attempt++) {
     const repairOnly=!!comparisonFeedback?.previous;
-    const response=await ask(repairOnly?'repairEvidence':'comparison',{title:selection.englishTitle,structure:route.structure,tasks:structures[route.structure],questions:route.questions,essays:comparisonEssays,feedback:comparisonFeedback});
+    const response=await ask(repairOnly?'repairEvidence':'comparison',{title:selection.englishTitle,structure:route.structure,tasks:structures[route.structure],questions:route.questions,essays:comparisonEssays,editorAdvice:checkpoint.edit?.advice,reporting:{articleExcerpt,factBrief},feedback:comparisonFeedback});
     c=repairOnly ? {...c,watch:response?.watch} : response;
     const invalid=[];
     if (!['competing','complementary','levels','limitation'].includes(c?.relationship)) invalid.push('relationship');
@@ -503,6 +504,8 @@ export async function compose(news,recent,ask,trace=()=>{},checkpoint={}) {
     pick[pick===selection.blindsided?'whyBlindsided':'whySelected']=c.cards[pick.thinkerId];
   }
   selection.watch={supports:c.watch.supports,weakens:c.watch.weakens};
+  const thesis=marketNote(c.investmentThesis,source);
+  if(thesis) selection.investmentThesis=thesis;
   selection.relationship=c.relationship;
   selection.disagreement=c.disagreement;
   for(const k of ['counterevidence','sharedBlindSpot']) if(clean(c[k])) selection[k]=c[k];
@@ -534,7 +537,7 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
         const {articleExcerpt,factBrief,refs,...rest}=input;
         input={...rest,sourcePassages:rows};
       }
-      const instruction=stage==='evidence'
+      const instruction=stage==='editor' ? editorPrompt : stage==='evidence'
         ? 'Return {"evidenceId": number} selecting the numbered sourcePassages entry supporting the factual application and claims. If unsupported use null.'
         : stage==='replacement' ? replacementPrompt : prompts[stage==='seniorCritic'?'critic':stage];
       for(let retry=0;retry<=(stage==='seniorCritic'?0:1);retry++) {
@@ -562,7 +565,12 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
       const checkpoint=pending[news.id] ?? {expires:Date.now()+86400000};
       let result;
       try {
-        result=await compose(enriched.news,recent,ask,trace,checkpoint);
+        const {title,articleExcerpt,factBrief,snippet}=enriched.news;
+        const reviewAsk=(stage,packet)=>ask(stage,{...packet,essays:packet.essays.map(e=>({
+          ...e,passage:registry(e.thinkerId).find(p=>p.key===e.passageKey)
+        }))});
+        result=await editStory(()=>compose(enriched.news,recent,ask,trace,checkpoint),
+          reviewAsk,{title,articleExcerpt,factBrief,snippet},checkpoint,trace);
       } finally {
         if(!result && Object.keys(checkpoint.approved ?? {}).length) pending[news.id]=checkpoint;
         else delete pending[news.id];

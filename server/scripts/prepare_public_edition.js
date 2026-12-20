@@ -5,6 +5,7 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 const root = new URL('../../client/dist/', import.meta.url);
 const read = async url => JSON.parse(await readFile(url, 'utf8'));
 const chinaAutomation = await read(new URL('../config/china_automation.json', import.meta.url));
+const investmentNotes = await read(new URL('../config/investment_notes.json', import.meta.url));
 const notes = await read(new URL('../config/edition_notes.json', import.meta.url));
 const storyRevisions = await read(new URL('../config/story_revisions.json', import.meta.url));
 const revisions = await read(new URL('../config/reading_revisions.json', import.meta.url));
@@ -42,6 +43,7 @@ for (const file of await readdir(stories)) {
   const bundle = await read(url);
   const id = file.slice(0, -5);
   applyNotes(id, bundle, notes);
+  applyNotes(id, bundle, investmentNotes);
   applyNotes(id, bundle, storyRevisions);
   applyNotes(id, bundle, chinaAutomation);
   for (const [key, reading] of Object.entries(bundle.readings || {})) {
