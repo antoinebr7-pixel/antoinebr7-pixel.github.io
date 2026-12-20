@@ -427,7 +427,7 @@ async function run() {
       `[build_static_edition] [new ${newlyAdded.length + 1}/${MAX_NEW_STORIES}] Selecting thinkers for (${story.source}): ${story.title}`
     );
 
-    const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 30));
+    const recentStories = [...newlyAdded].reverse().concat(archivedStories.slice(0, 90));
     let selection, storyReadings;
     if (version === 'v3') {
       const result = await generateStory(story, recentStories,budget,()=>budget.reject(keys(story)),diagnostics);
