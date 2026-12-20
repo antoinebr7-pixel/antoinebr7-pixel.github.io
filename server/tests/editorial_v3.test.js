@@ -75,3 +75,20 @@ test('story type guides the form of the dialogue',()=>{
   assert.deepEqual(['power','science','technology','culture','economy','society'].map(theme=>preferredStructure([],{theme})),
     ['chain','science','technology','culture','economy','everyday']);
 });
+
+test('avoid a third appearance within ten stories unless no matching alternative exists',()=>{
+  const pool=[pick('sun_tzu',1),pick('carl_jung',2,true,99),pick('jane_jacobs',3)];
+  const recent=[{},{},{},{thinkerIds:['carl_jung']},{thinkerIds:['carl_jung']}];
+  assert.equal(planTrio(pool,recent)[1].id,'carl_jung');
+  pool.push(pick('william_james',2,true,75));
+  assert.equal(planTrio(pool,recent)[1].id,'william_james');
+});
+test('a second search can broaden the pool without repeating or inventing names',async()=>{
+  const out=await routeFromQuestions({underused:['thomas_aquinas','claude_levi_strauss'],recent_thinkers:['thomas_aquinas']},async(stage,x)=>{
+    if(stage==='questions')return {structure:'chain',questions:['What changed?','Why now?','Who paid?']};
+    if(stage==='route')return {candidates:[{id:'sun_tzu'}]};
+    assert.deepEqual(x.directory.map(r=>r[0]),['claude_levi_strauss']);
+    return {candidates:[{id:'claude_levi_strauss'},{id:'thomas_aquinas'},{id:'fake'}]};
+  });
+  assert.deepEqual(out.candidates.map(c=>c.id),['sun_tzu','claude_levi_strauss']);
+});
