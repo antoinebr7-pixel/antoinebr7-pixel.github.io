@@ -137,3 +137,18 @@ test('three disjoint rounds backfill failed attempts and stop at five publicatio
   assert.deepEqual(submitted.map(b=>b.length),[30,30,30]);
   assert.equal(new Set(submitted.flat()).size,90);
 });
+test('partial reviews retry only omitted or malformed IDs once in groups of three',async()=>{
+  const items=Array.from({length:9},(_,i)=>({id:String(i),title:'Report'+i}));
+  const calls=[],seen=[];
+  const ask=async({userPrompt})=>{
+    const ids=JSON.parse(userPrompt).candidates.map(s=>s.id);
+    calls.push(ids);
+    const rows=calls.length===1
+      ? [...ids.slice(0,3).map(id=>review(id,20,'science')),review(ids[3],101,'science')]
+      : [review(calls[0][0],98,'science'),review(ids[0],90,'culture')];
+    return {data:{reviews:rows}};
+  };
+  for await(const story of editionQueue(items,[],[],createBudget({},Date.parse('2026-12-20T12:00Z')),5,ask))seen.push(story.id);
+  assert.deepEqual(calls.slice(1),[calls[0].slice(3,6),calls[0].slice(6)]);
+  assert.deepEqual(seen.sort(),[calls[1][0],calls[2][0]].sort());
+});

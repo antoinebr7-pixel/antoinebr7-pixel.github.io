@@ -65,6 +65,9 @@ export function allowedStory(story,recent,now=Date.now()){
   return !recent.some(s=>t.topic && tags(s).topic===t.topic &&
     now-Date.parse(s.addedAt||s.publishedAt)<48*3600000);
 }
+const validReview = row => row && Object.keys(dimensions).every(k=>validScore(row[k])) &&
+  themes.includes(row.theme) && typeof row.reason==='string';
+
 export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12) {
   const byId=new Map();
   const ids=new Set(stories.map(s=>s.id));
@@ -72,8 +75,7 @@ export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12) {
   const recentEvents=new Set(recent.map(s=>eventKey(s.editorialEvent)).filter(Boolean));
   for (const row of reviews || []) {
     if (!row || !ids.has(row.id) || byId.has(row.id) ||
-        !Object.keys(dimensions).every(k=>validScore(row[k])) ||
-        !themes.includes(row.theme) || typeof row.reason!=='string') continue;
+        !validReview(row)) continue;
     const emerging=changes.has(row.change) && validScore(row.consequence) &&
       row.consequence>=75 && row.mechanism>=75 && row.support>=75 && row.novelty>=70;
     const score=Object.entries(dimensions).reduce((n,[k,w])=>n+row[k]*w,0);
@@ -125,14 +127,14 @@ const instruction=`You are Royalhare's editorial commissioning editor, not a new
 For each story ask what a real experiment or change in practice makes possible for others. Set change to ONE of repurpose (an unexpected new use), access (a steep cost or access barrier falls), adoption (ordinary people change habits before institutions), intermediary (a middleman becomes unnecessary), scarcity (an abundant input becomes scarce), dependency (a different industry starts relying on an obscure tool), experiment (a small community demonstrates a replicable practice), or none. Score consequence 0–100 for a surprising downstream effect grounded in the supplied evidence. Give zero for none. A forecast, product launch or claim of a breakthrough alone is insufficient. Explain the observed shift in reason. These patterns can occur in any field. Keep unusual cultural and natural observations eligible for overlooked even without a practical invention. Ignore publisher prestige, stock returns and market sentiment. Set promotion=true for investment pitches, stock picking, speculative price commentary, affiliate shopping, product roundups or sponsored material, otherwise false. Economic reporting on real changes is welcome.
 Return JSON {reviews:[{id,change,consequence,promotion,mechanism,paradox,stakes,teaching,novelty,support,diversity,structural,overlooked,theme,topic,ai,region,event,duplicateOf,reason}]}. For each input candidate give its exact id and integer scores 0–100: mechanism (specific non-obvious cause or rule behind events), paradox (unexpected consequence, conflicting incentives or broken expectation), stakes (everyday human consequences), teaching (transferable idea a classic text clarifies), novelty (originality), support (specificity and quality of evidence), diversity (adds a missing subject, region or source to recent coverage). Scores 90+ exceptional, 75 strong, 50 routine. Scale of violence or a press quote alone earns no mechanism points. Set structural=true for slower features or local investigations revealing a persistent pattern independent of today's headline. Never assume an unsupported causal link. theme must be one of power,economy,technology,society,science,environment,culture,other. Use English for all fields. Classify by the event location, never publisher. region is us, europe, asia, africa, middle-east, latin-america, oceania, other-americas, global or unknown. ai is a boolean for primarily AI-related stories including model makers, chip suppliers and their hearings. topic is a stable narrow English slug shared across follow-ups and languages, matching recent editorial.topic where relevant. Compare stories within the batch too. Give the same short event key only to articles about the same specific event; null if uncertain. duplicateOf is an exact id of a recent published article only if it covers the same specific event, else null. Reason: one sentence of at most 18 words explaining the educational value or reason to skip. Provide every candidate row. Avoid inferring facts beyond supplied data.`;
 
-async function commission(stories,recent,budget,ask) {
+async function commission(stories,recent,budget,ask,recover=false) {
   if (!stories.length) return null;
   const pending=budget.state.pending || {};
   const affordable=stories.some(s=>canStartStory(budget,s));
   if (!affordable) return null;
   // Keep the six original desks and reserve up to three of the remaining
   // sampling positions for specialist reporting. Review at most
-  // 30 items; one bounded Flash Lite request scores that shortlist; no expensive writing model, sourcing or search is used.
+  // 30 items; Flash Lite scores the shortlist and retries omissions once in production; no expensive writing model, sourcing or search is used.
   const specialist=s=>s.desk==='Discovery'||s.desk==='Ideas';
   const ordered=stories.slice().sort((a,b)=>fallback(b).score-fallback(a).score);
   // Sample across the remaining feed so unfamiliar vocabulary can reach review.
@@ -173,21 +175,37 @@ async function commission(stories,recent,budget,ask) {
   }
   const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,350),editorial:s.editorial,category:s.category,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
   const stats={calls:0,input:0,output:0,story:'edition',stage:'commission',charges:[],budget};
-  let reviews=[];
+  const reviews=new Map();
+  async function score(group,retry=false) {
+    const ids=new Set(group.map(s=>s.id));
+    const response=await usageContext.run(stats,()=>ask({models:[lite],
+      systemPrompt:instruction+' Return exactly '+ids.size+' rows, including rejected stories. Preserve input order.',
+      userPrompt:JSON.stringify({candidates:group.map(summarize),recent:recent.slice(0,30).map(summarize)}),
+      temperature:.1,maxTokens:retry?1800:8000}));
+    if(!Array.isArray(response?.data?.reviews)) return false;
+    for(const row of response.data.reviews){
+      if(ids.has(row?.id) && validReview(row) && !reviews.has(row.id)) reviews.set(row.id,row);
+    }
+    return true;
+  }
   if(candidates.length) {
     try {
-      const response=await usageContext.run(stats,()=>ask({models:[lite],systemPrompt:instruction,
-        userPrompt:JSON.stringify({candidates:candidates.map(summarize),recent:recent.slice(0,30).map(summarize)}),
-        temperature:.1,maxTokens:8000}));
-      if(Array.isArray(response?.data?.reviews)) reviews=response.data.reviews;
+      if(await score(candidates) && recover){
+        const missing=candidates.filter(s=>!reviews.has(s.id));
+        if(missing.length) console.log('Retrying missing editorial reviews',missing.length);
+        for(let i=0;i<missing.length && !budget.stopped;i+=3){
+          const group=missing.slice(i,i+3);
+          if(!group.some(s=>canStartStory(budget,s))) continue;
+          await score(group,true);
+        }
+      }
     } catch(error) {
       console.warn('Editorial commissioning fallback:',error instanceof BudgetStop?'budget_stop':'provider_unavailable');
     } finally {
       for(const c of stats.charges) console.log('Atlas cost',JSON.stringify(c));
     }
   }
-  const ids=new Set(candidates.map(s=>s.id));
-  return {candidates,reviews:reviews.filter(r=>ids.has(r?.id))};
+  return {candidates,reviews:[...reviews.values()]};
 }
 
 export async function selectEditorialStories(stories,recent,budget,max=12,ask=callLlmJson) {
@@ -204,7 +222,7 @@ export async function* editionQueue(stories,archive,added,budget,max,ask=callLlm
   const history=()=>[...added].reverse().concat(archive);
   for(let round=1;round<=3 && !budget.stopped && added.length<max;round++){
     if(round===2 && added.length>=3) return;
-    const batch=await commission([...unseen.values()],history(),budget,ask);
+    const batch=await commission([...unseen.values()],history(),budget,ask,true);
     if(!batch) return;
     for(const story of batch.candidates) {
       unseen.delete(story.id);
