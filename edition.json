@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T20:20:22.886Z",
+  "generatedAt": "2026-12-20T20:29:01.708Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 1,
   "lastRefreshAdded": 1,
-  "totalStories": 158,
+  "totalStories": 159,
   "categories": [
     "All",
     "World",
@@ -13,15 +13,15 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "niccolo_machiavelli",
+    "albert_hirschman",
+    "james_c_scott",
     "laozi",
     "gilles_deleuze",
-    "niccolo_machiavelli",
     "thomas_malthus",
     "edgar_morin",
     "john_stuart_mill",
     "michel_serres",
-    "james_c_scott",
-    "albert_hirschman",
     "marshall_mcluhan",
     "joseph_schumpeter",
     "daniel_kahneman",
@@ -69,35 +69,8 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
-    "laozi": [
-      "news_5e66b60de2ff",
-      "news_4fda262cc2a9",
-      "news_2b1212342fe2",
-      "news_e5607095ca14",
-      "news_8ec4b80c545f",
-      "news_a02ab9a738d3",
-      "news_993fe8d63ef2",
-      "news_18b5a17372f2",
-      "news_d55007c7ea03",
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
-    ],
-    "gilles_deleuze": [
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "niccolo_machiavelli": [
+      "news_282c61c56294",
       "news_5e66b60de2ff",
       "news_e60af591080b",
       "news_f736ddc8abd9",
@@ -126,6 +99,54 @@
       "news_333039a998e2",
       "news_10c8d488984e"
     ],
+    "albert_hirschman": [
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "james_c_scott": [
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "laozi": [
+      "news_5e66b60de2ff",
+      "news_4fda262cc2a9",
+      "news_2b1212342fe2",
+      "news_e5607095ca14",
+      "news_8ec4b80c545f",
+      "news_a02ab9a738d3",
+      "news_993fe8d63ef2",
+      "news_18b5a17372f2",
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
+    "gilles_deleuze": [
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
     "thomas_malthus": [
       "news_bca29f4c702f"
     ],
@@ -152,24 +173,6 @@
     "michel_serres": [
       "news_fe541884152b",
       "news_6a70e6fd2eeb"
-    ],
-    "james_c_scott": [
-      "news_fe541884152b",
-      "news_b95d23b86cd5",
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
-    "albert_hirschman": [
-      "news_fe541884152b",
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
     ],
     "marshall_mcluhan": [
       "news_81582fa7ba10",
@@ -653,6 +656,33 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_282c61c56294",
+      "title": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-20T16:23:27.000Z",
+      "addedAt": "2026-12-20T20:29:01.708Z",
+      "snippet": "Tens of thousands of Hezbollah supporters gathered in Beirut to protest the Lebanese government's decision to disarm the group. The government move follows a US-brokered deal between Lebanon and Israel that Hezbollah rejects as a capitulation.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "power",
+        "topic": "lebanon-hezbollah-disarmament",
+        "region": "middle-east",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "structure": "chain"
+      },
+      "editorialEvent": "lebanon-hezbollah-disarmament-protests",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "albert_hirschman",
+        "james_c_scott"
+      ]
+    },
     {
       "id": "news_5e66b60de2ff",
       "title": "Wildland managers shift from resistance to adaptation as climate change alters landscapes",
@@ -3790,7 +3820,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 2376797,
+    "spent": 2592452,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
