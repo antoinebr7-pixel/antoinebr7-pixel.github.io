@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_a6bbd9e4c3bc",
+    "title": "The Weaponization of Artex AI Framework",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc?mod=rss_Technology",
+    "publishedAt": "2026-12-20T10:30:00.000Z",
+    "addedAt": "2026-12-20T14:26:26.853Z",
+    "snippet": "Artex is an open-source, agentic penetration testing framework that automates the discovery and exploitation of network vulnerabilities. Originally designed for defensive security, the tool is now being used by unauthorized actors to execute rapid, multi-stage cyberattacks against financial institutions.",
+    "category": "Tech",
+    "editorial": {
+      "energy": false,
+      "theme": "technology",
+      "topic": "cybersecurity",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "structure": "technology"
+    },
+    "thinkerIds": [
+      "gilles_deleuze",
+      "adam_smith",
+      "michel_foucault"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The Weaponization of Artex AI Framework",
+    "structure": "technology",
+    "newsSummary": "Artex is an open-source, agentic penetration testing framework that automates the discovery and exploitation of network vulnerabilities. Originally designed for defensive security, the tool is now being used by unauthorized actors to execute rapid, multi-stage cyberattacks against financial institutions.",
+    "recommended": [
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "When security stops being a wall and becomes a code",
+        "whySelected": "Artex reportedly invents no new hacking trick, yet its connected AI agents probe live credentials nonstop, outpacing periodic human reviews in networks governed by shifting permissions."
+      },
+      {
+        "thinkerId": "adam_smith",
+        "domain": "Political economy",
+        "name": "Adam Smith",
+        "lifespan": "1723–1790",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/adam_smith.jpg",
+        "hook": "An assembly line turns novices into breach crews",
+        "whySelected": "Packaging separate AI planner, worker, and reporter roles in free open-source code lets novices execute coordinated intrusions instantly, shrinking bank analysts' response windows below three hours."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "domain": "Society and institutions",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "Why the tool built to watch your network ends up running it",
+        "whySelected": "An open-source inspection tool built to map corporate flaws for defenders works identically for hackers, potentially trapping companies into adopting autonomous scanners to outrun autonomous attacks."
+      }
+    ],
+    "watch": {
+      "supports": "If banks like Shinhan Bank only contain sub-three-hour intrusions after deploying continuous AI self-scanning agents, that shift would favor Foucault's account of self-reinforcing inspection dependence.",
+      "weakens": "If commercial model providers block automated exploit-chaining traffic at the API layer so human teams regain multi-hour response windows, that upstream cutoff would undercut Foucault's dependency trap while preserving Deleuze's point that live tokens govern access."
+    },
+    "relationship": "complementary",
+    "disagreement": "Deleuze tracks nonstop credential probing, Smith explains how split AI roles scale expert labor for free, and Foucault shows how open inspection tools trap defenders into matching automation. Artex automates exploit chaining across live tokens, compresses Shinhan Bank's human response window under three hours, and turns an open-source auditing watchtower against its intended users. Whenever free software packages expert inspection workflows, defenders may become dependent on the very automation accelerating their exposure.",
+    "counterevidence": "If banks like Shinhan Bank only contain sub-three-hour intrusions after deploying continuous AI self-scanning agents, that shift would favor Foucault's account of self-reinforcing inspection dependence. If commercial model providers block automated exploit-chaining traffic at the API layer so human teams regain multi-hour response windows, that upstream cutoff would undercut Foucault's dependency trap while preserving Deleuze's point that live tokens govern access.",
+    "sharedBlindSpot": "None of the three essays examines the commercial incentives or legal duties of model providers supplying GPT, Claude, and DeepSeek APIs that power Artex's automated intrusions, or the harm to customers whose financial and insurance records are exposed."
+  },
+  "readings": {
+    "news_a6bbd9e4c3bc:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "continuous modulation"
+      ],
+      "headline": "When security stops being a wall and becomes a code",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in Paris in 1990, Gilles Deleuze observed early computer networks transforming postwar institutions. Factories, schools, and hospitals—physical enclosures with fixed walls and periodic inspections—were losing authority to digital systems that tracked access in real time.\n\nHe argued that static confinement was giving way to *continuous modulation*, a regime where behavior and permission shift constantly through passwords, data profiles, and code. Instead of guarding a rigid outer perimeter, modern power operates like a sieve whose mesh changes from moment to moment, turning every credential into a temporary gate that can open or close on demand.",
+        "Artex reportedly invents no new hacking technique, yet it turns network intrusion into an uninterrupted process. Once a leaked credential opens an initial path, its specialized AI planners, workers, and reporters probe permissions, escalate privileges, and pull data without waiting for human commands.\n\nCorporate cybersecurity long imitated a physical enclosure: build a firewall, run periodic audits, and let human analysts inspect alarms. Artex operates inside the digital regime Deleuze described, where access is governed by shifting credentials rather than fixed walls. By linking language models such as GPT, Claude, and DeepSeek to test and exploit permissions continuously, the framework moves faster than periodic human review.\n\nWhat changed in late 2026 breaches—where the FBI observed Artex-assisted intrusions reaching privileged access in under three hours—is not the lockpick, but the tempo. When access depends on live code and tokens, continuous modulation governs attack as easily as defense."
+      ],
+      "stickyNote": "When access is governed by live credentials rather than walls, whoever automates testing controls the gate.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "These breaches may reflect simpler operational neglect—such as unpatched software, weak identity hygiene, or slow password rotation—rather than a structural shift away from perimeter defense. If targets with strict credential isolation and basic segmentation routinely stop Artex before privilege escalation, traditional static boundaries still decide the outcome despite autonomous exploit chaining."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_a6bbd9e4c3bc:adam_smith": {
+      "thinkerId": "adam_smith",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "division of labor",
+        "specialization"
+      ],
+      "headline": "An assembly line turns novices into breach crews",
+      "textsReferenced": [
+        "The Wealth of Nations"
+      ],
+      "reading": [
+        "In eighteenth-century Britain, expanding trade and early workshops were transforming craft production before full factory mechanization arrived. Adam Smith studied how ordinary trades produced rising abundance without requiring rare individual genius.\n\nSplitting a complicated job into narrow, repeatable steps lets separate workers execute one step fast without wasting time switching tools or tasks, a principle he called the *division of labor*. How finely work can be split depends on demand: in tiny villages one smith handles everything, whereas wide commerce sustains narrow *specialization*.",
+        "Splitting intrusion into separate AI planners, workers, and reporters gives novice intruders an opportunity once reserved for coordinated breach teams. Earlier multihour intrusions required scarce human specialists to hand off reconnaissance, lateral movement, and reporting. Packaging those handoffs inside open-source GitHub software removes the wage and coordination barriers that once kept complex attacks scarce.\n\nSmith noted that narrow specialization pays off only when demand is large enough to sustain dedicated roles. In his workshops, human workers still had to be hired and coordinated across towns. Software eliminates that labor bottleneck: once ThreatBook engineer Puhua Li published the division of labor online, any attacker connecting commercial language models could run every specialist role instantly at near-zero marginal cost.\n\nHuman security analysts at firms like Shinhan Bank and Allstate bear the cost. They lose the response window between initial entry and privileged access—reportedly compressed under three hours—forcing defenders either to buy automated countermeasures or absorb faster data losses."
+      ],
+      "stickyNote": "When software copies an expert team's workflow for free, skill stops limiting who can attack.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Attackers' speed gains may come mainly from general-purpose language models already trained on vast code and exploit documentation, rather than from splitting work across planner, worker, and reporter roles. If a single monolithic prompt running on GPT, Claude, or DeepSeek achieved three-hour privilege escalation just as reliably, Artex's internal task split would explain little."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_a6bbd9e4c3bc:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "panopticism",
+        "surveillance"
+      ],
+      "headline": "Why the tool built to watch your network ends up running it",
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "reading": [
+        "In 1970s Paris, Michel Foucault studied the archives of nineteenth-century prisons, hospitals, and military barracks amid fierce French debates over penal reform and state authority.\n\nHe observed that modern institutions rarely rely on brute force alone. Instead, an inspectable layout makes people or operations continuously legible from a central vantage point, a design he called *panopticism*. In Foucault's original account, *surveillance* disciplines human subjects who internalize the watcher's gaze; critically, the inspection apparatus itself is neutral about who occupies the watchtower.",
+        "ThreatBook engineer Puhua Li released Artex to make corporate networks legible to their own defenders, automating the routine inspection that human testers once performed by hand. Because that inspection machinery lives in open-source code linking models like Claude, GPT, and DeepSeek, anyone can step into the watchtower and turn the same *surveillance* apparatus against insurers and banks.\n\nDigital networks do not police themselves out of fear the way human prisoners do in *panopticism*, yet the architectural trap transfers directly. Making an institution easy to audit in minutes also makes its weaknesses easy to map and chain in minutes. Once attackers reach privileged access faster than human teams can respond, companies cannot simply unplug automated inspection.\n\nDefenders may feel forced to use the same autonomous tools to find flaws before hackers do, increasing their dependence on the software that created the risk."
+      ],
+      "stickyNote": "An inspection system built to expose every flaw works just as dutifully for whoever takes over the console.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "This need not create a permanent dependence on autonomous defensive agents. If commercial model providers like OpenAI and Anthropic detect and block automated exploit-chaining traffic at the API layer, or if software vendors eliminate entire vulnerability classes upstream, institutions could blunt Artex-style intrusions without adopting continuous AI-driven self-scanning."
+      },
+      "passageKey": "study19",
+      "position": 3
+    }
+  }
+}

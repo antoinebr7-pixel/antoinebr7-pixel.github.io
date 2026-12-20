@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T05:19:22.570Z",
+  "generatedAt": "2026-12-20T14:26:26.853Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 1,
-  "totalStories": 151,
+  "lastRefreshAdded": 3,
+  "totalStories": 154,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,15 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "gilles_deleuze",
+    "adam_smith",
+    "michel_foucault",
+    "laozi",
+    "bronislaw_malinowski",
+    "edgar_morin",
+    "james_c_scott",
+    "ester_boserup",
+    "karl_popper",
     "thomas_schelling",
     "michel_serres",
     "john_stuart_mill",
@@ -21,33 +30,24 @@
     "albert_hirschman",
     "carl_von_clausewitz",
     "max_weber",
-    "michel_foucault",
-    "james_c_scott",
     "thomas_hobbes",
     "friedrich_nietzsche",
     "mary_douglas",
     "erving_goffman",
-    "karl_popper",
     "rene_girard",
     "ibn_khaldun",
     "marcel_mauss",
     "daniel_kahneman",
-    "ester_boserup",
     "clifford_geertz",
     "claude_levi_strauss",
     "alexis_de_tocqueville",
-    "bronislaw_malinowski",
     "friedrich_hayek",
     "rene_descartes",
     "joseph_schumpeter",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
-    "gilles_deleuze",
-    "adam_smith",
     "karl_marx",
-    "edgar_morin",
     "hannah_arendt",
-    "laozi",
     "david_hume",
     "nagarjuna",
     "plato",
@@ -68,6 +68,138 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "gilles_deleuze": [
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "adam_smith": [
+      "news_a6bbd9e4c3bc",
+      "news_4e5fa57ca4c8",
+      "news_747527e5b3eb",
+      "news_5a6703e94e37",
+      "news_1a527e21ae66",
+      "news_e2aca2abddcc"
+    ],
+    "michel_foucault": [
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "laozi": [
+      "news_4fda262cc2a9",
+      "news_2b1212342fe2",
+      "news_e5607095ca14",
+      "news_8ec4b80c545f",
+      "news_a02ab9a738d3",
+      "news_993fe8d63ef2",
+      "news_18b5a17372f2",
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
+    "bronislaw_malinowski": [
+      "news_4fda262cc2a9",
+      "news_05f461b2e565",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_70fde036e144",
+      "news_f99227bea280",
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "edgar_morin": [
+      "news_4fda262cc2a9",
+      "news_65798aafe7c5",
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "james_c_scott": [
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "ester_boserup": [
+      "news_b95d23b86cd5",
+      "news_aacb1c1ec0f6",
+      "news_2b1212342fe2"
+    ],
+    "karl_popper": [
+      "news_b95d23b86cd5",
+      "news_ea391c4edbe5",
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
     "thomas_schelling": [
       "news_6a70e6fd2eeb",
       "news_896856b97b47",
@@ -166,35 +298,6 @@
       "news_80c73472b5e0",
       "news_49f821c44566"
     ],
-    "michel_foucault": [
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
-    "james_c_scott": [
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
     "thomas_hobbes": [
       "news_ba3c8ccb5fea",
       "news_cdc65ada102b",
@@ -241,34 +344,6 @@
     "erving_goffman": [
       "news_4ea2e534eed6",
       "news_05f461b2e565"
-    ],
-    "karl_popper": [
-      "news_ea391c4edbe5",
-      "news_6b076e27d8b9",
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "rene_girard": [
       "news_c1bbba7c6990",
@@ -324,10 +399,6 @@
       "news_aacb1c1ec0f6",
       "news_1c3b2d69c72f"
     ],
-    "ester_boserup": [
-      "news_aacb1c1ec0f6",
-      "news_2b1212342fe2"
-    ],
     "clifford_geertz": [
       "news_6b076e27d8b9",
       "news_370ae4eed8e9",
@@ -346,31 +417,6 @@
     ],
     "alexis_de_tocqueville": [
       "news_b8ac8cb84ffb"
-    ],
-    "bronislaw_malinowski": [
-      "news_05f461b2e565",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_70fde036e144",
-      "news_f99227bea280",
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "friedrich_hayek": [
       "news_05f461b2e565",
@@ -408,25 +454,6 @@
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
     ],
-    "gilles_deleuze": [
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
-    "adam_smith": [
-      "news_4e5fa57ca4c8",
-      "news_747527e5b3eb",
-      "news_5a6703e94e37",
-      "news_1a527e21ae66",
-      "news_e2aca2abddcc"
-    ],
     "karl_marx": [
       "news_4e5fa57ca4c8",
       "news_1a527e21ae66",
@@ -449,12 +476,6 @@
       "news_5b8b9855a214",
       "news_c8e47f53e00f"
     ],
-    "edgar_morin": [
-      "news_65798aafe7c5",
-      "news_c82eef00548e",
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
-    ],
     "hannah_arendt": [
       "news_73271f95b5f9",
       "news_dee42bd0a43f",
@@ -463,18 +484,6 @@
       "news_993fe8d63ef2",
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
-    ],
-    "laozi": [
-      "news_2b1212342fe2",
-      "news_e5607095ca14",
-      "news_8ec4b80c545f",
-      "news_a02ab9a738d3",
-      "news_993fe8d63ef2",
-      "news_18b5a17372f2",
-      "news_d55007c7ea03",
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
     ],
     "david_hume": [
       "news_4aeeb1e36c83",
@@ -629,6 +638,82 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_a6bbd9e4c3bc",
+      "title": "The Weaponization of Artex AI Framework",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc?mod=rss_Technology",
+      "publishedAt": "2026-12-20T10:30:00.000Z",
+      "addedAt": "2026-12-20T14:26:26.853Z",
+      "snippet": "Artex is an open-source, agentic penetration testing framework that automates the discovery and exploitation of network vulnerabilities. Originally designed for defensive security, the tool is now being used by unauthorized actors to execute rapid, multi-stage cyberattacks against financial institutions.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "technology",
+        "topic": "cybersecurity",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "technology"
+      },
+      "thinkerIds": [
+        "gilles_deleuze",
+        "adam_smith",
+        "michel_foucault"
+      ]
+    },
+    {
+      "id": "news_4fda262cc2a9",
+      "title": "Why won’t California burn? The conflict between climate narratives and forest management",
+      "source": "Works in Progress",
+      "url": "https://worksinprogress.co/issue/why-wont-california-burn/",
+      "publishedAt": "2026-12-16T10:34:29.000Z",
+      "addedAt": "2026-12-20T14:26:26.853Z",
+      "snippet": "California wildfires now burn ten times more land annually than in 1985, causing over 100 billion dollars in economic losses. While officials attribute this to a climate emergency, local residents and indigenous groups argue that century-old fire suppression policies have created dangerous fuel loads.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "fire-management",
+        "region": "us",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "laozi",
+        "bronislaw_malinowski",
+        "edgar_morin"
+      ]
+    },
+    {
+      "id": "news_b95d23b86cd5",
+      "title": "The US Has a Poop Problem, and Congress Just Made It Worse",
+      "source": "WIRED",
+      "url": "https://www.wired.com/story/the-us-has-a-poop-problem-and-congress-just-made-it-worse/",
+      "publishedAt": "2026-12-20T11:30:00.000Z",
+      "addedAt": "2026-12-20T14:26:26.853Z",
+      "snippet": "Factory farms produce one trillion pounds of manure annually, which is often stored in lagoons or spread on fields as fertilizer. This waste frequently leaches into groundwater and washes into waterways, causing widespread pollution and health risks.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "factory-farming-regulation",
+        "region": "us",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "structure": "science"
+      },
+      "editorialEvent": "baaja-act-passage",
+      "thinkerIds": [
+        "james_c_scott",
+        "ester_boserup",
+        "karl_popper"
+      ]
+    },
     {
       "id": "news_6a70e6fd2eeb",
       "title": "In Space, the Acceleration of the Star Wars: Everyone is Flexing Their Muscles",
@@ -3242,7 +3327,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 98101,
+    "spent": 748182,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

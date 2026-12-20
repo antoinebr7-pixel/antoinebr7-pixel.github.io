@@ -1,0 +1,154 @@
+{
+  "story": {
+    "id": "news_b95d23b86cd5",
+    "title": "The US Has a Poop Problem, and Congress Just Made It Worse",
+    "source": "WIRED",
+    "url": "https://www.wired.com/story/the-us-has-a-poop-problem-and-congress-just-made-it-worse/",
+    "publishedAt": "2026-12-20T11:30:00.000Z",
+    "addedAt": "2026-12-20T14:26:26.853Z",
+    "snippet": "Factory farms produce one trillion pounds of manure annually, which is often stored in lagoons or spread on fields as fertilizer. This waste frequently leaches into groundwater and washes into waterways, causing widespread pollution and health risks.",
+    "category": "Tech",
+    "editorial": {
+      "energy": false,
+      "theme": "science",
+      "topic": "factory-farming-regulation",
+      "region": "us",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "structure": "science"
+    },
+    "editorialEvent": "baaja-act-passage",
+    "thinkerIds": [
+      "james_c_scott",
+      "ester_boserup",
+      "karl_popper"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The US Has a Poop Problem, and Congress Just Made It Worse",
+    "structure": "science",
+    "newsSummary": "Factory farms produce one trillion pounds of manure annually, which is often stored in lagoons or spread on fields as fertilizer. This waste frequently leaches into groundwater and washes into waterways, causing widespread pollution and health risks.",
+    "recommended": [
+      {
+        "thinkerId": "james_c_scott",
+        "domain": "Society and institutions",
+        "name": "James C. Scott",
+        "lifespan": "1936–2024",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/james_c_scott.jpg",
+        "hook": "Calling waste fertilizer turns a lagoon leak into a crop input",
+        "whySelected": "Counting slaughterhouse waste and hog manure as crop fertilizer hides an industrial disposal problem inside tidy output metrics while storms flush surplus nutrients into rivers."
+      },
+      {
+        "thinkerId": "ester_boserup",
+        "domain": "Political economy",
+        "name": "Ester Boserup",
+        "lifespan": "1910–1999",
+        "discipline": "Economics",
+        "country": "Denmark",
+        "school": "Population & Development",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ester_boserup.jpg",
+        "hook": "When fertilizer overflows the field and starves the river",
+        "whySelected": "Concentrating livestock on fixed acreage flips traditional fertilization into disposal, saturating nearby cropland until excess nutrients fuel oxygen-depleting algal blooms and fish die-offs."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_popper",
+      "domain": "Knowledge and reasoning",
+      "name": "Karl Popper",
+      "lifespan": "1902–1994",
+      "discipline": "Epistemology",
+      "country": "Austria",
+      "school": "Rationalism, Empiricism & Analytic Epistemology",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/karl_popper.jpg",
+      "hook": "Removing the rules disables the alarm before the damage ends",
+      "whyBlindsided": "Weakening factory-farm waste rules dismantles the legal checkpoints where visible water damage and chronic health risks could otherwise trigger incremental policy corrections before harm compounds."
+    },
+    "watch": {
+      "supports": "If factory farms build municipal-style treatment facilities or haul waste away once required to pay for runoff, cheap disposal rules rather than Boserup's physical land limits would explain the surplus.",
+      "weakens": "If lawmakers receive detailed runoff studies from industry lobbyists and still cut tracking rules to lower producer costs, deliberate cost-shifting would undermine both Scott's administrative tunnel vision and Popper's broken-learning account."
+    },
+    "relationship": "complementary",
+    "disagreement": "Scott shows official categories masking industrial disposal as fertilization, Boserup explains why dense livestock overwhelms cropland, and Popper warns that cutting oversight disables policy correction. Together they expose a chain from accounting fiction to saturated soil to algal blooms and fish die-offs, while slow groundwater leaching outpaces Popper's assumption of timely step-by-step repair. Whenever deregulation erases monitoring alongside limits, ask whether institutions are abandoning the capacity to reverse visible harm.",
+    "counterevidence": "If factory farms build municipal-style treatment facilities or haul waste away once required to pay for runoff, cheap disposal rules rather than Boserup's physical land limits would explain the surplus. If lawmakers receive detailed runoff studies from industry lobbyists and still cut tracking rules to lower producer costs, deliberate cost-shifting would undermine both Scott's administrative tunnel vision and Popper's broken-learning account.",
+    "sharedBlindSpot": "None of the three essays examines meat consumers, grocery chains, or export buyers whose demand for cheap, high-volume protein rewards dense livestock production and political resistance to waste-treatment costs."
+  },
+  "readings": {
+    "news_b95d23b86cd5:james_c_scott": {
+      "thinkerId": "james_c_scott",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "state simplifications"
+      ],
+      "headline": "Calling waste fertilizer turns a lagoon leak into a crop input",
+      "textsReferenced": [
+        "Seeing Like a State"
+      ],
+      "reading": [
+        "In the late twentieth century, after decades of vast Soviet collective farms and failed Third World modernization schemes, political scientist James C. Scott examined why grand plans drawn from a distance so often ruin the landscapes they aim to improve.\n\nBureaucracies and industrial planners cannot manage a messy landscape directly, so they narrow their focus to the few numbers that matter for revenue or yield. Scott called these tunnel-vision summaries *state simplifications*: official maps and categories that preserve commercially useful outputs while erasing the soil, insects, and watersheds sustaining them. What drops off the ledger still exists on the ground, returning as ecological damage.",
+        "Spreading slaughterhouse blood, fat, and untreated hog waste across cornfields counts on an agricultural balance sheet as applying crop fertilizer. That tidy category treats an industrial disposal problem as a standard farming input, measured mainly by livestock output and feed harvests.\n\nIn practice, state simplifications ignore everything outside the production loop. When farmers empty storage pits onto fields in amounts researchers describe as excessive, the soil cannot absorb the nitrogen, phosphorus, bacteria, and livestock antibiotics. Heavy storms then flush that surplus off the land.\n\nIn Minnesota, agricultural pollution has helped impair more than half of the state's lakes and rivers, making waters unsafe for swimming or fishing.\n\nLegislation that weakens or removes waste rules for factory farms widens the gap between official categories and local ecology. Unlike nineteenth-century state foresters who misread ecosystems by accident, lawmakers loosening manure oversight reduce what regulators even track, leaving downstream towns with ammonia-heavy air and oxygen-starved rivers."
+      ],
+      "stickyNote": "Labeling industrial waste an input hides pollution only on paper, not in the watershed.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Blind administrative categories may not be the main culprit. Lawmakers and producers may understand the runoff risks perfectly well, yet weaken regulation to keep production costs low by shifting waste treatment burdens onto downstream communities. Evidence of industry lobbying over known runoff data would favor deliberate cost-shifting over administrative tunnel vision."
+      },
+      "passageKey": "q2",
+      "position": 1
+    },
+    "news_b95d23b86cd5:ester_boserup": {
+      "thinkerId": "ester_boserup",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "intensification bottleneck"
+      ],
+      "headline": "When fertilizer overflows the field and starves the river",
+      "textsReferenced": [
+        "The Conditions of Agricultural Growth"
+      ],
+      "reading": [
+        "In the mid-twentieth century, development economists warned that rapidly growing populations in newly independent nations would outstrip fixed supplies of farmland. Danish economist Ester Boserup studied traditional farming systems to challenge that fatalism.\n\nShe showed that rising demand pushes communities to extract more food from the same acreage by working it harder, shortening rest periods, and adding heavy inputs, a shift known as *agricultural intensification*. Yet squeezing higher output from fixed land carries rising maintenance costs. In pre-industrial farming, families paid with longer hours of weeding and manuring; when inputs outpace what soil can absorb, surrounding ecosystems bear the excess.",
+        "In Minnesota, agricultural runoff has helped leave more than half of the state's lakes and rivers impaired, barring residents from swimming, fishing, or kayaking. That water damage traces back to an intensification bottleneck rather than a simple quest for higher crop yields.\n\nBoserup studied smallholder farmers who carefully collected animal dung to keep overworked plots fertile as population density rose. Industrial livestock operations flip that constraint. Raising animals at massive density concentrates waste far faster than nearby corn and soy fields can take it up.\n\nFarmers empty overflowing barns and storage pits onto cropland in amounts researchers characterize as excessive, turning fertilization into disposal.\n\nWhen storms hit, nitrogen, phosphorus, bacteria, and livestock antibiotics flush off saturated fields into public water, feeding algal blooms that strip oxygen and kill fish. Producers gain dense meat and feed output, while neighbors near ammonia-emitting farms face elevated respiratory, cardiovascular, and cancer risks, and downstream towns lose safe waterways."
+      ],
+      "stickyNote": "Squeezing more output from the same acreage eventually shifts the bottleneck from growing enough food to absorbing the waste.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Excess manure spreading may reflect missing waste-treatment mandates rather than the physical limits of intensive land use. If farms built municipal-style treatment plants or hauled processed waste to nutrient-poor regions when required to pay for runoff damage, cheap disposal rules—not land-use intensity itself—would explain why waterways absorb the surplus."
+      },
+      "passageKey": "study45",
+      "position": 2
+    },
+    "news_b95d23b86cd5:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "piecemeal social engineering"
+      ],
+      "headline": "Removing the rules disables the alarm before the damage ends",
+      "textsReferenced": [
+        "The Open Society and Its Enemies"
+      ],
+      "reading": [
+        "After Nazi Germany annexed Austria in 1938, Karl Popper wrote from exile in New Zealand, confronting how totalizing political schemes silenced evidence of their own disasters.\n\nInstead of pursuing sweeping blueprints, Popper argued for *piecemeal social engineering*: treating every public policy as a testable attempt to reduce a concrete, observable harm. Because human plans inevitably produce unintended side effects, healthy institutions keep monitoring channels open so citizens can spot failures early and reverse bad rules before harm compounds.",
+        "Legislation that weakens or removes factory-farm waste rules does more than loosen current pollution limits; it dismantles the feedback loop needed for piecemeal social engineering. Reported outcomes already supply clear evidence of failure: storms wash excessive nitrogen, phosphorus, E. coli, and livestock antibiotics into rivers, fueling oxygen-depleting algal blooms and fish die-offs, while airborne ammonia near livestock facilities correlates with higher risks of respiratory and cardiovascular disease.\n\nPopper assumed democratic institutions can treat such visible harms as policy refutations and adjust course step by step. Within that framework, citizens and researchers could still document dead fish or contaminated wells to demand tighter storage rules. Yet dismantling oversight removes the legal checkpoints where local damage triggers mandatory revision, while cumulative groundwater leaching and chronic disease build slowly enough that incremental trial-and-error arrives after public waters and health are already degraded."
+      ],
+      "stickyNote": "Deregulation does not merely lower a standard; it can switch off the mechanism for correcting future mistakes.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Lawmakers weakening waste rules may not reflect a broken learning process or missing evidence. Congress may simply prioritize concentrated livestock producers over dispersed rural neighbors and recreational water users. If legislators receive detailed pollution studies and still vote to cut oversight, political capture rather than faulty error-correction explains why documented harm fails to change policy."
+      },
+      "passageKey": "q7",
+      "position": 3
+    }
+  }
+}

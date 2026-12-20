@@ -1,0 +1,154 @@
+{
+  "story": {
+    "id": "news_4fda262cc2a9",
+    "title": "Why won’t California burn? The conflict between climate narratives and forest management",
+    "source": "Works in Progress",
+    "url": "https://worksinprogress.co/issue/why-wont-california-burn/",
+    "publishedAt": "2026-12-16T10:34:29.000Z",
+    "addedAt": "2026-12-20T14:26:26.853Z",
+    "snippet": "California wildfires now burn ten times more land annually than in 1985, causing over 100 billion dollars in economic losses. While officials attribute this to a climate emergency, local residents and indigenous groups argue that century-old fire suppression policies have created dangerous fuel loads.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "science",
+      "topic": "fire-management",
+      "region": "us",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "structure": "science"
+    },
+    "thinkerIds": [
+      "laozi",
+      "bronislaw_malinowski",
+      "edgar_morin"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Why won’t California burn? The conflict between climate narratives and forest management",
+    "structure": "science",
+    "newsSummary": "California wildfires now burn ten times more land annually than in 1985, causing over 100 billion dollars in economic losses. While officials attribute this to a climate emergency, local residents and indigenous groups argue that century-old fire suppression policies have created dangerous fuel loads.",
+    "recommended": [
+      {
+        "thinkerId": "laozi",
+        "domain": "Faith and practice",
+        "name": "Laozi",
+        "lifespan": "c. 6th–4th c. BCE",
+        "discipline": "Philosophy",
+        "country": "China",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/laozi.jpg",
+        "hook": "Stamping out small flames builds the biggest infernos",
+        "whySelected": "Refusing to allow routine small fires risks preserving undergrowth and needles until extreme heat triggers a physical reversal into catastrophic infernos."
+      },
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "domain": "Anthropology",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "hook": "Why do agencies fight fire even when lighting one is safer?",
+        "whySelected": "Facing public fear and potential political blame, forestry officials treat total fire suppression as a protective ritual projecting command while brush accumulates."
+      },
+      {
+        "thinkerId": "edgar_morin",
+        "domain": "Knowledge and reasoning",
+        "name": "Edgar Morin",
+        "lifespan": "1921–2026",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/edgar_morin.jpg",
+        "hook": "Single-cause diagnoses miss how climate and forestry ignite together",
+        "whySelected": "Pitting global warming against forestry policy isolates interdependent forces whose feedback loops multiply dense unburned brush and hotter weather into mega-fires."
+      }
+    ],
+    "watch": {
+      "supports": "If forests cleared through regular controlled burns suffer far less catastrophic damage during extreme heatwaves than unburned tracts, that outcome would favor Laozi's physical reversal and Morin's entangled feedback loops.",
+      "weakens": "If state officials swiftly expand controlled burns once legal liability for escaped government-lit flames is removed, pragmatic risk calculation would weaken Malinowski's claim that suppression serves primarily as an anxiety-calming ritual."
+    },
+    "relationship": "complementary",
+    "disagreement": "Laozi shows how banishing small fires stockpiles fuel, Malinowski explains why anxious officials cling to total suppression, and Morin reveals how siloed policies let heat and brush amplify one another. Treating climate change as the sole culprit overlooks what Happy Camp residents witness on the forest floor. Policymakers must reconsider separating emissions targets from controlled burns: whenever institutions isolate intertwined risks to project certainty, protective rules may quietly multiply the disaster they aim to prevent.",
+    "counterevidence": "If forests cleared through regular controlled burns suffer far less catastrophic damage during extreme heatwaves than unburned tracts, that outcome would favor Laozi's physical reversal and Morin's entangled feedback loops. If state officials swiftly expand controlled burns once legal liability for escaped government-lit flames is removed, pragmatic risk calculation would weaken Malinowski's claim that suppression serves primarily as an anxiety-calming ritual.",
+    "sharedBlindSpot": "All three essays overlook property developers, insurers, and suburban homeowners whose expansion into fire-prone woodlands creates financial and electoral pressure against smoky, risky controlled burns near houses."
+  },
+  "readings": {
+    "news_4fda262cc2a9:laozi": {
+      "thinkerId": "laozi",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "reversal"
+      ],
+      "headline": "Stamping out small flames builds the biggest infernos",
+      "textsReferenced": [
+        "Dao De Jing"
+      ],
+      "reading": [
+        "The text attributed to Laozi took shape during China's warring early states, between the sixth and fourth centuries BCE. In an era when ambitious rulers imposed rigid decrees and constant mobilization to establish order, the work offered a stark warning to sovereigns.\n\nPushing any system to extreme rigidity forces it to snap back toward its opposite. Laozi calls this tendency *reversal*: an aggressive effort to eliminate disorder often accumulates the exact pressure that produces a larger collapse. Managing a vast domain requires delicate restraint, like cooking a small fish without stirring it to pieces.",
+        "California Governor Gavin Newsom attributes the state's worsening infernos—such as the 2020 season that included five of California's ten largest recorded blazes—to a climate emergency. Treating global climate as the central culprit reinforces an established belief that forests are victims of external heat rather than local management choices.\n\nYet Happy Camp residents and Karuk nation members Kathy McCovey and Erin and Leeon Hillman point instead to the US Forest Service and its founder, Gifford Pinchot. As the article notes, avoiding catastrophic blazes requires starting many more small ones, which the state refuses to do. Under Laozi's logic, an entrenched refusal to allow small fires risks triggering a physical reversal.\n\nIf authorities suppress routine low-level burns while leaving undergrowth and needles intact, they may preserve combustible brush until extreme heat reduces towns like Happy Camp to ash and melted aluminum. Banishing small flames can stockpile the energy for catastrophic destruction."
+      ],
+      "stickyNote": "Eliminating small, regular disruptions often stores up the energy required for a catastrophic collapse.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Warming temperatures and drier conditions could intensify wildfires enough to overwhelm forests regardless of how agencies manage smaller burns. That climate-centered explanation would outweigh Laozi's mechanism if landscapes subjected to frequent small fires experienced the exact same tenfold surge in annual burned land since 1985 as unburned forests."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_4fda262cc2a9:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "magical ritual"
+      ],
+      "headline": "Why do agencies fight fire even when lighting one is safer?",
+      "textsReferenced": [
+        "Magic, Science and Religion"
+      ],
+      "reading": [
+        "During the First World War, Polish-born anthropologist Bronisław Malinowski conducted prolonged fieldwork in the Trobriand Islands of the western Pacific. Living closely among island fishers, he noticed a sharp divide between their calm routines in safe waters and their elaborate ceremonies before crossing dangerous reefs.\n\nPeople do not turn to strict ceremonial defenses out of ignorance. They apply practical skill wherever outcomes are predictable, and invoke *magical ritual* precisely where unmanageable danger begins. Such rites calm anxiety and preserve official confidence, even when they change nothing outside the participants' minds.",
+        "Standing amid the ruins of Happy Camp, Karuk nation members Kathy McCovey and Erin and Leeon Hillman blame the US Forest Service and its founder, Gifford Pinchot, rather than distant weather patterns. The observed anomaly is why modern officials resist lighting small fires when the alternative leaves towns reduced to ash.\n\nFor Malinowski, a state agency facing public fear treats total suppression like a protective magical ritual. Deliberately igniting a forest invites immediate political blame if winds shift, exposing officials to uncontrollable risk. Extinguishing every spark, by contrast, projects an image of decisive command over danger.\n\nUnlike Trobriand ocean rites, which calm islanders without altering the sea, bureaucratic rituals alter the physical forest by letting brush and deadwood accumulate. State leaders keep their posture of certainty, while rural residents and indigenous communities lose their homes and control over ancestral land."
+      ],
+      "stickyNote": "Institutions cling hardest to absolute rules when practical action requires accepting visible, unmanageable risk.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Bureaucratic incentives or legal liability, rather than anxiety-reducing ritual, could explain why agencies avoid setting small fires. If officials privately recognize that suppression worsens future blazes yet refuse to light controlled burns solely because tort rules or budgets punish escaped government-lit flames more harshly than natural ones, institutional self-protection outweighs symbolic defense."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_4fda262cc2a9:edgar_morin": {
+      "thinkerId": "edgar_morin",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "blind intelligence",
+        "feedback loops"
+      ],
+      "headline": "Single-cause diagnoses miss how climate and forestry ignite together",
+      "textsReferenced": [
+        "Seven Complex Lessons in Education for the Future"
+      ],
+      "reading": [
+        "Writing in Paris for UNESCO at the turn of the twenty-first century, Edgar Morin watched governments confront tangled ecological and technological crises using rigidly separated academic ministries. Each specialist saw their own piece of an emergency clearly while missing the whole.\n\nMorin argued that dividing knowledge into isolated compartments creates *blind intelligence*. When experts extract one variable from its living environment, they sever the *feedback loops* through which natural forces and human policies amplify one another. Solving one isolated problem can quietly engineer a systemic disaster.",
+        "Touring a major 2020 wildfire site, Governor Gavin Newsom attributed California's destruction squarely to a climate emergency, whereas Karuk residents in ruined Happy Camp pointed to Gifford Pinchot's US Forest Service legacy. Treating global warming and local forestry as competing culprits exhibits blind intelligence by splitting an entangled ecosystem into separate political silos.\n\nPolicymakers must reconsider treating climate strategy and deliberate burning as independent tracks. A forest is shaped by feedback loops linking atmospheric heat, accumulated undergrowth, and human intervention. When forestry agencies suppress smaller fires in isolation, unburned brush thickens on the ground; when hotter weather meets that dense fuel, the two forces multiply each other into mega-fires that cause over $100 billion in estimated annual losses.\n\nCutting emissions without restoring controlled burns leaves volatile tinder waiting on the forest floor. Lighting small fires demands managing weather and woodland together rather than choosing one villain."
+      ],
+      "stickyNote": "Separating a crisis into competing single causes hides how human habits and natural forces multiply each other.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Officials may already understand how heat and brush interact, yet emphasize climate change publicly because voters resist smoky, risky controlled burns near homes. If state internal plans accurately model fuel accumulation while public messaging stays narrow for electoral survival, political calculation—rather than siloed expert thinking—explains why agencies avoid lighting small fires."
+      },
+      "passageKey": "q5",
+      "position": 3
+    }
+  }
+}
