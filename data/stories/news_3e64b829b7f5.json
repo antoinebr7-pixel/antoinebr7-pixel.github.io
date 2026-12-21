@@ -1,0 +1,161 @@
+{
+  "story": {
+    "id": "news_3e64b829b7f5",
+    "title": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6pw4grlzepvo?at_medium=RSS&at_campaign=rss",
+    "publishedAt": "2026-12-21T00:12:22.000Z",
+    "addedAt": "2026-12-21T11:59:56.321Z",
+    "snippet": "The smuggling of heroin into India's Punjab region has shifted from traditional methods like tunnels to the frequent use of drones. This technological change allows for larger, more frequent consignments to cross the border, deepening the region's long-standing drug crisis.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "drug-trafficking",
+      "region": "asia",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "emerging",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "james_c_scott",
+      "gilles_deleuze",
+      "hannah_arendt"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
+    "structure": "everyday",
+    "newsSummary": "The smuggling of heroin into India's Punjab region has shifted from traditional methods like tunnels to the frequent use of drones. This technological change allows for larger, more frequent consignments to cross the border, deepening the region's long-standing drug crisis.",
+    "recommended": [
+      {
+        "thinkerId": "james_c_scott",
+        "domain": "Society and institutions",
+        "name": "James C. Scott",
+        "lifespan": "1936–2024",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/james_c_scott.jpg",
+        "hook": "A scooter in a wheat field outwits a hardened border fence",
+        "whySelected": "Border fences focus police sight on fixed lines, letting couriers on scooters blend into ordinary farm traffic—unless officers intercept the drop coordinates first."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "When open skies make walled frontiers obsolete",
+        "whySelected": "Commercial drones turn border control from guarding physical walls into a shifting aerial chase across open sky and adjustable phone coordinates."
+      },
+      {
+        "thinkerId": "hannah_arendt",
+        "domain": "Strategy and politics",
+        "name": "Hannah Arendt",
+        "lifespan": "1906–1975",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/hannah_arendt.jpg",
+        "hook": "Why technical triumphs at the border still leave families grieving",
+        "whySelected": "Rising drone and heroin seizure tallies show expanding technical enforcement, yet hardware contests alone cannot build the civic action needed to protect addicted youths."
+      }
+    ],
+    "watch": {
+      "supports": "If smugglers shift drop zones deeper into busy village roads where couriers escape despite radar tracking the flight, it would support Scott's emphasis on unmapped rural routines.",
+      "weakens": "If expanded border radar and signal jammers reliably block incoming flights and cut village heroin availability without new addiction programs, it would weaken Deleuze's claim that perimeters are obsolete and Arendt's argument that hardware cannot protect families."
+    },
+    "investmentThesis": {
+      "thesis": "Because commercial drones are bypassing physical border fences and carrying multi-kilogram payloads, border agencies may redirect procurement budgets toward counter-drone detection, jamming, and tracking systems.",
+      "watch": "Look for new government tenders, emergency procurement contracts, or border deployment announcements for anti-drone radar and radio-frequency jammers along the Punjab frontier.",
+      "breaks": "This explanation would break down if authorities rely primarily on local police informers and ground patrols rather than purchasing specialized aerial interception equipment."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why can heroin seizures triple while village families feel no safer? Deleuze shows drones dissolving physical border fences into a shifting chase across open skies. Scott explains where that aerial chase lands: in ordinary wheat fields where a courier on a scooter blends into unmapped village errands, unless police track the drop. Arendt adds that counting recovered drones mistakes technical interception for civic protection, showing how faster enforcement can coexist with deepening local harm.",
+    "counterevidence": "If smugglers shift drop zones deeper into busy village roads where couriers escape despite radar tracking the flight, it would support Scott's emphasis on unmapped rural routines. If expanded border radar and signal jammers reliably block incoming flights and cut village heroin availability without new addiction programs, it would weaken Deleuze's claim that perimeters are obsolete and Arendt's argument that hardware cannot protect families.",
+    "sharedBlindSpot": "All three essays overlook the financial incentives driving local couriers and cross-border suppliers, including how smuggling pay compares with rural farm wages in Punjab."
+  },
+  "readings": {
+    "news_3e64b829b7f5:james_c_scott": {
+      "thinkerId": "james_c_scott",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "state legibility"
+      ],
+      "headline": "A scooter in a wheat field outwits a hardened border fence",
+      "textsReferenced": [
+        "Seeing Like a State"
+      ],
+      "reading": [
+        "Writing in the late twentieth century after decades studying rural Southeast Asia, James C. Scott examined why grand government schemes to organize forests, cities, and farms so often failed on the ground.\n\nGovernments rule from a distance by simplifying messy landscapes into uniform maps, fences, and registries. Scott called this administrative readability *state legibility*. Official maps highlight fixed boundaries and main highways so authorities can monitor and police them, yet they strip away the shifting, informal routines of rural life.\n\nPeople who move through that unmapped daily texture can exploit what the official grid fails to see.",
+        "A cross-border smuggling operation finishes with a decidedly ordinary routine: a local courier checks coordinates on a phone and circles a side road on a scooter, scanning young wheat for a dropped package. Border fences and highway checkpoints concentrate state legibility along a fixed line, treating control as a matter of sealing a boundary. Drones shift the handover away from that watched line into interchangeable village fields.\n\nOnce a payload lands inside the crop, recovery relies on blending into everyday rural traffic. A man on a scooter near Attari looks like thousands of neighbors running errands, making the final pickup hard to distinguish from routine village life. In the reported raid, police had already tracked the drop and waited in ambush, showing that state legibility can extend into the fields when officers intercept the signal or flight path.\n\nHow many unmonitored drops blend seamlessly into daily traffic remains unknown."
+      ],
+      "stickyNote": "Fixed borders concentrate official attention on the line, leaving ordinary rural routines past the fence harder to police.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The shift toward drones and phone coordinates may reflect basic cost and risk reduction rather than any gap in how the state reads the rural landscape. If smugglers simply adopt cheaper commercial aircraft that fly over fences while police track coordinates just as easily as tunnels, raw interception capacity explains the trend better than local invisibility."
+      },
+      "passageKey": "q2",
+      "position": 1
+    },
+    "news_3e64b829b7f5:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "enclosure",
+        "continuous modulation"
+      ],
+      "headline": "When open skies make walled frontiers obsolete",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in Paris in 1990 as networked computers and flexible corporations reshaped postwar European institutions, Gilles Deleuze observed that power was shedding its reliance on physical walls.\n\nEarlier authorities governed through fixed sites of *enclosure*—prisons, factories, and guarded frontiers—that physically boxed movement inside rigid boundaries. Networked technologies introduce *continuous modulation*, managing circulation in the open air through shifting codes, signals, and real-time tracking rather than static walls. Power stops defending a fixed perimeter and starts chasing shifting flows across open space.",
+        "Cross-border tunnels and slingshots accepted the logic of enclosure: smugglers dug beneath or hurled parcels across a fortified barrier, and guards policed a physical perimeter. Commercial drones like the recovered DJI Matrice 400 abandon that fixed threshold. Smuggling shifts to continuous modulation, as operators adjust flight paths and transmit drop coordinates on the fly across open airspace.\n\nBecause no wall can seal the sky at every altitude and hour, state enforcement is pulled out of its perimeter defense into the same fluid contest. Officers track electronic trajectories and rush between scattered crash sites and drop zones—recording three recoveries in under twelve hours—rather than holding a static line. Yet while Deleuze originally described state and corporate networks tightening control over populations, here illicit networks adopt mobile technology first, forcing border agencies to improvise reactive tracking across open territory."
+      ],
+      "stickyNote": "Walls fail when illicit networks trade fixed routes for adjustable coordinates in open air.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Rising drone seizures might reflect stronger state radar, jammers, and patrolling rather than the obsolescence of physical barriers. Because authorities cannot measure how many flights cross undetected, the surge in interceptions could indicate that border forces are successfully adapting perimeter defense into a reliable aerial blockade."
+      },
+      "passageKey": "study11",
+      "position": 2
+    },
+    "news_3e64b829b7f5:hannah_arendt": {
+      "thinkerId": "hannah_arendt",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "collective power"
+      ],
+      "headline": "Why technical triumphs at the border still leave families grieving",
+      "textsReferenced": [
+        "On Violence"
+      ],
+      "reading": [
+        "Writing in the late 1960s amid student uprisings, urban riots, and the Vietnam War, Hannah Arendt watched modern governments confuse bigger arsenals and bureaucratic machinery with genuine civic strength.\n\nShe argued that tools and technical enforcement can multiply force, yet they never generate *collective power*, which exists only when citizens and institutions act together toward a shared public purpose. When authorities or networks treat a social crisis purely as an engineering contest of instruments and interception tallies, technical capability expands while actual protection of vulnerable people erodes.",
+        "When cross-border networks drop multi-kilogram payloads from aircraft that outpace old tunnels, smuggling turns into a remote logistics contest. The reported tripling of drone-delivered heroin seizures within eleven months shows border agencies adapting their enforcement tools, yet larger volumes still flow into Punjab's villages. Because operators risk only replaceable hardware while local couriers and young users absorb the danger on the ground, families bear the fatal cost.\n\nMeasuring response mainly through recovered aircraft and seizure weights mistakes technical force for *collective power*. Police can ambush a courier in Attari and log paperwork before rushing to the next crashed drone, yet each interception leaves local demand, rural unemployment, and addiction treatment untouched. Families watching young men inject heroin lose both their children and any practical choice over neighborhood safety, waiting for relief that border hardware alone cannot build.\n\nHowever, Arendt's state-focused lens stops short of profit-driven cartels, which seek revenue rather than civic consent."
+      ],
+      "stickyNote": "Counting intercepted hardware measures enforcement activity, not whether families are any safer from what gets through.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Rising overdoses and larger heroin flows may reflect pure market economics—falling commercial drone prices and high local addiction margins—rather than an institutional confusion between technical enforcement and civic action. If expanded clinical treatment and community mobilization failed to reduce deaths while cheap aerial supply stayed abundant, supply-side unit costs would explain the harm better than missing public concert."
+      },
+      "passageKey": "study25",
+      "position": 3
+    }
+  }
+}

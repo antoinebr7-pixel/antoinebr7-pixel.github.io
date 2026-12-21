@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T23:56:44.111Z",
+  "generatedAt": "2026-12-21T11:59:56.321Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 3,
-  "totalStories": 164,
+  "lastRefreshAdded": 5,
+  "totalStories": 169,
   "categories": [
     "All",
     "World",
@@ -13,11 +13,22 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "clifford_geertz",
     "max_weber",
+    "simone_weil",
+    "james_c_scott",
+    "gilles_deleuze",
+    "hannah_arendt",
+    "margaret_mead",
+    "joseph_schumpeter",
+    "rene_descartes",
+    "michel_foucault",
+    "john_locke",
+    "marcel_mauss",
+    "thomas_schelling",
     "bronislaw_malinowski",
     "karl_marx",
     "sun_tzu",
-    "simone_weil",
     "simone_de_beauvoir",
     "niccolo_machiavelli",
     "erving_goffman",
@@ -26,42 +37,31 @@
     "jane_jacobs",
     "thomas_hobbes",
     "stanley_milgram",
-    "james_c_scott",
     "laozi",
-    "gilles_deleuze",
     "thomas_malthus",
     "edgar_morin",
     "john_stuart_mill",
     "michel_serres",
     "marshall_mcluhan",
-    "joseph_schumpeter",
     "daniel_kahneman",
     "adam_smith",
-    "michel_foucault",
     "ester_boserup",
     "karl_popper",
-    "thomas_schelling",
-    "john_locke",
     "carl_von_clausewitz",
     "friedrich_nietzsche",
     "mary_douglas",
     "rene_girard",
     "ibn_khaldun",
-    "marcel_mauss",
-    "clifford_geertz",
     "claude_levi_strauss",
     "alexis_de_tocqueville",
     "friedrich_hayek",
-    "rene_descartes",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
-    "hannah_arendt",
     "david_hume",
     "nagarjuna",
     "plato",
     "thomas_aquinas",
     "john_rawls",
-    "margaret_mead",
     "immanuel_kant",
     "aristotle",
     "baruch_spinoza",
@@ -72,7 +72,19 @@
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
+    "clifford_geertz": [
+      "news_bef041d93398",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
     "max_weber": [
+      "news_bef041d93398",
       "news_23dfd5a5903c",
       "news_f736ddc8abd9",
       "news_4ea2e534eed6",
@@ -94,6 +106,137 @@
       "news_8592ab5b8b06",
       "news_80c73472b5e0",
       "news_49f821c44566"
+    ],
+    "simone_weil": [
+      "news_bef041d93398",
+      "news_839037381cdf",
+      "news_b50b506ce6da",
+      "news_d51bca0e9a9a",
+      "news_fc81df095e11",
+      "news_8067c6c3f340",
+      "news_8aa2c56dfd89",
+      "news_edaf76629e27",
+      "news_d154244b7f1e",
+      "news_cca57dc957f0",
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "james_c_scott": [
+      "news_3e64b829b7f5",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "gilles_deleuze": [
+      "news_3e64b829b7f5",
+      "news_b2ddf19a0b91",
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "hannah_arendt": [
+      "news_3e64b829b7f5",
+      "news_73271f95b5f9",
+      "news_dee42bd0a43f",
+      "news_7b7997fc05b5",
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "margaret_mead": [
+      "news_b2ddf19a0b91",
+      "news_6b3a340a1969",
+      "news_7524857b0741",
+      "news_0f39d9b20719",
+      "news_debeca363ed9",
+      "news_79fecba76e51",
+      "news_9cf552e23663",
+      "news_c6d02b705737"
+    ],
+    "joseph_schumpeter": [
+      "news_b2ddf19a0b91",
+      "news_81582fa7ba10",
+      "news_e39b10e31a54",
+      "news_4e5fa57ca4c8"
+    ],
+    "rene_descartes": [
+      "news_3c68e7d4b5aa",
+      "news_9366106f2fea",
+      "news_f60ff2d7d437",
+      "news_f064e58ee124",
+      "news_a4c195369a3e",
+      "news_d154244b7f1e",
+      "news_0f39d9b20719",
+      "news_64fa7f19dff3",
+      "news_8592ab5b8b06",
+      "news_1423b7d86862"
+    ],
+    "michel_foucault": [
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "john_locke": [
+      "news_3c68e7d4b5aa",
+      "news_e60af591080b",
+      "news_7221fad8dffe",
+      "news_b8ac8cb84ffb",
+      "news_e2aca2abddcc",
+      "news_c5b7fd78c6fe",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "marcel_mauss": [
+      "news_0521a4231da5",
+      "news_aacb1c1ec0f6"
+    ],
+    "thomas_schelling": [
+      "news_0521a4231da5",
+      "news_6a70e6fd2eeb",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_4aeeb1e36c83"
     ],
     "bronislaw_malinowski": [
       "news_23dfd5a5903c",
@@ -148,20 +291,6 @@
     ],
     "sun_tzu": [
       "news_839037381cdf"
-    ],
-    "simone_weil": [
-      "news_839037381cdf",
-      "news_b50b506ce6da",
-      "news_d51bca0e9a9a",
-      "news_fc81df095e11",
-      "news_8067c6c3f340",
-      "news_8aa2c56dfd89",
-      "news_edaf76629e27",
-      "news_d154244b7f1e",
-      "news_cca57dc957f0",
-      "news_5b8b9855a214",
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
     ],
     "simone_de_beauvoir": [
       "news_cdc8ec20d06f",
@@ -253,17 +382,6 @@
     "stanley_milgram": [
       "news_fa053249b66f"
     ],
-    "james_c_scott": [
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_b95d23b86cd5",
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
     "laozi": [
       "news_5e66b60de2ff",
       "news_4fda262cc2a9",
@@ -277,20 +395,6 @@
       "news_ed5c6b1c80df",
       "news_333039a998e2",
       "news_3026155f49ff"
-    ],
-    "gilles_deleuze": [
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
     ],
     "thomas_malthus": [
       "news_bca29f4c702f"
@@ -323,11 +427,6 @@
       "news_81582fa7ba10",
       "news_e5607095ca14"
     ],
-    "joseph_schumpeter": [
-      "news_81582fa7ba10",
-      "news_e39b10e31a54",
-      "news_4e5fa57ca4c8"
-    ],
     "daniel_kahneman": [
       "news_81582fa7ba10",
       "news_aacb1c1ec0f6",
@@ -340,28 +439,6 @@
       "news_5a6703e94e37",
       "news_1a527e21ae66",
       "news_e2aca2abddcc"
-    ],
-    "michel_foucault": [
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "ester_boserup": [
       "news_b95d23b86cd5",
@@ -396,26 +473,6 @@
       "news_0b8d2f355d61",
       "news_ed470ac94601",
       "news_680f66eaa28b"
-    ],
-    "thomas_schelling": [
-      "news_6a70e6fd2eeb",
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_4aeeb1e36c83"
-    ],
-    "john_locke": [
-      "news_e60af591080b",
-      "news_7221fad8dffe",
-      "news_b8ac8cb84ffb",
-      "news_e2aca2abddcc",
-      "news_c5b7fd78c6fe",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
     ],
     "carl_von_clausewitz": [
       "news_f736ddc8abd9",
@@ -491,19 +548,6 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
-    "marcel_mauss": [
-      "news_aacb1c1ec0f6"
-    ],
-    "clifford_geertz": [
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
-    ],
     "claude_levi_strauss": [
       "news_6b076e27d8b9",
       "news_370ae4eed8e9",
@@ -516,17 +560,6 @@
     "friedrich_hayek": [
       "news_05f461b2e565",
       "news_e39b10e31a54"
-    ],
-    "rene_descartes": [
-      "news_9366106f2fea",
-      "news_f60ff2d7d437",
-      "news_f064e58ee124",
-      "news_a4c195369a3e",
-      "news_d154244b7f1e",
-      "news_0f39d9b20719",
-      "news_64fa7f19dff3",
-      "news_8592ab5b8b06",
-      "news_1423b7d86862"
     ],
     "ludwig_wittgenstein": [
       "news_6d2161ebfdea",
@@ -544,15 +577,6 @@
     "john_maynard_keynes": [
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
-    ],
-    "hannah_arendt": [
-      "news_73271f95b5f9",
-      "news_dee42bd0a43f",
-      "news_7b7997fc05b5",
-      "news_d5fb3d828a56",
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
     ],
     "david_hume": [
       "news_4aeeb1e36c83",
@@ -584,15 +608,6 @@
       "news_7d4f04b336b0",
       "news_e4266384f927",
       "news_9b646e5d89c7"
-    ],
-    "margaret_mead": [
-      "news_6b3a340a1969",
-      "news_7524857b0741",
-      "news_0f39d9b20719",
-      "news_debeca363ed9",
-      "news_79fecba76e51",
-      "news_9cf552e23663",
-      "news_c6d02b705737"
     ],
     "immanuel_kant": [
       "news_e2812fc2da33",
@@ -680,6 +695,142 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_bef041d93398",
+      "title": "Sir Jonathan Pryce calls for improved dementia support beyond informational leaflets",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/crz6q5zy4v1go?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-21T06:31:12.000Z",
+      "addedAt": "2026-12-21T11:59:56.321Z",
+      "snippet": "Actor Sir Jonathan Pryce is advocating for comprehensive support for families after a dementia diagnosis, criticizing current systems that rely on providing only basic informational leaflets. The Welsh government is currently developing a new strategy that aims to improve dementia care.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "dementia-care",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "clifford_geertz",
+        "max_weber",
+        "simone_weil"
+      ]
+    },
+    {
+      "id": "news_3e64b829b7f5",
+      "title": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6pw4grlzepvo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-21T00:12:22.000Z",
+      "addedAt": "2026-12-21T11:59:56.321Z",
+      "snippet": "The smuggling of heroin into India's Punjab region has shifted from traditional methods like tunnels to the frequent use of drones. This technological change allows for larger, more frequent consignments to cross the border, deepening the region's long-standing drug crisis.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "drug-trafficking",
+        "region": "asia",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "james_c_scott",
+        "gilles_deleuze",
+        "hannah_arendt"
+      ]
+    },
+    {
+      "id": "news_b2ddf19a0b91",
+      "title": "How Artificial Intelligence Revitalized Chess Through Creative Complexity",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/sports/see-how-ai-is-making-chess-faster-wilder-and-more-popular-than-ever-39767572?mod=rss_Technology",
+      "publishedAt": "2026-12-21T10:30:00.000Z",
+      "addedAt": "2026-12-21T11:59:56.321Z",
+      "snippet": "Artificial intelligence has shifted chess from brute-force calculation toward an aggressive, creative style characterized by increased piece sacrifices. This evolution has coincided with a surge in popularity for fast-paced digital chess formats on platforms like Chess.com.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "ai-chess",
+        "region": "global",
+        "ai": true,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "margaret_mead",
+        "joseph_schumpeter",
+        "gilles_deleuze"
+      ]
+    },
+    {
+      "id": "news_3c68e7d4b5aa",
+      "title": "California Mandates AI Media Labeling to Combat Deepfake Fraud",
+      "source": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/california-deepfake-law",
+      "publishedAt": "2026-12-19T14:00:01.000Z",
+      "addedAt": "2026-12-21T11:59:56.321Z",
+      "snippet": "California is requiring large online platforms to detect and display machine-readable labels on generative AI media starting in 2027. This mandate aims to curb the $1.73 billion in annual losses from deepfake scams by establishing a standardized provenance infrastructure for digital content.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "deepfake-regulation",
+        "region": "us",
+        "ai": true,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "rene_descartes",
+        "michel_foucault",
+        "john_locke"
+      ]
+    },
+    {
+      "id": "news_0521a4231da5",
+      "title": "Ancient Maya Tomb Artifacts Suggest Earlier Teotihuacan Presence in Guatemala",
+      "source": "Popular Mechanics",
+      "url": "https://www.popularmechanics.com/science/archaeology/a74654544/tortilla-griddle-in-a-royal-tomb/",
+      "publishedAt": "2026-12-18T13:30:00.000Z",
+      "addedAt": "2026-12-21T11:59:56.321Z",
+      "snippet": "Archaeologists led by Francisco Estrada-Belli discovered a tortilla griddle and Teotihuacan-style artifacts in a Maya royal tomb in Guatemala. These findings suggest that Teotihuacan influence reached the region at least a generation earlier than the previously established 378 C.E. military incursion.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "maya-teotihuacan-relations",
+        "region": "other-americas",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "editorialEvent": "maya-teotihuacan-tomb-discovery",
+      "thinkerIds": [
+        "marcel_mauss",
+        "michel_foucault",
+        "thomas_schelling"
+      ]
+    },
     {
       "id": "news_23dfd5a5903c",
       "title": "There are two affordability crises",
@@ -3428,213 +3579,6 @@
   ],
   "editorialBudget": {
     "pending": {
-      "news_352ac15eac8c": {
-        "expires": 1797830423481,
-        "fingerprint": "34a8098ea829c92c4c9ac635ea81f9b26c001560b483085cdffc12c1a9d4c0ff",
-        "route": {
-          "englishTitle": "Living with young offenders in a German open prison",
-          "newsSummary": "The Seehaus program in Germany allows young offenders to serve sentences in a family-style environment rather than a conventional prison. While advocates report lower reoffending rates, the model faces political resistance and has struggled to expand beyond two sites.",
-          "tension": "Does rehabilitation require the strict isolation of traditional punishment, or does immersion in domestic responsibility provide a more effective deterrent?",
-          "structure": "chain",
-          "candidates": [
-            {
-              "id": "aristotle",
-              "role": "recommended",
-              "hook": "Virtue is built through repeated daily practice.",
-              "reason": "Aristotle argues that moral character is formed by habituation. By placing offenders in a domestic setting, the program forces them to practice social cooperation and responsibility, which are necessary for virtuous living.",
-              "steps": [
-                2
-              ],
-              "human": true,
-              "mechanism": 85,
-              "specificity": 70,
-              "originality": 60,
-              "contrast": 75
-            },
-            {
-              "id": "erving_goffman",
-              "role": "recommended",
-              "hook": "Total institutions strip away the individual self.",
-              "reason": "Goffman describes how prisons act as total institutions that isolate individuals from society, often hindering their ability to function outside. Seehaus attempts to avoid this by maintaining a domestic, non-isolated environment.",
-              "steps": [
-                1
-              ],
-              "human": false,
-              "mechanism": 90,
-              "specificity": 80,
-              "originality": 75,
-              "contrast": 85
-            },
-            {
-              "id": "jane_jacobs",
-              "role": "recommended",
-              "hook": "Informal social networks maintain order better than force.",
-              "reason": "Jacobs emphasizes that safety and order in communities arise from informal, everyday interactions rather than top-down policing. Seehaus replaces institutional surveillance with the natural oversight of a family structure.",
-              "steps": [
-                2,
-                3
-              ],
-              "human": true,
-              "mechanism": 80,
-              "specificity": 65,
-              "originality": 70,
-              "contrast": 80
-            },
-            {
-              "id": "thomas_hobbes",
-              "role": "blindsided",
-              "hook": "Security requires the visible threat of force.",
-              "reason": "Hobbes assumes that without the constant, visible threat of sovereign power, individuals will revert to disorder. The assumption is that only fear of severe punishment prevents crime, which struggles to explain why offenders in an open, low-security environment might choose to comply.",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "mechanism": 75,
-              "specificity": 85,
-              "originality": 80,
-              "contrast": 90
-            },
-            {
-              "id": "michel_foucault",
-              "role": "recommended",
-              "hook": "Discipline shifts from the body to the soul.",
-              "reason": "Foucault observes that modern punishment seeks to normalize behavior through constant observation. Seehaus represents a shift where the domestic environment itself becomes the tool for internalizing social norms.",
-              "steps": [
-                2
-              ],
-              "human": false,
-              "mechanism": 85,
-              "specificity": 75,
-              "originality": 70,
-              "contrast": 65
-            },
-            {
-              "id": "ibn_khaldun",
-              "role": "recommended",
-              "hook": "Solidarity is the foundation of social stability.",
-              "reason": "Ibn Khaldun argues that social cohesion is necessary for any group to function. The Seehaus model attempts to build this cohesion by integrating offenders into a family unit, fostering a sense of belonging that replaces criminal subcultures.",
-              "steps": [
-                2,
-                3
-              ],
-              "human": true,
-              "mechanism": 70,
-              "specificity": 60,
-              "originality": 75,
-              "contrast": 80
-            }
-          ]
-        },
-        "pool": [
-          {
-            "id": "erving_goffman",
-            "role": "recommended",
-            "hook": "Total institutions strip away the individual self.",
-            "reason": "Goffman describes how prisons act as total institutions that isolate individuals from society, often hindering their ability to function outside. Seehaus attempts to avoid this by maintaining a domestic, non-isolated environment.",
-            "steps": [
-              1
-            ],
-            "human": false,
-            "mechanism": 90,
-            "specificity": 80,
-            "originality": 75,
-            "contrast": 85,
-            "rank": 79.83159196903539
-          },
-          {
-            "id": "aristotle",
-            "role": "recommended",
-            "hook": "Virtue is built through repeated daily practice.",
-            "reason": "Aristotle argues that moral character is formed by habituation. By placing offenders in a domestic setting, the program forces them to practice social cooperation and responsibility, which are necessary for virtuous living.",
-            "steps": [
-              2
-            ],
-            "human": true,
-            "mechanism": 85,
-            "specificity": 70,
-            "originality": 60,
-            "contrast": 75,
-            "rank": 79.02498598152455
-          },
-          {
-            "id": "thomas_hobbes",
-            "role": "blindsided",
-            "hook": "Security requires the visible threat of force.",
-            "reason": "Hobbes assumes that without the constant, visible threat of sovereign power, individuals will revert to disorder. The assumption is that only fear of severe punishment prevents crime, which struggles to explain why offenders in an open, low-security environment might choose to comply.",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "mechanism": 75,
-            "specificity": 85,
-            "originality": 80,
-            "contrast": 90,
-            "rank": 74.46874513510514
-          },
-          {
-            "id": "michel_foucault",
-            "role": "recommended",
-            "hook": "Discipline shifts from the body to the soul.",
-            "reason": "Foucault observes that modern punishment seeks to normalize behavior through constant observation. Seehaus represents a shift where the domestic environment itself becomes the tool for internalizing social norms.",
-            "steps": [
-              2
-            ],
-            "human": false,
-            "mechanism": 85,
-            "specificity": 75,
-            "originality": 70,
-            "contrast": 65,
-            "rank": 71.75106327415978
-          }
-        ],
-        "approved": {
-          "erving_goffman": {
-            "thinkerId": "erving_goffman",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "definition of the situation",
-              "impression management"
-            ],
-            "headline": "A breakfast table demands a harder performance than a locked cell",
-            "textsReferenced": [
-              "The Presentation of Self in Everyday Life"
-            ],
-            "reading": [
-              "In the 1950s, Canadian sociologist Erving Goffman observed everyday workplaces and communities across Britain and North America, tracking how ordinary conversations hold social order together.\n\nHe noticed that whenever people meet, they read small cues to understand what kind of encounter is happening and what behavior is expected, establishing a shared *definition of the situation*. Participants then adjust their speech, posture, and manners to maintain a credible public role, a constant effort he called *impression management*. Change the setting and audience, and the required performance shifts completely.",
-              "At Seehaus, three young men serving criminal sentences drink morning coffee beside a five-year-old girl before heading to a carpentry workshop. Removing bars, locked doors, and uniforms alters the *definition of the situation* from a standoff with guards to an ordinary household routine.\n\nThat shift creates a demanding social incentive. In a conventional prison, projecting toughness or withdrawal can help an inmate navigate peers and officers. At a family table, the audience includes house parents and a young child who reportedly gets treated like a little sister.\n\nSustaining *impression management* here requires continuous politeness, self-control, and domestic cooperation from 8am onward.\n\nAdvocates call the open house tougher than regular prison because an unlocked door removes the passive script of confinement. When nobody forces compliance behind concrete walls, offenders must actively perform trustworthiness every hour to keep their place at the table."
-            ],
-            "stickyNote": "Changing the room changes the social role a person must work to sustain.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Selection bias rather than the household setting could explain why Seehaus reports lower reoffending rates. If officials only admit young men already motivated to cooperate and unlikely to flee an unlocked house, those participants might avoid future crime even after serving time in a conventional prison."
-            },
-            "passageKey": "royal1",
-            "position": 1
-          },
-          "aristotle": {
-            "thinkerId": "aristotle",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "habituation"
-            ],
-            "headline": "Can an open door train a habit that a cage cannot?",
-            "textsReferenced": [
-              "Nicomachean Ethics"
-            ],
-            "reading": [
-              "In fourth-century BCE Athens, Aristotle taught citizens at the Lyceum who debated whether good laws could shape trustworthy neighbors or merely punish bad deeds after the fact.\n\nHe argued in *Nicomachean Ethics* that moral character is built the way a builder or musician learns a craft: by performing the action repeatedly until a durable disposition, or *habituation*, forms. No lecture makes someone restrained or fair. Institutions train character by giving people real choices where restraint and cooperation must be practiced day after day.",
-              "When Debbie and Carsten moved into the Seehaus complex with their daughter, they accepted daily exposure to risk inside an attachable home while one spouse drew a salary. In exchange, the offenders gained a chance to practice self-government rather than passive obedience.\n\nAristotle’s *habituation* explains why advocates call an unlocked house tougher than a cell. Bars remove the choice to walk out or disrupt a child's routine, so an inmate rarely exercises restraint under ordinary conditions. Sharing a household and working in a carpentry shop require each young man to regulate his temper, keep hours, and treat a child gently when nobody forces his hand.\n\nNotice who absorbs the cost of that training. Residents who protested outside the facility and politicians demanding harsher penalties after a 2024 youth killing react to a visible gamble: neighbors and house parents carry the immediate vulnerability while offenders practice living freely."
-            ],
-            "stickyNote": "You cannot practice self-control in a room that makes every choice for you.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Vocational skills and post-release employability, rather than moral *habituation* inside a family routine, could drive any drop in reoffending that Seehaus reports. If conventional prisons offering equivalent carpentry apprenticeships and job placement achieved similar outcomes without live-in house parents, economic opportunity after release would outweigh domestic character training."
-            },
-            "passageKey": "q5",
-            "position": 2
-          }
-        }
-      },
       "news_1d0e699b4898": {
         "expires": 1797882792867,
         "fingerprint": "881ba424fb8c4d7ebc8e7dc093d38d65296decf4211bc401f0cc1fe42958efbc",
@@ -3978,10 +3922,490 @@
           "englishTitle": "A 26-Year-Old Thinks He’s Solved the West’s Water Crisis",
           "newsSummary": "Augustus Doricko and his company, Rainmaker, are deploying drone-based cloud seeding to mitigate drought by dispersing silver-iodide particles into the atmosphere. While the startup claims significant potential for large-scale water production, the technology faces intense local opposition and skepticism regarding its proven efficacy."
         }
+      },
+      "news_52d27469e693": {
+        "expires": 1797941456032,
+        "fingerprint": "1e5f148dd83fe6416019b34e8495e7c252c2f0916b460650e6f64525f02cec63",
+        "route": {
+          "englishTitle": "The Operational Challenges of Number 10 North",
+          "newsSummary": "The UK government established a regional office at Number 10 North to decentralize administrative functions and improve local policy coordination. This expansion has fostered working familiarity with regional leadership but faces ongoing questions regarding staffing levels and long-term governance objectives.",
+          "tension": "How can a central government office maintain regional relevance without becoming either a hollow symbolic gesture or a source of friction for local authorities?",
+          "candidates": [
+            {
+              "id": "alexis_de_tocqueville",
+              "role": "recommended",
+              "hook": "Voluntary associations teach coordination without central officials",
+              "reason": "Tocqueville argues that local civic life thrives when citizens manage affairs independently; a central office risks stifling this by replacing local initiative with administrative dependency.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "Official measures often erase local practical knowledge",
+              "reason": "Scott explains that central planners often fail because they lack the specific, uncodified knowledge held by local actors, leading to rigid policies that ignore regional realities.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 85
+            },
+            {
+              "id": "niccolo_machiavelli",
+              "role": "recommended",
+              "hook": "Leaders fail when character remains fixed while circumstances shift",
+              "reason": "Machiavelli suggests that central authorities must adapt their tactics to the specific local environment (fortuna) rather than applying a uniform, rigid strategy across all regions.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 65,
+              "contrast": 60
+            },
+            {
+              "id": "friedrich_hayek",
+              "role": "blindsided",
+              "hook": "Dispersed knowledge is superior to centralized planning",
+              "reason": "Hayek assumes that central planners cannot aggregate the dispersed, local knowledge necessary for effective governance, challenging the premise that a regional office can successfully coordinate policy from a central mandate.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Bureaucratic rationalization replaces substantive human ends",
+              "reason": "Weber warns that administrative expansion often prioritizes procedural metrics over actual regional needs, creating a steel-hard casing that limits genuine local responsiveness.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "clifford_geertz",
+              "role": "recommended",
+              "hook": "Thick description reveals local codes behind visible acts",
+              "reason": "Geertz highlights that political pageantry and office openings are often symbolic; without understanding the local cultural context, central actors misread the signals of regional authorities.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 90,
+              "originality": 85,
+              "contrast": 75
+            },
+            {
+              "id": "albert_hirschman",
+              "role": "recommended",
+              "hook": "Voice and exit shape institutional repair",
+              "reason": "Hirschman suggests that if regional leaders like Burnham have no real voice in central decisions, they may eventually exit the collaborative framework, leaving the office isolated.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Continuous visibility trains subjects to police themselves",
+              "reason": "Foucault observes that administrative presence often functions as a form of surveillance, training regional actors to align with central norms rather than exercising genuine autonomy.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 70
+            },
+            {
+              "id": "confucius",
+              "role": "recommended",
+              "hook": "Titles must correspond to real responsibilities",
+              "reason": "Confucius argues that when official titles like Number 10 North do not correspond to actual power or responsibility, public trust collapses and governance becomes ineffective.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "jane_jacobs",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Eyes on the street",
+              "reason": "The office relies on informal proximity to Burnham to build trust, mirroring how Jacobs describes local order emerging from casual, repeated encounters rather than top-down mandates.",
+              "mechanism": "Proximity-based trust",
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 60,
+              "role": "recommended"
+            },
+            {
+              "id": "david_hume",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Custom vs. proof",
+              "reason": "The government assumes regional expansion will yield better governance, but Hume warns that past constant conjunction does not guarantee future success in new, untested administrative environments.",
+              "mechanism": "Inductive fallacy",
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "sun_tzu",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Mechanical imitation",
+              "reason": "The office risks becoming a symbolic gesture if it merely replicates central functions without adapting to the specific regional conditions of Manchester, rendering the strategy ineffective.",
+              "mechanism": "Strategic adaptation",
+              "specificity": 90,
+              "originality": 70,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "aristotle",
+              "steps": [
+                1,
+                2
+              ],
+              "human": true,
+              "hook": "Habituated practice",
+              "reason": "The success of Number 10 North depends on whether staff develop phronesis through local interaction rather than relying on rigid formulas imported from London.",
+              "mechanism": "Habituated discernment",
+              "specificity": 75,
+              "originality": 65,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "ludwig_wittgenstein",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Language games",
+              "reason": "Central government and local Manchester leadership may use terms like 'devolution' while playing different language games, leading to persistent conceptual bottlenecks.",
+              "mechanism": "Incompatible rule-following",
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Outsourced agency",
+              "reason": "Rousseau warns that if regional governance is merely a branch of central power, it risks becoming a facade that masks the lack of genuine local political agency.",
+              "mechanism": "Representation decay",
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "stanley_milgram",
+              "steps": [
+                1,
+                2
+              ],
+              "human": true,
+              "hook": "Proximity to authority",
+              "reason": "The physical presence of Number 10 staff in Manchester changes the psychological distance between the governed and the central authority, potentially altering compliance and cooperation.",
+              "mechanism": "Proximity-based obedience",
+              "specificity": 85,
+              "originality": 90,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "claude_levi_strauss",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Symbolic resolution",
+              "reason": "The office may function as a 'myth' that provides an imaginary symbolic resolution to the real economic contradiction between central control and regional autonomy.",
+              "mechanism": "Symbolic bricolage",
+              "specificity": 65,
+              "originality": 95,
+              "contrast": 60,
+              "role": "recommended"
+            },
+            {
+              "id": "william_james",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "Practical difference",
+              "reason": "James would ask what concrete difference the office makes in the daily lives of Manchester residents, stripping away political rhetoric to find the actual operational impact.",
+              "mechanism": "Pragmatic verification",
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 85,
+              "role": "recommended"
+            }
+          ],
+          "structure": "chain",
+          "questions": [
+            "What specific administrative incentives prompted the UK government to establish a physical presence in Manchester?",
+            "How has the local leadership under Andy Burnham reacted to the presence of a central government office in their jurisdiction?",
+            "What staffing or conceptual bottlenecks currently prevent this regional office from achieving its intended governance goals?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "alexis_de_tocqueville",
+            "role": "recommended",
+            "hook": "Voluntary associations teach coordination without central officials",
+            "reason": "Tocqueville argues that local civic life thrives when citizens manage affairs independently; a central office risks stifling this by replacing local initiative with administrative dependency.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 70,
+            "rank": 80.25,
+            "underused": true
+          },
+          {
+            "id": "james_c_scott",
+            "role": "recommended",
+            "hook": "Official measures often erase local practical knowledge",
+            "reason": "Scott explains that central planners often fail because they lack the specific, uncodified knowledge held by local actors, leading to rigid policies that ignore regional realities.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 85,
+            "rank": 78.6590909090909,
+            "underused": false
+          },
+          {
+            "id": "clifford_geertz",
+            "role": "recommended",
+            "hook": "Thick description reveals local codes behind visible acts",
+            "reason": "Geertz highlights that political pageantry and office openings are often symbolic; without understanding the local cultural context, central actors misread the signals of regional authorities.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 90,
+            "originality": 85,
+            "contrast": 75,
+            "rank": 77.25,
+            "underused": true
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Bureaucratic rationalization replaces substantive human ends",
+            "reason": "Weber warns that administrative expansion often prioritizes procedural metrics over actual regional needs, creating a steel-hard casing that limits genuine local responsiveness.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 74.6590909090909,
+            "underused": false
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Continuous visibility trains subjects to police themselves",
+            "reason": "Foucault observes that administrative presence often functions as a form of surveillance, training regional actors to align with central norms rather than exercising genuine autonomy.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 85,
+            "contrast": 70,
+            "rank": 74.125,
+            "underused": false
+          },
+          {
+            "id": "friedrich_hayek",
+            "role": "blindsided",
+            "hook": "Dispersed knowledge is superior to centralized planning",
+            "reason": "Hayek assumes that central planners cannot aggregate the dispersed, local knowledge necessary for effective governance, challenging the premise that a regional office can successfully coordinate policy from a central mandate.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 74.08333333333333,
+            "underused": true
+          },
+          {
+            "id": "albert_hirschman",
+            "role": "recommended",
+            "hook": "Voice and exit shape institutional repair",
+            "reason": "Hirschman suggests that if regional leaders like Burnham have no real voice in central decisions, they may eventually exit the collaborative framework, leaving the office isolated.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 71.11111111111111,
+            "underused": false
+          },
+          {
+            "id": "niccolo_machiavelli",
+            "role": "recommended",
+            "hook": "Leaders fail when character remains fixed while circumstances shift",
+            "reason": "Machiavelli suggests that central authorities must adapt their tactics to the specific local environment (fortuna) rather than applying a uniform, rigid strategy across all regions.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 65,
+            "contrast": 60,
+            "rank": 63.80555555555556,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "alexis_de_tocqueville": {
+            "thinkerId": "alexis_de_tocqueville",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "civil association"
+            ],
+            "headline": "Moving the desk north does not hand over the pen",
+            "textsReferenced": [
+              "Democracy in America"
+            ],
+            "reading": [
+              "Touring the young United States in the 1830s, French magistrate Alexis de Tocqueville came from a country where Paris Ministries directed roads, schools, and local parish budgets. He wanted to understand how a sprawling democratic society avoided paralysis without an aristocracy or an omnipresent bureaucracy.\n\nHe observed that citizens routinely solved shared problems themselves—building schools, organizing festivals, or founding hospitals—before calling on officials. Through *civil association*, ordinary people acquire the habit of coordinating and taking responsibility together. When a central administration steps in to manage local tasks directly, even with benevolent aims, it weakens the incentive for residents to organize on their own.",
+              "Establishing a Number 10 outpost in Manchester creates an incentive to confuse physical proximity with genuine local self-government. While the office focuses on devolution and builds working familiarity with regional leadership under Andy Burnham, moving central staff northward alters who sits in the room without necessarily changing who holds authority.\n\nIn Tocqueville's analysis of *civil association*, independent competence grows only when local actors bear the cost and responsibility of their own choices. Suppose a regional business coalition or municipal body wants to launch a transit or training scheme: if a Downing Street desk sits nearby to coordinate policy, local leaders gain an opportunity to lobby central officials early, while local civic groups can lose the incentive to solve disputes independently and instead wait for ministerial sign-off.\n\nThe reported conceptual and staffing challenges around the Manchester operation point to this tension. Until the central government decides whether its northern staff exist to hand over power or to supervise it more closely, local institutions risk trading independent initiative for smoother access to Whitehall."
+            ],
+            "stickyNote": "Relocating central officials closer to a city can make lobbying easier while leaving local self-government untouched.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Centralized presence does not always crowd out local initiative; sometimes regional leaders lack the fiscal or legal authority to act until central ministries coordinate with them. If the Manchester outpost primarily clears bureaucratic delays so elected regional mayors can execute locally designed plans, closer contact with Downing Street would strengthen regional autonomy rather than induce dependency."
+            },
+            "passageKey": "study37",
+            "position": 1
+          },
+          "albert_hirschman": {
+            "thinkerId": "albert_hirschman",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "exit",
+              "voice"
+            ],
+            "headline": "Proximity invites complaints until walking away costs less",
+            "textsReferenced": [
+              "Exit, Voice, and Loyalty"
+            ],
+            "reading": [
+              "Working as a development economist in the late 1960s, Albert Hirschman studied why declining public services like state railways sometimes failed to recover even when competitors existed.\n\nHe observed that dissatisfied members or partners face two main ways to respond to poorly functioning organizations. They can walk away to seek alternatives, a choice he called *exit*, or stay to press leaders for internal change, which he termed *voice*. Loyalty or shared commitment temporarily delays departure, steering frustrated insiders toward speaking up.\n\nYet complaining requires time and patience, and people abandon that effort once they doubt managers can or will repair the institution.",
+              "Building working familiarity between Number 10 North and Andy Burnham’s regional leadership lowers the daily friction of speaking up. For regional mayors and their voters, an accessible Manchester outpost offers an immediate opportunity to exercise voice over devolution rather than shouting toward distant London ministries.\n\nThat cooperative reaction holds only while local leaders believe the outpost can actually shift central policy. Because the operation still faces unresolved staffing and conceptual challenges, regional officials pay the cost of waiting in meetings with staff who may lack clear mandates. If local proposals stall inside an understaffed office, familiarity turns from an asset into a dead end.\n\nRegional leaders cannot secede from national law, so their eventual exit would look political rather than physical: withdrawing from joint initiatives, campaigning publicly against Downing Street, and leaving central staff isolated in Manchester while residents wait longer for coordinated services."
+            ],
+            "stickyNote": "Easy access encourages partners to speak up, yet unanswered complaints eventually turn familiarity into public defection.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Regional leaders cannot truly walk away from the central state in a centralized system like the United Kingdom's, where funding and statutory powers depend on Westminster. If Burnham lacks viable alternatives outside Downing Street's approval, even an understaffed Manchester office could keep regional officials locked in negotiations indefinitely rather than triggering political withdrawal."
+            },
+            "passageKey": "royal1",
+            "position": 2
+          },
+          "james_c_scott": {
+            "thinkerId": "james_c_scott",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "legible formats"
+            ],
+            "headline": "Can an outpost translate a city into central memos?",
+            "textsReferenced": [
+              "Seeing Like a State"
+            ],
+            "reading": [
+              "Writing in the late twentieth century after decades of grandiose modernization projects had faltered across Europe, Asia, and Africa, James C. Scott examined why ambitious central states repeatedly misread the societies they governed.\n\nGovernments cannot tax, regulate, or plan what they cannot count and classify. To govern from afar, officials compress messy local practices into standardized categories, creating *legibility* at the center. Like a map that highlights roads while omitting alleys and soil differences, administrative simplification makes distant territory readable to ministries—yet strips away the practical know-how people rely on to solve problems on the ground.",
+              "Staffing and conceptual challenges inside Number 10 North point to a translation bottleneck rather than a simple shortage of desks. Even when central officials work in Manchester and gain everyday familiarity with regional leadership around devolution, their memos must still travel back into Whitehall's standardized categories.\n\nTo win central sign-off, an outpost must turn local texture into legible formats: uniform metrics, departmental briefs, and national policy templates. If the office lacks clarity about its purpose or enough seasoned staff to bridge both worlds, someone pays in time and lost nuance. Regional officials wait while complex local priorities are trimmed to fit central templates, and civil servants stationed north risk becoming messengers who collect familiarity they cannot convert into usable authority.\n\nPhysical relocation helps a state see closer up, yet the bottleneck persists whenever central decisions still require simplified proof that leaves practical local judgment behind."
+            ],
+            "stickyNote": "Relocating officials closer to the ground helps little if their reports must still fit distant categories.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "The Manchester office's difficulties could reflect ordinary startup friction rather than a deeper mismatch in how states process local knowledge. If clearer remits and fuller staffing swiftly allow officials to turn informal regional insights into bespoke devolution deals, the bottleneck would stem from temporary underinvestment rather than standardized central templates."
+            },
+            "passageKey": "q2",
+            "position": 3
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
       }
     },
-    "day": "2026-12-20",
-    "spent": 3867509,
+    "day": "2026-12-21",
+    "spent": 1160568,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
