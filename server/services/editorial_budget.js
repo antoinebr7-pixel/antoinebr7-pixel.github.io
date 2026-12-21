@@ -50,6 +50,9 @@ export function createBudget(previous={}, now=Date.now(), usd=process.env.ATLAS_
       // Reserve conservatively. Failed transports and missing usage retain the reserve.
       const tool = search ? 14000 : 0;
       const estimate = Math.ceil((Buffer.byteLength(JSON.stringify(body))+256)*inRate + maxTokens*outRate + tool);
+      // A screening hold must never consume the writing allowance or stop drafting.
+      if(stats?.stage==='commission' && stats.storyFloor>0 && estimate+stats.storyFloor>this.remainingMicroUsd)
+        throw new BudgetStop('Preserving story allowance');
       if (!Number.isSafeInteger(estimate) || estimate+state.spent>available) {
         this.stopped=true;
         throw new BudgetStop('Insufficient remaining allowance');

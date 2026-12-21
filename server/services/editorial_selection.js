@@ -74,8 +74,15 @@ export function allowedStory(story,recent,now=Date.now()){
     now-Date.parse(s.addedAt||s.publishedAt)<48*3600000);
 }
 const weighted=row=>Object.entries(dimensions).reduce((n,[k,w])=>n+row[k]*w,0);
-const validReview = row => row && Object.keys(dimensions).every(k=>validScore(row[k])) &&
-  themes.includes(row.theme) && typeof row.reason==='string';
+function reviewIssues(row) {
+  if(!row || typeof row!=='object') return ['invalid_row'];
+  const problems=Object.keys(dimensions).filter(k=>!validScore(row[k]))
+    .map(k=>k+':'+(row[k]==null?'missing':typeof row[k]==='number'?'out_of_range':'non_numeric'));
+  if(!themes.includes(row.theme)) problems.push('invalid_theme');
+  if(typeof row.reason!=='string') problems.push('invalid_reason');
+  return problems;
+}
+const validReview=row=>reviewIssues(row).length===0;
 
 const slots={statecraft:2,culture:3,science:2,economy:2,structural:2,discovery:1};
 function desk({theme,structural,discovery,emerging,energy}) {
@@ -197,7 +204,10 @@ export function rankCandidates(stories,recent=[],reviews=[],pending={},max=12,in
         - (region?2*window.filter(t=>t.region===region).length:0)
         - 10*history.slice(0,5).filter(s=>s.source===x.story.source).length;
     };
-    const eligible=pool.filter(x=>allowedStory(x.story,history));
+    let eligible=pool.filter(x=>allowedStory(x.story,history));
+    if(investigation?.preferResume && eligible.some(x=>x.resume)) {
+      eligible=eligible.filter(x=>x.resume);
+    }
     if(!eligible.length) break;
     const priority=x=>{
       if(!investigation) return 0;
@@ -240,15 +250,19 @@ async function commission(stories,recent,budget,ask,recover=false,expanded=false
       .slice(0,12).map(([id])=>({id,topics:[...new Set(candidatesFor(id)
         .filter(p=>p.text.trim().split(/\s+/).length>=6).flatMap(p=>p.concepts||[]))]}))
     : [];
-  const affordable=stories.some(s=>canStartStory(budget,s));
-  if (!affordable) return null;
+  const cost=s=>estimatedStoryMicroUsd(pending[s.id]);
+  const eligible=stories.filter(s=>canStartStory(budget,s));
+  if(eligible.length!==stories.length) console.log('Editorial budget filter',JSON.stringify({
+    skipped:stories.length-eligible.length,eligible:eligible.length,remainingMicroUsd:budget.remainingMicroUsd
+  }));
+  if (!eligible.length) return null;
   // Keep the six original desks and reserve up to three of the remaining
   // sampling positions for specialist reporting. Review at most
   // 30 items; Flash Lite scores the shortlist and retries omissions once in production; no expensive writing model, sourcing or search is used.
   const specialist=s=>s.desk==='Discovery'||s.desk==='Ideas';
-  const ordered=stories.slice().sort((a,b)=>fallback(b).score-fallback(a).score);
+  const ordered=eligible.slice().sort((a,b)=>fallback(b).score-fallback(a).score);
   // Sample across the remaining feed so unfamiliar vocabulary can reach review.
-  const resumed=ordered.filter(s=>pending[s.id] && canStartStory(budget,s)).slice(0,30);
+  const resumed=ordered.filter(s=>pending[s.id]).sort((a,b)=>cost(a)-cost(b)).slice(0,30);
   const regular=ordered.filter(s=>!resumed.includes(s));
   const candidates=[...resumed];
   function sampleDesk(desk,limit,ceiling,rotate=false) {
@@ -286,42 +300,76 @@ async function commission(stories,recent,budget,ask,recover=false,expanded=false
   const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,expanded?1800:350),editorial:s.editorial,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
   const stats={calls:0,input:0,output:0,story:'edition',stage:'commission',charges:[],budget};
   const reviews=new Map();
-  async function score(group,retry=false) {
+  const submitted=new Set();
+  let paused=false;
+  function report(ids,issues,retry) {
+    console.warn('Editorial review issue',JSON.stringify({ids:[...ids],issues,retry}));
+  }
+  async function score(batch,retry=false) {
+    if(paused || budget.stopped) return;
+    const group=batch.filter(s=>canStartStory(budget,s) && !reviews.has(s.id));
+    if(!group.length) return;
     const ids=new Set(group.map(s=>s.id));
-    const response=await usageContext.run(stats,()=>ask({models:[lite],
+    // Protect room for every story in this request and earlier valid reviews.
+    stats.storyFloor=Math.max(...candidates.filter(s=>ids.has(s.id)||reviews.has(s.id)).map(cost));
+    let response;
+    try {
+      response=await usageContext.run(stats,()=>ask({models:[lite],
+      reportFailure:({reason})=>report(ids,[reason],retry),
       systemPrompt:instruction+(lensSearch.length?' For each supplied rare lens, look for a story that makes a specific passage topic unusually clear. Set lensId on matching rows only. Never alter evidence or other scores to obtain a match.':'')+' Return exactly '+ids.size+' rows, including rejected stories. Preserve input order.',
       userPrompt:JSON.stringify({lensSearch,candidates:group.map(summarize),recent:recent.slice(0,30).map(summarize)}),
-      temperature:.1,maxTokens:retry?1800:8000}));
-    if(!Array.isArray(response?.data?.reviews)) return false;
-    for(const row of response.data.reviews){
-      if(ids.has(row?.id) && validReview(row) && !reviews.has(row.id)) reviews.set(row.id,{...row,lensId:lensSearch.find(x=>x.id===row.lensId)?.id});
+      temperature:.1,maxTokens:retry?1800:4000}));
+    } catch(error) {
+      if(error instanceof BudgetStop){
+        paused=true;
+        report(ids,['screening_budget_hold'],retry);
+        return;
+      }
+      report(ids,['provider_error'],retry);
+      return;
     }
-    return true;
+    for(const s of group) submitted.add(s);
+    const rows=response?.data?.reviews;
+    if(!Array.isArray(rows)){
+      report(ids,[response==null?'no_model_result':'missing_reviews_array'],retry);
+      return;
+    }
+    const seen=new Set();
+    for(const row of rows){
+      if(!ids.has(row?.id)){
+        report(ids,[row?.id==null?'missing_id':'unknown_id'],retry);
+        continue;
+      }
+      seen.add(row.id);
+      const issues=reviewIssues(row);
+      if(reviews.has(row.id)) issues.push('duplicate_id');
+      if(issues.length) report([row.id],issues,retry);
+      else reviews.set(row.id,{...row,lensId:lensSearch.find(x=>x.id===row.lensId)?.id});
+    }
+    const omitted=[...ids].filter(id=>!seen.has(id));
+    if(omitted.length) report(omitted,['omitted'],retry);
   }
-  if(candidates.length) {
-    try {
-      const valid=await score(candidates);
-      if(recover && !valid && !budget.stopped) await score(candidates);
-      if(recover && (valid || reviews.size)){
-        const missing=candidates.filter(s=>!reviews.has(s.id));
-        if(missing.length) console.log('Retrying missing editorial reviews',missing.length);
-        for(let i=0;i<missing.length && !budget.stopped;i+=3){
-          const group=missing.slice(i,i+3);
-          if(!group.some(s=>canStartStory(budget,s))) continue;
-          await score(group,true);
-          // A malformed batch should not silently eliminate a whole desk.
-          if(ask===callLlmJson && group.length>1){
-            for(const s of group) if(!reviews.has(s.id) && canStartStory(budget,s)) await score([s],true);
-          }
+  try {
+    // Keep desk sampling intact. Isolate cheaper checkpoints from fresh work.
+    const costs=[...new Set(resumed.map(cost))];
+    for(const pool of [...costs.map(n=>resumed.filter(s=>cost(s)===n)),candidates.slice(resumed.length)]){
+      for(let i=0;i<pool.length && !paused && !budget.stopped;i+=10){
+        const group=pool.slice(i,i+10);
+        await score(group);
+        if(!recover || paused) continue;
+        const missing=group.filter(s=>!reviews.has(s.id));
+        for(let k=0;k<missing.length && !paused;k+=3){
+          await score(missing.slice(k,k+3),true);
+          // Stop spending on a completely unresponsive batch after one retry.
+          if(!group.some(s=>reviews.has(s.id))) break;
         }
       }
-    } catch(error) {
-      console.warn('Editorial commissioning fallback:',error instanceof BudgetStop?'budget_stop':'provider_unavailable');
-    } finally {
-      for(const c of stats.charges) console.log('Atlas cost',JSON.stringify(c));
     }
+  } finally {
+    for(const c of stats.charges) console.log('Atlas cost',JSON.stringify(c));
   }
-  return {candidates,reviews:[...reviews.values()]};
+  if(!submitted.size) return null;
+  return {candidates:candidates.filter(s=>submitted.has(s)),reviews:[...reviews.values()]};
 }
 
 export async function selectEditorialStories(stories,recent,budget,max=12,ask=callLlmJson) {
@@ -380,7 +428,7 @@ export async function* editionQueue(stories,archive,added,budget,max,ask=callLlm
   while(!budget.stopped && added.length<max && attempts<12){
     const eligible=[...reviewed.values()].filter(s=>canStartStory(budget,s));
     const counts={};
-    const [next]=rankCandidates(eligible,history(),rows,budget.state.pending,1,{used,counts,audit:!attempts,random});
+    const [next]=rankCandidates(eligible,history(),rows,budget.state.pending,1,{used,counts,audit:!attempts,random,preferResume:budget.remainingMicroUsd<2*estimatedStoryMicroUsd()});
     if(!attempts) console.log('Editorial screening',JSON.stringify(counts));
     if(!next) break;
     reviewed.delete(next.story.id);
