@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T21:00:18.524Z",
+  "generatedAt": "2026-12-20T23:56:44.111Z",
   "refreshIntervalHours": 8,
-  "maxNewPerRefresh": 1,
-  "lastRefreshAdded": 1,
-  "totalStories": 161,
+  "maxNewPerRefresh": 5,
+  "lastRefreshAdded": 3,
+  "totalStories": 164,
   "categories": [
     "All",
     "World",
@@ -13,13 +13,19 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "max_weber",
+    "bronislaw_malinowski",
+    "karl_marx",
+    "sun_tzu",
+    "simone_weil",
+    "simone_de_beauvoir",
+    "niccolo_machiavelli",
+    "erving_goffman",
     "peter_sloterdijk",
     "albert_hirschman",
     "jane_jacobs",
-    "erving_goffman",
     "thomas_hobbes",
     "stanley_milgram",
-    "niccolo_machiavelli",
     "james_c_scott",
     "laozi",
     "gilles_deleuze",
@@ -32,13 +38,11 @@
     "daniel_kahneman",
     "adam_smith",
     "michel_foucault",
-    "bronislaw_malinowski",
     "ester_boserup",
     "karl_popper",
     "thomas_schelling",
     "john_locke",
     "carl_von_clausewitz",
-    "max_weber",
     "friedrich_nietzsche",
     "mary_douglas",
     "rene_girard",
@@ -51,7 +55,6 @@
     "rene_descartes",
     "ludwig_wittgenstein",
     "john_maynard_keynes",
-    "karl_marx",
     "hannah_arendt",
     "david_hume",
     "nagarjuna",
@@ -62,68 +65,112 @@
     "immanuel_kant",
     "aristotle",
     "baruch_spinoza",
-    "simone_weil",
     "frantz_fanon",
     "franz_boas",
     "confucius",
     "marcus_aurelius",
-    "simone_de_beauvoir",
     "jean_jacques_rousseau"
   ],
   "thinkerStoryMap": {
-    "peter_sloterdijk": [
-      "news_f1a8d9a6aed3",
-      "news_b50b506ce6da",
-      "news_e2fba54385df",
-      "news_60e65a36dd50",
-      "news_7ec9ad69672d"
-    ],
-    "albert_hirschman": [
-      "news_f1a8d9a6aed3",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
-    ],
-    "jane_jacobs": [
-      "news_f1a8d9a6aed3"
-    ],
-    "erving_goffman": [
-      "news_fa053249b66f",
+    "max_weber": [
+      "news_23dfd5a5903c",
+      "news_f736ddc8abd9",
       "news_4ea2e534eed6",
-      "news_05f461b2e565"
-    ],
-    "thomas_hobbes": [
-      "news_fa053249b66f",
-      "news_ba3c8ccb5fea",
-      "news_cdc65ada102b",
-      "news_ea391c4edbe5",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
+      "news_b8ac8cb84ffb",
+      "news_cc6b9b0a3f66",
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
       "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
       "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
     ],
-    "stanley_milgram": [
-      "news_fa053249b66f"
+    "bronislaw_malinowski": [
+      "news_23dfd5a5903c",
+      "news_839037381cdf",
+      "news_4fda262cc2a9",
+      "news_05f461b2e565",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_70fde036e144",
+      "news_f99227bea280",
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "karl_marx": [
+      "news_23dfd5a5903c",
+      "news_4e5fa57ca4c8",
+      "news_1a527e21ae66",
+      "news_6b3a340a1969",
+      "news_a756711a9ee4",
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "sun_tzu": [
+      "news_839037381cdf"
+    ],
+    "simone_weil": [
+      "news_839037381cdf",
+      "news_b50b506ce6da",
+      "news_d51bca0e9a9a",
+      "news_fc81df095e11",
+      "news_8067c6c3f340",
+      "news_8aa2c56dfd89",
+      "news_edaf76629e27",
+      "news_d154244b7f1e",
+      "news_cca57dc957f0",
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "simone_de_beauvoir": [
+      "news_cdc8ec20d06f",
+      "news_1f6c9809066b",
+      "news_fd71f9023329",
+      "news_3bdfe4c0afce"
     ],
     "niccolo_machiavelli": [
+      "news_cdc8ec20d06f",
       "news_282c61c56294",
       "news_5e66b60de2ff",
       "news_e60af591080b",
@@ -152,6 +199,59 @@
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
+    ],
+    "erving_goffman": [
+      "news_cdc8ec20d06f",
+      "news_fa053249b66f",
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
+    "peter_sloterdijk": [
+      "news_f1a8d9a6aed3",
+      "news_b50b506ce6da",
+      "news_e2fba54385df",
+      "news_60e65a36dd50",
+      "news_7ec9ad69672d"
+    ],
+    "albert_hirschman": [
+      "news_f1a8d9a6aed3",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "jane_jacobs": [
+      "news_f1a8d9a6aed3"
+    ],
+    "thomas_hobbes": [
+      "news_fa053249b66f",
+      "news_ba3c8ccb5fea",
+      "news_cdc65ada102b",
+      "news_ea391c4edbe5",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "stanley_milgram": [
+      "news_fa053249b66f"
     ],
     "james_c_scott": [
       "news_282c61c56294",
@@ -263,32 +363,6 @@
       "news_d2f38201745d",
       "news_10c8d488984e"
     ],
-    "bronislaw_malinowski": [
-      "news_4fda262cc2a9",
-      "news_05f461b2e565",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_70fde036e144",
-      "news_f99227bea280",
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "ester_boserup": [
       "news_b95d23b86cd5",
       "news_aacb1c1ec0f6",
@@ -349,28 +423,6 @@
       "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_73271f95b5f9"
-    ],
-    "max_weber": [
-      "news_f736ddc8abd9",
-      "news_4ea2e534eed6",
-      "news_b8ac8cb84ffb",
-      "news_cc6b9b0a3f66",
-      "news_6d2161ebfdea",
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "friedrich_nietzsche": [
       "news_d8e0f8434b59",
@@ -493,28 +545,6 @@
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
     ],
-    "karl_marx": [
-      "news_4e5fa57ca4c8",
-      "news_1a527e21ae66",
-      "news_6b3a340a1969",
-      "news_a756711a9ee4",
-      "news_1fb7566bb9ae",
-      "news_81166b41557d",
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
-    ],
     "hannah_arendt": [
       "news_73271f95b5f9",
       "news_dee42bd0a43f",
@@ -608,19 +638,6 @@
       "news_ee3d09541a0a",
       "news_1ae395fb05ad"
     ],
-    "simone_weil": [
-      "news_b50b506ce6da",
-      "news_d51bca0e9a9a",
-      "news_fc81df095e11",
-      "news_8067c6c3f340",
-      "news_8aa2c56dfd89",
-      "news_edaf76629e27",
-      "news_d154244b7f1e",
-      "news_cca57dc957f0",
-      "news_5b8b9855a214",
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
-    ],
     "frantz_fanon": [
       "news_7b7997fc05b5",
       "news_6de7c5a19744",
@@ -658,16 +675,92 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "simone_de_beauvoir": [
-      "news_1f6c9809066b",
-      "news_fd71f9023329",
-      "news_3bdfe4c0afce"
-    ],
     "jean_jacques_rousseau": [
       "news_9860c284886b"
     ]
   },
   "stories": [
+    {
+      "id": "news_23dfd5a5903c",
+      "title": "There are two affordability crises",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/a0e40c1a-fa00-434d-83e6-30b7b6156499",
+      "publishedAt": "2026-12-20T16:00:01.000Z",
+      "addedAt": "2026-12-20T23:56:44.111Z",
+      "snippet": "Governments face a dual crisis where rising household costs collide with limited fiscal capacity to provide support. High public debt levels restrict the fiscal space available for governments to intervene, potentially forcing a shift from universal subsidies to targeted support to avoid increased borrowing costs.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "affordability-crisis",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "max_weber",
+        "bronislaw_malinowski",
+        "karl_marx"
+      ]
+    },
+    {
+      "id": "news_839037381cdf",
+      "title": "A Deadly Virus Nears a Megacity",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/20/world/ebola-congo-kinshasa-hezbollah.html",
+      "publishedAt": "2026-12-20T20:22:25.000Z",
+      "addedAt": "2026-12-20T23:56:44.111Z",
+      "snippet": "The Ebola virus is spreading along a critical trade route from eastern Congo toward the capital city of Kinshasa. Militia violence and the displacement of medical personnel are dismantling public health infrastructure, leaving the population vulnerable to an uncontrolled outbreak.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "public-health-crisis",
+        "region": "africa",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "sun_tzu",
+        "bronislaw_malinowski",
+        "simone_weil"
+      ]
+    },
+    {
+      "id": "news_cdc8ec20d06f",
+      "title": "Geneviève Bujold, Actress of Delicacy and Steel, Dies at 84",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/19/movies/genevieve-bujold-dead.html",
+      "publishedAt": "2026-12-20T18:45:50.000Z",
+      "addedAt": "2026-12-20T23:56:44.111Z",
+      "snippet": "Acclaimed French-Canadian actress Geneviève Bujold died in Los Angeles on December 18, 2026, at age 84. Known for her range, she earned an Academy Award nomination for her portrayal of Anne Boleyn in the 1969 film Anne of the Thousand Days.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "obituary",
+        "region": "global",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "simone_de_beauvoir",
+        "niccolo_machiavelli",
+        "erving_goffman"
+      ]
+    },
     {
       "id": "news_f1a8d9a6aed3",
       "title": "The Push for Americans to Buy Homes on Israel’s Most Contested Land",
@@ -3888,7 +3981,7 @@
       }
     },
     "day": "2026-12-20",
-    "spent": 3219128,
+    "spent": 3802261,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

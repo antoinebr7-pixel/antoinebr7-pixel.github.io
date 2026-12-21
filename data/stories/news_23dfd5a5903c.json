@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_23dfd5a5903c",
+    "title": "There are two affordability crises",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/a0e40c1a-fa00-434d-83e6-30b7b6156499",
+    "publishedAt": "2026-12-20T16:00:01.000Z",
+    "addedAt": "2026-12-20T23:56:44.111Z",
+    "snippet": "Governments face a dual crisis where rising household costs collide with limited fiscal capacity to provide support. High public debt levels restrict the fiscal space available for governments to intervene, potentially forcing a shift from universal subsidies to targeted support to avoid increased borrowing costs.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "economy",
+      "topic": "affordability-crisis",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "editorial",
+      "section": "economy",
+      "structure": "economy"
+    },
+    "thinkerIds": [
+      "max_weber",
+      "bronislaw_malinowski",
+      "karl_marx"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "There are two affordability crises",
+    "structure": "economy",
+    "newsSummary": "Governments face a dual crisis where rising household costs collide with limited fiscal capacity to provide support. High public debt levels restrict the fiscal space available for governments to intervene, potentially forcing a shift from universal subsidies to targeted support to avoid increased borrowing costs.",
+    "recommended": [
+      {
+        "thinkerId": "max_weber",
+        "domain": "Society and institutions",
+        "name": "Max Weber",
+        "lifespan": "1864–1920",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/max_weber.jpg",
+        "hook": "When states count eligibility instead of keeping everyone warm",
+        "whySelected": "Facing public debt averaging 94 percent of GDP, treasuries may replace broad subsidies with strict eligibility rules, turning shared protection into bureaucratic accounting."
+      },
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "domain": "Anthropology",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "hook": "What families trade while the treasury checks who qualifies",
+        "whySelected": "When targeted aid replaces universal subsidies, excluded or delayed households may rely on informal favors from kin, leaving isolated families without either safety net."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "karl_marx",
+      "domain": "Political economy",
+      "name": "Karl Marx",
+      "lifespan": "1818–1883",
+      "discipline": "Political Theory",
+      "country": "Germany",
+      "school": "Critical Theory, Sociology & Post-Colonialism",
+      "isPolymath": false,
+      "isGiant": true,
+      "portrait": "/portraits/karl_marx.png",
+      "hook": "Rising borrowing costs have owners on the other end",
+      "whyBlindsided": "Treating borrowing limits as neutral arithmetic hides payouts to bondholders and suppliers, though wars abroad can create real physical shortages independent of domestic ownership."
+    },
+    "watch": {
+      "supports": "If households waiting on newly means-tested energy programs increasingly borrow groceries, childcare, or cash from relatives while isolated renters fall into arrears, Malinowski's account of informal reciprocity absorbing bureaucratic delays would gain support.",
+      "weakens": "If energy and grain shortages persist because foreign military conflicts destroy physical supply routes even where governments restructure or cancel sovereign debt payments, Marx's focus on domestic creditor claims would lose ground to Weber's account of rationing scarce resources."
+    },
+    "relationship": "complementary",
+    "disagreement": "Weber examines indebted states rationing aid through strict eligibility tests, Malinowski observes excluded families bridging delays via reciprocal favors, and Marx questions who collects the protected interest payments. Whereas Weber views fiscal ceilings as bureaucratic survival limits—though borrowing thresholds vary—and Malinowski highlights kin networks hitting sharp boundaries, Marx rejects treating debt metrics as neutral arithmetic, despite wartime supply shocks complicating purely ownership-based explanations.",
+    "counterevidence": "If households waiting on newly means-tested energy programs increasingly borrow groceries, childcare, or cash from relatives while isolated renters fall into arrears, Malinowski's account of informal reciprocity absorbing bureaucratic delays would gain support. If energy and grain shortages persist because foreign military conflicts destroy physical supply routes even where governments restructure or cancel sovereign debt payments, Marx's focus on domestic creditor claims would lose ground to Weber's account of rationing scarce resources.",
+    "sharedBlindSpot": "None of the essays examines elected politicians' electoral incentives to preserve popular universal subsidies for middle-class voters despite rising borrowing costs."
+  },
+  "readings": {
+    "news_23dfd5a5903c:max_weber": {
+      "thinkerId": "max_weber",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "instrumental rationalization"
+      ],
+      "headline": "When states count eligibility instead of keeping everyone warm",
+      "textsReferenced": [
+        "Economy and Society"
+      ],
+      "reading": [
+        "In imperial and early Weimar Germany, sprawling ministries, railways, and tax offices came to govern millions of citizens through ledgers and standardized rules rather than personal patronage.\n\nMax Weber argued that modern institutions operate through *instrumental rationalization*: choosing the most calculable, efficient means to meet a fixed metric, often sidelining messy moral commitments. A bureaucracy excels at sorting files, verifying rules, and cutting unit costs. Yet as administration grows more precise, technical accounting can quietly dictate what goals a state even attempts to pursue.",
+        "With global public debt averaging 94 percent of GDP, Minouche Shafik warns that governments risk higher borrowing costs if they keep shielding everyone from price shocks. Here instrumental rationalization reshapes relief itself. During the pandemic, states acted as broad insurers; under tighter debt ceilings, fiscal managers face pressure to narrow who qualifies.\n\nShafik cites IMF findings across 75 countries showing universal subsidies cost three to 22 times more than targeted aid. To protect sovereign credit and preserve capacity as a last-resort insurer, ministries must replace blanket energy or food support with strict eligibility rules and means-testing files. Scarcity turns a political promise of shared protection into a sorting exercise.\n\nWhat looks like cold accounting is how a bureaucratic state rations survival: preserving the ledger's solvency determines how much warmth or bread the treasury can still underwrite, though the exact point where borrowing limits bind varies by country."
+      ],
+      "stickyNote": "Tight budgets turn broad political promises into strict administrative tests over who qualifies for help.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Shafik's warning may reflect an inescapable arithmetic limit rather than a bureaucratic preference for metrics. If bond markets refuse to lend at affordable rates when public debt climbs toward 100 percent of GDP, even a leader devoted purely to human welfare—and hostile to strict eligibility screening—would still run out of cash to fund universal subsidies."
+      },
+      "passageKey": "q7",
+      "position": 1
+    },
+    "news_23dfd5a5903c:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "reciprocity"
+      ],
+      "headline": "What families trade while the treasury checks who qualifies",
+      "textsReferenced": [
+        "Argonauts of the Western Pacific"
+      ],
+      "reading": [
+        "During the First World War, Polish-born anthropologist Bronisław Malinowski conducted extended fieldwork in the Trobriand Islands off New Guinea, living among communities whose survival depended on sea voyages and inter-island ties.\n\nMalinowski showed that communities do not rely on impersonal trade alone. Through an inter-island exchange of shell valuables called the *Kula*, partners formed lifelong alliances that could not be bought on demand. These ongoing gift obligations built *reciprocity*: a durable web of mutual trust and obligation that allowed neighbors to share food, protection, and help when ordinary supplies failed.",
+        "When indebted governments shift from universal energy and food subsidies toward targeted relief, households caught in the transition lose automatic protection and must wait while agencies verify who qualifies. If a family misses an income cutoff or faces administrative delays while rent and grocery bills climb, formal state insurance leaves a gap. Malinowski’s fieldwork suggests where adaptation moves next, even as Minouche Shafik’s column tracks treasury budgets rather than neighborhood survival.\n\nUnlike a state subsidy delivered to individual taxpayers by legal rule, reciprocity depends on prior personal ties: Suppose a household excluded from targeted aid leans on relatives for shared meals, childcare, or short-term loans, repaying those favors later. Those informal obligations cushion shocks quickly without raising public borrowing costs, yet they hit a sharp limit. Families without solvent kin or trusted neighbors lose both the universal subsidy and any private safety net."
+      ],
+      "stickyNote": "Targeted state aid saves public money by shifting the wait—and the missed cases—onto personal favors.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "When food, rent, and energy prices rise across an entire region at once, neighbors often suffer the same shortfall simultaneously. Under a shared shock, households may turn to commercial credit, wage arrears, or charity rather than reciprocal favors, because exhausted kin networks have nothing spare to lend."
+      },
+      "passageKey": "q8",
+      "position": 2
+    },
+    "news_23dfd5a5903c:karl_marx": {
+      "thinkerId": "karl_marx",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "commodity fetishism"
+      ],
+      "headline": "Rising borrowing costs have owners on the other end",
+      "textsReferenced": [
+        "Capital"
+      ],
+      "reading": [
+        "Exiled in Victorian London during the 1860s, Karl Marx studied British parliamentary inquiry books, factory records, and banking panics in the British Museum reading room.\n\nIn *Capital*, he observed that market numbers routinely disguise human power relationships as impersonal forces of nature. Prices, interest rates, and debt ratios appear to govern society on their own, hiding who owns land, energy, or credit and who must pay to survive. Marx called this disguise *commodity fetishism*.\n\nOnce human claims on wealth look like neutral arithmetic, policy debates treat property rewards as immovable facts while asking workers and public budgets to absorb the adjustment.",
+        "Treating higher borrowing costs as a neutral boundary assumes fiscal stability depends simply on rationing state relief more efficiently. When a treasury restricts universal energy and food subsidies to reassure creditors, commodity fetishism hides the counterparty: every extra basis point of sovereign interest is revenue paid to bondholders, and every unshielded price hike goes to landlords or suppliers. Marx’s diagnosis assumes these living-cost crises emerge primarily from domestic capital squeezing household purchasing power.\n\nWithin his theory, one could argue that global financial markets merely pool those private claims across borders, letting creditors discipline indebted states that spend too freely on citizens. Yet Minouche Shafik links recent price shocks specifically to pandemic disruptions and wars in Ukraine and Iran. When military conflicts sever energy and grain supplies abroad, scarcity arises from geopolitical destruction rather than factory or credit ownership alone, leaving households poorer even before creditors claim their share."
+      ],
+      "stickyNote": "Every fiscal ceiling that trims household relief also protects someone else's claim to interest or rent.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Targeting subsidies may genuinely distribute gains toward poorer households rather than creditors. Because universal energy caps subsidize wealthy consumers' larger homes and fuel use, narrowing relief as Shafik proposes—supported by research showing broad programs cost far more—could cut windfalls to affluent households while preserving aid for families unable to pay rent."
+      },
+      "passageKey": "q9",
+      "position": 3
+    }
+  }
+}

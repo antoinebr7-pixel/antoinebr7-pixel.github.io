@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_839037381cdf",
+    "title": "A Deadly Virus Nears a Megacity",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/20/world/ebola-congo-kinshasa-hezbollah.html",
+    "publishedAt": "2026-12-20T20:22:25.000Z",
+    "addedAt": "2026-12-20T23:56:44.111Z",
+    "snippet": "The Ebola virus is spreading along a critical trade route from eastern Congo toward the capital city of Kinshasa. Militia violence and the displacement of medical personnel are dismantling public health infrastructure, leaving the population vulnerable to an uncontrolled outbreak.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "public-health-crisis",
+      "region": "africa",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "sun_tzu",
+      "bronislaw_malinowski",
+      "simone_weil"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "A Deadly Virus Nears a Megacity",
+    "structure": "everyday",
+    "newsSummary": "The Ebola virus is spreading along a critical trade route from eastern Congo toward the capital city of Kinshasa. Militia violence and the displacement of medical personnel are dismantling public health infrastructure, leaving the population vulnerable to an uncontrolled outbreak.",
+    "recommended": [
+      {
+        "thinkerId": "sun_tzu",
+        "domain": "Strategy and politics",
+        "name": "Sun Tzu",
+        "lifespan": "traditionally c. 544–496 BCE",
+        "discipline": "Political Theory",
+        "country": "China",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/sun_tzu.jpg",
+        "hook": "Check your foundations before fighting the fire",
+        "whySelected": "Clinical containment fails when violence drives medics away, teaching an everyday habit of checking whether workers actually feel safe enough to stay before launching urgent plans."
+      },
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "domain": "Anthropology",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "hook": "Why trade arteries outlive the clinics meant to guard them",
+        "whySelected": "Personal credit and trusted partnerships keep vital goods moving along eastern Congo's trade corridor after clinics close, potentially carrying infection toward Kinshasa without anyone acting recklessly."
+      },
+      {
+        "thinkerId": "simone_weil",
+        "domain": "Ethics and freedom",
+        "name": "Simone Weil",
+        "lifespan": "1909–1943",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_weil.jpg",
+        "hook": "When fleeing medics leave families with paper promises",
+        "whySelected": "When violence uproots frontline medics, official health guarantees become empty promises, leaving Kinshasa families trapped between buying essential goods from that route and doubting bedside care exists."
+      }
+    ],
+    "watch": {
+      "supports": "If contact tracing shows Ebola advancing primarily along established merchant networks while nearby clinics sit abandoned due to militia threats, it would favor Sun Tzu's and Malinowski's link between broken responder security and resilient informal trade.",
+      "weakens": "If Ebola spreads rapidly through peaceful districts where well-supplied clinics remain fully staffed and trusted by residents, it would undermine Sun Tzu's focus on broken security foundations and point instead to biological transmissibility or clinical bottlenecks."
+    },
+    "relationship": "complementary",
+    "disagreement": "Sun Tzu assesses whether responders feel safe staying, Malinowski explains why reciprocal commerce outlasts clinics, and Weil exposes how uprooted medics leave behind paper promises. As Ebola nears Kinshasa, assessing foundational security clarifies why merchants maintain vital credit obligations after clinics close, inadvertently carrying potential infection westward. Consequently, urban families still buying corridor food face narrowing options and dread before a single case arrives.",
+    "counterevidence": "If contact tracing shows Ebola advancing primarily along established merchant networks while nearby clinics sit abandoned due to militia threats, it would favor Sun Tzu's and Malinowski's link between broken responder security and resilient informal trade. If Ebola spreads rapidly through peaceful districts where well-supplied clinics remain fully staffed and trusted by residents, it would undermine Sun Tzu's focus on broken security foundations and point instead to biological transmissibility or clinical bottlenecks.",
+    "sharedBlindSpot": "All three essays treat militia violence simply as background weather, omitting the specific incentives of armed groups who control territory, tax trade routes, or decide whether health workers may operate safely."
+  },
+  "readings": {
+    "news_839037381cdf:sun_tzu": {
+      "thinkerId": "sun_tzu",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "strategic assessment"
+      ],
+      "headline": "Check your foundations before fighting the fire",
+      "textsReferenced": [
+        "The Art of War"
+      ],
+      "reading": [
+        "In ancient China during the late sixth century BCE, rival states fought brutal wars that emptied treasuries and exhausted farming populations. Rulers facing annihilation sought practical counsel on how to survive without bankrupting their realms.\n\nThe Art of War insists that a commander must compare enduring foundational conditions before committing to a campaign. This *strategic assessment* weighs five constant factors, starting with whether ordinary people trust their leaders enough to endure danger alongside them, alongside terrain, leadership, and discipline. Without stable ground and shared trust, prolonged struggles simply drain resources until even skilled responders fail.",
+        "Medical teams in eastern Congo cannot contain a virus simply by deploying standard clinical protocols when militia violence drives medics away from health facilities. A sound strategic assessment requires checking whether basic security and public trust exist before expecting containment lines to hold.\n\nIn war, a general controls soldiers and supply wagons, whereas the World Health Organization coordinates civilian medics against an unthinking pathogen that never negotiates or tires. Yet both efforts falter when violence fractures the underlying terrain. Fleeing medics and widespread fear mean health agencies cannot maintain safe facilities, leaving the virus room to spread along a busy trade route toward Kinshasa.\n\nSuppose a workplace team or household adopts this strategic assessment as an everyday habit before tackling an urgent problem. Instead of rushing straight into action, someone might first ask whether exhausted staff actually feel safe enough to stay at their posts, recognizing that speed cannot rescue a failing foundation."
+      ],
+      "stickyNote": "Emergency plans fail early when responders skip checking whether people feel safe enough to stay.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Viral spread toward Kinshasa might result primarily from biological transmissibility and clinical bottlenecks rather than militia disruption of local trust and security. If Ebola continued advancing just as rapidly through peaceful districts with fully staffed clinics and cooperative residents, biological or medical limits would explain the failure better than broken foundational conditions."
+      },
+      "passageKey": "study51",
+      "position": 1
+    },
+    "news_839037381cdf:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "Kula exchange"
+      ],
+      "headline": "Why trade arteries outlive the clinics meant to guard them",
+      "textsReferenced": [
+        "Argonauts of the Western Pacific"
+      ],
+      "reading": [
+        "During the First World War, Polish-born anthropologist Bronisław Malinowski conducted fieldwork in the Trobriand Islands, living among islanders who crossed open ocean in canoes to trade shell ornaments across a wide archipelago.\n\nHe observed that long-distance commerce rarely runs on impersonal cash alone. Ongoing personal obligations bind distant partners together in *Kula exchange*, creating durable social trust across dangerous waters so ordinary barter can continue alongside ceremonial gifts. Even when central authority is absent or fragile, people maintain these reciprocal ties because survival and livelihood depend on keeping the circuit open.",
+        "Ebola's movement along a busy trade corridor toward Kinshasa points to an asymmetry between formal institutions and everyday exchange. Militia attacks and fleeing medics can shut down official clinics rapidly, yet commercial routes linking eastern Congo to the capital keep operating.\n\nUnlike Trobriand islanders trading ceremonial shells to anchor peaceful partnerships, regional merchants move vital goods for urban survival, and a lethal pathogen alters the stakes of every face-to-face meeting. Still, the underlying social mechanism holds: *Kula exchange* teaches that supply chains rest on personal credit, kin obligations, and trusted counterparts rather than state decrees.\n\nSuppose a trader relies on a lifelong buyer downriver to feed a household; abandoning that route means immediate ruin, whereas viral exposure remains an unseen possibility. Because informal commerce outlasts broken health monitoring, the very relationships sustaining daily survival can inadvertently carry infection toward a megacity without anyone choosing recklessness."
+      ],
+      "stickyNote": "Informal trade outlasts official oversight because families rely on trusted exchange partners long after clinics close.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Refugee flight rather than durable commercial partnerships could drive the virus westward. If epidemiological tracing showed that displaced strangers fleeing militia violence carried Ebola along the corridor while established merchants halted operations out of fear, panic migration would explain the geographic spread better than resilient trade relationships."
+      },
+      "passageKey": "primary",
+      "position": 2
+    },
+    "news_839037381cdf:simone_weil": {
+      "thinkerId": "simone_weil",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "uprootedness",
+        "obligation"
+      ],
+      "headline": "When fleeing medics leave families with paper promises",
+      "textsReferenced": [
+        "The Need for Roots"
+      ],
+      "reading": [
+        "Writing in London in 1943 for the Free French resistance, Simone Weil drafted a blueprint for rebuilding a defeated, occupied country whose civic life had collapsed.\n\nShe argued that promising people abstract rights does nothing if nobody remains bound to fulfill them. Human beings require stable ties to a place, a profession, and neighbors—a condition whose violent disruption she called *uprootedness*. Without stable communities able to carry out concrete *obligation*, a right to care vanishes the moment danger arrives.",
+        "When displaced medical workers abandon unsafe clinics in eastern Congo, the formal promise of public health protection empties out long before Ebola reaches Kinshasa. Uprootedness begins along the conflict corridor as militia violence severs doctors and nurses from their posts, breaking the chain of obligation that turns international health mandates into actual bedside care.\n\nConsider a hypothetical family in Kinshasa watching news of the virus advancing along their main supply route. Before a single case enters the capital, parents lose real choices: they must still buy food arriving down that corridor while wondering whether any staffed clinic would receive them if fever struck. Ordinary neighbors bear the cost of distant displacement first as dread and narrowing options—waiting in a city of seventeen million where paper guarantees of containment depend on frontline workers who were forced to flee."
+      ],
+      "stickyNote": "A right to protection means only as much as the safety of the people bound to provide it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Resource scarcity rather than severed social obligation may explain why families face unprotected risk. If Kinshasa lacked enough vaccine doses, isolation beds, and diagnostic labs even with every eastern clinic safely staffed and rooted in its community, material capacity limits—not the moral and institutional rupture of displacement—would drive urban vulnerability."
+      },
+      "passageKey": "q6",
+      "position": 3
+    }
+  }
+}
