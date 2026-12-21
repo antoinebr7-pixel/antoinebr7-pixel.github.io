@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_024ff453978a",
+    "title": "The Hominin in the Mirror: How Neanderthals Reflect Human Exceptionalism",
+    "source": "Aeon",
+    "url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us",
+    "publishedAt": "2026-12-21T11:00:00.000Z",
+    "addedAt": "2026-12-21T19:57:22.665Z",
+    "snippet": "The cultural perception of Neanderthals evolved from the medieval archetype of the Wild Man to a scientific subject used to define human exceptionalism. This transition reveals that interpretations of human origins often project contemporary anxieties about identity onto historical figures.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "culture",
+      "topic": "neanderthal-anthropology",
+      "region": "global",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "culture",
+      "structure": "culture"
+    },
+    "thinkerIds": [
+      "rene_girard",
+      "franz_boas",
+      "simone_de_beauvoir"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The Hominin in the Mirror: How Neanderthals Reflect Human Exceptionalism",
+    "structure": "culture",
+    "newsSummary": "The cultural perception of Neanderthals evolved from the medieval archetype of the Wild Man to a scientific subject used to define human exceptionalism. This transition reveals that interpretations of human origins often project contemporary anxieties about identity onto historical figures.",
+    "recommended": [
+      {
+        "thinkerId": "rene_girard",
+        "domain": "Psychology",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "hook": "Communities draw their borders by inventing a beast outside the gate",
+        "whySelected": "Medieval Wild Man myths established stereotypes of persecution that Europeans later used to strip Indigenous peoples of cultural standing and cast Neanderthals as brutish foils."
+      },
+      {
+        "thinkerId": "franz_boas",
+        "domain": "Anthropology",
+        "name": "Franz Boas",
+        "lifespan": "1858–1942",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/franz_boas.jpg",
+        "hook": "Fossil bones inherit old myths when science uses a single ladder",
+        "whySelected": "Early scientists departed from pure myth after 1856, yet ranking fossils on one civilizational ladder quietly imported colonial and literary prejudices into anatomical classification."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "simone_de_beauvoir",
+      "domain": "Ethics and freedom",
+      "name": "Simone de Beauvoir",
+      "lifespan": "1908–1986",
+      "discipline": "Philosophy",
+      "country": "France",
+      "school": "Existentialism & Critique of Modernity",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/simone_de_beauvoir.jpg",
+      "hook": "When admiring an ancient cousin still leaves humanity in the mirror",
+      "whyBlindsided": "Praising Neanderthals as wiser equals still treats them as the Other—a mirror for modern identity—though extinct hominins, unlike living peoples, cannot contest the script."
+    },
+    "watch": {
+      "supports": "If newly discovered hominin fossils with sparse behavioural clues are quickly portrayed in museum exhibits or popular fiction as either lawless brutes or gentle sages matching current anxieties, that pattern would favour Boas and Beauvoir's view that cultural hierarchies and self-image fill empirical gaps.",
+      "weakens": "If historical archives show nineteenth-century naturalists dropped non-skeletal accusations like unruly lust whenever fuller fossil evidence emerged, while modern portrayals shift strictly with archaeological finds, that pattern would weaken Girard and Boas's cultural projection accounts in favour of honest empirical revision."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why did medieval Wild Man myths survive inside modern Neanderthal science and fiction? Girard shows how societies define their borders by loading outsiders with unruly appetites. Boas shows how nineteenth-century science kept those tropes alive by ranking fragmentary fossils on one civilizational ladder. Beauvoir adds that even admiring Neanderthals as wiser equals traps them as mirrors for modern self-image, though extinct hominins cannot contest the script as living peoples can.",
+    "counterevidence": "If newly discovered hominin fossils with sparse behavioural clues are quickly portrayed in museum exhibits or popular fiction as either lawless brutes or gentle sages matching current anxieties, that pattern would favour Boas and Beauvoir's view that cultural hierarchies and self-image fill empirical gaps. If historical archives show nineteenth-century naturalists dropped non-skeletal accusations like unruly lust whenever fuller fossil evidence emerged, while modern portrayals shift strictly with archaeological finds, that pattern would weaken Girard and Boas's cultural projection accounts in favour of honest empirical revision.",
+    "sharedBlindSpot": "All three essays focus on how European writers and scientists projected myths onto outsiders, leaving unexamined how Indigenous communities responded to Wild Man labels or how contemporary paleoanthropologists test hypotheses to separate physical evidence from inherited narrative tropes."
+  },
+  "readings": {
+    "news_024ff453978a:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "stereotypes of persecution"
+      ],
+      "headline": "Communities draw their borders by inventing a beast outside the gate",
+      "textsReferenced": [
+        "The Scapegoat"
+      ],
+      "reading": [
+        "Working across French literature and anthropology in the late twentieth century, René Girard analyzed medieval accounts of collective persecution written during crises. He studied how communities turned moments of social confusion into stories with unmistakable villains.\n\nWhen traditional distinctions blur—such as the boundary separating ordered society from untamed nature—a group faces an unsettling loss of identity. To restore a clear sense of order, crowds unite against a marginal figure marked by conspicuous physical or cultural differences. Girard called the recurring accusations of monstrous appetite, violence, and broken taboos *stereotypes of persecution*.\n\nBy projecting disorder onto one outsider, the community reassures itself of its own shared rules.",
+        "Long before fossil hunters unearthed bones in 1856, medieval writers like Chrétien de Troyes established a convention for marking human boundaries through the cave-dwelling Wild Man. Loading this hairy, club-carrying figure with cannibalism and unruly lust gave readers a visible image of everything their own culture claimed to rise above. Extending Girard's stereotypes of persecution to literary mythmaking shows how a fictional outsider becomes an instrument for real-world exclusion.\n\nWhen European explorers, conquistadors, and missionaries entered the New World, they cast Indigenous peoples as savage Wild Men accused of cannibalism, violence, and lacking culture. That label let newcomers claim human exceptionalism for themselves while Indigenous peoples paid the price, stripped of recognition as cultured peers in European accounts. Later representations of Neanderthals inherited that same brutish template, though an extinct hominin serves only as a symbolic mirror rather than a living target who loses standing or choice."
+      ],
+      "stickyNote": "Groups often secure their own claim to civilization by inventing a monstrous neighbor who lacks it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Early depictions of Wild Men and Neanderthals might simply reflect scarce anatomical knowledge and honest misinterpretation of unfamiliar fossils or customs rather than an anxious effort to shore up group identity. That cognitive explanation would hold more weight if observers abandoned brutish tropes as soon as closer study arrived, instead of carrying the same accusations from medieval poetry into modern science and fiction."
+      },
+      "passageKey": "q8",
+      "position": 1
+    },
+    "news_024ff453978a:franz_boas": {
+      "thinkerId": "franz_boas",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "cultural relativism"
+      ],
+      "headline": "Fossil bones inherit old myths when science uses a single ladder",
+      "textsReferenced": [
+        "Museums of Ethnology and Their Classification"
+      ],
+      "reading": [
+        "In 1887, American museum curators arranged artifacts from around the globe along a single progressive line, placing European industry at the peak and Indigenous tools at the bottom. Working within these collections, the German-American anthropologist Franz Boas challenged how institutions sorted human life.\n\nBoas argued that curators mistook their own society's habits for a universal yardstick. Instead of treating history as one staircase where every group climbs toward European norms, he insisted on *cultural relativism*: judging tools, beliefs, and peoples within their own local histories rather than ranking them as failed versions of the observer's society.",
+        "Unearthing physical fossils in 1856 forced nineteenth-century thinkers away from pure folklore, demanding an anatomical classification rather than a fairy tale. Yet early researchers still arranged those bones along a single civilizational staircase. To place modern Europeans at the top, they borrowed traits already bundled together by colonial accounts of Indigenous peoples and naturalist comparisons with apes.\n\nApplying cultural relativism to paleontology reveals how a preset hierarchy turns fragmentary evidence into a morality play. Boas focused on living human cultures rather than distinct hominin species, where genuine biological differences do exist. Even so, assuming one linear climb toward reason primed observers to treat anatomical difference as proof of missing language, violence, or unruly appetite.\n\nWhenever a new discovery enters a ranking system built to flatter the classifier, older folklore quietly fills the gaps in the physical record, disguising inherited prejudice as empirical classification."
+      ],
+      "stickyNote": "A scientific classification built on a single ladder of progress easily mistakes inherited folklore for physical evidence.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Genuine anatomical divergences between hominins and modern humans could explain why nineteenth-century naturalists grouped Neanderthals closer to apes, without needing medieval folklore to drive the classification. That biological explanation would be more convincing if early accounts stuck strictly to skeletal structure rather than importing non-skeletal traits like unruly sexuality, cannibalism, and brute lawlessness straight from older colonial and literary stereotypes."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_024ff453978a:simone_de_beauvoir": {
+      "thinkerId": "simone_de_beauvoir",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "the Other"
+      ],
+      "headline": "When admiring an ancient cousin still leaves humanity in the mirror",
+      "textsReferenced": [
+        "The Second Sex"
+      ],
+      "reading": [
+        "Writing in post-Liberation Paris while French women were newly exercising the vote, Simone de Beauvoir asked why formal legal shifts failed to undo centuries of cultural subordination.\n\nIn The Second Sex, she observed that dominant groups claim the default human standard by casting another group solely in relation to their own self-image. Men establish themselves as the neutral measure, while defining woman not in herself, but as *the Other*—a contrasting foil whose fixed traits exist to flatter, menace, or complete the dominant group's claim to full humanity.",
+        "When fifteenth-century artists softened the brutish Wild Man into a gentler, wiser figure, they anticipated modern portrayals of Neanderthals as equals or even superiors to modern humans. Defining a group as the Other shows why changing expectations from disdain to admiration need not mean recognizing them on their own terms. Both the savage foil and the noble pedestal treat the outsider strictly as an instrument for contemporary self-definition.\n\nBeauvoir's account assumes an asymmetry between living actors, where the subordinated party might eventually speak back and contest the script. Analysts could extend her framework to paleontology by focusing on the living authors who monopolize the narrative. Yet extinct hominins cannot claim agency, while living people pay the material cost when that pliable template migrates: European colonizers stripped Indigenous peoples of cultural standing, and modern audiences still forfeit a sober picture of human origins whenever fiction turns fossils into moral props."
+      ],
+      "stickyNote": "Turning an outsider from a monster into an idol still keeps them trapped as a prop for someone else's identity.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Shifting depictions of Neanderthals toward gentleness or wisdom could instead reflect new archaeological evidence and changing ecological values rather than an unbroken impulse to flatter modern human identity. That empirical and aesthetic explanation would carry more weight if gentle Wild Men had appeared only after fossil discoveries, rather than emerging in fifteenth-century Europe centuries before anyone unearthed a Neanderthal bone."
+      },
+      "passageKey": "q7",
+      "position": 3
+    }
+  }
+}

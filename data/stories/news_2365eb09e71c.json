@@ -1,0 +1,161 @@
+{
+  "story": {
+    "id": "news_2365eb09e71c",
+    "title": "Antisemitic extremists attempt to infiltrate the American MAGA right",
+    "source": "Courrier International",
+    "url": "https://www.courrierinternational.com/article/politique-aux-etats-unis-les-extremistes-antisemites-a-l-assaut-de-la-droite-maga_296907",
+    "publishedAt": "2026-12-21T14:03:59.000Z",
+    "addedAt": "2026-12-21T19:57:22.665Z",
+    "snippet": "Mainstream conservative organizations are facing internal conflict as they attempt to manage the infiltration of antisemitic and masculinist influencers into the MAGA movement. Extremist figures exploit the rhetoric of free speech to gain platforms, forcing mainstream groups to choose between tolerance or exclusion.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "power",
+      "topic": "political-extremism",
+      "region": "us",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "emerging",
+      "section": "power",
+      "structure": "chain"
+    },
+    "thinkerIds": [
+      "alexis_de_tocqueville",
+      "rene_girard",
+      "erving_goffman"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Antisemitic extremists attempt to infiltrate the American MAGA right",
+    "structure": "chain",
+    "newsSummary": "Mainstream conservative organizations are facing internal conflict as they attempt to manage the infiltration of antisemitic and masculinist influencers into the MAGA movement. Extremist figures exploit the rhetoric of free speech to gain platforms, forcing mainstream groups to choose between tolerance or exclusion.",
+    "recommended": [
+      {
+        "thinkerId": "alexis_de_tocqueville",
+        "domain": "Strategy and politics",
+        "name": "Alexis de Tocqueville",
+        "lifespan": "1805–1859",
+        "discipline": "Political Theory",
+        "country": "France",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/alexis_de_tocqueville.jpg",
+        "hook": "When opposing exclusion keeps the door unlocked for agitators",
+        "whySelected": "Because conservative peers punish early exclusion as censorship, conference hosts hesitate to enforce boundaries upfront, giving fringe agitators initial visibility even though how widely coordinated such entry attempts are remains uncertain."
+      },
+      {
+        "thinkerId": "rene_girard",
+        "domain": "Psychology",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "hook": "Throwing out one loud agitator restores the boundary only briefly",
+        "whySelected": "Dramatically ejecting an unmistakable offender gives divided organizers quick moral clarity, yet targeting only overt slurs and salutes leaves quieter rivals competing inside the tent under shared free-speech slogans."
+      },
+      {
+        "thinkerId": "erving_goffman",
+        "domain": "Society and institutions",
+        "name": "Erving Goffman",
+        "lifespan": "1922–1982",
+        "discipline": "Media Studies",
+        "country": "Canada",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/erving_goffman.jpg",
+        "hook": "A shared hall lets one rogue guest speak for the crowd",
+        "whySelected": "Selling passes to unvetted influencers lets one rogue guest's floor outburst redefine a convention for outside observers, forcing mainstream candidates to spend political capital disowning bigotry or risk losing coalition partners."
+      }
+    ],
+    "watch": {
+      "supports": "If future conservative conferences keep open pass sales without upfront vetting and eject influencers only after viral floor outbursts, that pattern would support Tocqueville's account of peer pressure delaying enforcement and Girard's view of reactive expulsion.",
+      "weakens": "If prospective Republican coalition partners and donors ignore viral convention floor incidents whenever party leaders deny extremists formal roles or endorsements, that outcome would weaken Goffman's emphasis on shared-hall staging in favor of formal institutional power."
+    },
+    "investmentThesis": {
+      "thesis": "If mainstream conservative organizations tighten attendee screening to prevent floor disruptions by antisemitic influencers, political conferences could shift from open ticket sales toward vetted passes and stricter credentialing rules.",
+      "watch": "Watch for major political conventions introducing background checks, restricted livestreaming zones, or revised media-pass terms for independent podcasters.",
+      "breaks": "Continued open-door pass sales without updated conduct screening at upcoming national political gatherings would undermine this explanation."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why did ejecting Myron Gaines from Phoenix fail to settle the conservative movement's boundary dispute? Tocqueville shows how peer pressure against cancel culture deters hosts from screening agitators early. Girard adds that expelling one overt rule-breaker offers only brief relief while quieter imitators still compete inside. Goffman reveals why that lingering presence matters: in an open hall, any unvetted guest can still taint the coalition before outside voters.",
+    "counterevidence": "If future conservative conferences keep open pass sales without upfront vetting and eject influencers only after viral floor outbursts, that pattern would support Tocqueville's account of peer pressure delaying enforcement and Girard's view of reactive expulsion. If prospective Republican coalition partners and donors ignore viral convention floor incidents whenever party leaders deny extremists formal roles or endorsements, that outcome would weaken Goffman's emphasis on shared-hall staging in favor of formal institutional power.",
+    "sharedBlindSpot": "All three essays focus on conference hosts and party image while omitting the online platforms and audience monetization incentives that reward influencers for staging offline provocations and getting ejected."
+  },
+  "readings": {
+    "news_2365eb09e71c:alexis_de_tocqueville": {
+      "thinkerId": "alexis_de_tocqueville",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "tyranny of the majority"
+      ],
+      "headline": "When opposing exclusion keeps the door unlocked for agitators",
+      "textsReferenced": [
+        "Democracy in America"
+      ],
+      "reading": [
+        "Touring the young United States in 1831, French magistrate Alexis de Tocqueville observed a republic lacking royal censors yet displaying striking conformity in public debate.\n\nHe realized that equal citizens do not need state coercion to enforce orthodoxy. When a crowd rallies around a shared creed, anyone challenging it risks losing allies, status, and belonging. Tocqueville called this informal social penalty the *tyranny of the majority*.\n\nUnlike a monarch who punishes the body, peer pressure isolates the dissenter until enforcing a boundary feels costlier than staying silent.",
+        "Extremist influencers gain an opportunity inside conservative venues by turning a movement's proudest principle into a shield. Because mainstream organizers publicly reject cancel culture, barring a provocative figure early risks immediate backlash from peers who treat any exclusion as censorship.\n\nThis tyranny of the majority operates within a partisan coalition rather than across an entire nation, since unsatisfied members can still exit to rival political camps. Yet within the movement, conference hosts control the guest list and pay the price of hesitation. If organizers enforce standards upfront, they risk losing allies among free-speech absolutists; if they wait, agitators claim the floor.\n\nAt Turning Point USA's conference, podcaster Myron Gaines entered the venue and gained attention before antisemitic slurs and a Nazi-style salute finally forced his ejection.\n\nHow widely coordinated such entry attempts are remains uncertain. Still, whenever a coalition treats boundary-setting as betrayal, fringe actors win early visibility while mainstream leaders bear the reputational cost of acting late."
+      ],
+      "stickyNote": "A movement that treats every boundary as censorship hands its microphone to whoever provokes last.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Organizers may delay excluding fringe influencers not out of fear of peer backlash, but out of strategic calculation to capture online audiences and younger voters. Evidence that conference planners actively invited or promoted controversial podcasters to boost ticket sales and digital engagement would favor deliberate coalition-stretching over social pressure."
+      },
+      "passageKey": "study73",
+      "position": 1
+    },
+    "news_2365eb09e71c:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "scapegoat"
+      ],
+      "headline": "Throwing out one loud agitator restores the boundary only briefly",
+      "textsReferenced": [
+        "The Scapegoat"
+      ],
+      "reading": [
+        "Working across French literature and anthropology in mid-twentieth-century American universities, René Girard studied medieval persecution chronicles to understand how fractured communities suddenly reunite during panics.\n\nWhen old social boundaries dissolve, factions competing for the same prestige begin imitating one another's language and posture until outsiders cannot tell them apart. To end this chaotic rivalry and restore clear ranks, a divided group often converges against a single visible offender—the *scapegoat*—whose dramatic expulsion temporarily unites the remaining rivals without resolving their underlying competition.",
+        "Ejecting podcaster Myron Gaines after antisemitic slurs and a Nazi-style salute gave Turning Point USA organizers a visible way to draw a line they had struggled to define. When fringe influencers copy mainstream free-speech slogans to seek the same conservative audience, political insiders risk losing reputation and coalition partners if outsiders treat both camps as one movement.\n\nIn Girard's terms, expelling an unmistakable rule-breaker offers a divided coalition quick relief: organizers signal moral clarity, while Gaines loses venue access. Yet modern conference ejections differ from archaic scapegoat rituals, where a victim was often falsely blamed by a unanimous village. Here, Gaines committed documented acts, and rival factions still watch online.\n\nBecause expulsion targets only the loudest outburst rather than the shared contest for attention, other agitators who stop just short of overt salutes keep their choice to stay inside the tent."
+      ],
+      "stickyNote": "Expelling the loudest extremist draws a temporary border without ending the competition that invited him in.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Organizers may have ejected Gaines simply to enforce standard venue conduct rules and limit immediate reputational damage, rather than to resolve a deeper identity crisis through a unifying expulsion. Routine, quiet enforcement against minor disruptions without public denunciation or factional infighting would favor ordinary event management over Girard's mechanism."
+      },
+      "passageKey": "q8",
+      "position": 2
+    },
+    "news_2365eb09e71c:erving_goffman": {
+      "thinkerId": "erving_goffman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "definition of the situation",
+        "impression management"
+      ],
+      "headline": "A shared hall lets one rogue guest speak for the crowd",
+      "textsReferenced": [
+        "The Presentation of Self in Everyday Life"
+      ],
+      "reading": [
+        "Studying daily interactions in post-war Britain and North America during the 1950s, Canadian sociologist Erving Goffman looked at workplaces, hotels, and ordinary rooms as carefully staged encounters. He wanted to know how strangers quickly figure out what kind of event they have walked into.\n\nWhenever people gather, observers scan everyone present for clues about what to expect, a shared understanding Goffman called the *definition of the situation*. Sustaining that public picture requires *impression management*: participants cooperate so no single outburst spoils the group's credibility before outsiders.",
+        "When podcaster Myron Gaines entered the Phoenix conference floor and later performed a Nazi-style salute before his ejection, the cost landed on conservative attendees and coalition-builders who had not endorsed him. In Goffman's terms, a political convention relies on impression management to present diverse factions as one respectable electoral team.\n\nBecause outside voters and potential allies judge a gathering by visible cues inside the hall, an unvetted provocateur on site alters the definition of the situation for everyone sharing the banner. Mainstream commentators and candidates then pay the price: either they spend political capital publicly disowning fringe figures, or prospective coalition partners stay away rather than risk association with bigotry.\n\nUnlike a restaurant staff whose manager hires and drills every server behind closed doors, an open political conference sells passes to independent influencers. That loose boundary leaves organizers defending a collective image they cannot fully script."
+      ],
+      "stickyNote": "An open political stage lets the loudest unvetted guest define the host for everyone watching.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Voters and party allies may judge the Republican coalition mainly by official platform positions, candidate endorsements, and policy records rather than viral scenes on a convention floor. Polling or fundraising data showing that prospective partners ignore floor disruptions when leadership denies extremists formal roles would favor institutional power over public staging."
+      },
+      "passageKey": "royal1",
+      "position": 3
+    }
+  }
+}
