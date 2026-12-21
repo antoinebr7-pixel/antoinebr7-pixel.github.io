@@ -587,7 +587,7 @@ export async function generateStory(news,recent,budget,onReject=()=>{},diagnosti
         ? prompts.route.replace('tension,structure,candidates','tension,candidates')+
           ' Directory also includes a sixth column of additional mechanisms. Consider all verified topics, including those outside the central question. Aim for nine distinct genuine fits. Assign steps strictly by the positions of frame.questions and frame.tasks. The structure is fixed. Omit structure from the output.'
         : stage==='comparison' && input.feedback?.dialogue
-        ? 'Repair only the supplied dialogue using the essays and editor advice. Return JSON {disagreement}. Use one 55 to 65 word paragraph. Open with at most 30 words connecting the three surnames in order. Avoid quotes, roleplay, first person and repetition. Preserve qualifications.'
+        ? `Repair only the supplied dialogue using the essays and editor advice. Return JSON {disagreement}. ${prompts.synthesisGuide} Aim for 55 to 65 words. Avoid quotes and repetition.`
         : stage==='editor' ? editorPrompt : stage==='evidence'
         ? 'Return {"evidenceId": number} selecting the numbered sourcePassages entry supporting the factual application and claims. If unsupported use null.'
         : stage==='replacement' ? replacementPrompt : prompts[stage==='seniorCritic'?'critic':stage];
