@@ -300,6 +300,7 @@ async function commission(stories,recent,budget,ask,recover=false,expanded=false
   const summarize=s=>({id:s.id,title:String(s.title||'').slice(0,220),snippet:String(s.snippet||'').slice(0,expanded?1800:350),editorial:s.editorial,source:s.source,publishedAt:s.publishedAt,editorialEvent:s.editorialEvent,resume:!!pending[s.id]});
   const stats={calls:0,input:0,output:0,story:'edition',stage:'commission',charges:[],budget};
   const reviews=new Map();
+  const corrections=new Map();
   const submitted=new Set();
   let paused=false;
   function report(ids,issues,retry) {
@@ -316,8 +317,8 @@ async function commission(stories,recent,budget,ask,recover=false,expanded=false
     try {
       response=await usageContext.run(stats,()=>ask({models:[lite],
       reportFailure:({reason})=>report(ids,[reason],retry),
-      systemPrompt:instruction+(lensSearch.length?' For each supplied rare lens, look for a story that makes a specific passage topic unusually clear. Set lensId on matching rows only. Never alter evidence or other scores to obtain a match.':'')+' Return exactly '+ids.size+' rows, including rejected stories. Preserve input order.',
-      userPrompt:JSON.stringify({lensSearch,candidates:group.map(summarize),recent:recent.slice(0,30).map(summarize)}),
+      systemPrompt:instruction+' Required score format example only: {"mechanism":81,"paradox":53,"stakes":76,"teaching":84,"novelty":72,"support":91,"diversity":63}. Score independently. All seven fields must be JSON numbers from 0 to 100. In particular teaching is a numeric rating of educational value. Put explanations only in reason.'+(lensSearch.length?' For each supplied rare lens, look for a story that makes a specific passage topic unusually clear. Set lensId on matching rows only. Never alter evidence or other scores to obtain a match.':'')+' Return exactly '+ids.size+' rows, including rejected stories. Preserve input order.',
+      userPrompt:JSON.stringify({lensSearch,correctFields:retry?Object.fromEntries(group.map(s=>[s.id,corrections.get(s.id)||['return complete review']])):undefined,candidates:group.map(summarize),recent:recent.slice(0,30).map(summarize)}),
       temperature:.1,maxTokens:retry?1800:4000}));
     } catch(error) {
       if(error instanceof BudgetStop){
@@ -335,13 +336,19 @@ async function commission(stories,recent,budget,ask,recover=false,expanded=false
       return;
     }
     const seen=new Set();
-    for(const row of rows){
-      if(!ids.has(row?.id)){
+    for(const raw of rows){
+      const row={...raw};
+      if(!ids.has(row.id)){
         report(ids,[row?.id==null?'missing_id':'unknown_id'],retry);
         continue;
       }
       seen.add(row.id);
+      // Only canonical whole-number strings. Never coerce booleans, blanks or prose.
+      for(const key of Object.keys(dimensions)){
+        if(typeof row[key]==='string' && /^(?:100|[1-9]?[0-9])$/.test(row[key])) row[key]=Number(row[key]);
+      }
       const issues=reviewIssues(row);
+      if(issues.length) corrections.set(row.id,issues);
       if(reviews.has(row.id)) issues.push('duplicate_id');
       if(issues.length) report([row.id],issues,retry);
       else reviews.set(row.id,{...row,lensId:lensSearch.find(x=>x.id===row.lensId)?.id});

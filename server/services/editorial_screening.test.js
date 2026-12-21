@@ -11,7 +11,7 @@ async function run(b,n,reply){
   const ask=async({userPrompt,reportFailure})=>{
     const group=JSON.parse(userPrompt).candidates;
     calls.push(group.map(x=>x.id));
-    return reply?reply(group,calls.length,reportFailure):{data:{reviews:group.map(review)}};
+    return reply?reply(group,calls.length,reportFailure,JSON.parse(userPrompt).correctFields):{data:{reviews:group.map(review)}};
   };
   for await(const s of editionQueue(Array.from({length:n},(_,i)=>story(i)),[],[],b,1,ask)) {
     selected.push(s.id);
@@ -42,7 +42,7 @@ test('screening holds preserve writing room without stopping the writer',()=>{
 test('keep valid rows and retry only invalid or omitted IDs',async()=>{
   const {calls,selected}=await run(budget(4),3,(group,n)=>{
     const rows=group.map(review);
-    if(n===1){rows[1].support='90';rows.pop();}
+    if(n===1){rows[1].support='high';rows.pop();}
     return {data:{reviews:rows}};
   });
   assert.deepEqual(calls[1],calls[0].slice(1));
@@ -67,4 +67,14 @@ test('unusable reviews never qualify an article',async()=>{
   const result=await run(budget(4),3,group=>({data:{reviews:group.map(s=>({...review(s),support:101}))}}));
   assert.deepEqual(result.selected,[]);
   assert.equal(result.calls.length,2);
+});
+test('quoted scores survive, teaching prose receives targeted correction',async()=>{
+  const result=await run(budget(4),2,(group,n,fail,fields)=>{
+    const rows=group.map(review);
+    if(n===1){ rows[0].teaching='85'; rows[1].teaching='very useful'; }
+    else assert.deepEqual(fields[group[0].id],['teaching:non_numeric']);
+    return {data:{reviews:rows}};
+  });
+  assert.deepEqual(result.calls[1],[result.calls[0][1]]);
+  assert.equal(result.selected.length,1);
 });
