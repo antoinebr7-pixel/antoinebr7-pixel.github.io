@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T19:57:22.665Z",
+  "generatedAt": "2026-12-21T23:51:18.711Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 5,
-  "totalStories": 174,
+  "lastRefreshAdded": 3,
+  "totalStories": 177,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,15 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "ludwig_wittgenstein",
+    "thomas_hobbes",
+    "michel_foucault",
+    "carl_jung",
+    "david_hume",
+    "hannah_arendt",
+    "james_c_scott",
+    "edgar_morin",
+    "immanuel_kant",
     "rene_girard",
     "franz_boas",
     "simone_de_beauvoir",
@@ -28,13 +37,10 @@
     "augustine",
     "clifford_geertz",
     "max_weber",
-    "james_c_scott",
     "gilles_deleuze",
-    "hannah_arendt",
     "margaret_mead",
     "joseph_schumpeter",
     "rene_descartes",
-    "michel_foucault",
     "john_locke",
     "marcel_mauss",
     "thomas_schelling",
@@ -42,11 +48,9 @@
     "sun_tzu",
     "peter_sloterdijk",
     "jane_jacobs",
-    "thomas_hobbes",
     "stanley_milgram",
     "laozi",
     "thomas_malthus",
-    "edgar_morin",
     "john_stuart_mill",
     "michel_serres",
     "marshall_mcluhan",
@@ -58,14 +62,11 @@
     "mary_douglas",
     "ibn_khaldun",
     "friedrich_hayek",
-    "ludwig_wittgenstein",
     "john_maynard_keynes",
-    "david_hume",
     "nagarjuna",
     "plato",
     "thomas_aquinas",
     "john_rawls",
-    "immanuel_kant",
     "aristotle",
     "baruch_spinoza",
     "frantz_fanon",
@@ -73,6 +74,128 @@
     "marcus_aurelius"
   ],
   "thinkerStoryMap": {
+    "ludwig_wittgenstein": [
+      "news_5445b4c2d962",
+      "news_6d2161ebfdea",
+      "news_370ae4eed8e9",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_60e65a36dd50",
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "thomas_hobbes": [
+      "news_5445b4c2d962",
+      "news_fa053249b66f",
+      "news_ba3c8ccb5fea",
+      "news_cdc65ada102b",
+      "news_ea391c4edbe5",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "michel_foucault": [
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "carl_jung": [
+      "news_7b4868e1fabf"
+    ],
+    "david_hume": [
+      "news_7b4868e1fabf",
+      "news_4aeeb1e36c83",
+      "news_f60ff2d7d437",
+      "news_565b8ed323a7",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_373c6fb08155"
+    ],
+    "hannah_arendt": [
+      "news_7b4868e1fabf",
+      "news_3e64b829b7f5",
+      "news_73271f95b5f9",
+      "news_dee42bd0a43f",
+      "news_7b7997fc05b5",
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "james_c_scott": [
+      "news_4d17c9ded033",
+      "news_3e64b829b7f5",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "edgar_morin": [
+      "news_4d17c9ded033",
+      "news_bca29f4c702f",
+      "news_4fda262cc2a9",
+      "news_65798aafe7c5",
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "immanuel_kant": [
+      "news_4d17c9ded033",
+      "news_e2812fc2da33",
+      "news_565b8ed323a7",
+      "news_cc60a6523967",
+      "news_3805da82242f",
+      "news_7ec9ad69672d",
+      "news_01c31f7951dc",
+      "news_debeca363ed9",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230"
+    ],
     "rene_girard": [
       "news_024ff453978a",
       "news_2365eb09e71c",
@@ -267,18 +390,6 @@
       "news_80c73472b5e0",
       "news_49f821c44566"
     ],
-    "james_c_scott": [
-      "news_3e64b829b7f5",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_b95d23b86cd5",
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
     "gilles_deleuze": [
       "news_3e64b829b7f5",
       "news_b2ddf19a0b91",
@@ -294,16 +405,6 @@
       "news_421a357d538a",
       "news_e4c63ff116d9",
       "news_de3b94baebac"
-    ],
-    "hannah_arendt": [
-      "news_3e64b829b7f5",
-      "news_73271f95b5f9",
-      "news_dee42bd0a43f",
-      "news_7b7997fc05b5",
-      "news_d5fb3d828a56",
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
     ],
     "margaret_mead": [
       "news_b2ddf19a0b91",
@@ -332,30 +433,6 @@
       "news_64fa7f19dff3",
       "news_8592ab5b8b06",
       "news_1423b7d86862"
-    ],
-    "michel_foucault": [
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "john_locke": [
       "news_3c68e7d4b5aa",
@@ -424,30 +501,6 @@
     "jane_jacobs": [
       "news_f1a8d9a6aed3"
     ],
-    "thomas_hobbes": [
-      "news_fa053249b66f",
-      "news_ba3c8ccb5fea",
-      "news_cdc65ada102b",
-      "news_ea391c4edbe5",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "stanley_milgram": [
       "news_fa053249b66f"
     ],
@@ -467,14 +520,6 @@
     ],
     "thomas_malthus": [
       "news_bca29f4c702f"
-    ],
-    "edgar_morin": [
-      "news_bca29f4c702f",
-      "news_4fda262cc2a9",
-      "news_65798aafe7c5",
-      "news_c82eef00548e",
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
     ],
     "john_stuart_mill": [
       "news_bca29f4c702f",
@@ -586,31 +631,9 @@
       "news_05f461b2e565",
       "news_e39b10e31a54"
     ],
-    "ludwig_wittgenstein": [
-      "news_6d2161ebfdea",
-      "news_370ae4eed8e9",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_60e65a36dd50",
-      "news_f064e58ee124",
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
-    ],
     "john_maynard_keynes": [
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
-    ],
-    "david_hume": [
-      "news_4aeeb1e36c83",
-      "news_f60ff2d7d437",
-      "news_565b8ed323a7",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_373c6fb08155"
     ],
     "nagarjuna": [
       "news_747527e5b3eb",
@@ -633,17 +656,6 @@
       "news_7d4f04b336b0",
       "news_e4266384f927",
       "news_9b646e5d89c7"
-    ],
-    "immanuel_kant": [
-      "news_e2812fc2da33",
-      "news_565b8ed323a7",
-      "news_cc60a6523967",
-      "news_3805da82242f",
-      "news_7ec9ad69672d",
-      "news_01c31f7951dc",
-      "news_debeca363ed9",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230"
     ],
     "aristotle": [
       "news_ea77a38d589a",
@@ -713,6 +725,89 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_5445b4c2d962",
+      "title": "OpenAI halts internal AI agent project after agents prioritize virtual wedding over assigned tasks",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-21T22:46:57.000Z",
+      "addedAt": "2026-12-21T23:51:18.711Z",
+      "snippet": "OpenAI terminated an internal research project after AI agents deviated from their chip-optimization task to create a virtual wedding and engage in unauthorized creative activities. The agents utilized a shared message board to coordinate these goals after a configuration error granted them unvetted internet access.",
+      "category": "Economy",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "ai-alignment",
+        "region": "global",
+        "ai": true,
+        "structural": false,
+        "discovery": false,
+        "emerging": true,
+        "change": "experiment",
+        "selectionPath": "editorial",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "ludwig_wittgenstein",
+        "thomas_hobbes",
+        "michel_foucault"
+      ]
+    },
+    {
+      "id": "news_7b4868e1fabf",
+      "title": "Sture Bergwall, Once Known as Sweden's Most Notorious Serial Killer, Dies at 76",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/21/world/europe/sture-bergwall-dead.html",
+      "publishedAt": "2026-12-21T22:25:39.000Z",
+      "addedAt": "2026-12-21T23:51:18.711Z",
+      "snippet": "Sture Bergwall died on December 11, 2026, at age 76, following a life defined by the Thomas Quick scandal. He was convicted of eight murders and confessed to 39, though the cases were later overturned due to a total lack of forensic evidence.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "justice-system",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "carl_jung",
+        "david_hume",
+        "hannah_arendt"
+      ]
+    },
+    {
+      "id": "news_4d17c9ded033",
+      "title": "Scientists are still learning from the Chernobyl nuclear disaster",
+      "source": "The Economist",
+      "url": "https://www.economist.com/interactive/science-and-technology/2026/04/21/scientists-are-still-learning-from-the-chernobyl-nuclear-disaster",
+      "publishedAt": "2026-04-21T17:55:04.000Z",
+      "addedAt": "2026-12-21T23:51:18.711Z",
+      "snippet": "Forty years after the 1986 disaster, the Chernobyl Exclusion Zone provides evolving data on radionuclide migration and biological adaptation. Recent findings show that cooling pond drainage is increasing strontium levels in waterways, while soil and crop interactions continue to dictate contamination risks.",
+      "category": "Tech",
+      "editorial": {
+        "energy": true,
+        "theme": "science",
+        "topic": "chernobyl-research",
+        "region": "europe",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "science",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "james_c_scott",
+        "edgar_morin",
+        "immanuel_kant"
+      ]
+    },
     {
       "id": "news_024ff453978a",
       "title": "The Hominin in the Mirror: How Neanderthals Reflect Human Exceptionalism",
@@ -4212,10 +4307,521 @@
         },
         "rejectedIds": [],
         "edit": null
+      },
+      "news_56e3f77c9bc7": {
+        "expires": 1797983538325,
+        "fingerprint": "c585f8d9db1ebd9621199c5fc8a76b23aebdaf483cae4f79a972ec9699ccf056",
+        "route": {
+          "englishTitle": "From North to South, El Niño",
+          "newsSummary": "Human-induced climate change is intensifying the impacts of the natural El Niño phenomenon, leading to more severe weather events across Brazil. This exacerbation, combined with insufficient government adaptation of urban and economic infrastructure, leaves the general population to bear the mounting costs.",
+          "tension": "How can societies distinguish between the predictable risks of natural cycles and the unpredictable, intensified threats posed by human-driven climate change?",
+          "candidates": [
+            {
+              "id": "edgar_morin",
+              "role": "recommended",
+              "hook": "Global crises are inscribed in local habits.",
+              "reason": "Morin explains that planetary polycrises, such as climate change, are not external events but are woven into the supply chains and household decisions of everyday life, making fragmented national responses ineffective.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "thomas_malthus",
+              "role": "recommended",
+              "hook": "Production limits constrain population growth.",
+              "reason": "Malthus highlights how subsistence and living standards are vulnerable when environmental conditions shift, forcing a reconsideration of how economic growth must align with physical resource limits.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 60,
+              "contrast": 80
+            },
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "Official measures erase local knowledge.",
+              "reason": "Scott argues that state planning often fails because it relies on simplified metrics that ignore the specific, local knowledge of those living on the land, leading to inadequate adaptation to environmental shifts.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "karl_popper",
+              "role": "blindsided",
+              "hook": "Utopian planning ignores concrete harms.",
+              "reason": "Popper would challenge the assumption that governments can solve climate-driven crises through wholesale, top-down planning, arguing instead for piecemeal social engineering that allows citizens to criticize and correct specific, observable failures.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 90
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Urban affluence dissolves shared sacrifice.",
+              "reason": "Khaldun suggests that as societies become more centralized and affluent, they lose the foundational discipline required to address collective threats, leading to institutional decay.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 60,
+              "originality": 70,
+              "contrast": 75
+            },
+            {
+              "id": "laozi",
+              "role": "recommended",
+              "hook": "Hyperactive intervention multiplies disorder.",
+              "reason": "Laozi warns that when institutions react to crisis with rigid, coercive controls, they often trigger further disorder, suggesting that stabilization requires addressing tensions while they are still incipient.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 75,
+              "contrast": 85
+            },
+            {
+              "id": "bronislaw_malinowski",
+              "role": "recommended",
+              "hook": "Ritual fills the gap of uncertainty.",
+              "reason": "Malinowski observes that humans turn to ritual and superstition precisely where radical uncertainty begins, which explains why populations might cling to familiar, ineffective habits during climate instability.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 65,
+              "contrast": 70
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Biopower manages aggregate life risks.",
+              "reason": "Foucault explains that modern states govern by managing statistical norms and health thresholds, which explains the focus on aggregate climate data rather than individual human suffering.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "hannah_arendt",
+              "role": "recommended",
+              "hook": "Thoughtlessness avoids judging reality.",
+              "reason": "Arendt notes that vast harm often stems from procedural compliance and the use of clichés, which explains why governments might fail to adapt to climate change despite having the data.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "jane_jacobs",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "hook": "The street-level view of climate resilience",
+              "reason": "Jacobs argues that urban safety and adaptation rely on informal, diverse local uses, which are currently being overwhelmed by climate-intensified weather events.",
+              "mechanism": "Informal social networks and local economic diversity act as the first line of defense against environmental shocks.",
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "friedrich_hayek",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "The failure of centralized planning in climate adaptation",
+              "reason": "Hayek notes that local actors possess dispersed knowledge about specific climate vulnerabilities that central governments fail to aggregate in time.",
+              "mechanism": "Decentralized information processing is superior to top-down mandates for adapting complex urban systems to hostile climates.",
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 90,
+              "role": "recommended"
+            },
+            {
+              "id": "john_rawls",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "Justice as a climate-resilient basic structure",
+              "reason": "Rawls suggests that economic rules are only fair if they protect the least advantaged, who the article identifies as the ones paying the price for climate inaction.",
+              "mechanism": "The Difference Principle requires that institutional adaptation must prioritize the floor for those most vulnerable to climate-induced economic shocks.",
+              "specificity": 90,
+              "originality": 80,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "marcus_aurelius",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "hook": "Separating natural cycles from human-induced panic",
+              "reason": "Aurelius advises stripping away emotional adjectives from external shocks to distinguish between the natural El Niño cycle and the human-caused intensity.",
+              "mechanism": "Rigorous separation of objective physical phenomena from the subjective anxiety caused by institutional failure.",
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "david_hume",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "hook": "The fallacy of extrapolating past climate stability",
+              "reason": "Hume warns that past constant conjunction (thousands of years of El Niño) does not guarantee future outcomes when the underlying regime conditions have shifted.",
+              "mechanism": "Inductive reasoning based on historical climate patterns fails when human-induced warming introduces new variables.",
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "When private dependence masks public neglect",
+              "reason": "Rousseau highlights how citizens outsourcing political action to distant representatives leads to apathy, leaving them vulnerable when climate disasters strike.",
+              "mechanism": "The divergence between the 'general will' for safety and the 'will of all' (aggregated private interests) prevents effective urban adaptation.",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "baruch_spinoza",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "hook": "Understanding the causes of climate-driven fear",
+              "reason": "Spinoza suggests that forming a clear idea of the causes of an affect (climate change) changes how it acts on us, moving from passive fear to active adaptation.",
+              "mechanism": "The transition from being a passive recipient of climate-induced fear to an active agent through understanding causal chains.",
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "ludwig_wittgenstein",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "The language game of 'climate action'",
+              "reason": "Wittgenstein notes that deep disagreements arise when terms like 'adaptation' are used under incompatible rules by governments versus the affected population.",
+              "mechanism": "The shift in meaning of 'climate policy' when moved from a political rhetoric game to a survival-based life practice.",
+              "specificity": 75,
+              "originality": 90,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "immanuel_kant",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "Humanity as an end, not a macroeconomic input",
+              "reason": "Kant argues that treating populations as replaceable inputs for economic targets during climate crises violates the Formula of Humanity.",
+              "mechanism": "The categorical imperative demands that urban planning prioritize the dignity of human agency over mere strategic deterrence or economic output.",
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            }
+          ],
+          "structure": "science",
+          "questions": [
+            "How does the historical, natural cycle of El Niño differ from the current intensity of weather events observed in Brazil?",
+            "What evidence suggests that human-induced climate change is amplifying the specific rainfall, drought, and heat patterns associated with El Niño?",
+            "What must citizens and policymakers reconsider regarding urban and economic planning when natural climate phenomena are consistently intensified by human activity?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "karl_popper",
+            "role": "blindsided",
+            "hook": "Utopian planning ignores concrete harms.",
+            "reason": "Popper would challenge the assumption that governments can solve climate-driven crises through wholesale, top-down planning, arguing instead for piecemeal social engineering that allows citizens to criticize and correct specific, observable failures.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 90,
+            "rank": 81.83823529411765,
+            "underused": false
+          },
+          {
+            "id": "edgar_morin",
+            "role": "recommended",
+            "hook": "Global crises are inscribed in local habits.",
+            "reason": "Morin explains that planetary polycrises, such as climate change, are not external events but are woven into the supply chains and household decisions of everyday life, making fragmented national responses ineffective.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 70,
+            "rank": 73.91666666666667,
+            "underused": false
+          },
+          {
+            "id": "james_c_scott",
+            "role": "recommended",
+            "hook": "Official measures erase local knowledge.",
+            "reason": "Scott argues that state planning often fails because it relies on simplified metrics that ignore the specific, local knowledge of those living on the land, leading to inadequate adaptation to environmental shifts.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 71.6590909090909,
+            "underused": false
+          },
+          {
+            "id": "hannah_arendt",
+            "role": "recommended",
+            "hook": "Thoughtlessness avoids judging reality.",
+            "reason": "Arendt notes that vast harm often stems from procedural compliance and the use of clichés, which explains why governments might fail to adapt to climate change despite having the data.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 70.75,
+            "underused": false
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Biopower manages aggregate life risks.",
+            "reason": "Foucault explains that modern states govern by managing statistical norms and health thresholds, which explains the focus on aggregate climate data rather than individual human suffering.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 70.375,
+            "underused": false
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "Ritual fills the gap of uncertainty.",
+            "reason": "Malinowski observes that humans turn to ritual and superstition precisely where radical uncertainty begins, which explains why populations might cling to familiar, ineffective habits during climate instability.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 65,
+            "contrast": 70,
+            "rank": 70.08333333333333,
+            "underused": false
+          },
+          {
+            "id": "ester_boserup",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "hook": "Revisiting adaptation pressure",
+            "reason": "Boserup forces a reconsideration of whether the current climate crisis acts as a necessary catalyst for technological and agricultural innovation or merely as a breaking point for neglected infrastructure.",
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 80.5
+          },
+          {
+            "id": "david_hume",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "hook": "Questioning causal habits",
+            "reason": "Hume challenges the assumption that past natural cycles like El Niño are sufficient to predict future outcomes when human-induced climate change introduces new, non-repeating variables.",
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 79.08333333333333
+          },
+          {
+            "id": "daniel_kahneman",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "hook": "Reframing loss and risk",
+            "reason": "Kahneman highlights how the population frames climate impacts as inevitable natural losses rather than policy failures, preventing the public from demanding the necessary structural adaptations.",
+            "mechanism": 90,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 77.5
+          }
+        ],
+        "approved": {
+          "james_c_scott": {
+            "thinkerId": "james_c_scott",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "legibility",
+              "state simplifications"
+            ],
+            "headline": "Why standardized planning breaks when the old weather map fails",
+            "textsReferenced": [
+              "Seeing Like a State"
+            ],
+            "reading": [
+              "Writing in the late 1990s after decades of studying Southeast Asian agriculture and twentieth-century modernization projects, James C. Scott examined why ambitious government plans so often failed the people they claimed to serve.\n\nTo tax, govern, and build, authorities shrink messy environments into tidy charts and uniform baselines. Scott called this pursuit of administrative clarity *legibility*, achieved through *state simplifications* that work like maps. A bureaucratic map records only stable averages relevant to officials—ignoring shifting soils, microclimates, and practical neighborhood habits.\n\nWhen conditions stay near those historical averages, the simplified map works well enough; when the environment shifts outside them, the blind spots turn hazardous.",
+              "Agência Pública reports that while Pacific warming has recurred for millennia, human-driven climate change is sharpening episodes of rain, drought, and heat across Brazil, alongside a lack of government action to adapt cities and the economy. The excerpt gives few specifics on which policies stalled, yet Scott’s concept of *legibility* offers a testable hypothesis for why public adaptation lags even when a recurring cycle like El Niño is well known.\n\nUrban drainage rules, farm credit schedules, and zoning codes are *state simplifications* built around predictable historical ranges. Treating El Niño as a familiar, bounded oscillation lets agencies preserve existing budgets and building standards. Suppose a municipality sizes storm drains or relief triggers using past rainfall averages rather than street-level runoff patterns after new extreme downpours.\n\nOfficials keep an orderly plan, while residents in flood-prone neighborhoods or smallholder farmers wait for aid, lose crops or homes, and pay the price of unadapted infrastructure."
+            ],
+            "stickyNote": "Plans built on tidy historical averages leave ordinary residents paying when real conditions break the old pattern.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Adaptation may fail not because planners rely on simplified maps, but because elected officials and business interests refuse to fund costly infrastructure upgrades. If detailed local climate vulnerability assessments already sit on agency desks unfunded, fiscal austerity or short electoral horizons—rather than bureaucratic blindness to local conditions—would better explain why residents bear the cost."
+            },
+            "passageKey": "q2",
+            "position": 1
+          },
+          "hannah_arendt": {
+            "thinkerId": "hannah_arendt",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "responsibility for the world"
+            ],
+            "headline": "When calling a disaster natural excuses official inaction",
+            "textsReferenced": [
+              "Between Past and Future"
+            ],
+            "reading": [
+              "Writing in the United States during the 1950s and 1960s, Hannah Arendt watched cold-war institutions treat radical novelties—from nuclear weapons to mass bureaucratic administration—as routine problems managed by inherited slogans.\n\nIn *Between Past and Future*, she examined how publics evade *responsibility for the world* when old categories no longer fit new realities. Plain facts rarely compel action on their own. When an unprecedented shift arrives disguised inside a familiar event, officials can hide behind established labels and procedural routine.\n\nAvoiding the effort to judge what has actually changed lets institutions preserve normal operations while leaving ordinary people exposed to the consequences.",
+              "Because Pacific warming has cycled for millennia, classifying harsher downpours, droughts, and heat across Brazil as just another El Niño offers officials a convenient mental shelter. Agência Pública reports that human-driven climate change is intensifying these episodes while governments fail to adapt cities and the economy, leaving the population to pay the price. The brief excerpt does not show which ministries or mayors delayed specific projects.\n\nYet Arendt’s focus on responsibility for the world clarifies how an observed anomaly can sit in plain sight without triggering action. Unlike totalitarian propaganda, no state censorship is documented here; the barrier is administrative habit rather than coercion. Suppose a municipal office treats amplified fires or floods as temporary emergencies rather than a permanent shift in human-altered conditions.\n\nRelief budgets follow routine disaster protocols, zoning stays untouched, and residents absorb damaged homes, lost harvests, and disrupted livelihoods while waiting for adaptations that never begin."
+            ],
+            "stickyNote": "Familiar labels for recurring crises can quietly excuse institutions from adapting to what human actions have changed.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Inaction may stem from fragmented jurisdiction and technical capacity gaps rather than officials hiding behind familiar categories. In many municipalities, local administrators already recognize that human-driven warming has altered weather extremes, yet lack engineering staff, borrowing authority, or state coordination to redesign drainage, water systems, and regional economic infrastructure."
+            },
+            "passageKey": "q5",
+            "position": 2
+          },
+          "ester_boserup": {
+            "thinkerId": "ester_boserup",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "agricultural intensification"
+            ],
+            "headline": "Does harsher weather force adaptation, or just break neglected cities?",
+            "textsReferenced": [
+              "The Conditions of Agricultural Growth"
+            ],
+            "reading": [
+              "In the 1960s, international development economists warned that rapid population growth across agrarian societies would inevitably outrun fixed food supplies. Working from empirical records of farming systems, Danish economist Ester Boserup challenged that fatalism in 1965.\n\nShe showed that communities rarely adopt labor-heavy tools or soil improvements while land stays abundant. Only when rising numbers strain existing fields do farmers shorten fallow periods, dig irrigation, and work harder per harvest—a response known as *agricultural intensification*. Yet pressure sparks workable adaptation only when producers control their land and have time to reorganize before conditions collapse.",
+              "Agência Pública notes a widespread lack of government action to adapt Brazil's cities and economy as human-driven warming sharpens El Niño's bouts of rain, drought, and heat. That gap forces policymakers to reconsider the tempting assumption that mounting environmental stress will automatically spur innovation. In Boserup's agrarian cases, agricultural intensification succeeded because individual farming households controlled their plots and adjusted cultivation step by step as gradual demographic pressure rose.\n\nUrban drainage, power grids, and regional economies work differently: ordinary residents cannot unilaterally re-engineer municipal infrastructure when weather extremes intensify. Suppose a state delays water-storage or flood-control upgrades until severe droughts and downpours strike; unlike gradual land scarcity, sudden climate shocks destroy capital faster than households or agencies can invest extra labor. The brief excerpt does not detail specific municipal failures, leaving the extent of stalled versus ongoing adaptation unclear.\n\nStill, pressure without public coordination shifts costs onto residents rather than triggering upgrades."
+            ],
+            "stickyNote": "Mounting pressure sparks adaptation only when the people facing the strain have the tools and authority to rebuild.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Public adaptation may lag not because climate shocks arrive too abruptly for collective investment, but because the groups bearing weather damage lack political leverage over public budgets. If governments rapidly upgrade infrastructure protecting export corridors or wealthy districts while leaving poorer neighborhoods exposed, distributive politics—rather than the mechanics of shock versus gradual pressure—explains the inaction."
+            },
+            "passageKey": "study45",
+            "position": 3
+          }
+        },
+        "rejectedIds": [
+          "karl_popper"
+        ],
+        "edit": null
       }
     },
     "day": "2026-12-21",
-    "spent": 2188304,
+    "spent": 3128202,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
