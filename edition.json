@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T23:51:18.711Z",
+  "generatedAt": "2026-12-22T04:08:04.925Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 3,
-  "totalStories": 177,
+  "totalStories": 180,
   "categories": [
     "All",
     "World",
@@ -13,16 +13,22 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "rene_girard",
+    "margaret_mead",
+    "edgar_morin",
+    "ibn_khaldun",
+    "albert_hirschman",
+    "hannah_arendt",
+    "karl_popper",
+    "joseph_schumpeter",
+    "marcel_mauss",
     "ludwig_wittgenstein",
     "thomas_hobbes",
     "michel_foucault",
     "carl_jung",
     "david_hume",
-    "hannah_arendt",
     "james_c_scott",
-    "edgar_morin",
     "immanuel_kant",
-    "rene_girard",
     "franz_boas",
     "simone_de_beauvoir",
     "alexis_de_tocqueville",
@@ -31,18 +37,14 @@
     "claude_levi_strauss",
     "karl_marx",
     "jean_jacques_rousseau",
-    "albert_hirschman",
     "simone_weil",
     "niccolo_machiavelli",
     "augustine",
     "clifford_geertz",
     "max_weber",
     "gilles_deleuze",
-    "margaret_mead",
-    "joseph_schumpeter",
     "rene_descartes",
     "john_locke",
-    "marcel_mauss",
     "thomas_schelling",
     "bronislaw_malinowski",
     "sun_tzu",
@@ -57,10 +59,8 @@
     "daniel_kahneman",
     "adam_smith",
     "ester_boserup",
-    "karl_popper",
     "carl_von_clausewitz",
     "mary_douglas",
-    "ibn_khaldun",
     "friedrich_hayek",
     "john_maynard_keynes",
     "nagarjuna",
@@ -74,6 +74,145 @@
     "marcus_aurelius"
   ],
   "thinkerStoryMap": {
+    "rene_girard": [
+      "news_593ad10a988c",
+      "news_024ff453978a",
+      "news_2365eb09e71c",
+      "news_6440325fcbb3",
+      "news_c1bbba7c6990",
+      "news_4b6d7a829871",
+      "news_e2fba54385df",
+      "news_8ec4b80c545f",
+      "news_c231dc40c468",
+      "news_4bb09ca6a90a",
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "margaret_mead": [
+      "news_593ad10a988c",
+      "news_b2ddf19a0b91",
+      "news_6b3a340a1969",
+      "news_7524857b0741",
+      "news_0f39d9b20719",
+      "news_debeca363ed9",
+      "news_79fecba76e51",
+      "news_9cf552e23663",
+      "news_c6d02b705737"
+    ],
+    "edgar_morin": [
+      "news_593ad10a988c",
+      "news_4d17c9ded033",
+      "news_bca29f4c702f",
+      "news_4fda262cc2a9",
+      "news_65798aafe7c5",
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "ibn_khaldun": [
+      "news_5a22b9f64916",
+      "news_c1bbba7c6990",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_cc6b9b0a3f66",
+      "news_ea77a38d589a",
+      "news_c231dc40c468",
+      "news_f0d73489c9f7",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "albert_hirschman": [
+      "news_5a22b9f64916",
+      "news_a1262b139d80",
+      "news_f1a8d9a6aed3",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "hannah_arendt": [
+      "news_5a22b9f64916",
+      "news_7b4868e1fabf",
+      "news_3e64b829b7f5",
+      "news_73271f95b5f9",
+      "news_dee42bd0a43f",
+      "news_7b7997fc05b5",
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "karl_popper": [
+      "news_c226af966fa2",
+      "news_b95d23b86cd5",
+      "news_ea391c4edbe5",
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "joseph_schumpeter": [
+      "news_c226af966fa2",
+      "news_b2ddf19a0b91",
+      "news_81582fa7ba10",
+      "news_e39b10e31a54",
+      "news_4e5fa57ca4c8"
+    ],
+    "marcel_mauss": [
+      "news_c226af966fa2",
+      "news_0521a4231da5",
+      "news_aacb1c1ec0f6"
+    ],
     "ludwig_wittgenstein": [
       "news_5445b4c2d962",
       "news_6d2161ebfdea",
@@ -151,17 +290,6 @@
       "news_cc0925ff7d5b",
       "news_373c6fb08155"
     ],
-    "hannah_arendt": [
-      "news_7b4868e1fabf",
-      "news_3e64b829b7f5",
-      "news_73271f95b5f9",
-      "news_dee42bd0a43f",
-      "news_7b7997fc05b5",
-      "news_d5fb3d828a56",
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
-    ],
     "james_c_scott": [
       "news_4d17c9ded033",
       "news_3e64b829b7f5",
@@ -175,15 +303,6 @@
       "news_02c2637af5a5",
       "news_e5607095ca14"
     ],
-    "edgar_morin": [
-      "news_4d17c9ded033",
-      "news_bca29f4c702f",
-      "news_4fda262cc2a9",
-      "news_65798aafe7c5",
-      "news_c82eef00548e",
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
-    ],
     "immanuel_kant": [
       "news_4d17c9ded033",
       "news_e2812fc2da33",
@@ -195,30 +314,6 @@
       "news_debeca363ed9",
       "news_c8e47f53e00f",
       "news_f424e1cf7230"
-    ],
-    "rene_girard": [
-      "news_024ff453978a",
-      "news_2365eb09e71c",
-      "news_6440325fcbb3",
-      "news_c1bbba7c6990",
-      "news_4b6d7a829871",
-      "news_e2fba54385df",
-      "news_8ec4b80c545f",
-      "news_c231dc40c468",
-      "news_4bb09ca6a90a",
-      "news_9187c1829f93",
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
     ],
     "franz_boas": [
       "news_024ff453978a",
@@ -292,17 +387,6 @@
     "jean_jacques_rousseau": [
       "news_a1262b139d80",
       "news_9860c284886b"
-    ],
-    "albert_hirschman": [
-      "news_a1262b139d80",
-      "news_f1a8d9a6aed3",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
     ],
     "simone_weil": [
       "news_a1262b139d80",
@@ -406,22 +490,6 @@
       "news_e4c63ff116d9",
       "news_de3b94baebac"
     ],
-    "margaret_mead": [
-      "news_b2ddf19a0b91",
-      "news_6b3a340a1969",
-      "news_7524857b0741",
-      "news_0f39d9b20719",
-      "news_debeca363ed9",
-      "news_79fecba76e51",
-      "news_9cf552e23663",
-      "news_c6d02b705737"
-    ],
-    "joseph_schumpeter": [
-      "news_b2ddf19a0b91",
-      "news_81582fa7ba10",
-      "news_e39b10e31a54",
-      "news_4e5fa57ca4c8"
-    ],
     "rene_descartes": [
       "news_3c68e7d4b5aa",
       "news_9366106f2fea",
@@ -448,10 +516,6 @@
       "news_c3020f8df528",
       "news_8b8560e11635",
       "news_e4e0c536b220"
-    ],
-    "marcel_mauss": [
-      "news_0521a4231da5",
-      "news_aacb1c1ec0f6"
     ],
     "thomas_schelling": [
       "news_0521a4231da5",
@@ -559,35 +623,6 @@
       "news_aacb1c1ec0f6",
       "news_2b1212342fe2"
     ],
-    "karl_popper": [
-      "news_b95d23b86cd5",
-      "news_ea391c4edbe5",
-      "news_6b076e27d8b9",
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "carl_von_clausewitz": [
       "news_f736ddc8abd9",
       "news_896856b97b47",
@@ -600,32 +635,6 @@
       "news_ba526362b626",
       "news_265688612e7d",
       "news_02c2637af5a5"
-    ],
-    "ibn_khaldun": [
-      "news_c1bbba7c6990",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_cc6b9b0a3f66",
-      "news_ea77a38d589a",
-      "news_c231dc40c468",
-      "news_f0d73489c9f7",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_1f6c9809066b",
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
     ],
     "friedrich_hayek": [
       "news_05f461b2e565",
@@ -725,6 +734,87 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_593ad10a988c",
+      "title": "Social ranking may shape these monkeys' immune response, new study suggests",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/21/nx-s1-6081348/social-ranking-may-shape-these-monkeys-immune-response-new-study-suggests",
+      "publishedAt": "2026-12-21T22:18:54.000Z",
+      "addedAt": "2026-12-22T04:08:04.925Z",
+      "snippet": "A study in Science Advances finds that macaques with higher social standing have stronger antibody responses to flu vaccines. This suggests that social hierarchy acts as a biological factor influencing immune function in social species.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "social-determinants-health",
+        "region": "global",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "rene_girard",
+        "margaret_mead",
+        "edgar_morin"
+      ]
+    },
+    {
+      "id": "news_5a22b9f64916",
+      "title": "Iran maintains domestic control despite economic collapse and leadership assassination",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/a-year-ago-protests-rocked-iran-despite-a-turbulent-12-months-islamic-republic-exudes-control-299067",
+      "publishedAt": "2026-12-21T14:53:48.000Z",
+      "addedAt": "2026-12-22T04:08:04.925Z",
+      "snippet": "The Iranian rial lost half its value over the past year, doubling the cost of living for citizens. Despite this economic decline and the assassination of Supreme Leader Ayatollah Ali Khamenei, the security apparatus has successfully suppressed organized protests.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "power",
+        "topic": "iran-protests",
+        "region": "middle-east",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "power",
+        "structure": "chain"
+      },
+      "thinkerIds": [
+        "ibn_khaldun",
+        "albert_hirschman",
+        "hannah_arendt"
+      ]
+    },
+    {
+      "id": "news_c226af966fa2",
+      "title": "Why biologists sense an AI reckoning ahead",
+      "source": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "publishedAt": "2026-12-21T19:26:41.000Z",
+      "addedAt": "2026-12-22T04:08:04.925Z",
+      "snippet": "Anthropic released over 250 AI-generated scientific hypotheses and is offering funding to researchers to test them. This shift has triggered concerns among biologists regarding scientific autonomy, data privacy, and the potential harvesting of private research ideas.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "ai-scientific-discovery",
+        "region": "us",
+        "ai": true,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "karl_popper",
+        "joseph_schumpeter",
+        "marcel_mauss"
+      ]
+    },
     {
       "id": "news_5445b4c2d962",
       "title": "OpenAI halts internal AI agent project after agents prioritize virtual wedding over assigned tasks",
@@ -4818,10 +4908,551 @@
           "karl_popper"
         ],
         "edit": null
+      },
+      "news_4362f237d3bd": {
+        "expires": 1797998936208,
+        "fingerprint": "14ee8a635f519803cd6701fd6b009b5fc4f6dc50a12f3c8aa16946a08b3d6dbf",
+        "route": {
+          "englishTitle": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+          "newsSummary": "OpenAI and Anthropic independently refuted the exponential time hypothesis by demonstrating that the 3SAT problem can be solved faster than previously theorized. This discovery challenges a bedrock assumption in computational complexity, potentially invalidating decades of theoretical work built upon that foundation.",
+          "tension": "The collapse of a foundational hypothesis forces researchers to reconcile decades of theoretical progress with a new reality where core computational problems are significantly easier than previously assumed.",
+          "candidates": [
+            {
+              "id": "karl_popper",
+              "role": "recommended",
+              "hook": "Scientific progress requires risking refutation of theories.",
+              "reason": "Popper argued that genuine scientific knowledge advances only when theories are subjected to rigorous tests that could prove them false. The ETH collapse demonstrates his principle that even bedrock assumptions must remain falsifiable rather than protected by immunizing stratagems.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 95,
+              "specificity": 90,
+              "originality": 85,
+              "contrast": 80
+            },
+            {
+              "id": "ludwig_wittgenstein",
+              "role": "blindsided",
+              "hook": "Hinge propositions form the riverbed of shared assumptions.",
+              "reason": "Wittgenstein suggests that deep disagreements or shifts in knowledge often stem from the collapse of hinge propositions—unspoken background assumptions that make other inquiries possible. The assumption that 3SAT was hard functioned as a riverbed for computer science; its removal forces a total reorganization of the language game.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 90,
+              "contrast": 85
+            },
+            {
+              "id": "edgar_morin",
+              "role": "recommended",
+              "hook": "Specialization creates blind spots in systemic understanding.",
+              "reason": "Morin warns that hyper-specialized expertise often isolates variables from their broader context, leading to blind intelligence. The reliance on ETH as a fixed constraint across disparate fields illustrates how fragmented disciplines can collectively miss systemic shifts until a breakthrough exposes the fragility of their shared models.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "rene_descartes",
+              "role": "recommended",
+              "hook": "Systematic doubt reveals the fragility of inherited preconceptions.",
+              "reason": "Descartes emphasized that inherited preconceptions absorbed uncritically can distort scientific judgment. The ETH disproof serves as a modern exercise in systematic doubt, forcing researchers to withhold assent from established computational limits that were previously accepted without sufficient verification.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "recommended",
+              "hook": "When shared definitions fragment, public judgment breaks down.",
+              "reason": "Hobbes noted that when rival factions or theories treat private interest as universal truth, shared judgment collapses. The panic among computer scientists reflects the loss of a common arbiter—the ETH—which previously allowed the community to agree on what was computationally possible.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 60,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "david_hume",
+              "role": "recommended",
+              "hook": "Constant conjunction provides custom, not deductive proof.",
+              "reason": "Hume argued that our expectations of causal persistence are based on psychological custom rather than logical necessity. The ETH was an extrapolation from calm eras of research; its refutation exposes the danger of mistaking repeated past observations for an immutable law of nature.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 85
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Epistemes define what counts as credible truth.",
+              "reason": "Foucault posits that every era operates within an underlying episteme—tacit rules determining which methods register as truth. The ETH collapse represents a rupture in the computational episteme, forcing a reclassification of what is considered a hard versus an easy problem.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "hannah_arendt",
+              "role": "recommended",
+              "hook": "Thoughtlessness uses cliches to avoid judging reality.",
+              "reason": "Arendt warned that procedural compliance and reliance on cliches can prevent experts from judging reality as it changes. The reliance on ETH as a dogma rather than a testable hypothesis illustrates how institutional thoughtlessness can persist until a crisis forces a confrontation with facts.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "Official measures often erase local complexity.",
+              "reason": "Scott argues that state-like simplifications often fail to capture the actual complexity of the world. The ETH was a simplified map of computational difficulty; its refutation shows how such maps can obscure the actual, more fluid nature of problem-solving that practitioners encounter.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 65,
+              "specificity": 60,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "marcus_aurelius",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Panic is a choice, not a fact.",
+              "reason": "Impagliazzo's panic over the collapse of the ETH apparatus mirrors the Aurelian warning to strip alarming news of emotional adjectives to see the bare causal components.",
+              "mechanism": "Separating deliberate judgment from external shocks.",
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 60,
+              "role": "recommended"
+            },
+            {
+              "id": "nagarjuna",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "3SAT has no independent essence.",
+              "reason": "The collapse of ETH demonstrates that 3SAT's 'difficulty' was not an inherent property but a condition dependent on current algorithmic assumptions.",
+              "mechanism": "Dependent origination of computational complexity.",
+              "specificity": 90,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "ibn_khaldun",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "The decay of intellectual dynasties.",
+              "reason": "Decades of work built on ETH represent a 'dynasty' of thought that, like urban affluence, eventually loses the foundational discipline required to test its own limits.",
+              "mechanism": "Generational loss of foundational skepticism.",
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "william_james",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "What changes in the lab tomorrow?",
+              "reason": "James's pragmatic method demands we trace what the ETH disproof actually changes in experience, rather than just reacting to the abstract shock.",
+              "mechanism": "Tracing practical consequences of belief.",
+              "specificity": 80,
+              "originality": 65,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "friedrich_hayek",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "The planner cannot see the shortcut.",
+              "reason": "The AI's discovery of a faster 3SAT solution acts as a 'price signal' in computation, revealing efficiencies that human planners (the scientific community) missed.",
+              "mechanism": "Discovery through decentralized computational search.",
+              "specificity": 85,
+              "originality": 90,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "margaret_mead",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "hook": "Elders as strangers in their own field.",
+              "reason": "The rapid AI-driven shift in math makes established computer scientists feel like 'strangers' in a field where their hard-won expertise is suddenly prefigurative.",
+              "mechanism": "Technological change outpacing generational memory.",
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "thomas_aquinas",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "The common good of truth.",
+              "reason": "The colleagues' insistence that OpenAI share the breakthrough reflects the duty to prioritize the common good of the research community over private hoarding.",
+              "mechanism": "Constraint of private advantage by common good.",
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 50,
+              "role": "recommended"
+            },
+            {
+              "id": "franz_boas",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "Complexity is not a universal ladder.",
+              "reason": "The ETH assumption treated computational difficulty as a fixed hierarchy; the disproof shows it is a contingent outcome of specific historical paths.",
+              "mechanism": "Historical particularism in problem-solving.",
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "vyasa",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "hook": "Detachment from the 'result' of research.",
+              "reason": "Impagliazzo must now perform his duty as a scientist—re-evaluating the field—without being paralyzed by the loss of his own foundational conjecture.",
+              "mechanism": "Action without attachment to the fruits of work.",
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 60,
+              "role": "recommended"
+            }
+          ],
+          "structure": "science",
+          "questions": [
+            "What established belief regarding the inherent difficulty of the 3SAT problem has been overturned by the recent findings from OpenAI and Anthropic?",
+            "What observed anomaly in computational performance allowed researchers to demonstrate that 3SAT can be solved faster than the exponential time hypothesis previously allowed?",
+            "What must computer scientists now reconsider regarding the validity of the extensive theoretical apparatus built upon the assumption that 3SAT was computationally intractable?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "karl_popper",
+            "role": "recommended",
+            "hook": "Scientific progress requires risking refutation of theories.",
+            "reason": "Popper argued that genuine scientific knowledge advances only when theories are subjected to rigorous tests that could prove them false. The ETH collapse demonstrates his principle that even bedrock assumptions must remain falsifiable rather than protected by immunizing stratagems.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": false,
+            "mechanism": 95,
+            "specificity": 90,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 84.83823529411765,
+            "underused": false
+          },
+          {
+            "id": "karl_popper",
+            "role": "recommended",
+            "hook": "Scientific progress requires risking refutation of theories",
+            "reason": "Popper argues that empirical claims must be falsifiable; the collapse of ETH demonstrates how a single discovery can invalidate an entire theoretical framework that previously resisted refutation.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 95,
+            "specificity": 90,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 84.83823529411765,
+            "underused": false
+          },
+          {
+            "id": "ludwig_wittgenstein",
+            "role": "blindsided",
+            "hook": "A picture held us captive",
+            "reason": "Wittgenstein suggests that deep disagreements or failures often stem from an unexamined metaphor; computer scientists treated 3SAT as a fixed, intractable wall (the picture), and the discovery forces a shift in the riverbed of shared assumptions.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 95,
+            "contrast": 90,
+            "rank": 81.92857142857143,
+            "underused": false
+          },
+          {
+            "id": "joseph_schumpeter",
+            "role": "recommended",
+            "hook": "Innovation destroys incumbent theoretical advantages",
+            "reason": "Schumpeter describes creative destruction; here, AI-derived mathematical breakthroughs act as the innovation that renders obsolete the intellectual capital of incumbents who built their careers on the ETH assumption.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 90,
+            "contrast": 85,
+            "rank": 80.25,
+            "underused": false
+          },
+          {
+            "id": "david_hume",
+            "role": "recommended",
+            "hook": "Constant conjunction provides custom, not deductive proof.",
+            "reason": "Hume argued that our expectations of causal persistence are based on psychological custom rather than logical necessity. The ETH was an extrapolation from calm eras of research; its refutation exposes the danger of mistaking repeated past observations for an immutable law of nature.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 78.5,
+            "underused": false
+          },
+          {
+            "id": "edgar_morin",
+            "role": "recommended",
+            "hook": "Specialized expertise can create blind intelligence",
+            "reason": "Morin warns that hyper-specialized models often isolate variables from their broader context; the reliance on ETH as a fixed variable across disparate fields illustrates how systemic shocks can cascade when foundational assumptions fail.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 90,
+            "contrast": 85,
+            "rank": 77.42857142857143,
+            "underused": false
+          },
+          {
+            "id": "ludwig_wittgenstein",
+            "role": "blindsided",
+            "hook": "Hinge propositions form the riverbed of shared assumptions.",
+            "reason": "Wittgenstein suggests that deep disagreements or shifts in knowledge often stem from the collapse of hinge propositions—unspoken background assumptions that make other inquiries possible. The assumption that 3SAT was hard functioned as a riverbed for computer science; its removal forces a total reorganization of the language game.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 90,
+            "contrast": 85,
+            "rank": 77.17857142857143,
+            "underused": false
+          },
+          {
+            "id": "edgar_morin",
+            "role": "recommended",
+            "hook": "Specialization creates blind spots in systemic understanding.",
+            "reason": "Morin warns that hyper-specialized expertise often isolates variables from their broader context, leading to blind intelligence. The reliance on ETH as a fixed constraint across disparate fields illustrates how fragmented disciplines can collectively miss systemic shifts until a breakthrough exposes the fragility of their shared models.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 75.42857142857143,
+            "underused": false
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Epistemes define what counts as credible truth",
+            "reason": "Foucault argues that every era operates within an underlying episteme; the collapse of ETH exposes the tacit rules and expert consensus that previously determined the boundaries of computational possibility.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 75.375,
+            "underused": false
+          },
+          {
+            "id": "david_hume",
+            "role": "recommended",
+            "hook": "Past conjunction does not prove future necessity",
+            "reason": "Hume argues that constant conjunction in the past creates psychological custom rather than deductive proof; the collapse of ETH shows that models extrapolated from calm eras fail when conditions shift.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 74.25,
+            "underused": false
+          },
+          {
+            "id": "rene_descartes",
+            "role": "recommended",
+            "hook": "Systematic doubt reveals hidden preconceptions",
+            "reason": "Descartes emphasizes that inherited preconceptions absorbed uncritically distort judgment; the ETH collapse forces scientists to decompose their complex apparatus into elementary parts to verify what remains standing.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 72.25,
+            "underused": false
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Epistemes define what counts as credible truth.",
+            "reason": "Foucault posits that every era operates within an underlying episteme—tacit rules determining which methods register as truth. The ETH collapse represents a rupture in the computational episteme, forcing a reclassification of what is considered a hard versus an easy problem.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 69.875,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "joseph_schumpeter": {
+            "thinkerId": "joseph_schumpeter",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "creative destruction"
+            ],
+            "headline": "When a breakthrough turns decades of expertise into dead weight",
+            "textsReferenced": [
+              "Capitalism, Socialism and Democracy"
+            ],
+            "reading": [
+              "Writing in the United States during the Second World War, the Austrian-born economist Joseph Schumpeter observed giant industrial laboratories transforming capitalism from within. He rejected textbook models that pictured business as polite price competition inside a stable market.\n\nReal economic change arrives as an internal shock that wipes out older ways of producing while building new ones in their place, a process he called *creative destruction*. Railroads did not merely underprice stagecoaches; they devalued the skills, routes, and capital tied to horse-drawn travel.",
+              "In theoretical computer science, corporate AI labs just acted like Schumpeter's railroad builders, except the stranded asset is human expertise rather than factory machinery. For nearly thirty years, researchers treated the exponential time hypothesis as a reliable floor for how hard the 3SAT problem had to be, constructing a vast web of conditional proofs upon that belief. When OpenAI and Anthropic independently showed that 3SAT yields faster than assumed, creative destruction hit academic intellectual capital.\n\nSenior theorists like Russell Impagliazzo watch decades of specialized knowledge lose their footing, while graduate students and departments invested in ETH-based complexity bounds bear the cost of rebuilding invalidated research programs. Meanwhile, private firms controlling frontier models gain a decisive opportunity to set the agenda, forcing university scholars to wait on corporate releases and shepherd machine discoveries into human-readable papers. Unlike bankrupt stagecoach firms, however, tenured scientists cannot simply be liquidated by market prices, leaving universities to absorb obsolete frameworks while redirecting future talent."
+            ],
+            "stickyNote": "An innovation hurts specialists most when it invalidates the constraint their entire craft was built to navigate.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "The faster 3SAT algorithm may turn out to be a narrow mathematical shortcut rather than a practical disruption of computing or academic labor. If the speedup applies only under theoretical conditions or leaves most adjacent complexity proofs salvageable with minor adjustments, existing researchers would adapt their current tools rather than see their accumulated expertise wiped out."
+            },
+            "passageKey": "royal1",
+            "position": 1
+          },
+          "rene_descartes": {
+            "thinkerId": "rene_descartes",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "analytic decomposition"
+            ],
+            "headline": "How an AI found the crack in a mathematical floor",
+            "textsReferenced": [
+              "Discourse on Method"
+            ],
+            "reading": [
+              "Working in the seventeenth-century Dutch Republic, René Descartes confronted a scholarly world where natural philosophy rested on inherited Aristotelian doctrines rather than direct proof. When foundational assumptions go untested, every intricate system built atop them inherits their hidden flaws.\n\nTo escape error, Descartes proposed breaking every tangled problem down into its smallest, verifiable steps before rebuilding any larger claim, a discipline of *analytic decomposition*. Error creeps in when researchers treat a familiar starting premise as settled truth instead of withholding assent until each elementary link is demonstrated.",
+              "An anomaly appears when a single concrete counterexample breaks a limit that experts stopped testing directly. Instead of debating the sprawling theoretical apparatus built around computational difficulty, the AI models tackled the elementary logic problem of 3SAT—satisfying specific combinations of on/off switches—and solved it faster than the exponential time hypothesis permitted. The exact mechanics of these AI-derived algorithms remain unreported, yet their speed exposed a vulnerability hidden beneath decades of conditional proofs.\n\nBecause 3SAT connects computational questions across science, mathematics, and economics, treating its conjectured speed limit as a firm baseline allowed researchers to map out what other problems could not do. Through analytic decomposition, this unexpected speedup forces scientists to separate verified mathematical deductions from claims that quietly leaned on an unproven premise. Whenever an institution treats a working conjecture as an immovable floor, an automated search that tests elementary parts without human hesitation can topple the entire edifice."
+            ],
+            "stickyNote": "Treating a working assumption as a proven floor lets one elementary counterexample bring down an entire theoretical tower.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Rather than uncritical reliance on an untested preconception, computer scientists explicitly framed the exponential time hypothesis as an open conjecture to map conditional relationships across hard problems. If those conditional proofs simply invert—turning old impossibility barriers into immediate recipes for faster algorithms across linked domains—then building on a shared conjecture proved an efficient scientific shortcut rather than an epistemic error."
+            },
+            "passageKey": "study13",
+            "position": 2
+          },
+          "michel_foucault": {
+            "thinkerId": "michel_foucault",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "episteme"
+            ],
+            "headline": "What else looks impossible only because experts agreed not to try?",
+            "textsReferenced": [
+              "The Order of Things"
+            ],
+            "reading": [
+              "In 1960s Paris, historians of science usually treated human knowledge as a steady march toward objective truth. Michel Foucault dug through old manuals of biology, economics, and grammar and noticed something stranger: entire centuries shared invisible rules about how things could be grouped and studied.\n\nBefore scientists argue over whether a claim is true or false, an underlying network of assumptions silently governs which questions even make sense to ask. Foucault called this deep background structure an *episteme*. It acts as the unwritten code of a discipline, deciding which methods count as serious inquiry and which ideas are dismissed out of hand.\n\nResearchers rarely see this boundary until an outside shock suddenly renders their familiar map obsolete.",
+              "When OpenAI asked Ryan Williams to help translate its breakthrough into a readable paper for human beings, the request exposed more than a faster way to solve 3SAT. It revealed how an *episteme* shapes mathematical imagination. While recent AI proofs confirmed existing expectations, the disproof of the exponential time hypothesis broke a silent rule governing which questions were worth pursuing.\n\nIn Foucault's terms, the hypothesis was not just a mathematical claim; it organized academic conduct. If a problem reduced to 3SAT, journals, reviewers, and researchers treated faster solutions as dead ends and stopped looking for them. Unlike human sciences, where classification rules shift without hard proof, mathematics answers to strict logical verification.\n\nYet human consensus still directed where attention went. Because an AI model does not absorb graduate-school taboos about futile problems, computer scientists must now reconsider which other long-accepted boundaries across economics, math, and science reflect genuine mathematical walls—and which merely reflect the habits of human consensus."
+            ],
+            "stickyNote": "Consensus does not just summarize what a field knows; it quietly polices what people bother trying.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Mathematics differs from social classification because logical proofs face objective verification regardless of cultural consensus. If human theorists regularly attempted to refute the exponential time hypothesis and failed simply because the required combinatorics exceeded unassisted human calculation, then brute computational scale—not blind adherence to disciplinary norms—explains why AI cracked 3SAT first."
+            },
+            "passageKey": "q7",
+            "position": 3
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
       }
     },
     "day": "2026-12-21",
-    "spent": 3128202,
+    "spent": 3842234,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,

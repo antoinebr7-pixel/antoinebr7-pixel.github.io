@@ -1,0 +1,157 @@
+{
+  "story": {
+    "id": "news_5a22b9f64916",
+    "title": "Iran maintains domestic control despite economic collapse and leadership assassination",
+    "source": "The Conversation",
+    "url": "https://theconversation.com/a-year-ago-protests-rocked-iran-despite-a-turbulent-12-months-islamic-republic-exudes-control-299067",
+    "publishedAt": "2026-12-21T14:53:48.000Z",
+    "addedAt": "2026-12-22T04:08:04.925Z",
+    "snippet": "The Iranian rial lost half its value over the past year, doubling the cost of living for citizens. Despite this economic decline and the assassination of Supreme Leader Ayatollah Ali Khamenei, the security apparatus has successfully suppressed organized protests.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "power",
+      "topic": "iran-protests",
+      "region": "middle-east",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "power",
+      "structure": "chain"
+    },
+    "thinkerIds": [
+      "ibn_khaldun",
+      "albert_hirschman",
+      "hannah_arendt"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Iran maintains domestic control despite economic collapse and leadership assassination",
+    "structure": "chain",
+    "newsSummary": "The Iranian rial lost half its value over the past year, doubling the cost of living for citizens. Despite this economic decline and the assassination of Supreme Leader Ayatollah Ali Khamenei, the security apparatus has successfully suppressed organized protests.",
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "domain": "Society and institutions",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "When a ruling power loses voluntary loyalty, it buys control with force",
+        "whySelected": "When popular loyalty fades, the Islamic Revolutionary Guard Corps enforces control while rapid currency collapse fractures shared defense into exhausting private survival, though one quiet year cannot prove lasting stability."
+      },
+      {
+        "thinkerId": "albert_hirschman",
+        "domain": "Political economy",
+        "name": "Albert O. Hirschman",
+        "lifespan": "1915–2012",
+        "discipline": "Economics",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/albert_hirschman.jpg",
+        "hook": "When public protest turns lethal, unhappy citizens look for quiet escapes",
+        "whySelected": "After a lethal crackdown whose death toll remains disputed raised the cost of open protest, shopkeepers and families retreated into private survival or emigration, leaving captive neighbors under tighter security rule."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "hannah_arendt",
+      "domain": "Strategy and politics",
+      "name": "Hannah Arendt",
+      "lifespan": "1906–1975",
+      "discipline": "Political Theory",
+      "country": "Germany",
+      "school": "Critical Theory, Sociology & Post-Colonialism",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/hannah_arendt.jpg",
+      "hook": "Brutal force cannot create legitimacy, yet it can silence a country",
+      "whyBlindsided": "Cutting off nationwide internet access destroyed the spaces where bazaar traders and students built collective power, yet twelve months of coercive control without public consent challenges Arendt's assumption of regime fragility."
+    },
+    "watch": {
+      "supports": "Evidence that households and bazaar merchants avoid covert strike appeals even where local communication channels reopen because daily subsistence consumes their time would support Hirschman's shift from public complaint to private survival.",
+      "weakens": "Rapidly renewed strikes across bazaar networks and campuses once external hostilities ease or internet restrictions slip would weaken Arendt's view of broken civic spaces and suggest citizens only suspended protest during wartime danger."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why have nationwide protests stayed quiet after the rial fell from 1.45 million to 3 million per dollar? Ibn Khaldun sees currency collapse eroding shared solidarity as the Islamic Revolutionary Guard Corps rules by coercion. Hirschman traces how lethal force pushes shopkeepers from public complaint toward private survival. Arendt expected force without consent to prove fragile, yet destroying communication channels kept isolated citizens chasing daily necessities rather than rebuilding collective action.",
+    "counterevidence": "Evidence that households and bazaar merchants avoid covert strike appeals even where local communication channels reopen because daily subsistence consumes their time would support Hirschman's shift from public complaint to private survival. Rapidly renewed strikes across bazaar networks and campuses once external hostilities ease or internet restrictions slip would weaken Arendt's view of broken civic spaces and suggest citizens only suspended protest during wartime danger.",
+    "sharedBlindSpot": "All three essays treat the Islamic Revolutionary Guard Corps as a unified coercive shield, omitting how the unresolved war, economic collapse, and the Supreme Leader's assassination might strain loyalty, resources, or succession politics inside the security apparatus itself."
+  },
+  "readings": {
+    "news_5a22b9f64916:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "asabiyyah"
+      ],
+      "headline": "When a ruling power loses voluntary loyalty, it buys control with force",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "In fourteenth-century North Africa, Ibn Khaldun served courts from Tunis to Cairo while plague, tribal invasions, and fiscal crises repeatedly toppled established dynasties. He sought to explain why regimes born from fierce loyalty regularly collapsed into brittle, extractive rule.\n\nIn his history, states rise through mutual sacrifice and tight group solidarity, which he called *asabiyyah*. Once rulers secure central authority, hierarchy and privilege replace that shared bond, and subjects lose the habit of collective defense. Without voluntary allegiance from the broader public, the dynasty must consolidate power within an armed apparatus, ruling by coercion over dispirited subjects focused on private survival.",
+        "When the Iranian rial stood at 1.45 million to the dollar, Tehran's Grand Bazaar merchants still possessed enough shared resolve to pull down their shutters and spark nationwide demonstrations. Twelve months later, the dollar costs roughly 3 million rials, yet the streets remain quiet. Ibn Khaldun's framework explains how deepening hardship and state force can reinforce one another instead of triggering rebellion.\n\nAs a state moves past broad popular *asabiyyah*, it concentrates domestic power inside professionalized armed bodies—here, as the analyst argues, the Islamic Revolutionary Guard Corps. That security response, paired with a nationwide internet blackout and a lethal crackdown whose death toll remains disputed between state figures and rights groups, raises the immediate cost of joint action. Meanwhile, rapid currency decline changes daily incentives for merchants and households alike.\n\nRather than fueling revolt, severe economic strain can fracture mutual defense, pushing families to trade political organizing for daily subsistence. Whether this coercive equilibrium holds indefinitely cannot be known from a single quiet year."
+      ],
+      "stickyNote": "Severe inflation can quiet a protest movement by turning shared political grievances into exhausting private emergencies.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Wartime nationalism offers a competing explanation: an ongoing unresolved war launched by the United States and Israel, alongside the assassination of the Supreme Leader, could deter domestic protest out of fear of foreign intervention or state collapse. Evidence of voluntary public mobilization behind the government, rather than sullen withdrawal into private economic survival, would favor rally-around-the-flag loyalty over coercive exhaustion."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_5a22b9f64916:albert_hirschman": {
+      "thinkerId": "albert_hirschman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "voice",
+        "exit"
+      ],
+      "headline": "When public protest turns lethal, unhappy citizens look for quiet escapes",
+      "textsReferenced": [
+        "Exit, Voice, and Loyalty"
+      ],
+      "reading": [
+        "Working as an economic adviser across Latin America and Nigeria in the mid-twentieth century, Albert Hirschman studied why failing public monopolies such as state railways could deteriorate for years without reform. He noticed that standard economics ignored how ordinary people choose between walking away and speaking up.\n\nWhen a firm or state falters, members have two distinct reactions. They can withdraw from the arrangement, an escape Hirschman called *exit*, or they can stay and try to change an objectionable situation through open complaint and protest, which he called *voice*. When leaving becomes easy—or speaking up becomes prohibitively costly—potential reformers abandon collective pressure for private escape, relieving managers of urgency while leaving captive members trapped in a worsening institution.",
+        "In Iran, small business proprietors and university students initially chose *voice*, demanding an end to austerity and expanded women's rights. Once security services answered with a nationwide internet blackout and a lethal crackdown—leaving thousands dead according to disputed government and rights-group tolls—the personal price of open protest soared.\n\nHirschman originally analyzed consumers switching from public railways to private trucks, where *exit* simply meant buying a rival service. Under an authoritarian security apparatus consolidated by the Islamic Revolutionary Guard Corps, citizens cannot easily shop for another government. Yet the same reaction logic shifts people away from collective repair.\n\nFaced with severe danger in the streets and deepening daily economic hardship, ordinary families and shopkeepers bear the cost by losing public recourse and retreating from political agitation into private survival—or emigration where possible. Those without the means to leave remain captive inside a deteriorating economy, waiting under tighter security rule with fewer allies willing to risk demanding change."
+      ],
+      "stickyNote": "Closing the space for public complaint pushes people toward private escape, leaving captive neighbors with worse institutions.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Organizational decapitation offers a different explanation from individual withdrawal. If the crackdown and communication blackout dismantled the networks linking bazaar merchants, campuses, and provincial organizers, demonstrations could vanish even while citizens still want to protest rather than retreat. Evidence of repeated covert attempts to coordinate strikes that fail strictly from logistical disruption or arrests would favor broken organization over private retreat."
+      },
+      "passageKey": "royal1",
+      "position": 2
+    },
+    "news_5a22b9f64916:hannah_arendt": {
+      "thinkerId": "hannah_arendt",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "collective power",
+        "legitimacy"
+      ],
+      "headline": "Brutal force cannot create legitimacy, yet it can silence a country",
+      "textsReferenced": [
+        "On Violence"
+      ],
+      "reading": [
+        "Writing in the late 1960s amid student uprisings, anti-war marches, and armed state crackdowns across the United States and Europe, Hannah Arendt questioned why governments and revolutionaries alike equated political strength with physical coercion.\n\nIn *On Violence*, she separated physical force from genuine *collective power*, which exists only when people gather, speak, and act in concert. States deploy guns and prisons precisely when public consent evaporates. Force can destroy shared power, she argued, yet an isolated regime relying strictly on coercion grows brittle once citizens refuse to obey.",
+        "Arendt’s separation of force from consent assumes that a state leaning primarily on repression reveals fatal weakness, especially when external shock and internal misery converge. Yet in Iran, the Islamic Revolutionary Guard Corps consolidated domestic control even after a devastating war killed the Supreme Leader and living costs doubled.\n\nAn Arendtian thinker would argue that cutting off nationwide internet access and killing protesters never generated *legitimacy*; it destroyed the shared spaces connecting bazaar traders, campuses, and provincial streets. Without communication channels or safe meeting grounds, ordinary people lose the ability to build *collective power* and bear the full cost of isolation, waiting alone in a collapsing economy while losing the choice to bargain publicly.\n\nStill, the Iranian state’s endurance over twelve turbulent months strains Arendt’s expectation of fragility. When security forces monopolize organized action and citizens spend every waking hour chasing basic necessities, coercion without consent can hold indefinitely."
+      ],
+      "stickyNote": "Destroying the spaces where people coordinate can preserve a regime long after public consent disappears.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Strategic patience during wartime crisis offers a competing explanation to forced atomization. Citizens might consciously suspend street demonstrations to avoid state collapse during an unresolved war, awaiting a safer moment rather than losing the capacity to coordinate. Rapidly resumed strikes once external hostilities subside would favor deliberate restraint over broken civic capacity."
+      },
+      "passageKey": "study25",
+      "position": 3
+    }
+  }
+}
