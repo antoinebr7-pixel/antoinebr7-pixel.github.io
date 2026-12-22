@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_cd08b46b4445",
+    "title": "Mexican Author Arrested After Prosecutors Link Novel to Homicide",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/22/world/americas/mexico-novel-killing-author-arrested.html",
+    "publishedAt": "2026-12-22T19:21:40.000Z",
+    "addedAt": "2026-12-22T20:01:43.905Z",
+    "snippet": "Mexican authorities arrested author Sergio-Jesús Rodríguez, alleging his 2013 novel Expediente Is 34:14 served as a blueprint for a real-world homicide. The case marks a rare legal attempt to hold a writer criminally liable for the violent actions of readers.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "art-and-crime",
+      "region": "latin-america",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "michel_foucault",
+      "karl_popper",
+      "john_stuart_mill"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Mexican Author Arrested After Prosecutors Link Novel to Homicide",
+    "structure": "everyday",
+    "newsSummary": "Mexican authorities arrested author Sergio-Jesús Rodríguez, alleging his 2013 novel Expediente Is 34:14 served as a blueprint for a real-world homicide. The case marks a rare legal attempt to hold a writer criminally liable for the violent actions of readers.",
+    "recommended": [
+      {
+        "thinkerId": "michel_foucault",
+        "domain": "Society and institutions",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "When prosecutors read a novel like a police file.",
+        "whySelected": "By allegedly relabeling a 2013 vampire novel as a homicide blueprint, prosecutors could turn the ordinary habit of reading and writing make-believe violence into auditable criminal evidence."
+      },
+      {
+        "thinkerId": "karl_popper",
+        "domain": "Knowledge and reasoning",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "hook": "A charge that nothing can disprove proves too much",
+        "whySelected": "Unless prosecutors specify what evidence—such as thousands of peaceful readers or zero contact with the killer—would clear Rodríguez, alleging retrospective similarity leans on an unfalsifiable accusation."
+      },
+      {
+        "thinkerId": "john_stuart_mill",
+        "domain": "Ethics and freedom",
+        "name": "John Stuart Mill",
+        "lifespan": "1806–1873",
+        "discipline": "Philosophy",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_stuart_mill.jpg",
+        "hook": "Blaming the writer makes every future page a gamble",
+        "whySelected": "If authorities punish an author years later for an unknown stranger's violent act rather than direct instigation, writers and editors may preemptively trim dark fiction to avoid arrest."
+      }
+    ],
+    "watch": {
+      "supports": "If Mexican publishers begin asking legal counsel to remove violent plot details from crime manuscripts before release, that reaction would favor Mill's warning that remote liability forces preemptive self-censorship.",
+      "weakens": "If court filings reveal direct messages between Rodríguez and the homicide suspect or step-by-step non-public instructions, that evidence would weaken Popper's claim of unfalsifiable pattern-matching and support a testable causal link."
+    },
+    "relationship": "complementary",
+    "disagreement": "How can a thirteen-year-old novel suddenly put its author in jail for an alleged homicide? Foucault shows that when prosecutors relabel fiction as criminal instruction, private imagination becomes public evidence without changing a word. Popper reveals how that reclassification stays insulated: matching scenes are collected backward while peaceful readers cannot disprove blame. Mill traces the cost forward, showing that unfalsifiable liability forces writers to censor stories to suit the least stable stranger.",
+    "counterevidence": "If Mexican publishers begin asking legal counsel to remove violent plot details from crime manuscripts before release, that reaction would favor Mill's warning that remote liability forces preemptive self-censorship. If court filings reveal direct messages between Rodríguez and the homicide suspect or step-by-step non-public instructions, that evidence would weaken Popper's claim of unfalsifiable pattern-matching and support a testable causal link.",
+    "sharedBlindSpot": "All three essays focus on authors, readers, and prosecutorial power while overlooking the homicide victim's family and the institutional pressure on Jalisco investigators to show swift arrests in violent cases."
+  },
+  "readings": {
+    "news_cd08b46b4445:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "classification"
+      ],
+      "headline": "When prosecutors read a novel like a police file.",
+      "textsReferenced": [
+        "The Order of Things"
+      ],
+      "reading": [
+        "In 1960s Paris, Michel Foucault combed through dusty archives of early medicine, grammar, and economics to ask how societies decide which statements count as real knowledge. He wanted to expose the invisible grid that sorts human expression before anyone debates whether a claim is true.\n\nInstitutions rely on tacit rules of *classification* to group words and actions into manageable boxes. When an authority shifts the boundary between harmless fantasy and actionable evidence, it does more than describe the world; it redraws the hidden network governing how ordinary speech is judged.",
+        "Ordinary readers separate a novel from daily life by habit, treating invented violence as make-believe rather than a to-do list. In Jalisco, prosecutors allegedly disrupted that boundary by labeling Sergio-Jesús Rodríguez's 2013 vampire novel a blueprint for a homicide under a charge of glorifying or inciting a crime.\n\nNotice how official *classification* alters an everyday habit without changing a single printed word. Whether courts uphold the charge remains uncertain, and reporting does not establish whether the book influenced the killing. Yet once prosecutors place a decade-old story inside the legal bucket of criminal instruction, reading and writing cease to be purely imaginative routines.\n\nSuppose a mystery fan buys a thriller or shares a dark passage online. Under this sorting rule, an ordinary reading habit can later be audited as exposure to criminal training, turning private entertainment into potential evidence."
+      ],
+      "stickyNote": "Official labels rarely just describe our habits; they decide when private imagination starts counting as public evidence.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "This charge could represent an isolated prosecutorial overreach rather than a durable shift in institutional sorting. If local investigators simply grasped for a sensational headline during a difficult homicide inquiry, and Mexican judges quickly dismiss the indictment under existing legal standards, the everyday boundary between fiction and criminal conduct remains intact."
+      },
+      "passageKey": "q7",
+      "position": 1
+    },
+    "news_cd08b46b4445:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "falsifiability",
+        "immunizing stratagem"
+      ],
+      "headline": "A charge that nothing can disprove proves too much",
+      "textsReferenced": [
+        "Conjectures and Refutations"
+      ],
+      "reading": [
+        "In interwar Vienna, Karl Popper watched rival doctrines about history and human nature claim credit for every headline, while physicists risked public defeat during the 1919 solar eclipse test.\n\nHe realized that accumulating matching examples rarely proves an explanation, because determined interpreters can spot confirmation almost anywhere. A genuine empirical claim must specify what observable evidence would defeat it, a test of *falsifiability*. When speakers instead stretch an accusation so that contrary facts cannot overturn it, they rely on an *immunizing stratagem* rather than testable proof.",
+        "Prosecutors allege that a thirteen-year-old novel served as a blueprint for a recent homicide, arresting its author for inciting or glorifying a crime. That accusation relies on a quiet leap from textual resemblance to causal blame.\n\nIn science, falsifiability judges whether a general theory risks refutation; in a courtroom, prosecutors judge a single act, yet the evidentiary trap runs parallel. Resemblances between a murder scene and printed scenes are easy to collect backward after violence occurs. Unless the prosecution specifies what evidence would clear the writer—such as thousands of peaceful readers over thirteen years, or no direct contact with the killer—the charge leans on an immunizing stratagem.\n\nPeaceful readers get waved away while one violent reader becomes proof.\n\nOnce retrospective similarity counts as causation without a clear disproof test, any vivid fiction risks becoming evidence after a crime."
+      ],
+      "stickyNote": "Collecting eerie similarities after a tragedy is easy; naming the evidence that would clear the accused is the real test.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Investigators might not rely on loose narrative similarity at all. If unreleased case files show direct communication between the author and the suspect, or unique non-public instructions copied step by step from the book to execute the killing, the prosecution's causal claim would rest on concrete, testable evidence rather than unfalsifiable pattern-matching."
+      },
+      "passageKey": "q10",
+      "position": 2
+    },
+    "news_cd08b46b4445:john_stuart_mill": {
+      "thinkerId": "john_stuart_mill",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "harm principle"
+      ],
+      "headline": "Blaming the writer makes every future page a gamble",
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "reading": [
+        "In Victorian Britain, rising newspaper circulation and moral reform campaigns worried John Stuart Mill. Courts and respectable neighbors alike tried to police which unconventional ideas could circulate in public.\n\nMill drew a sharp line in *On Liberty*: law and society may coerce someone only to prevent direct harm to others, a limit known as the *harm principle*. Expressing a dark or shocking idea in print differs from urging an immediate attack before a volatile crowd. When authorities stretch harm to cover how any stranger might later react to a book, personal sovereignty over the mind disappears.",
+        "Sergio-Jesús Rodríguez sits under criminal accusation in Jalisco, paying directly with his freedom and legal defense years after publishing *Expediente Is 34:14*. By treating a published novel as incitement because an alleged killer later mirrored or drew from it, prosecutors shift the legal cost of a murder onto a third party who never controlled the suspect.\n\nUnder the harm principle, liability tracks direct, foreseeable instigation rather than remote inspiration. Once criminal guilt can arrive years after publication based on a stranger's violent reading, every living writer and publisher loses a vital choice. Suppose a crime novelist or editor weighs a manuscript depicting a kidnapping; unable to screen every future reader, they must either trim dark plots in advance or risk arrest.\n\nReaders lose too, left only with stories safe enough for the least stable person in the audience."
+      ],
+      "stickyNote": "When authors answer for unknown readers, culture shrinks to whatever cannot be misused.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Even under Mill's rule, expression loses protection when circumstances turn words into a direct trigger for violence—like denouncing a merchant as a starver right outside his home before a furious mob. If prosecutors later show the novel functioned as deliberate, actionable instruction aimed at an identifiable target rather than bleak fiction, restricting it would target direct incitement instead of remote literary influence."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}

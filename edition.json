@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T11:58:26.847Z",
+  "generatedAt": "2026-12-22T20:01:43.905Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 1,
-  "totalStories": 181,
+  "lastRefreshAdded": 3,
+  "totalStories": 184,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,15 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "sun_tzu",
+    "john_maynard_keynes",
+    "michel_serres",
+    "michel_foucault",
+    "karl_popper",
+    "john_stuart_mill",
+    "clifford_geertz",
+    "friedrich_hayek",
+    "jane_jacobs",
     "aristotle",
     "mary_douglas",
     "thomas_aquinas",
@@ -22,12 +31,10 @@
     "ibn_khaldun",
     "albert_hirschman",
     "hannah_arendt",
-    "karl_popper",
     "joseph_schumpeter",
     "marcel_mauss",
     "ludwig_wittgenstein",
     "thomas_hobbes",
-    "michel_foucault",
     "carl_jung",
     "david_hume",
     "james_c_scott",
@@ -43,28 +50,21 @@
     "simone_weil",
     "niccolo_machiavelli",
     "augustine",
-    "clifford_geertz",
     "max_weber",
     "gilles_deleuze",
     "rene_descartes",
     "john_locke",
     "thomas_schelling",
     "bronislaw_malinowski",
-    "sun_tzu",
     "peter_sloterdijk",
-    "jane_jacobs",
     "stanley_milgram",
     "laozi",
     "thomas_malthus",
-    "john_stuart_mill",
-    "michel_serres",
     "marshall_mcluhan",
     "daniel_kahneman",
     "adam_smith",
     "ester_boserup",
     "carl_von_clausewitz",
-    "friedrich_hayek",
-    "john_maynard_keynes",
     "nagarjuna",
     "plato",
     "john_rawls",
@@ -74,6 +74,111 @@
     "marcus_aurelius"
   ],
   "thinkerStoryMap": {
+    "sun_tzu": [
+      "news_aaeff3489c01",
+      "news_839037381cdf"
+    ],
+    "john_maynard_keynes": [
+      "news_aaeff3489c01",
+      "news_1c3b2d69c72f",
+      "news_2ca5f4a211e6"
+    ],
+    "michel_serres": [
+      "news_aaeff3489c01",
+      "news_fe541884152b",
+      "news_6a70e6fd2eeb"
+    ],
+    "michel_foucault": [
+      "news_cd08b46b4445",
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "karl_popper": [
+      "news_cd08b46b4445",
+      "news_c226af966fa2",
+      "news_b95d23b86cd5",
+      "news_ea391c4edbe5",
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "john_stuart_mill": [
+      "news_cd08b46b4445",
+      "news_bca29f4c702f",
+      "news_6a70e6fd2eeb",
+      "news_265688612e7d",
+      "news_e2fba54385df",
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "clifford_geertz": [
+      "news_7f89d8d4eade",
+      "news_bef041d93398",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "friedrich_hayek": [
+      "news_7f89d8d4eade",
+      "news_05f461b2e565",
+      "news_e39b10e31a54"
+    ],
+    "jane_jacobs": [
+      "news_7f89d8d4eade",
+      "news_f1a8d9a6aed3"
+    ],
     "aristotle": [
       "news_4970fd73c487",
       "news_ea77a38d589a",
@@ -211,36 +316,6 @@
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
     ],
-    "karl_popper": [
-      "news_c226af966fa2",
-      "news_b95d23b86cd5",
-      "news_ea391c4edbe5",
-      "news_6b076e27d8b9",
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "joseph_schumpeter": [
       "news_c226af966fa2",
       "news_b2ddf19a0b91",
@@ -291,31 +366,6 @@
       "news_f424e1cf7230",
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
-    ],
-    "michel_foucault": [
-      "news_5445b4c2d962",
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "carl_jung": [
       "news_7b4868e1fabf"
@@ -479,17 +529,6 @@
     "augustine": [
       "news_6440325fcbb3"
     ],
-    "clifford_geertz": [
-      "news_bef041d93398",
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
-    ],
     "max_weber": [
       "news_bef041d93398",
       "news_23dfd5a5903c",
@@ -592,18 +631,12 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "sun_tzu": [
-      "news_839037381cdf"
-    ],
     "peter_sloterdijk": [
       "news_f1a8d9a6aed3",
       "news_b50b506ce6da",
       "news_e2fba54385df",
       "news_60e65a36dd50",
       "news_7ec9ad69672d"
-    ],
-    "jane_jacobs": [
-      "news_f1a8d9a6aed3"
     ],
     "stanley_milgram": [
       "news_fa053249b66f"
@@ -624,22 +657,6 @@
     ],
     "thomas_malthus": [
       "news_bca29f4c702f"
-    ],
-    "john_stuart_mill": [
-      "news_bca29f4c702f",
-      "news_6a70e6fd2eeb",
-      "news_265688612e7d",
-      "news_e2fba54385df",
-      "news_8067c6c3f340",
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
-    "michel_serres": [
-      "news_fe541884152b",
-      "news_6a70e6fd2eeb"
     ],
     "marshall_mcluhan": [
       "news_81582fa7ba10",
@@ -669,14 +686,6 @@
       "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_73271f95b5f9"
-    ],
-    "friedrich_hayek": [
-      "news_05f461b2e565",
-      "news_e39b10e31a54"
-    ],
-    "john_maynard_keynes": [
-      "news_1c3b2d69c72f",
-      "news_2ca5f4a211e6"
     ],
     "nagarjuna": [
       "news_747527e5b3eb",
@@ -737,6 +746,87 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_aaeff3489c01",
+      "title": "Bombardier Lowers 2026 Delivery and Revenue Forecasts Following Labor Disruptions",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/business/earnings/bombardier-trims-2026-delivery-revenue-forecasts-after-labor-delays-10ca0e75?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-22T12:47:00.000Z",
+      "addedAt": "2026-12-22T20:01:43.905Z",
+      "snippet": "Bombardier reduced its 2026 aircraft delivery and revenue targets after labor disputes at Montreal-area plants caused production bottlenecks. While a five-year contract was ratified, the refusal of overtime during peak season delayed the delivery of 7 to 11 Challenger jets until 2027.",
+      "category": "Economy",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "labor-disruptions",
+        "region": "other-americas",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "sun_tzu",
+        "john_maynard_keynes",
+        "michel_serres"
+      ]
+    },
+    {
+      "id": "news_cd08b46b4445",
+      "title": "Mexican Author Arrested After Prosecutors Link Novel to Homicide",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/22/world/americas/mexico-novel-killing-author-arrested.html",
+      "publishedAt": "2026-12-22T19:21:40.000Z",
+      "addedAt": "2026-12-22T20:01:43.905Z",
+      "snippet": "Mexican authorities arrested author Sergio-Jesús Rodríguez, alleging his 2013 novel Expediente Is 34:14 served as a blueprint for a real-world homicide. The case marks a rare legal attempt to hold a writer criminally liable for the violent actions of readers.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "art-and-crime",
+        "region": "latin-america",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "michel_foucault",
+        "karl_popper",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_7f89d8d4eade",
+      "title": "The Historical Origins of England's Green Belt Policy",
+      "source": "Works in Progress",
+      "url": "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
+      "publishedAt": "2026-12-21T12:29:50.000Z",
+      "addedAt": "2026-12-22T20:01:43.905Z",
+      "snippet": "England implemented restrictive green belts around sixteen major cities in the 1950s, effectively halting urban expansion. This policy persists despite comparable population densities in other European nations that have allowed their cities to grow significantly since 1945.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "urban-planning",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "clifford_geertz",
+        "friedrich_hayek",
+        "jane_jacobs"
+      ]
+    },
     {
       "id": "news_4970fd73c487",
       "title": "Why cleaning human waste in Pakistan is a question of caste",
@@ -3948,486 +4038,6 @@
   ],
   "editorialBudget": {
     "pending": {
-      "news_52d27469e693": {
-        "expires": 1797941456032,
-        "fingerprint": "1e5f148dd83fe6416019b34e8495e7c252c2f0916b460650e6f64525f02cec63",
-        "route": {
-          "englishTitle": "The Operational Challenges of Number 10 North",
-          "newsSummary": "The UK government established a regional office at Number 10 North to decentralize administrative functions and improve local policy coordination. This expansion has fostered working familiarity with regional leadership but faces ongoing questions regarding staffing levels and long-term governance objectives.",
-          "tension": "How can a central government office maintain regional relevance without becoming either a hollow symbolic gesture or a source of friction for local authorities?",
-          "candidates": [
-            {
-              "id": "alexis_de_tocqueville",
-              "role": "recommended",
-              "hook": "Voluntary associations teach coordination without central officials",
-              "reason": "Tocqueville argues that local civic life thrives when citizens manage affairs independently; a central office risks stifling this by replacing local initiative with administrative dependency.",
-              "steps": [
-                1
-              ],
-              "human": true,
-              "mechanism": 85,
-              "specificity": 80,
-              "originality": 75,
-              "contrast": 70
-            },
-            {
-              "id": "james_c_scott",
-              "role": "recommended",
-              "hook": "Official measures often erase local practical knowledge",
-              "reason": "Scott explains that central planners often fail because they lack the specific, uncodified knowledge held by local actors, leading to rigid policies that ignore regional realities.",
-              "steps": [
-                3
-              ],
-              "human": true,
-              "mechanism": 90,
-              "specificity": 85,
-              "originality": 80,
-              "contrast": 85
-            },
-            {
-              "id": "niccolo_machiavelli",
-              "role": "recommended",
-              "hook": "Leaders fail when character remains fixed while circumstances shift",
-              "reason": "Machiavelli suggests that central authorities must adapt their tactics to the specific local environment (fortuna) rather than applying a uniform, rigid strategy across all regions.",
-              "steps": [
-                2
-              ],
-              "human": false,
-              "mechanism": 75,
-              "specificity": 70,
-              "originality": 65,
-              "contrast": 60
-            },
-            {
-              "id": "friedrich_hayek",
-              "role": "blindsided",
-              "hook": "Dispersed knowledge is superior to centralized planning",
-              "reason": "Hayek assumes that central planners cannot aggregate the dispersed, local knowledge necessary for effective governance, challenging the premise that a regional office can successfully coordinate policy from a central mandate.",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "mechanism": 80,
-              "specificity": 75,
-              "originality": 70,
-              "contrast": 65
-            },
-            {
-              "id": "max_weber",
-              "role": "recommended",
-              "hook": "Bureaucratic rationalization replaces substantive human ends",
-              "reason": "Weber warns that administrative expansion often prioritizes procedural metrics over actual regional needs, creating a steel-hard casing that limits genuine local responsiveness.",
-              "steps": [
-                1
-              ],
-              "human": false,
-              "mechanism": 85,
-              "specificity": 70,
-              "originality": 75,
-              "contrast": 80
-            },
-            {
-              "id": "clifford_geertz",
-              "role": "recommended",
-              "hook": "Thick description reveals local codes behind visible acts",
-              "reason": "Geertz highlights that political pageantry and office openings are often symbolic; without understanding the local cultural context, central actors misread the signals of regional authorities.",
-              "steps": [
-                2
-              ],
-              "human": true,
-              "mechanism": 80,
-              "specificity": 90,
-              "originality": 85,
-              "contrast": 75
-            },
-            {
-              "id": "albert_hirschman",
-              "role": "recommended",
-              "hook": "Voice and exit shape institutional repair",
-              "reason": "Hirschman suggests that if regional leaders like Burnham have no real voice in central decisions, they may eventually exit the collaborative framework, leaving the office isolated.",
-              "steps": [
-                2
-              ],
-              "human": true,
-              "mechanism": 75,
-              "specificity": 80,
-              "originality": 70,
-              "contrast": 65
-            },
-            {
-              "id": "michel_foucault",
-              "role": "recommended",
-              "hook": "Continuous visibility trains subjects to police themselves",
-              "reason": "Foucault observes that administrative presence often functions as a form of surveillance, training regional actors to align with central norms rather than exercising genuine autonomy.",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "mechanism": 80,
-              "specificity": 75,
-              "originality": 85,
-              "contrast": 70
-            },
-            {
-              "id": "confucius",
-              "role": "recommended",
-              "hook": "Titles must correspond to real responsibilities",
-              "reason": "Confucius argues that when official titles like Number 10 North do not correspond to actual power or responsibility, public trust collapses and governance becomes ineffective.",
-              "steps": [
-                1
-              ],
-              "human": true,
-              "mechanism": 70,
-              "specificity": 65,
-              "originality": 80,
-              "contrast": 75
-            },
-            {
-              "id": "jane_jacobs",
-              "steps": [
-                1,
-                2,
-                3
-              ],
-              "human": true,
-              "hook": "Eyes on the street",
-              "reason": "The office relies on informal proximity to Burnham to build trust, mirroring how Jacobs describes local order emerging from casual, repeated encounters rather than top-down mandates.",
-              "mechanism": "Proximity-based trust",
-              "specificity": 85,
-              "originality": 75,
-              "contrast": 60,
-              "role": "recommended"
-            },
-            {
-              "id": "david_hume",
-              "steps": [
-                1,
-                3
-              ],
-              "human": false,
-              "hook": "Custom vs. proof",
-              "reason": "The government assumes regional expansion will yield better governance, but Hume warns that past constant conjunction does not guarantee future success in new, untested administrative environments.",
-              "mechanism": "Inductive fallacy",
-              "specificity": 70,
-              "originality": 80,
-              "contrast": 65,
-              "role": "recommended"
-            },
-            {
-              "id": "sun_tzu",
-              "steps": [
-                2,
-                3
-              ],
-              "human": false,
-              "hook": "Mechanical imitation",
-              "reason": "The office risks becoming a symbolic gesture if it merely replicates central functions without adapting to the specific regional conditions of Manchester, rendering the strategy ineffective.",
-              "mechanism": "Strategic adaptation",
-              "specificity": 90,
-              "originality": 70,
-              "contrast": 85,
-              "role": "recommended"
-            },
-            {
-              "id": "aristotle",
-              "steps": [
-                1,
-                2
-              ],
-              "human": true,
-              "hook": "Habituated practice",
-              "reason": "The success of Number 10 North depends on whether staff develop phronesis through local interaction rather than relying on rigid formulas imported from London.",
-              "mechanism": "Habituated discernment",
-              "specificity": 75,
-              "originality": 65,
-              "contrast": 70,
-              "role": "recommended"
-            },
-            {
-              "id": "ludwig_wittgenstein",
-              "steps": [
-                2,
-                3
-              ],
-              "human": false,
-              "hook": "Language games",
-              "reason": "Central government and local Manchester leadership may use terms like 'devolution' while playing different language games, leading to persistent conceptual bottlenecks.",
-              "mechanism": "Incompatible rule-following",
-              "specificity": 80,
-              "originality": 85,
-              "contrast": 75,
-              "role": "recommended"
-            },
-            {
-              "id": "jean_jacques_rousseau",
-              "steps": [
-                1,
-                3
-              ],
-              "human": false,
-              "hook": "Outsourced agency",
-              "reason": "Rousseau warns that if regional governance is merely a branch of central power, it risks becoming a facade that masks the lack of genuine local political agency.",
-              "mechanism": "Representation decay",
-              "specificity": 70,
-              "originality": 75,
-              "contrast": 80,
-              "role": "recommended"
-            },
-            {
-              "id": "stanley_milgram",
-              "steps": [
-                1,
-                2
-              ],
-              "human": true,
-              "hook": "Proximity to authority",
-              "reason": "The physical presence of Number 10 staff in Manchester changes the psychological distance between the governed and the central authority, potentially altering compliance and cooperation.",
-              "mechanism": "Proximity-based obedience",
-              "specificity": 85,
-              "originality": 90,
-              "contrast": 70,
-              "role": "recommended"
-            },
-            {
-              "id": "claude_levi_strauss",
-              "steps": [
-                2,
-                3
-              ],
-              "human": false,
-              "hook": "Symbolic resolution",
-              "reason": "The office may function as a 'myth' that provides an imaginary symbolic resolution to the real economic contradiction between central control and regional autonomy.",
-              "mechanism": "Symbolic bricolage",
-              "specificity": 65,
-              "originality": 95,
-              "contrast": 60,
-              "role": "recommended"
-            },
-            {
-              "id": "william_james",
-              "steps": [
-                1,
-                3
-              ],
-              "human": true,
-              "hook": "Practical difference",
-              "reason": "James would ask what concrete difference the office makes in the daily lives of Manchester residents, stripping away political rhetoric to find the actual operational impact.",
-              "mechanism": "Pragmatic verification",
-              "specificity": 80,
-              "originality": 70,
-              "contrast": 85,
-              "role": "recommended"
-            }
-          ],
-          "structure": "chain",
-          "questions": [
-            "What specific administrative incentives prompted the UK government to establish a physical presence in Manchester?",
-            "How has the local leadership under Andy Burnham reacted to the presence of a central government office in their jurisdiction?",
-            "What staffing or conceptual bottlenecks currently prevent this regional office from achieving its intended governance goals?"
-          ]
-        },
-        "pool": [
-          {
-            "id": "alexis_de_tocqueville",
-            "role": "recommended",
-            "hook": "Voluntary associations teach coordination without central officials",
-            "reason": "Tocqueville argues that local civic life thrives when citizens manage affairs independently; a central office risks stifling this by replacing local initiative with administrative dependency.",
-            "steps": [
-              1
-            ],
-            "human": true,
-            "mechanism": 85,
-            "specificity": 80,
-            "originality": 75,
-            "contrast": 70,
-            "rank": 80.25,
-            "underused": true
-          },
-          {
-            "id": "james_c_scott",
-            "role": "recommended",
-            "hook": "Official measures often erase local practical knowledge",
-            "reason": "Scott explains that central planners often fail because they lack the specific, uncodified knowledge held by local actors, leading to rigid policies that ignore regional realities.",
-            "steps": [
-              3
-            ],
-            "human": true,
-            "mechanism": 90,
-            "specificity": 85,
-            "originality": 80,
-            "contrast": 85,
-            "rank": 78.6590909090909,
-            "underused": false
-          },
-          {
-            "id": "clifford_geertz",
-            "role": "recommended",
-            "hook": "Thick description reveals local codes behind visible acts",
-            "reason": "Geertz highlights that political pageantry and office openings are often symbolic; without understanding the local cultural context, central actors misread the signals of regional authorities.",
-            "steps": [
-              2
-            ],
-            "human": true,
-            "mechanism": 80,
-            "specificity": 90,
-            "originality": 85,
-            "contrast": 75,
-            "rank": 77.25,
-            "underused": true
-          },
-          {
-            "id": "max_weber",
-            "role": "recommended",
-            "hook": "Bureaucratic rationalization replaces substantive human ends",
-            "reason": "Weber warns that administrative expansion often prioritizes procedural metrics over actual regional needs, creating a steel-hard casing that limits genuine local responsiveness.",
-            "steps": [
-              1
-            ],
-            "human": false,
-            "mechanism": 85,
-            "specificity": 70,
-            "originality": 75,
-            "contrast": 80,
-            "rank": 74.6590909090909,
-            "underused": false
-          },
-          {
-            "id": "michel_foucault",
-            "role": "recommended",
-            "hook": "Continuous visibility trains subjects to police themselves",
-            "reason": "Foucault observes that administrative presence often functions as a form of surveillance, training regional actors to align with central norms rather than exercising genuine autonomy.",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "mechanism": 80,
-            "specificity": 75,
-            "originality": 85,
-            "contrast": 70,
-            "rank": 74.125,
-            "underused": false
-          },
-          {
-            "id": "friedrich_hayek",
-            "role": "blindsided",
-            "hook": "Dispersed knowledge is superior to centralized planning",
-            "reason": "Hayek assumes that central planners cannot aggregate the dispersed, local knowledge necessary for effective governance, challenging the premise that a regional office can successfully coordinate policy from a central mandate.",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "mechanism": 80,
-            "specificity": 75,
-            "originality": 70,
-            "contrast": 65,
-            "rank": 74.08333333333333,
-            "underused": true
-          },
-          {
-            "id": "albert_hirschman",
-            "role": "recommended",
-            "hook": "Voice and exit shape institutional repair",
-            "reason": "Hirschman suggests that if regional leaders like Burnham have no real voice in central decisions, they may eventually exit the collaborative framework, leaving the office isolated.",
-            "steps": [
-              2
-            ],
-            "human": true,
-            "mechanism": 75,
-            "specificity": 80,
-            "originality": 70,
-            "contrast": 65,
-            "rank": 71.11111111111111,
-            "underused": false
-          },
-          {
-            "id": "niccolo_machiavelli",
-            "role": "recommended",
-            "hook": "Leaders fail when character remains fixed while circumstances shift",
-            "reason": "Machiavelli suggests that central authorities must adapt their tactics to the specific local environment (fortuna) rather than applying a uniform, rigid strategy across all regions.",
-            "steps": [
-              2
-            ],
-            "human": false,
-            "mechanism": 75,
-            "specificity": 70,
-            "originality": 65,
-            "contrast": 60,
-            "rank": 63.80555555555556,
-            "underused": false
-          }
-        ],
-        "approved": {
-          "alexis_de_tocqueville": {
-            "thinkerId": "alexis_de_tocqueville",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "civil association"
-            ],
-            "headline": "Moving the desk north does not hand over the pen",
-            "textsReferenced": [
-              "Democracy in America"
-            ],
-            "reading": [
-              "Touring the young United States in the 1830s, French magistrate Alexis de Tocqueville came from a country where Paris Ministries directed roads, schools, and local parish budgets. He wanted to understand how a sprawling democratic society avoided paralysis without an aristocracy or an omnipresent bureaucracy.\n\nHe observed that citizens routinely solved shared problems themselves—building schools, organizing festivals, or founding hospitals—before calling on officials. Through *civil association*, ordinary people acquire the habit of coordinating and taking responsibility together. When a central administration steps in to manage local tasks directly, even with benevolent aims, it weakens the incentive for residents to organize on their own.",
-              "Establishing a Number 10 outpost in Manchester creates an incentive to confuse physical proximity with genuine local self-government. While the office focuses on devolution and builds working familiarity with regional leadership under Andy Burnham, moving central staff northward alters who sits in the room without necessarily changing who holds authority.\n\nIn Tocqueville's analysis of *civil association*, independent competence grows only when local actors bear the cost and responsibility of their own choices. Suppose a regional business coalition or municipal body wants to launch a transit or training scheme: if a Downing Street desk sits nearby to coordinate policy, local leaders gain an opportunity to lobby central officials early, while local civic groups can lose the incentive to solve disputes independently and instead wait for ministerial sign-off.\n\nThe reported conceptual and staffing challenges around the Manchester operation point to this tension. Until the central government decides whether its northern staff exist to hand over power or to supervise it more closely, local institutions risk trading independent initiative for smoother access to Whitehall."
-            ],
-            "stickyNote": "Relocating central officials closer to a city can make lobbying easier while leaving local self-government untouched.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Centralized presence does not always crowd out local initiative; sometimes regional leaders lack the fiscal or legal authority to act until central ministries coordinate with them. If the Manchester outpost primarily clears bureaucratic delays so elected regional mayors can execute locally designed plans, closer contact with Downing Street would strengthen regional autonomy rather than induce dependency."
-            },
-            "passageKey": "study37",
-            "position": 1
-          },
-          "albert_hirschman": {
-            "thinkerId": "albert_hirschman",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "exit",
-              "voice"
-            ],
-            "headline": "Proximity invites complaints until walking away costs less",
-            "textsReferenced": [
-              "Exit, Voice, and Loyalty"
-            ],
-            "reading": [
-              "Working as a development economist in the late 1960s, Albert Hirschman studied why declining public services like state railways sometimes failed to recover even when competitors existed.\n\nHe observed that dissatisfied members or partners face two main ways to respond to poorly functioning organizations. They can walk away to seek alternatives, a choice he called *exit*, or stay to press leaders for internal change, which he termed *voice*. Loyalty or shared commitment temporarily delays departure, steering frustrated insiders toward speaking up.\n\nYet complaining requires time and patience, and people abandon that effort once they doubt managers can or will repair the institution.",
-              "Building working familiarity between Number 10 North and Andy Burnham’s regional leadership lowers the daily friction of speaking up. For regional mayors and their voters, an accessible Manchester outpost offers an immediate opportunity to exercise voice over devolution rather than shouting toward distant London ministries.\n\nThat cooperative reaction holds only while local leaders believe the outpost can actually shift central policy. Because the operation still faces unresolved staffing and conceptual challenges, regional officials pay the cost of waiting in meetings with staff who may lack clear mandates. If local proposals stall inside an understaffed office, familiarity turns from an asset into a dead end.\n\nRegional leaders cannot secede from national law, so their eventual exit would look political rather than physical: withdrawing from joint initiatives, campaigning publicly against Downing Street, and leaving central staff isolated in Manchester while residents wait longer for coordinated services."
-            ],
-            "stickyNote": "Easy access encourages partners to speak up, yet unanswered complaints eventually turn familiarity into public defection.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Regional leaders cannot truly walk away from the central state in a centralized system like the United Kingdom's, where funding and statutory powers depend on Westminster. If Burnham lacks viable alternatives outside Downing Street's approval, even an understaffed Manchester office could keep regional officials locked in negotiations indefinitely rather than triggering political withdrawal."
-            },
-            "passageKey": "royal1",
-            "position": 2
-          },
-          "james_c_scott": {
-            "thinkerId": "james_c_scott",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "legible formats"
-            ],
-            "headline": "Can an outpost translate a city into central memos?",
-            "textsReferenced": [
-              "Seeing Like a State"
-            ],
-            "reading": [
-              "Writing in the late twentieth century after decades of grandiose modernization projects had faltered across Europe, Asia, and Africa, James C. Scott examined why ambitious central states repeatedly misread the societies they governed.\n\nGovernments cannot tax, regulate, or plan what they cannot count and classify. To govern from afar, officials compress messy local practices into standardized categories, creating *legibility* at the center. Like a map that highlights roads while omitting alleys and soil differences, administrative simplification makes distant territory readable to ministries—yet strips away the practical know-how people rely on to solve problems on the ground.",
-              "Staffing and conceptual challenges inside Number 10 North point to a translation bottleneck rather than a simple shortage of desks. Even when central officials work in Manchester and gain everyday familiarity with regional leadership around devolution, their memos must still travel back into Whitehall's standardized categories.\n\nTo win central sign-off, an outpost must turn local texture into legible formats: uniform metrics, departmental briefs, and national policy templates. If the office lacks clarity about its purpose or enough seasoned staff to bridge both worlds, someone pays in time and lost nuance. Regional officials wait while complex local priorities are trimmed to fit central templates, and civil servants stationed north risk becoming messengers who collect familiarity they cannot convert into usable authority.\n\nPhysical relocation helps a state see closer up, yet the bottleneck persists whenever central decisions still require simplified proof that leaves practical local judgment behind."
-            ],
-            "stickyNote": "Relocating officials closer to the ground helps little if their reports must still fit distant categories.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "The Manchester office's difficulties could reflect ordinary startup friction rather than a deeper mismatch in how states process local knowledge. If clearer remits and fuller staffing swiftly allow officials to turn informal regional insights into bespoke devolution deals, the bottleneck would stem from temporary underinvestment rather than standardized central templates."
-            },
-            "passageKey": "q2",
-            "position": 3
-          }
-        },
-        "rejectedIds": [],
-        "edit": null
-      },
       "news_56e3f77c9bc7": {
         "expires": 1797983538325,
         "fingerprint": "c585f8d9db1ebd9621199c5fc8a76b23aebdaf483cae4f79a972ec9699ccf056",
@@ -5480,65 +5090,131 @@
         "rejectedIds": [],
         "edit": null
       },
-      "news_7f89d8d4eade": {
-        "expires": 1798027388961,
-        "fingerprint": "1470013633eec9c8ec4836785d21ed345de31cce64b23aab6428a2daaf4bb706",
+      "news_4553785f0bf2": {
+        "expires": 1798056387845,
+        "fingerprint": "b73d3d64203738f99d45fafa32b996a26acb5b5e77a29ab775d93b94aebb2dd0",
         "route": {
-          "englishTitle": "The Historical Origins of England's Green Belt Policy",
-          "newsSummary": "England implemented restrictive green belts around sixteen major cities in the 1950s, effectively halting urban expansion. This policy persists despite comparable population densities in other European nations that have allowed their cities to grow significantly since 1945.",
-          "tension": "The tension lies in whether England's unique urban containment reflects an exceptional cultural love for the countryside or is a path-dependent consequence of 19th-century railway infrastructure that prioritized exclusive suburban enclaves.",
+          "englishTitle": "Le Grand-Bornand: The Beating Heart of the Biathlon Phenomenon",
+          "newsSummary": "Le Grand-Bornand has evolved into a central hub for elite biathlon training and international competition, hosting World Cup events since 2013. The village now faces the challenge of maintaining this status as climate change makes natural snow increasingly scarce.",
+          "tension": "How can a community sustain its identity as a specialized athletic hub when the environmental conditions required for its core activity become unreliable?",
           "candidates": [
             {
-              "id": "james_c_scott",
+              "id": "confucius",
               "role": "recommended",
-              "hook": "Official maps often erase local realities.",
-              "reason": "Scott explains how state simplifications like green belts create legible landscapes that serve administrative ideals while ignoring the organic, adaptive growth patterns seen in other European cities.",
+              "hook": "Ritual and example anchor institutional identity",
+              "reason": "The village maintains its status through the transmission of specialized training and the example set by local champions, which creates a shared sense of purpose (li) that transcends mere economic activity.",
               "steps": [
-                1,
-                2,
-                3
+                1
               ],
-              "human": true,
-              "mechanism": 85,
-              "specificity": 90,
-              "originality": 75,
+              "human": false,
+              "mechanism": 75,
+              "specificity": 60,
+              "originality": 70,
               "contrast": 80
             },
             {
-              "id": "friedrich_hayek",
+              "id": "bronislaw_malinowski",
               "role": "recommended",
-              "hook": "Planners cannot replicate dispersed local knowledge.",
-              "reason": "Hayek argues that centralized urban planning often fails because it cannot account for the shifting, decentralized needs of residents that market-driven expansion would naturally address.",
+              "hook": "Ritual persists where uncertainty is highest",
+              "reason": "The village's intense focus on biathlon functions as a ritualized response to the radical uncertainty of mountain weather, where the community invests in symbolic prestige to manage the risks of their environment.",
               "steps": [
-                2,
+                2
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 70
+            },
+            {
+              "id": "ester_boserup",
+              "role": "blindsided",
+              "hook": "Pressure forces more intensive production methods",
+              "reason": "The assumption that natural conditions dictate agricultural or economic output is challenged by the village's response to snow scarcity; they intensify infrastructure and technical management to force production despite environmental constraints.",
+              "steps": [
                 3
               ],
               "human": false,
               "mechanism": 80,
-              "specificity": 70,
-              "originality": 70,
+              "specificity": 90,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "marcus_aurelius",
+              "role": "recommended",
+              "hook": "Focus on duties within reach",
+              "reason": "Athletes and organizers must separate their deliberate training and event management from the external shocks of climate change, focusing on the duties they can control rather than the weather they cannot.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 50,
+              "originality": 60,
+              "contrast": 75
+            },
+            {
+              "id": "claude_levi_strauss",
+              "role": "recommended",
+              "hook": "Bricolage repurposes fragments for new narratives",
+              "reason": "The village repurposes inherited mountain traditions and symbols of winter sport to construct a new identity as a global hub, effectively using bricolage to solve the contradiction between traditional village life and modern international competition.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 70
+            },
+            {
+              "id": "thomas_malthus",
+              "role": "blindsided",
+              "hook": "Subsistence limits expansion of specialized activity",
+              "reason": "The assumption that population or activity growth is strictly limited by natural subsistence is challenged by the village's ability to artificially sustain its environment, though the long-term cost of this intensification remains a hidden constraint.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 80,
+              "originality": 75,
               "contrast": 85
             },
             {
               "id": "ibn_khaldun",
               "role": "recommended",
-              "hook": "Memory of hardship shapes institutional entitlement.",
-              "reason": "Khaldun suggests that institutions often harden into rigid rituals—like the green belt—long after the original conditions that necessitated them have faded, creating a barrier to new growth.",
+              "hook": "Solidarity fades as affluence replaces sacrifice",
+              "reason": "The village's rise on tight group solidarity (asabiyyah) in training elite athletes may face decline as urban affluence and the need for expensive technical snow-management infrastructure dissolve the original foundational discipline.",
               "steps": [
-                1,
-                3
+                1
               ],
-              "human": true,
-              "mechanism": 75,
-              "specificity": 65,
-              "originality": 85,
-              "contrast": 70
+              "human": false,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 80
             },
             {
-              "id": "mary_douglas",
+              "id": "clifford_geertz",
+              "role": "recommended",
+              "hook": "Spectacle actively constitutes authority",
+              "reason": "The World Cup events are not just sports competitions but spectacles that constitute the village's authority as a hub, where the 'thick description' of the event creates a reality that fans and athletes inhabit.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "karl_popper",
               "role": "blindsided",
-              "hook": "Boundaries define what is considered dirty.",
-              "reason": "Douglas would argue that green belts are not just policy but moral boundaries; the assumption that they are merely economic constraints misses how they function as taboos protecting a specific English identity.",
+              "hook": "Immunizing stratagems hide systemic failure",
+              "reason": "The assumption that the village's success is a repeatable model is challenged by the reality of climate change; the village uses 'immunizing stratagems' like technical snow-making to explain away the failure of natural conditions, avoiding the refutation of their model.",
               "steps": [
                 3
               ],
@@ -5546,234 +5222,148 @@
               "mechanism": 90,
               "specificity": 85,
               "originality": 80,
-              "contrast": 90
-            },
-            {
-              "id": "alexis_de_tocqueville",
-              "role": "recommended",
-              "hook": "Centralized administration survives even after revolutions.",
-              "reason": "Tocqueville highlights how centralized state apparatuses persist and expand their control over land use, regardless of the democratic rhetoric used to justify them.",
-              "steps": [
-                2
-              ],
-              "human": true,
-              "mechanism": 70,
-              "specificity": 60,
-              "originality": 75,
-              "contrast": 65
-            },
-            {
-              "id": "clifford_geertz",
-              "role": "recommended",
-              "hook": "Thick description reveals hidden political signals.",
-              "reason": "Geertz would treat the green belt as a symbolic spectacle that constitutes authority, suggesting that the policy is a performance of Englishness rather than a rational housing strategy.",
-              "steps": [
-                1
-              ],
-              "human": true,
-              "mechanism": 85,
-              "specificity": 80,
-              "originality": 85,
-              "contrast": 75
-            },
-            {
-              "id": "karl_popper",
-              "role": "blindsided",
-              "hook": "Utopian planning avoids critical refutation.",
-              "reason": "Popper would challenge the green belt as a form of utopian social engineering that refuses to be tested against the concrete harm of housing shortages, using the countryside as an immunizing stratagem.",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "mechanism": 95,
-              "specificity": 90,
-              "originality": 85,
               "contrast": 95
             },
             {
-              "id": "albert_hirschman",
-              "role": "recommended",
-              "hook": "Voice is lost when exit is blocked.",
-              "reason": "Hirschman explains that by restricting urban expansion, the state removes the exit option for those seeking affordable housing, forcing them to rely on political voice which may be ignored.",
-              "steps": [
-                2
-              ],
-              "human": true,
-              "mechanism": 80,
-              "specificity": 75,
-              "originality": 70,
-              "contrast": 80
-            },
-            {
-              "id": "ludwig_wittgenstein",
-              "role": "recommended",
-              "hook": "A picture holds us captive.",
-              "reason": "Wittgenstein would point to the starfish railway suburb as a picture that holds English planning captive, preventing citizens from seeing alternative forms of life as valid.",
+              "id": "adam_smith",
               "steps": [
                 1
               ],
               "human": false,
-              "mechanism": 75,
-              "specificity": 70,
-              "originality": 80,
-              "contrast": 75
+              "hook": "Specialization in the Alps",
+              "reason": "The village concentrates resources and training infrastructure to create a comparative advantage in biathlon, mirroring Smith's theory on how specialized labor hubs emerge.",
+              "mechanism": "Concentration of specialized training facilities and recurring event hosting creates a local ecosystem that accelerates athletic development.",
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 65,
+              "role": "recommended"
             },
             {
               "id": "franz_boas",
               "steps": [
-                2
+                1
               ],
               "human": false,
-              "hook": "Historical particularism",
-              "reason": "The author argues that England's unique urban containment is a contingent historical path rather than a universal necessity, mirroring Boas's critique of evolutionary hierarchies.",
-              "mechanism": "Outwardly similar outcomes (urban density) emerge through distinct local historical trajectories.",
-              "specificity": 85,
+              "hook": "Historical particularism of the mountain hub",
+              "reason": "Le Grand-Bornand's status is not a universal inevitability but a result of specific local historical paths and environmental adaptation.",
+              "mechanism": "Historical particularism explains how unique local conditions and institutional choices lead to distinct cultural outcomes rather than following a single evolutionary path.",
+              "specificity": 80,
               "originality": 75,
               "contrast": 80,
               "role": "recommended"
             },
             {
-              "id": "marshall_mcluhan",
+              "id": "vyasa",
               "steps": [
                 1
               ],
               "human": true,
-              "hook": "Infrastructure as medium",
-              "reason": "The 19th-century railway network acted as a medium that physically structured social life, creating the 'starfish' pattern that predated and dictated 1950s policy.",
-              "mechanism": "A medium extends a human faculty (mobility) and changes how the senses (and social expectations) work together.",
-              "specificity": 70,
+              "hook": "The duty of the local athlete",
+              "reason": "Young athletes training in the village must navigate the pressure of their environment, focusing on their craft despite the uncertainty of future snow conditions.",
+              "mechanism": "Detachment from the fruits of work allows athletes to focus on the discipline of training in their home hub regardless of external environmental instability.",
+              "specificity": 75,
               "originality": 85,
               "contrast": 70,
               "role": "recommended"
             },
             {
-              "id": "john_rawls",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "hook": "Basic structure audit",
-              "reason": "Rawlsian analysis suggests that green belts are a 'basic structure' feature that compounds inequality by restricting supply, favoring existing property owners over the landless.",
-              "mechanism": "Justice audits the cumulative basic structure (property law, zoning) rather than isolated market trades.",
-              "specificity": 80,
-              "originality": 70,
-              "contrast": 90,
-              "role": "recommended"
-            },
-            {
               "id": "jean_jacques_rousseau",
               "steps": [
-                3
+                2
               ],
-              "human": true,
-              "hook": "Amour-propre and status",
-              "reason": "The English preference for 'exclusive' railway suburbs reflects a desire for status-based separation, which green belts institutionalize as a civic virtue.",
-              "mechanism": "Social hierarchy inflames amour-propre, turning economic gaps into status-based residential exclusion.",
-              "specificity": 75,
+              "human": false,
+              "hook": "The 'beating heart' as a social construct",
+              "reason": "The village's identity as a 'beating heart' creates a collective pride that distinguishes it from typical mountain villages, potentially masking economic dependencies.",
+              "mechanism": "Amour-propre drives the community to cultivate a unique status, turning the village into a symbolic center that reinforces its own importance.",
+              "specificity": 70,
               "originality": 80,
               "contrast": 75,
               "role": "recommended"
             },
             {
-              "id": "thomas_malthus",
+              "id": "alexis_de_tocqueville",
               "steps": [
                 2
               ],
               "human": false,
-              "hook": "Subsistence vs. containment",
-              "reason": "While Malthus focused on population growth, the green belt acts as an artificial check on urban subsistence, forcing a mismatch between housing supply and demand.",
-              "mechanism": "Expectations about household resources and land availability constrain growth relative to population needs.",
+              "hook": "Associations as the village's engine",
+              "reason": "The village's success relies on voluntary associations and local cooperation to host international events, rather than just top-down state planning.",
+              "mechanism": "Civic associations provide the organizational capacity to manage complex World Cup logistics, fostering a unique community identity.",
+              "specificity": 75,
+              "originality": 65,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "carl_jung",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "hook": "Projecting the 'winter paradise' image",
+              "reason": "The village may project an image of a 'beating heart' to deny the shadow of climate change, projecting the fear of decline onto external factors.",
+              "mechanism": "Integration of the shadow requires acknowledging the vulnerability of the local economy, which is currently obscured by the celebratory identity of the sport.",
               "specificity": 65,
-              "originality": 70,
-              "contrast": 85,
-              "role": "recommended"
-            },
-            {
-              "id": "michel_serres",
-              "steps": [
-                1
-              ],
-              "human": false,
-              "hook": "The parasite of space",
-              "reason": "The green belt acts as a 'parasite' on urban development, where the protected landscape consumes the host city's potential for expansion to maintain a specific aesthetic.",
-              "mechanism": "An interruption (the green belt) forces the system (the city) to reorganize its exchange of space and resources.",
-              "specificity": 60,
               "originality": 90,
-              "contrast": 80,
-              "role": "recommended"
-            },
-            {
-              "id": "jane_jacobs",
-              "steps": [
-                3
-              ],
-              "human": true,
-              "hook": "Eyes on the street",
-              "reason": "Jacobs would argue that by preventing the natural growth of diverse, dense urban neighborhoods, green belts destroy the informal relationships that sustain local safety.",
-              "mechanism": "Different uses bring people onto a street at different times, which is stifled by rigid, low-density containment.",
-              "specificity": 80,
-              "originality": 75,
               "contrast": 85,
-              "role": "recommended"
-            },
-            {
-              "id": "baruch_spinoza",
-              "steps": [
-                1
-              ],
-              "human": true,
-              "hook": "Imitation of affects",
-              "reason": "The 'love of the countryside' is an imitated affect; because the English elite valued the starfish suburb, the broader population adopted this preference as a social norm.",
-              "mechanism": "When we imagine someone like us experiencing an emotion, we come to feel it ourselves, spreading the ideal.",
-              "specificity": 70,
-              "originality": 80,
-              "contrast": 65,
               "role": "recommended"
             },
             {
               "id": "daniel_kahneman",
               "steps": [
-                2
+                3
+              ],
+              "human": false,
+              "hook": "Framing the snow scarcity",
+              "reason": "Athletes and fans frame the lack of snow as a temporary hurdle rather than a permanent loss, affecting their willingness to invest in the venue.",
+              "mechanism": "Cognitive accessibility of past successful events leads stakeholders to underestimate the frequency of future climate-related disruptions.",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "gautama_buddha",
+              "steps": [
+                3
               ],
               "human": true,
-              "hook": "Reference point bias",
-              "reason": "The 1939 urban footprint serves as a psychological reference point; any expansion is framed as a 'loss' of the countryside, despite evidence that other nations expanded without such loss.",
-              "mechanism": "Choices are modeled as gains and losses relative to a reference point rather than absolute utility.",
-              "specificity": 85,
-              "originality": 75,
+              "hook": "The craving for permanent winter",
+              "reason": "The community's attachment to the 'beating heart' status creates suffering as they struggle against the changing reality of the climate.",
+              "mechanism": "Clinging to the identity of a premier winter sports hub makes the inevitable environmental change feel like a personal and collective threat.",
+              "specificity": 70,
+              "originality": 85,
               "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "william_james",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "Practical consequences of belief",
+              "reason": "The belief that the village can remain a hub forces stakeholders to invest in artificial snow, changing the practical reality of the sport.",
+              "mechanism": "Selective attention focuses on the immediate success of the World Cup, ignoring the long-term practical differences caused by environmental degradation.",
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65,
               "role": "recommended"
             }
           ],
           "structure": "culture",
           "questions": [
-            "How did the 19th-century development of exclusive, rail-connected 'starfish' suburbs establish a specific social ideal for English residential life?",
-            "In what ways did the 1950s designation of green belts depart from the growth patterns seen in other European cities with similar population densities?",
-            "How do current expectations for urban housing in England shift when the historical preference for protected, ringed landscapes is treated as a policy choice rather than a reflection of inherent cultural values?"
+            "How has the local tradition of hosting international biathlon events at the Stade Sylvie Becaert transformed the village of Le Grand-Bornand into a primary hub for elite athletic development?",
+            "In what ways does the community's identity as a 'beating heart' of the sport depart from the norm of a typical small mountain village economy?",
+            "How are the expectations of athletes and fans shifting as the reliance on consistent, natural snow conditions becomes increasingly difficult to meet?"
           ]
         },
         "pool": [
           {
             "id": "karl_popper",
             "role": "blindsided",
-            "hook": "Utopian planning avoids critical refutation.",
-            "reason": "Popper would challenge the green belt as a form of utopian social engineering that refuses to be tested against the concrete harm of housing shortages, using the countryside as an immunizing stratagem.",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "mechanism": 95,
-            "specificity": 90,
-            "originality": 85,
-            "contrast": 95,
-            "rank": 86.30555555555556,
-            "underused": false
-          },
-          {
-            "id": "mary_douglas",
-            "role": "blindsided",
-            "hook": "Boundaries define what is considered dirty.",
-            "reason": "Douglas would argue that green belts are not just policy but moral boundaries; the assumption that they are merely economic constraints misses how they function as taboos protecting a specific English identity.",
+            "hook": "Immunizing stratagems hide systemic failure",
+            "reason": "The assumption that the village's success is a repeatable model is challenged by the reality of climate change; the village uses 'immunizing stratagems' like technical snow-making to explain away the failure of natural conditions, avoiding the refutation of their model.",
             "steps": [
               3
             ],
@@ -5781,216 +5371,121 @@
             "mechanism": 90,
             "specificity": 85,
             "originality": 80,
-            "contrast": 90,
-            "rank": 82.91666666666667,
+            "contrast": 95,
+            "rank": 82.27631578947368,
             "underused": false
+          },
+          {
+            "id": "ester_boserup",
+            "role": "blindsided",
+            "hook": "Pressure forces more intensive production methods",
+            "reason": "The assumption that natural conditions dictate agricultural or economic output is challenged by the village's response to snow scarcity; they intensify infrastructure and technical management to force production despite environmental constraints.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 90,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 81.75,
+            "underused": true
           },
           {
             "id": "clifford_geertz",
             "role": "recommended",
-            "hook": "Thick description reveals hidden political signals.",
-            "reason": "Geertz would treat the green belt as a symbolic spectacle that constitutes authority, suggesting that the policy is a performance of Englishness rather than a rational housing strategy.",
-            "steps": [
-              1
-            ],
-            "human": true,
-            "mechanism": 85,
-            "specificity": 80,
-            "originality": 85,
-            "contrast": 75,
-            "rank": 79.75,
-            "underused": false
-          },
-          {
-            "id": "james_c_scott",
-            "role": "recommended",
-            "hook": "Official maps often erase local realities.",
-            "reason": "Scott explains how state simplifications like green belts create legible landscapes that serve administrative ideals while ignoring the organic, adaptive growth patterns seen in other European cities.",
-            "steps": [
-              1,
-              2,
-              3
-            ],
-            "human": true,
-            "mechanism": 85,
-            "specificity": 90,
-            "originality": 75,
-            "contrast": 80,
-            "rank": 79.58333333333333,
-            "underused": false
-          },
-          {
-            "id": "friedrich_hayek",
-            "role": "recommended",
-            "hook": "Planners cannot replicate dispersed local knowledge.",
-            "reason": "Hayek argues that centralized urban planning often fails because it cannot account for the shifting, decentralized needs of residents that market-driven expansion would naturally address.",
-            "steps": [
-              2,
-              3
-            ],
-            "human": false,
-            "mechanism": 80,
-            "specificity": 70,
-            "originality": 70,
-            "contrast": 85,
-            "rank": 74.83333333333333,
-            "underused": true
-          },
-          {
-            "id": "albert_hirschman",
-            "role": "recommended",
-            "hook": "Voice is lost when exit is blocked.",
-            "reason": "Hirschman explains that by restricting urban expansion, the state removes the exit option for those seeking affordable housing, forcing them to rely on political voice which may be ignored.",
+            "hook": "Spectacle actively constitutes authority",
+            "reason": "The World Cup events are not just sports competitions but spectacles that constitute the village's authority as a hub, where the 'thick description' of the event creates a reality that fans and athletes inhabit.",
             "steps": [
               2
             ],
             "human": true,
-            "mechanism": 80,
-            "specificity": 75,
+            "mechanism": 85,
+            "specificity": 80,
             "originality": 70,
-            "contrast": 80,
-            "rank": 73.1590909090909,
+            "contrast": 65,
+            "rank": 76,
             "underused": false
           },
           {
-            "id": "ludwig_wittgenstein",
+            "id": "thomas_malthus",
+            "role": "blindsided",
+            "hook": "Subsistence limits expansion of specialized activity",
+            "reason": "The assumption that population or activity growth is strictly limited by natural subsistence is challenged by the village's ability to artificially sustain its environment, though the long-term cost of this intensification remains a hidden constraint.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 70,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 75.75,
+            "underused": true
+          },
+          {
+            "id": "bronislaw_malinowski",
             "role": "recommended",
-            "hook": "A picture holds us captive.",
-            "reason": "Wittgenstein would point to the starfish railway suburb as a picture that holds English planning captive, preventing citizens from seeing alternative forms of life as valid.",
+            "hook": "Ritual persists where uncertainty is highest",
+            "reason": "The village's intense focus on biathlon functions as a ritualized response to the radical uncertainty of mountain weather, where the community invests in symbolic prestige to manage the risks of their environment.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 80,
+            "contrast": 70,
+            "rank": 75.58333333333333,
+            "underused": false
+          },
+          {
+            "id": "ibn_khaldun",
+            "role": "recommended",
+            "hook": "Solidarity fades as affluence replaces sacrifice",
+            "reason": "The village's rise on tight group solidarity (asabiyyah) in training elite athletes may face decline as urban affluence and the need for expensive technical snow-management infrastructure dissolve the original foundational discipline.",
             "steps": [
               1
             ],
             "human": false,
-            "mechanism": 75,
+            "mechanism": 80,
             "specificity": 70,
-            "originality": 80,
-            "contrast": 75,
-            "rank": 68.66666666666667,
-            "underused": false
-          },
-          {
-            "id": "jane_jacobs",
-            "role": "recommended",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "hook": "The death of urban vitality",
-            "reason": "Jacobs identifies how the artificial containment of cities destroys the informal, organic growth necessary for local order, replacing vibrant urban life with static, exclusionary zones.",
-            "mechanism": 85,
-            "specificity": 90,
             "originality": 75,
-            "contrast": 85,
-            "rank": 84.25
-          },
-          {
-            "id": "thomas_schelling",
-            "role": "recommended",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "hook": "Micro-motives, macro-belts",
-            "reason": "Schelling explains how individual preferences for exclusive, rail-linked neighborhoods aggregate into rigid, city-wide spatial patterns that no single actor intended but all now enforce.",
-            "mechanism": 95,
-            "specificity": 85,
-            "originality": 80,
-            "contrast": 90,
-            "rank": 81.91666666666667
-          },
-          {
-            "id": "max_weber",
-            "role": "recommended",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "hook": "Bureaucratic ossification",
-            "reason": "Weber illustrates how the 1950s administrative designation of green belts transformed a historical preference for railway suburbs into a permanent, self-justifying bureaucratic apparatus.",
-            "mechanism": 90,
-            "specificity": 80,
-            "originality": 70,
             "contrast": 80,
-            "rank": 75.4090909090909
+            "rank": 73,
+            "underused": false
           }
         ],
         "approved": {
-          "clifford_geertz": {
-            "thinkerId": "clifford_geertz",
+          "ibn_khaldun": {
+            "thinkerId": "ibn_khaldun",
             "editorialVersion": "v3",
             "keyConcepts": [
-              "thick description"
+              "group feeling"
             ],
-            "headline": "Zoning laws can freeze an old social club into a national ideal",
+            "headline": "When a village's shared grit turns into a stadium business",
             "textsReferenced": [
-              "The Interpretation of Cultures"
+              "The Muqaddimah"
             ],
             "reading": [
-              "In the 1960s and 1970s, as newly independent nations in Asia and North Africa forged modern institutions out of colonial borders, American social science tried to explain human behavior with universal rules. Clifford Geertz conducted fieldwork in Indonesia and Morocco and pushed back against mechanical models that treated local customs as thin disguises for brute economics.\n\nTo understand an institution, observers must decode the layered local meanings that insiders attach to an action—a method Geertz called *thick description*. A physical contraction of the eyelid is a mere twitch, whereas a deliberate wink relies on a shared social code. People live inside inherited networks of prestige and habit, turning practical arrangements into enduring symbols of how life ought to look.",
-              "Expensive nineteenth-century train fares turned railway towns like Sevenoaks and Guildford into exclusive enclaves, creating a starfish pattern of development where wealthy commuters stepped directly from station communities into open countryside. Under *thick description*, a planning boundary is not just a line on a map; it carries a local code of residential prestige. If the author's historical hypothesis holds, postwar green belts did not arise from a uniquely fierce English love of nature, since dense neighbors like the Netherlands and Belgium treasure their landscapes while letting cities expand.\n\nInstead, 1950s zoning translated a nineteenth-century class privilege into a permanent national convention. When an inherited status marker becomes law, the human trade-off shifts onto newcomers. Incumbent residents near these protected rail corridors keep their unspoiled rural edges, while prospective city dwellers lose the choice of new suburban housing on the urban fringe that smaller, unringed English towns still permit."
+              "In fourteenth-century North Africa, Ibn Khaldun served turbulent courts from Tunis to Cairo while watching desert confederations conquer wealthy cities and then slowly lose their edge.\n\nHe argued that communities rise through tight mutual loyalty forged in shared hardship, a bond he called *group feeling*. Yet success breeds settled comfort and specialized administration. As formal institutions and hired experts replace voluntary sacrifice, the founding solidarity softens.\n\nWhat began as a collective survival habit becomes a managed routine dependent on outside money and machinery.",
+              "Hosting World Cup events at the Stade Sylvie Becaert and positioning for the 2030 Winter Games turns an Alpine training ground into an international showcase. Ibn Khaldun formulated his theory for warring dynasties, where rulers control taxation and military force, whereas a French commune coordinates clubs, tourism boards, and federation budgets without sovereign power. Still, a similar shift in social convention can occur when prestige formalizes local effort.\n\nThe *Frankfurter Allgemeine Zeitung* identifies Le Grand-Bornand as a place where top champions are born and formed, built on tight *group feeling* around a demanding winter craft. Reporting also notes that natural snow is growing scarce. If keeping the circuit alive requires heavy outside investment and specialized venue management rather than abundant village winters, the everyday convention that nurtured local talent could shift.\n\nYoung skiers may encounter an expensive, tightly scheduled performance facility rather than an accessible neighborhood proving ground."
             ],
-            "stickyNote": "Policies often defended as timeless national values are frequently old status arrangements frozen into law.",
+            "stickyNote": "Institutions built by shared local hardship change character once survival depends on formal budgets and managed prestige.",
             "blindsidedNote": {
               "heading": "Where this interpretation could fail",
-              "text": "Local property owners may simply organize to block nearby construction out of pure financial self-interest rather than attachment to an inherited social ideal. That material explanation would carry more weight if historical records showed 1950s officials calculating home-value premiums or infrastructure budgets while ignoring the cultural prestige of nineteenth-century railway towns."
+              "text": "Modern sports federations and municipal venues do not inevitably decay when they professionalize. Unlike fourteenth-century dynasties trapped by fixed agrarian wealth, a specialized athletic hub can use broadcast revenue, sports science, and formal coaching academies to widen youth recruitment rather than erode it. Evidence of rising local club enrollment alongside World Cup expansion would favor institutional durability over Khaldunian decline."
             },
-            "passageKey": "study33",
+            "passageKey": "primary",
             "position": 1
-          },
-          "friedrich_hayek": {
-            "thinkerId": "friedrich_hayek",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "dispersed knowledge",
-              "decentralization"
-            ],
-            "headline": "Fixed borders deafen a city to how people actually want to live",
-            "textsReferenced": [
-              "The Use of Knowledge in Society"
-            ],
-            "reading": [
-              "Writing in 1945 as postwar governments expanded wartime economic controls into peacetime ministries, Friedrich Hayek questioned how any central office could steer an entire economy.\n\nPlanners can gather national statistics, yet those totals erase the fleeting details of specific neighborhoods, shifting needs, and local bottlenecks that only people on the ground notice. Hayek called this scattered, practical awareness *dispersed knowledge*. Because no single committee can collect these changing facts fast enough, societies rely on *decentralization*—letting individuals and firms adjust through local decisions and price signals—to put scattered information to prompt use.",
-              "Freezing London's urban footprint near its 1939 boundary severed the city's spatial growth from *dispersed knowledge*. Across comparably dense countries like Belgium and the Netherlands, postwar cities expanded as households, builders, and municipalities responded piecemeal to changing transport and family needs. Even smaller English towns without green belts grew rings of ordinary suburban subdivisions, showing what decentralized housing choices looked like when permitted.\n\nBy banning construction around sixteen major cities, 1950s planners replaced ongoing local adjustments with a permanent geographic rule. When *decentralization* is blocked at the city edge, land prices cannot trigger new fringe neighborhoods, no matter how sharply jobs, commuting tools, or living preferences change over seven decades. Readers can spot this pattern whenever a fixed physical quota or boundary overrides local price signals: the map stays neat, while evolving demand is diverted into unrestrained smaller towns or squeezed inside the old line."
-            ],
-            "stickyNote": "A permanent boundary treats one decade's map as smarter than seventy years of local adjustments.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Unfettered fringe building can destroy shared open space that individual land buyers do not price into private deals. This collective-goods explanation would carry more weight than an information failure if comparably dense countries like the Netherlands or Switzerland had suffered severe landscape collapse from postwar expansion, or if English planners routinely adjusted green belt lines where scenic value was low."
-            },
-            "passageKey": "study56",
-            "position": 2
-          },
-          "jane_jacobs": {
-            "thinkerId": "jane_jacobs",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "urban diversity"
-            ],
-            "headline": "Can a city belong to everyone when old borders lock out newcomers?",
-            "textsReferenced": [
-              "The Death and Life of Great American Cities"
-            ],
-            "reading": [
-              "In mid-twentieth-century New York, master planners routinely bulldozed tangled working neighborhoods to build orderly towers and parks according to neat diagrams. Writing against that orthodoxy in 1961, Jane Jacobs observed that top-down blueprints consistently misread how living neighborhoods actually adapt and survive.\n\nA healthy settlement accommodates wide *urban diversity* only when residents, builders, and shopkeepers of different means continually reshape its fabric from below. When planning rules lock a city into a narrow blueprint designed by one group, they starve out the unplanned additions that let newcomers find a foothold.",
-              "Unbelted smaller English towns routinely grow outer rings of ordinary suburban subdivisions, much like postwar cities across Cardiff, Dublin, or Madrid. That contrast exposes a quiet habit of thought: treating England's rigid city edges as a natural expression of national taste rather than a malleable rule. If the article's hypothesis holds, nineteenth-century train fares created exclusive railway enclaves, and postwar planners later codified that pattern by sealing city edges against newcomers.\n\nDrawing an unbreakable perimeter stops the messy, incremental building through which cities absorb varied households, workshops, and everyday needs. Instead of evolving through *urban diversity* shaped by successive generations, sixteen major cities must squeeze changing housing expectations inside boundaries drawn decades ago. Once residents see that untouched edge not as shared heritage, but as an old blueprint blocking broader participation in city-making, they can treat urban containment as a policy open to revision rather than an untouchable cultural verdict."
-            ],
-            "stickyNote": "Treating an inherited planning boundary as timeless culture hides the choices that shut newcomers out of shaping a city.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Strict outer containment might actually intensify street-level variety inside the boundary by forcing new homes, offices, and shops onto underused urban plots rather than letting residents scatter into single-use subdivisions. That competing view would hold if England's greenbelted cities steadily added varied infill housing at accessible prices instead of simply rationing space."
-            },
-            "passageKey": "q6",
-            "position": 3
           }
         },
-        "rejectedIds": [
-          "karl_popper"
-        ],
+        "rejectedIds": [],
         "edit": null
       }
     },
     "day": "2026-12-22",
-    "spent": 854474,
+    "spent": 1655357,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
