@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T04:08:04.925Z",
+  "generatedAt": "2026-12-22T11:58:26.847Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 3,
-  "totalStories": 180,
+  "lastRefreshAdded": 1,
+  "totalStories": 181,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,9 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "aristotle",
+    "mary_douglas",
+    "thomas_aquinas",
     "rene_girard",
     "margaret_mead",
     "edgar_morin",
@@ -60,20 +63,57 @@
     "adam_smith",
     "ester_boserup",
     "carl_von_clausewitz",
-    "mary_douglas",
     "friedrich_hayek",
     "john_maynard_keynes",
     "nagarjuna",
     "plato",
-    "thomas_aquinas",
     "john_rawls",
-    "aristotle",
     "baruch_spinoza",
     "frantz_fanon",
     "confucius",
     "marcus_aurelius"
   ],
   "thinkerStoryMap": {
+    "aristotle": [
+      "news_4970fd73c487",
+      "news_ea77a38d589a",
+      "news_b50b506ce6da",
+      "news_7b7997fc05b5",
+      "news_f0e1c23f0868",
+      "news_8ec4b80c545f",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_6f436c663a19",
+      "news_fb3aa901ee9f",
+      "news_ee3d09541a0a",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "mary_douglas": [
+      "news_4970fd73c487",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_265688612e7d",
+      "news_02c2637af5a5"
+    ],
+    "thomas_aquinas": [
+      "news_4970fd73c487",
+      "news_c82eef00548e"
+    ],
     "rene_girard": [
       "news_593ad10a988c",
       "news_024ff453978a",
@@ -630,12 +670,6 @@
       "news_1b1771192c53",
       "news_73271f95b5f9"
     ],
-    "mary_douglas": [
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_265688612e7d",
-      "news_02c2637af5a5"
-    ],
     "friedrich_hayek": [
       "news_05f461b2e565",
       "news_e39b10e31a54"
@@ -654,9 +688,6 @@
       "news_ff1e0c3261ee",
       "news_cc0925ff7d5b"
     ],
-    "thomas_aquinas": [
-      "news_c82eef00548e"
-    ],
     "john_rawls": [
       "news_a0eeaf142823",
       "news_a02ab9a738d3",
@@ -665,34 +696,6 @@
       "news_7d4f04b336b0",
       "news_e4266384f927",
       "news_9b646e5d89c7"
-    ],
-    "aristotle": [
-      "news_ea77a38d589a",
-      "news_b50b506ce6da",
-      "news_7b7997fc05b5",
-      "news_f0e1c23f0868",
-      "news_8ec4b80c545f",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_6f436c663a19",
-      "news_fb3aa901ee9f",
-      "news_ee3d09541a0a",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_a3729b63a68a",
-      "news_380f45a304a0",
-      "news_0f39d9b20719",
-      "news_0f1c0c12bca8",
-      "news_5895115c4745",
-      "news_421a357d538a",
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
     ],
     "baruch_spinoza": [
       "news_70fde036e144",
@@ -734,6 +737,33 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_4970fd73c487",
+      "title": "Why cleaning human waste in Pakistan is a question of caste",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/why-cleaning-human-waste-in-pakistan-is-a-question-of-caste?traffic_source=rss",
+      "publishedAt": "2026-12-22T06:01:05.000Z",
+      "addedAt": "2026-12-22T11:58:26.847Z",
+      "snippet": "Manual sanitation work in Pakistan is disproportionately performed by Christian and Hindu minorities, who face lethal risks from toxic gases without protective gear. This occupational segregation persists as a structural form of discrimination, trapping marginalized groups in hazardous, life-threatening roles.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "caste-system",
+        "region": "asia",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "aristotle",
+        "mary_douglas",
+        "thomas_aquinas"
+      ]
+    },
     {
       "id": "news_593ad10a988c",
       "title": "Social ranking may shape these monkeys' immune response, new study suggests",
@@ -5449,10 +5479,518 @@
         },
         "rejectedIds": [],
         "edit": null
+      },
+      "news_7f89d8d4eade": {
+        "expires": 1798027388961,
+        "fingerprint": "1470013633eec9c8ec4836785d21ed345de31cce64b23aab6428a2daaf4bb706",
+        "route": {
+          "englishTitle": "The Historical Origins of England's Green Belt Policy",
+          "newsSummary": "England implemented restrictive green belts around sixteen major cities in the 1950s, effectively halting urban expansion. This policy persists despite comparable population densities in other European nations that have allowed their cities to grow significantly since 1945.",
+          "tension": "The tension lies in whether England's unique urban containment reflects an exceptional cultural love for the countryside or is a path-dependent consequence of 19th-century railway infrastructure that prioritized exclusive suburban enclaves.",
+          "candidates": [
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "Official maps often erase local realities.",
+              "reason": "Scott explains how state simplifications like green belts create legible landscapes that serve administrative ideals while ignoring the organic, adaptive growth patterns seen in other European cities.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "friedrich_hayek",
+              "role": "recommended",
+              "hook": "Planners cannot replicate dispersed local knowledge.",
+              "reason": "Hayek argues that centralized urban planning often fails because it cannot account for the shifting, decentralized needs of residents that market-driven expansion would naturally address.",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Memory of hardship shapes institutional entitlement.",
+              "reason": "Khaldun suggests that institutions often harden into rigid rituals—like the green belt—long after the original conditions that necessitated them have faded, creating a barrier to new growth.",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 65,
+              "originality": 85,
+              "contrast": 70
+            },
+            {
+              "id": "mary_douglas",
+              "role": "blindsided",
+              "hook": "Boundaries define what is considered dirty.",
+              "reason": "Douglas would argue that green belts are not just policy but moral boundaries; the assumption that they are merely economic constraints misses how they function as taboos protecting a specific English identity.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 90
+            },
+            {
+              "id": "alexis_de_tocqueville",
+              "role": "recommended",
+              "hook": "Centralized administration survives even after revolutions.",
+              "reason": "Tocqueville highlights how centralized state apparatuses persist and expand their control over land use, regardless of the democratic rhetoric used to justify them.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 60,
+              "originality": 75,
+              "contrast": 65
+            },
+            {
+              "id": "clifford_geertz",
+              "role": "recommended",
+              "hook": "Thick description reveals hidden political signals.",
+              "reason": "Geertz would treat the green belt as a symbolic spectacle that constitutes authority, suggesting that the policy is a performance of Englishness rather than a rational housing strategy.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 75
+            },
+            {
+              "id": "karl_popper",
+              "role": "blindsided",
+              "hook": "Utopian planning avoids critical refutation.",
+              "reason": "Popper would challenge the green belt as a form of utopian social engineering that refuses to be tested against the concrete harm of housing shortages, using the countryside as an immunizing stratagem.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 95,
+              "specificity": 90,
+              "originality": 85,
+              "contrast": 95
+            },
+            {
+              "id": "albert_hirschman",
+              "role": "recommended",
+              "hook": "Voice is lost when exit is blocked.",
+              "reason": "Hirschman explains that by restricting urban expansion, the state removes the exit option for those seeking affordable housing, forcing them to rely on political voice which may be ignored.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "ludwig_wittgenstein",
+              "role": "recommended",
+              "hook": "A picture holds us captive.",
+              "reason": "Wittgenstein would point to the starfish railway suburb as a picture that holds English planning captive, preventing citizens from seeing alternative forms of life as valid.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "franz_boas",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "Historical particularism",
+              "reason": "The author argues that England's unique urban containment is a contingent historical path rather than a universal necessity, mirroring Boas's critique of evolutionary hierarchies.",
+              "mechanism": "Outwardly similar outcomes (urban density) emerge through distinct local historical trajectories.",
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "marshall_mcluhan",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "hook": "Infrastructure as medium",
+              "reason": "The 19th-century railway network acted as a medium that physically structured social life, creating the 'starfish' pattern that predated and dictated 1950s policy.",
+              "mechanism": "A medium extends a human faculty (mobility) and changes how the senses (and social expectations) work together.",
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "john_rawls",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "Basic structure audit",
+              "reason": "Rawlsian analysis suggests that green belts are a 'basic structure' feature that compounds inequality by restricting supply, favoring existing property owners over the landless.",
+              "mechanism": "Justice audits the cumulative basic structure (property law, zoning) rather than isolated market trades.",
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 90,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "hook": "Amour-propre and status",
+              "reason": "The English preference for 'exclusive' railway suburbs reflects a desire for status-based separation, which green belts institutionalize as a civic virtue.",
+              "mechanism": "Social hierarchy inflames amour-propre, turning economic gaps into status-based residential exclusion.",
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "thomas_malthus",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "Subsistence vs. containment",
+              "reason": "While Malthus focused on population growth, the green belt acts as an artificial check on urban subsistence, forcing a mismatch between housing supply and demand.",
+              "mechanism": "Expectations about household resources and land availability constrain growth relative to population needs.",
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "michel_serres",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "hook": "The parasite of space",
+              "reason": "The green belt acts as a 'parasite' on urban development, where the protected landscape consumes the host city's potential for expansion to maintain a specific aesthetic.",
+              "mechanism": "An interruption (the green belt) forces the system (the city) to reorganize its exchange of space and resources.",
+              "specificity": 60,
+              "originality": 90,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "jane_jacobs",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "hook": "Eyes on the street",
+              "reason": "Jacobs would argue that by preventing the natural growth of diverse, dense urban neighborhoods, green belts destroy the informal relationships that sustain local safety.",
+              "mechanism": "Different uses bring people onto a street at different times, which is stifled by rigid, low-density containment.",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "baruch_spinoza",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "hook": "Imitation of affects",
+              "reason": "The 'love of the countryside' is an imitated affect; because the English elite valued the starfish suburb, the broader population adopted this preference as a social norm.",
+              "mechanism": "When we imagine someone like us experiencing an emotion, we come to feel it ourselves, spreading the ideal.",
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "daniel_kahneman",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "hook": "Reference point bias",
+              "reason": "The 1939 urban footprint serves as a psychological reference point; any expansion is framed as a 'loss' of the countryside, despite evidence that other nations expanded without such loss.",
+              "mechanism": "Choices are modeled as gains and losses relative to a reference point rather than absolute utility.",
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 80,
+              "role": "recommended"
+            }
+          ],
+          "structure": "culture",
+          "questions": [
+            "How did the 19th-century development of exclusive, rail-connected 'starfish' suburbs establish a specific social ideal for English residential life?",
+            "In what ways did the 1950s designation of green belts depart from the growth patterns seen in other European cities with similar population densities?",
+            "How do current expectations for urban housing in England shift when the historical preference for protected, ringed landscapes is treated as a policy choice rather than a reflection of inherent cultural values?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "karl_popper",
+            "role": "blindsided",
+            "hook": "Utopian planning avoids critical refutation.",
+            "reason": "Popper would challenge the green belt as a form of utopian social engineering that refuses to be tested against the concrete harm of housing shortages, using the countryside as an immunizing stratagem.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 95,
+            "specificity": 90,
+            "originality": 85,
+            "contrast": 95,
+            "rank": 86.30555555555556,
+            "underused": false
+          },
+          {
+            "id": "mary_douglas",
+            "role": "blindsided",
+            "hook": "Boundaries define what is considered dirty.",
+            "reason": "Douglas would argue that green belts are not just policy but moral boundaries; the assumption that they are merely economic constraints misses how they function as taboos protecting a specific English identity.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 90,
+            "rank": 82.91666666666667,
+            "underused": false
+          },
+          {
+            "id": "clifford_geertz",
+            "role": "recommended",
+            "hook": "Thick description reveals hidden political signals.",
+            "reason": "Geertz would treat the green belt as a symbolic spectacle that constitutes authority, suggesting that the policy is a performance of Englishness rather than a rational housing strategy.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 85,
+            "contrast": 75,
+            "rank": 79.75,
+            "underused": false
+          },
+          {
+            "id": "james_c_scott",
+            "role": "recommended",
+            "hook": "Official maps often erase local realities.",
+            "reason": "Scott explains how state simplifications like green belts create legible landscapes that serve administrative ideals while ignoring the organic, adaptive growth patterns seen in other European cities.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 79.58333333333333,
+            "underused": false
+          },
+          {
+            "id": "friedrich_hayek",
+            "role": "recommended",
+            "hook": "Planners cannot replicate dispersed local knowledge.",
+            "reason": "Hayek argues that centralized urban planning often fails because it cannot account for the shifting, decentralized needs of residents that market-driven expansion would naturally address.",
+            "steps": [
+              2,
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 74.83333333333333,
+            "underused": true
+          },
+          {
+            "id": "albert_hirschman",
+            "role": "recommended",
+            "hook": "Voice is lost when exit is blocked.",
+            "reason": "Hirschman explains that by restricting urban expansion, the state removes the exit option for those seeking affordable housing, forcing them to rely on political voice which may be ignored.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 80,
+            "rank": 73.1590909090909,
+            "underused": false
+          },
+          {
+            "id": "ludwig_wittgenstein",
+            "role": "recommended",
+            "hook": "A picture holds us captive.",
+            "reason": "Wittgenstein would point to the starfish railway suburb as a picture that holds English planning captive, preventing citizens from seeing alternative forms of life as valid.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 68.66666666666667,
+            "underused": false
+          },
+          {
+            "id": "jane_jacobs",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "hook": "The death of urban vitality",
+            "reason": "Jacobs identifies how the artificial containment of cities destroys the informal, organic growth necessary for local order, replacing vibrant urban life with static, exclusionary zones.",
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 84.25
+          },
+          {
+            "id": "thomas_schelling",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "hook": "Micro-motives, macro-belts",
+            "reason": "Schelling explains how individual preferences for exclusive, rail-linked neighborhoods aggregate into rigid, city-wide spatial patterns that no single actor intended but all now enforce.",
+            "mechanism": 95,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 90,
+            "rank": 81.91666666666667
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "hook": "Bureaucratic ossification",
+            "reason": "Weber illustrates how the 1950s administrative designation of green belts transformed a historical preference for railway suburbs into a permanent, self-justifying bureaucratic apparatus.",
+            "mechanism": 90,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 80,
+            "rank": 75.4090909090909
+          }
+        ],
+        "approved": {
+          "clifford_geertz": {
+            "thinkerId": "clifford_geertz",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "thick description"
+            ],
+            "headline": "Zoning laws can freeze an old social club into a national ideal",
+            "textsReferenced": [
+              "The Interpretation of Cultures"
+            ],
+            "reading": [
+              "In the 1960s and 1970s, as newly independent nations in Asia and North Africa forged modern institutions out of colonial borders, American social science tried to explain human behavior with universal rules. Clifford Geertz conducted fieldwork in Indonesia and Morocco and pushed back against mechanical models that treated local customs as thin disguises for brute economics.\n\nTo understand an institution, observers must decode the layered local meanings that insiders attach to an action—a method Geertz called *thick description*. A physical contraction of the eyelid is a mere twitch, whereas a deliberate wink relies on a shared social code. People live inside inherited networks of prestige and habit, turning practical arrangements into enduring symbols of how life ought to look.",
+              "Expensive nineteenth-century train fares turned railway towns like Sevenoaks and Guildford into exclusive enclaves, creating a starfish pattern of development where wealthy commuters stepped directly from station communities into open countryside. Under *thick description*, a planning boundary is not just a line on a map; it carries a local code of residential prestige. If the author's historical hypothesis holds, postwar green belts did not arise from a uniquely fierce English love of nature, since dense neighbors like the Netherlands and Belgium treasure their landscapes while letting cities expand.\n\nInstead, 1950s zoning translated a nineteenth-century class privilege into a permanent national convention. When an inherited status marker becomes law, the human trade-off shifts onto newcomers. Incumbent residents near these protected rail corridors keep their unspoiled rural edges, while prospective city dwellers lose the choice of new suburban housing on the urban fringe that smaller, unringed English towns still permit."
+            ],
+            "stickyNote": "Policies often defended as timeless national values are frequently old status arrangements frozen into law.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Local property owners may simply organize to block nearby construction out of pure financial self-interest rather than attachment to an inherited social ideal. That material explanation would carry more weight if historical records showed 1950s officials calculating home-value premiums or infrastructure budgets while ignoring the cultural prestige of nineteenth-century railway towns."
+            },
+            "passageKey": "study33",
+            "position": 1
+          },
+          "friedrich_hayek": {
+            "thinkerId": "friedrich_hayek",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "dispersed knowledge",
+              "decentralization"
+            ],
+            "headline": "Fixed borders deafen a city to how people actually want to live",
+            "textsReferenced": [
+              "The Use of Knowledge in Society"
+            ],
+            "reading": [
+              "Writing in 1945 as postwar governments expanded wartime economic controls into peacetime ministries, Friedrich Hayek questioned how any central office could steer an entire economy.\n\nPlanners can gather national statistics, yet those totals erase the fleeting details of specific neighborhoods, shifting needs, and local bottlenecks that only people on the ground notice. Hayek called this scattered, practical awareness *dispersed knowledge*. Because no single committee can collect these changing facts fast enough, societies rely on *decentralization*—letting individuals and firms adjust through local decisions and price signals—to put scattered information to prompt use.",
+              "Freezing London's urban footprint near its 1939 boundary severed the city's spatial growth from *dispersed knowledge*. Across comparably dense countries like Belgium and the Netherlands, postwar cities expanded as households, builders, and municipalities responded piecemeal to changing transport and family needs. Even smaller English towns without green belts grew rings of ordinary suburban subdivisions, showing what decentralized housing choices looked like when permitted.\n\nBy banning construction around sixteen major cities, 1950s planners replaced ongoing local adjustments with a permanent geographic rule. When *decentralization* is blocked at the city edge, land prices cannot trigger new fringe neighborhoods, no matter how sharply jobs, commuting tools, or living preferences change over seven decades. Readers can spot this pattern whenever a fixed physical quota or boundary overrides local price signals: the map stays neat, while evolving demand is diverted into unrestrained smaller towns or squeezed inside the old line."
+            ],
+            "stickyNote": "A permanent boundary treats one decade's map as smarter than seventy years of local adjustments.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Unfettered fringe building can destroy shared open space that individual land buyers do not price into private deals. This collective-goods explanation would carry more weight than an information failure if comparably dense countries like the Netherlands or Switzerland had suffered severe landscape collapse from postwar expansion, or if English planners routinely adjusted green belt lines where scenic value was low."
+            },
+            "passageKey": "study56",
+            "position": 2
+          },
+          "jane_jacobs": {
+            "thinkerId": "jane_jacobs",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "urban diversity"
+            ],
+            "headline": "Can a city belong to everyone when old borders lock out newcomers?",
+            "textsReferenced": [
+              "The Death and Life of Great American Cities"
+            ],
+            "reading": [
+              "In mid-twentieth-century New York, master planners routinely bulldozed tangled working neighborhoods to build orderly towers and parks according to neat diagrams. Writing against that orthodoxy in 1961, Jane Jacobs observed that top-down blueprints consistently misread how living neighborhoods actually adapt and survive.\n\nA healthy settlement accommodates wide *urban diversity* only when residents, builders, and shopkeepers of different means continually reshape its fabric from below. When planning rules lock a city into a narrow blueprint designed by one group, they starve out the unplanned additions that let newcomers find a foothold.",
+              "Unbelted smaller English towns routinely grow outer rings of ordinary suburban subdivisions, much like postwar cities across Cardiff, Dublin, or Madrid. That contrast exposes a quiet habit of thought: treating England's rigid city edges as a natural expression of national taste rather than a malleable rule. If the article's hypothesis holds, nineteenth-century train fares created exclusive railway enclaves, and postwar planners later codified that pattern by sealing city edges against newcomers.\n\nDrawing an unbreakable perimeter stops the messy, incremental building through which cities absorb varied households, workshops, and everyday needs. Instead of evolving through *urban diversity* shaped by successive generations, sixteen major cities must squeeze changing housing expectations inside boundaries drawn decades ago. Once residents see that untouched edge not as shared heritage, but as an old blueprint blocking broader participation in city-making, they can treat urban containment as a policy open to revision rather than an untouchable cultural verdict."
+            ],
+            "stickyNote": "Treating an inherited planning boundary as timeless culture hides the choices that shut newcomers out of shaping a city.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Strict outer containment might actually intensify street-level variety inside the boundary by forcing new homes, offices, and shops onto underused urban plots rather than letting residents scatter into single-use subdivisions. That competing view would hold if England's greenbelted cities steadily added varied infill housing at accessible prices instead of simply rationing space."
+            },
+            "passageKey": "q6",
+            "position": 3
+          }
+        },
+        "rejectedIds": [
+          "karl_popper"
+        ],
+        "edit": null
       }
     },
-    "day": "2026-12-21",
-    "spent": 3842234,
+    "day": "2026-12-22",
+    "spent": 854474,
     "rejected": {
       "5041f47bde7e1e44a0bf0b7740485d15721d2e6d0742d3f5c7ea5d367ccd44a7": 1798119370000,
       "3940d59f89a5bc09d0dff8e8bd876de0c9b4f84fb953074028b9359169b94889": 1798074619000,
