@@ -1,0 +1,158 @@
+{
+  "story": {
+    "id": "news_aefd940150bf",
+    "title": "New Mexico Attorney General Raúl Torrez Challenges Big Tech Through State Litigation",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb?mod=pls_whats_news_us_business_f",
+    "publishedAt": "2026-12-26T11:00:00.000Z",
+    "addedAt": "2026-12-26T19:50:14.923Z",
+    "snippet": "New Mexico Attorney General Raúl Torrez secured nearly $26 billion in judgments against Meta, positioning state-level litigation as a primary tool for tech regulation. Critics warn this aggressive stance may discourage corporate investment and job growth within the state.",
+    "category": "Economy",
+    "editorial": {
+      "energy": false,
+      "theme": "power",
+      "topic": "tech-regulation",
+      "region": "us",
+      "ai": true,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "power",
+      "structure": "chain"
+    },
+    "thinkerIds": [
+      "john_locke",
+      "gilles_deleuze",
+      "james_c_scott"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "New Mexico Attorney General Raúl Torrez Challenges Big Tech Through State Litigation",
+    "structure": "chain",
+    "newsSummary": "New Mexico Attorney General Raúl Torrez secured nearly $26 billion in judgments against Meta, positioning state-level litigation as a primary tool for tech regulation. Critics warn this aggressive stance may discourage corporate investment and job growth within the state.",
+    "recommended": [
+      {
+        "thinkerId": "john_locke",
+        "domain": "Strategy and politics",
+        "name": "John Locke",
+        "lifespan": "1632–1704",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_locke.jpg",
+        "hook": "Without federal legislation, state courtrooms set the rules",
+        "whySelected": "When Washington leaves emerging technology without clear advance legislation, state prosecutors step in, trading national uniformity for unpredictable courtroom penalties after the fact."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "Borderless platforms still collide with a single state courtroom",
+        "whySelected": "Multi-billion-dollar judgments from one state courtroom force borderless digital platforms geared toward federal lobbying to confront hard territorial boundaries and redesigned compliance risks."
+      },
+      {
+        "thinkerId": "james_c_scott",
+        "domain": "Society and institutions",
+        "name": "James C. Scott",
+        "lifespan": "1936–2024",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/james_c_scott.jpg",
+        "hook": "When a courtroom verdict redraws the local job map",
+        "whySelected": "Reducing an intricate technology sector to courtroom liability can obscure the informal capital and confidence that sustain local job creation and corporate investment."
+      }
+    ],
+    "watch": {
+      "supports": "If major technology platforms begin restricting new artificial intelligence features in New Mexico or tailoring nationwide software specifically to avoid state-level lawsuits, that would favor Deleuze's account of territorial courts forcing borderless networks to adapt to local boundaries.",
+      "weakens": "If Congress passes comprehensive federal technology and artificial intelligence standards that preempt state lawsuits, that would remove the legislative void driving Locke's account and shift compliance back toward Deleuze's model of centralized national oversight."
+    },
+    "relationship": "complementary",
+    "disagreement": "How can one state prosecutor reshape national technology platforms while putting local growth at risk? When Congress leaves artificial intelligence and platform harms without standing rules, Locke shows why enforcement migrates to state courtrooms. Deleuze reveals how those local penalties force borderless software firms to treat a single jurisdiction as a hard boundary. Scott adds the catch: courtroom verdicts simplify an industry into liability, risking the investment and jobs mobile firms can easily move elsewhere.",
+    "counterevidence": "If major technology platforms begin restricting new artificial intelligence features in New Mexico or tailoring nationwide software specifically to avoid state-level lawsuits, that would favor Deleuze's account of territorial courts forcing borderless networks to adapt to local boundaries. If Congress passes comprehensive federal technology and artificial intelligence standards that preempt state lawsuits, that would remove the legislative void driving Locke's account and shift compliance back toward Deleuze's model of centralized national oversight.",
+    "sharedBlindSpot": "All three essays overlook the specific users and alleged harms inside New Mexico that prompted the litigation, treating the lawsuits mainly as abstract regulatory friction rather than remedies for concrete injuries."
+  },
+  "readings": {
+    "news_aefd940150bf:john_locke": {
+      "thinkerId": "john_locke",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "fiduciary trust",
+        "standing laws"
+      ],
+      "headline": "Without federal legislation, state courtrooms set the rules",
+      "textsReferenced": [
+        "Second Treatise of Government"
+      ],
+      "reading": [
+        "In late seventeenth-century England, political conflict revolved around monarchs who taxed property, altered charters, and dispensed with Parliament's statutes by royal prerogative.\n\nJohn Locke argued that people form political society primarily to escape the uncertainty of private judgment. Without clear, settled rules and an indifferent judge, commerce falters because no one knows where their rights end. Legitimate government operates as a conditional *fiduciary trust* bound to govern by *standing laws* known to everyone in advance, rather than by improvised decrees.",
+        "When federal legislative action remains absent, courtrooms often become the primary venue for rule-making. By justifying state lawsuits against a regulatory void in Washington—and comparing artificial intelligence development to a nuclear arms race—New Mexico's attorney general highlights an institutional incentive Locke helps explain. When a central legislature leaves contested harms without explicit standing laws, the demand for protection does not vanish; it migrates to whichever official still holds power to act.\n\nYet regulating national commerce through state-by-state litigation trades legislative inertia for legal unpredictability. Tech firms accustomed to federal oversight now face massive financial penalties from individual state courtrooms after the fact. Even when an official claims a fiduciary trust to protect the public where Congress has not acted, governing emerging technology through episodic lawsuits replaces uniform prior rules with uneven penalties.\n\nWhether those judgments hold or reshape national conduct remains uncertain, but businesses already face the cost of guessing which state prosecutor might set the next national boundary."
+      ],
+      "stickyNote": "When legislatures leave new risks ungoverned, enforcement shifts from predictable advance rules to uneven courtroom penalties.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Torrez's lawsuits may reflect ordinary enforcement of existing state statutes rather than improvised rule-making in a void. If New Mexico courts apply long-established consumer or public safety laws to Meta's conduct—and appellate courts affirm that those rules were clear in advance—then state litigation upholds predictable law rather than replacing it."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_aefd940150bf:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "enclosure",
+        "continuous modulation"
+      ],
+      "headline": "Borderless platforms still collide with a single state courtroom",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in Paris in 1990 as networked computers and flexible corporations began reshaping European institutions, Gilles Deleuze observed the decline of traditional factories, schools, and state offices.\n\nThose older institutions were bounded *enclosures* that set fixed rules inside clear physical walls. In their place, Deleuze saw power shifting toward *continuous modulation*, where digital systems adjust access, incentives, and behavior in real time across open networks. Yet when fluid networks outrun central oversight, older territorial authorities often push back by trying to reimpose hard boundaries.",
+        "Technology firms typically structure their lobbying and compliance around Washington agencies, matching national oversight to borderless digital products that operate through continuous modulation. A multi-billion-dollar judgment from a single state attorney general disrupts that calculation by turning a local jurisdiction back into a hard legal enclosure.\n\nWhen New Mexico wins massive financial penalties against Meta—and its attorney general threatens similar scrutiny over artificial intelligence—a firm running uniform software across fifty states faces a sharp operational choice. If companies cannot reliably contain risk through federal lobbying alone, they must either absorb unpredictable state-by-state liabilities, redesign networked products to satisfy the strictest state prosecutor, or pull operations back from hostile jurisdictions.\n\nWhether those judgments survive appeal or reshape corporate behavior nationally remains uncertain. Still, the clash reveals how territorial courts react to borderless platforms: unable to tune the network continuously, a state office strikes with a massive financial penalty inside its own borders."
+      ],
+      "stickyNote": "Networks built to cross every border seamlessly can still be forced to answer to one local jurisdiction.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Digital networks may not be outrunning territorial law at all; technology firms may simply reflect standard corporate responsiveness to financial penalties. If Meta and its peers routinely adjust product features or settlement budgets whenever any state court imposes high damages, then classic financial deterrence—rather than a structural clash between fluid networks and bounded jurisdictions—explains corporate risk calculations."
+      },
+      "passageKey": "study11",
+      "position": 2
+    },
+    "news_aefd940150bf:james_c_scott": {
+      "thinkerId": "james_c_scott",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "state legibility",
+        "simplification"
+      ],
+      "headline": "When a courtroom verdict redraws the local job map",
+      "textsReferenced": [
+        "Seeing Like a State"
+      ],
+      "reading": [
+        "In the late twentieth century, political scientist James C. Scott studied why grand twentieth-century development schemes—from Prussian managed forests to Soviet collective farms—repeatedly damaged the communities they aimed to organize.\n\nGovernments cannot tax, police, or regulate what they cannot clearly measure. Officials therefore narrow messy social realities down to a few standardized facts, creating *state legibility* through administrative *simplification*. Like a road map that omits soil quality or informal footpaths, official categories capture only what serves the immediate state goal, often disrupting the fragile informal conditions that let local life thrive.",
+        "Litigation forces an intricate industry into a binary verdict of liability and damages. When New Mexico’s attorney general pursues major technology firms in court and warns of risks from unregulated artificial intelligence, legal enforcement becomes an instrument of state legibility. A lawsuit isolates alleged corporate harms that fit courtroom evidence, setting aside the informal web of capital, talent, and confidence that sustains an emerging technology sector.\n\nThat administrative simplification carries a potential cost for residents who have no seat at the counsel table. Critics warn that an aggressive legal posture could discourage corporate investment and technology job growth in New Mexico. Unlike early states mapping physical forests, an attorney general cannot keep mobile firms inside state borders.\n\nIf companies decide the legal risk outweighs the value of a smaller market, local engineers lose job openings, startups wait longer for outside capital, and residents lose service choices while global platforms simply expand elsewhere."
+      ],
+      "stickyNote": "An official tool built to measure one public hazard can quietly uproot the conditions local livelihoods depend on.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Critics’ warnings about lost investment may reflect ordinary corporate pushback against accountability rather than blind spots in state enforcement. If New Mexico retains or grows technology jobs and outside capital while enforcing large judgments, then aggressive litigation would prove compatible with a healthy local ecosystem rather than an administrative distortion that starves it."
+      },
+      "passageKey": "q2",
+      "position": 3
+    }
+  }
+}

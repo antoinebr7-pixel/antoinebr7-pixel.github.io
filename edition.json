@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T11:49:26.729Z",
+  "generatedAt": "2026-12-26T19:50:14.923Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 5,
-  "totalStories": 194,
+  "totalStories": 199,
   "categories": [
     "All",
     "World",
@@ -13,16 +13,29 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "john_locke",
+    "gilles_deleuze",
+    "james_c_scott",
+    "sun_tzu",
+    "joseph_schumpeter",
+    "bronislaw_malinowski",
+    "thomas_malthus",
+    "franz_boas",
+    "edgar_morin",
+    "aristotle",
+    "karl_marx",
+    "vyasa",
+    "david_hume",
+    "daniel_kahneman",
+    "michel_foucault",
     "baruch_spinoza",
     "simone_de_beauvoir",
     "alexis_de_tocqueville",
     "albert_hirschman",
-    "bronislaw_malinowski",
     "ibn_khaldun",
     "laozi",
     "niccolo_machiavelli",
     "ester_boserup",
-    "joseph_schumpeter",
     "frantz_fanon",
     "friedrich_hayek",
     "thomas_hobbes",
@@ -36,46 +49,249 @@
     "ludwig_wittgenstein",
     "rene_girard",
     "adam_smith",
-    "michel_foucault",
     "marcus_aurelius",
     "confucius",
     "clifford_geertz",
-    "sun_tzu",
     "john_maynard_keynes",
     "michel_serres",
     "john_stuart_mill",
     "jane_jacobs",
-    "aristotle",
     "mary_douglas",
     "thomas_aquinas",
     "margaret_mead",
-    "edgar_morin",
     "hannah_arendt",
     "marcel_mauss",
     "carl_jung",
-    "david_hume",
-    "james_c_scott",
     "immanuel_kant",
-    "franz_boas",
     "friedrich_nietzsche",
-    "karl_marx",
     "jean_jacques_rousseau",
     "simone_weil",
     "augustine",
     "max_weber",
-    "gilles_deleuze",
     "rene_descartes",
-    "john_locke",
     "thomas_schelling",
     "stanley_milgram",
-    "thomas_malthus",
     "marshall_mcluhan",
-    "daniel_kahneman",
     "carl_von_clausewitz",
     "nagarjuna",
     "plato"
   ],
   "thinkerStoryMap": {
+    "john_locke": [
+      "news_aefd940150bf",
+      "news_3c68e7d4b5aa",
+      "news_e60af591080b",
+      "news_7221fad8dffe",
+      "news_b8ac8cb84ffb",
+      "news_e2aca2abddcc",
+      "news_c5b7fd78c6fe",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_eaebce610c0e",
+      "news_9860c284886b",
+      "news_c3020f8df528",
+      "news_8b8560e11635",
+      "news_e4e0c536b220"
+    ],
+    "gilles_deleuze": [
+      "news_aefd940150bf",
+      "news_3e64b829b7f5",
+      "news_b2ddf19a0b91",
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "james_c_scott": [
+      "news_aefd940150bf",
+      "news_4d17c9ded033",
+      "news_3e64b829b7f5",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "sun_tzu": [
+      "news_f76c0b1a5aca",
+      "news_aaeff3489c01",
+      "news_839037381cdf"
+    ],
+    "joseph_schumpeter": [
+      "news_f76c0b1a5aca",
+      "news_4270f569e6a3",
+      "news_c226af966fa2",
+      "news_b2ddf19a0b91",
+      "news_81582fa7ba10",
+      "news_e39b10e31a54",
+      "news_4e5fa57ca4c8"
+    ],
+    "bronislaw_malinowski": [
+      "news_f76c0b1a5aca",
+      "news_90aad0adbd46",
+      "news_23dfd5a5903c",
+      "news_839037381cdf",
+      "news_4fda262cc2a9",
+      "news_05f461b2e565",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_70fde036e144",
+      "news_f99227bea280",
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "thomas_malthus": [
+      "news_4469a61aff98",
+      "news_bca29f4c702f"
+    ],
+    "franz_boas": [
+      "news_4469a61aff98",
+      "news_024ff453978a",
+      "news_6de7c5a19744",
+      "news_18b5a17372f2"
+    ],
+    "edgar_morin": [
+      "news_4469a61aff98",
+      "news_593ad10a988c",
+      "news_4d17c9ded033",
+      "news_bca29f4c702f",
+      "news_4fda262cc2a9",
+      "news_65798aafe7c5",
+      "news_c82eef00548e",
+      "news_9992e0de1589",
+      "news_082113cd4f5f"
+    ],
+    "aristotle": [
+      "news_bd974959a708",
+      "news_4970fd73c487",
+      "news_ea77a38d589a",
+      "news_b50b506ce6da",
+      "news_7b7997fc05b5",
+      "news_f0e1c23f0868",
+      "news_8ec4b80c545f",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_6f436c663a19",
+      "news_fb3aa901ee9f",
+      "news_ee3d09541a0a",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_a3729b63a68a",
+      "news_380f45a304a0",
+      "news_0f39d9b20719",
+      "news_0f1c0c12bca8",
+      "news_5895115c4745",
+      "news_421a357d538a",
+      "news_1423b7d86862",
+      "news_5b8b9855a214",
+      "news_bb2459fb926e",
+      "news_49f821c44566",
+      "news_d2f38201745d",
+      "news_c6d02b705737",
+      "news_f6591f923ff3",
+      "news_10c8d488984e"
+    ],
+    "karl_marx": [
+      "news_bd974959a708",
+      "news_181ac8bd8faa",
+      "news_23dfd5a5903c",
+      "news_4e5fa57ca4c8",
+      "news_1a527e21ae66",
+      "news_6b3a340a1969",
+      "news_a756711a9ee4",
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "vyasa": [
+      "news_bd974959a708"
+    ],
+    "david_hume": [
+      "news_4362f237d3bd",
+      "news_7b4868e1fabf",
+      "news_4aeeb1e36c83",
+      "news_f60ff2d7d437",
+      "news_565b8ed323a7",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_373c6fb08155"
+    ],
+    "daniel_kahneman": [
+      "news_4362f237d3bd",
+      "news_81582fa7ba10",
+      "news_aacb1c1ec0f6",
+      "news_1c3b2d69c72f"
+    ],
+    "michel_foucault": [
+      "news_4362f237d3bd",
+      "news_d59a0749b94f",
+      "news_cd08b46b4445",
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
     "baruch_spinoza": [
       "news_b1e4cb13124b",
       "news_70fde036e144",
@@ -107,35 +323,6 @@
       "news_ba526362b626",
       "news_83cc098c403c",
       "news_6d2161ebfdea"
-    ],
-    "bronislaw_malinowski": [
-      "news_90aad0adbd46",
-      "news_23dfd5a5903c",
-      "news_839037381cdf",
-      "news_4fda262cc2a9",
-      "news_05f461b2e565",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_70fde036e144",
-      "news_f99227bea280",
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "ibn_khaldun": [
       "news_90aad0adbd46",
@@ -220,14 +407,6 @@
       "news_b95d23b86cd5",
       "news_aacb1c1ec0f6",
       "news_2b1212342fe2"
-    ],
-    "joseph_schumpeter": [
-      "news_4270f569e6a3",
-      "news_c226af966fa2",
-      "news_b2ddf19a0b91",
-      "news_81582fa7ba10",
-      "news_e39b10e31a54",
-      "news_4e5fa57ca4c8"
     ],
     "frantz_fanon": [
       "news_4270f569e6a3",
@@ -394,33 +573,6 @@
       "news_1a527e21ae66",
       "news_e2aca2abddcc"
     ],
-    "michel_foucault": [
-      "news_d59a0749b94f",
-      "news_cd08b46b4445",
-      "news_5445b4c2d962",
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
     "marcus_aurelius": [
       "news_d59a0749b94f",
       "news_4bb09ca6a90a",
@@ -460,10 +612,6 @@
       "news_cca57dc957f0",
       "news_ed5c6b1c80df"
     ],
-    "sun_tzu": [
-      "news_aaeff3489c01",
-      "news_839037381cdf"
-    ],
     "john_maynard_keynes": [
       "news_aaeff3489c01",
       "news_1c3b2d69c72f",
@@ -491,35 +639,6 @@
       "news_7f89d8d4eade",
       "news_f1a8d9a6aed3"
     ],
-    "aristotle": [
-      "news_4970fd73c487",
-      "news_ea77a38d589a",
-      "news_b50b506ce6da",
-      "news_7b7997fc05b5",
-      "news_f0e1c23f0868",
-      "news_8ec4b80c545f",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_6f436c663a19",
-      "news_fb3aa901ee9f",
-      "news_ee3d09541a0a",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_a3729b63a68a",
-      "news_380f45a304a0",
-      "news_0f39d9b20719",
-      "news_0f1c0c12bca8",
-      "news_5895115c4745",
-      "news_421a357d538a",
-      "news_1423b7d86862",
-      "news_5b8b9855a214",
-      "news_bb2459fb926e",
-      "news_49f821c44566",
-      "news_d2f38201745d",
-      "news_c6d02b705737",
-      "news_f6591f923ff3",
-      "news_10c8d488984e"
-    ],
     "mary_douglas": [
       "news_4970fd73c487",
       "news_d8e0f8434b59",
@@ -542,16 +661,6 @@
       "news_9cf552e23663",
       "news_c6d02b705737"
     ],
-    "edgar_morin": [
-      "news_593ad10a988c",
-      "news_4d17c9ded033",
-      "news_bca29f4c702f",
-      "news_4fda262cc2a9",
-      "news_65798aafe7c5",
-      "news_c82eef00548e",
-      "news_9992e0de1589",
-      "news_082113cd4f5f"
-    ],
     "hannah_arendt": [
       "news_5a22b9f64916",
       "news_7b4868e1fabf",
@@ -572,29 +681,6 @@
     "carl_jung": [
       "news_7b4868e1fabf"
     ],
-    "david_hume": [
-      "news_7b4868e1fabf",
-      "news_4aeeb1e36c83",
-      "news_f60ff2d7d437",
-      "news_565b8ed323a7",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_373c6fb08155"
-    ],
-    "james_c_scott": [
-      "news_4d17c9ded033",
-      "news_3e64b829b7f5",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_b95d23b86cd5",
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
     "immanuel_kant": [
       "news_4d17c9ded033",
       "news_e2812fc2da33",
@@ -606,11 +692,6 @@
       "news_debeca363ed9",
       "news_c8e47f53e00f",
       "news_f424e1cf7230"
-    ],
-    "franz_boas": [
-      "news_024ff453978a",
-      "news_6de7c5a19744",
-      "news_18b5a17372f2"
     ],
     "friedrich_nietzsche": [
       "news_181ac8bd8faa",
@@ -626,30 +707,6 @@
       "news_9cf552e23663",
       "news_c6d02b705737",
       "news_3bdfe4c0afce"
-    ],
-    "karl_marx": [
-      "news_181ac8bd8faa",
-      "news_23dfd5a5903c",
-      "news_4e5fa57ca4c8",
-      "news_1a527e21ae66",
-      "news_6b3a340a1969",
-      "news_a756711a9ee4",
-      "news_1fb7566bb9ae",
-      "news_81166b41557d",
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
     ],
     "jean_jacques_rousseau": [
       "news_a1262b139d80",
@@ -698,22 +755,6 @@
       "news_80c73472b5e0",
       "news_49f821c44566"
     ],
-    "gilles_deleuze": [
-      "news_3e64b829b7f5",
-      "news_b2ddf19a0b91",
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "rene_descartes": [
       "news_3c68e7d4b5aa",
       "news_9366106f2fea",
@@ -726,21 +767,6 @@
       "news_8592ab5b8b06",
       "news_1423b7d86862"
     ],
-    "john_locke": [
-      "news_3c68e7d4b5aa",
-      "news_e60af591080b",
-      "news_7221fad8dffe",
-      "news_b8ac8cb84ffb",
-      "news_e2aca2abddcc",
-      "news_c5b7fd78c6fe",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_eaebce610c0e",
-      "news_9860c284886b",
-      "news_c3020f8df528",
-      "news_8b8560e11635",
-      "news_e4e0c536b220"
-    ],
     "thomas_schelling": [
       "news_0521a4231da5",
       "news_6a70e6fd2eeb",
@@ -751,17 +777,9 @@
     "stanley_milgram": [
       "news_fa053249b66f"
     ],
-    "thomas_malthus": [
-      "news_bca29f4c702f"
-    ],
     "marshall_mcluhan": [
       "news_81582fa7ba10",
       "news_e5607095ca14"
-    ],
-    "daniel_kahneman": [
-      "news_81582fa7ba10",
-      "news_aacb1c1ec0f6",
-      "news_1c3b2d69c72f"
     ],
     "carl_von_clausewitz": [
       "news_f736ddc8abd9",
@@ -782,6 +800,141 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_aefd940150bf",
+      "title": "New Mexico Attorney General Raúl Torrez Challenges Big Tech Through State Litigation",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb?mod=pls_whats_news_us_business_f",
+      "publishedAt": "2026-12-26T11:00:00.000Z",
+      "addedAt": "2026-12-26T19:50:14.923Z",
+      "snippet": "New Mexico Attorney General Raúl Torrez secured nearly $26 billion in judgments against Meta, positioning state-level litigation as a primary tool for tech regulation. Critics warn this aggressive stance may discourage corporate investment and job growth within the state.",
+      "category": "Economy",
+      "editorial": {
+        "energy": false,
+        "theme": "power",
+        "topic": "tech-regulation",
+        "region": "us",
+        "ai": true,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "power",
+        "structure": "chain"
+      },
+      "thinkerIds": [
+        "john_locke",
+        "gilles_deleuze",
+        "james_c_scott"
+      ]
+    },
+    {
+      "id": "news_f76c0b1a5aca",
+      "title": "Robotics Companies Pivot to Wheeled Bases for Humanoid Robots",
+      "source": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+      "publishedAt": "2026-12-24T14:00:03.000Z",
+      "addedAt": "2026-12-26T19:50:14.923Z",
+      "snippet": "Robotics firms are replacing bipedal legs with wheeled bases to improve the commercial viability of human-like robots. This shift addresses the high energy costs and safety risks inherent in the dynamic balancing required by legged humanoid designs.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "robotics",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "sun_tzu",
+        "joseph_schumpeter",
+        "bronislaw_malinowski"
+      ]
+    },
+    {
+      "id": "news_4469a61aff98",
+      "title": "Aquatic insects are shrinking as warming waters limit oxygen supply",
+      "source": "Knowable Magazine",
+      "url": "https://knowablemagazine.org/content/article/living-world/2026/aquatic-insects-are-shrinking-heres-why",
+      "publishedAt": "2026-12-21T00:00:21.000Z",
+      "addedAt": "2026-12-26T19:50:14.923Z",
+      "snippet": "Rising global temperatures are reducing dissolved oxygen in aquatic environments while increasing the metabolic needs of insects. This physiological stress forces mayflies, stoneflies, and damselflies to mature earlier at smaller body sizes, threatening food webs and reproductive success.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "climate-change",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "thomas_malthus",
+        "franz_boas",
+        "edgar_morin"
+      ]
+    },
+    {
+      "id": "news_bd974959a708",
+      "title": "Silicon Valley Elites Debate the Inevitability of AI Governance",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+      "publishedAt": "2026-12-24T13:00:00.000Z",
+      "addedAt": "2026-12-26T19:50:14.923Z",
+      "snippet": "Silicon Valley leaders are increasingly debating a silent consensus that humanity will eventually cede control to superintelligent AI. This handover is envisioned as a gradual, market-driven process where individuals and institutions delegate decision-making to machines for the sake of efficiency.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "ai-governance",
+        "region": "us",
+        "ai": true,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "aristotle",
+        "karl_marx",
+        "vyasa"
+      ]
+    },
+    {
+      "id": "news_4362f237d3bd",
+      "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+      "source": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "publishedAt": "2026-12-21T16:25:56.000Z",
+      "addedAt": "2026-12-26T19:50:14.923Z",
+      "snippet": "OpenAI and Anthropic independently refuted the exponential time hypothesis by demonstrating that the 3SAT problem can be solved faster than previously theorized. This result challenges foundational assumptions about computational complexity that underpin a wide range of scientific and economic models.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "computational-complexity",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "david_hume",
+        "daniel_kahneman",
+        "michel_foucault"
+      ]
+    },
     {
       "id": "news_b1e4cb13124b",
       "title": "The Iranian women defying singing ban",
@@ -4807,14 +4960,508 @@
         },
         "rejectedIds": [],
         "edit": null
+      },
+      "news_26d3a23d5ac7": {
+        "expires": 1798401406631,
+        "fingerprint": "9edb5ce077011b6a682ef641f7215d582d81bd3b5fceba1e99d5250b063f9c2f",
+        "route": {
+          "englishTitle": "Who Is Actually Running Cuba? These Are the Key Figures to Know",
+          "newsSummary": "Political power in Cuba is distributed among a triad consisting of the ruling family, senior Communist Party officials, and military generals. This collective governance model persists despite leadership transitions and influences how the state responds to external geopolitical pressures.",
+          "tension": "How does a state maintain stability when power is shared among competing institutional interests rather than held by a single individual?",
+          "candidates": [
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Shared solidarity prevents institutional collapse",
+              "reason": "The ruling triad maintains power through asabiyyah, or group solidarity, which binds the military and party elites together against external threats. When this cohesion dissolves, the state loses its ability to enforce order, forcing reliance on mercenaries or foreign support.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "niccolo_machiavelli",
+              "role": "recommended",
+              "hook": "Military control ensures sovereign leverage",
+              "reason": "The military's control over security services acts as the ultimate guarantor of the regime's survival. By maintaining a monopoly on force, the generals ensure that any policy shift remains within the bounds of their institutional interests.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "Official measures ignore local realities",
+              "reason": "President Diaz-Canel faces a bottleneck because official state directives often fail to account for the informal, local knowledge held by military and party networks. Implementing policy requires navigating these opaque, non-legible power structures rather than issuing top-down decrees.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 90,
+              "contrast": 85
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "blindsided",
+              "hook": "Sovereignty fails when divided among factions",
+              "reason": "The assumption that a stable state requires a single, undivided sovereign is challenged by the Cuban model of distributed power. The reported constraint is that the regime survives despite this division, suggesting that shared insecurity acts as a sufficient substitute for a single arbiter.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "carl_von_clausewitz",
+              "role": "recommended",
+              "hook": "Reciprocal action escalates conflict beyond intent",
+              "reason": "External military posturing forces the Cuban leadership to react, but this reaction is constrained by the need to maintain internal party and military consensus. Each move by the state is a calculated response to external pressure that risks escalating tensions beyond the initial political goal.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 75
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Bureaucracy replaces personal charisma",
+              "reason": "The transition from revolutionary figures to administrative leaders like Diaz-Canel represents the routinization of charisma. The party and military apparatus now provide the legitimate domination that was once held by the personal authority of the ruling family.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "bronislaw_malinowski",
+              "role": "recommended",
+              "hook": "Informal networks sustain formal institutions",
+              "reason": "The triad functions not just through formal laws but through the imponderabilia of actual life, where personal favors and informal alliances between generals and party officials keep the system running. These everyday interactions are the true glue of the regime.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "thomas_schelling",
+              "role": "recommended",
+              "hook": "Modest preferences create rigid collective patterns",
+              "reason": "The alignment of the triad is maintained because each faction prefers the status quo over the uncertainty of a power vacuum. Small, individual incentives to protect their specific institutional turf aggregate into a rigid, unified front against external threats.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 85
+            },
+            {
+              "id": "hannah_arendt",
+              "role": "recommended",
+              "hook": "Thoughtlessness sustains the administrative machine",
+              "reason": "The bottleneck for the president is the pervasive clerical thoughtlessness within the bureaucracy, where officials prioritize procedural compliance over judging the reality of the country's needs. This makes systemic reform nearly impossible without a total collapse of the existing administrative structure.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 80
+            },
+            {
+              "id": "confucius",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Titles without truth",
+              "reason": "The article notes the gap between public-facing officials like Diaz-Canel and the actual power held by military generals, mirroring the Confucian concern that when names do not match realities, governance fails.",
+              "mechanism": "Rectification of names",
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "gilles_deleuze",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Control over confinement",
+              "reason": "The Cuban state's reliance on security apparatuses and military oversight reflects a shift from traditional disciplinary enclosure to the continuous modulation of a population through surveillance.",
+              "mechanism": "Societies of control",
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "john_locke",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Fiduciary trust breach",
+              "reason": "Locke's theory of political power as a conditional trust explains the bottleneck for Diaz-Canel: if he lacks the consensus of the military elite, he lacks the delegated authority to act.",
+              "mechanism": "Fiduciary trust",
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "marcus_aurelius",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Judgment under pressure",
+              "reason": "The article describes air-raid drills and military posturing; Aurelius provides a framework for leaders to separate these external shocks from their internal duty to the community.",
+              "mechanism": "Phantasiai stripping",
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "peter_sloterdijk",
+              "steps": [
+                1,
+                2
+              ],
+              "human": true,
+              "hook": "Cynical reason in power",
+              "reason": "The opaque nature of Cuban leadership suggests a system where officials may play along with party slogans while knowing the real power lies with the military, a classic example of cynical reason.",
+              "mechanism": "Enlightened false consciousness",
+              "specificity": 75,
+              "originality": 90,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "baruch_spinoza",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "Imitation of affects",
+              "reason": "The alignment of the ruling family and military generals is sustained by the imitation of affects, where shared fear of external threats binds the triad together.",
+              "mechanism": "Affective contagion",
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "frantz_fanon",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Comprador elite dynamics",
+              "reason": "Fanon's analysis of the 'comprador bourgeoisie' explains how domestic elites maintain power by acting as intermediaries for the state's survival against foreign pressure.",
+              "mechanism": "Rent-seeking intermediary",
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 90,
+              "role": "recommended"
+            },
+            {
+              "id": "leo_tolstoy",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The illusion of the commander",
+              "reason": "Tolstoy argues that historical events are the result of millions of small decisions; the Cuban military's reaction to pressure is likely driven by rank-and-file cooperation, not just top-down orders.",
+              "mechanism": "Collective historical causation",
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "General will vs faction",
+              "reason": "The bottleneck for Diaz-Canel arises because the 'will of all' (the competing interests of the party, military, and family) prevents the formation of a unified 'general will'.",
+              "mechanism": "Aggregation of private factions",
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 75,
+              "role": "recommended"
+            }
+          ],
+          "structure": "chain",
+          "questions": [
+            "What specific incentives keep the ruling family, Communist Party officials, and military generals aligned in their shared governance model?",
+            "How does the Cuban military react to external geopolitical pressures like the threat of foreign military action?",
+            "What is the primary bottleneck for President Miguel Diaz-Canel when he attempts to implement policy without the full consensus of the military and party elite?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "james_c_scott",
+            "role": "recommended",
+            "hook": "Official measures ignore local realities",
+            "reason": "President Diaz-Canel faces a bottleneck because official state directives often fail to account for the informal, local knowledge held by military and party networks. Implementing policy requires navigating these opaque, non-legible power structures rather than issuing top-down decrees.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 90,
+            "contrast": 85,
+            "rank": 79.08333333333333,
+            "underused": false
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "Informal networks sustain formal institutions",
+            "reason": "The triad functions not just through formal laws but through the imponderabilia of actual life, where personal favors and informal alliances between generals and party officials keep the system running. These everyday interactions are the true glue of the regime.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 77,
+            "underused": false
+          },
+          {
+            "id": "ibn_khaldun",
+            "role": "recommended",
+            "hook": "Shared solidarity prevents institutional collapse",
+            "reason": "The ruling triad maintains power through asabiyyah, or group solidarity, which binds the military and party elites together against external threats. When this cohesion dissolves, the state loses its ability to enforce order, forcing reliance on mercenaries or foreign support.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 70,
+            "rank": 76.5,
+            "underused": false
+          },
+          {
+            "id": "niccolo_machiavelli",
+            "role": "recommended",
+            "hook": "Military control ensures sovereign leverage",
+            "reason": "The military's control over security services acts as the ultimate guarantor of the regime's survival. By maintaining a monopoly on force, the generals ensure that any policy shift remains within the bounds of their institutional interests.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 80,
+            "rank": 76.375,
+            "underused": false
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "blindsided",
+            "hook": "Sovereignty fails when divided among factions",
+            "reason": "The assumption that a stable state requires a single, undivided sovereign is challenged by the Cuban model of distributed power. The reported constraint is that the regime survives despite this division, suggesting that shared insecurity acts as a sufficient substitute for a single arbiter.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 75.51923076923077,
+            "underused": false
+          },
+          {
+            "id": "carl_von_clausewitz",
+            "role": "recommended",
+            "hook": "Reciprocal action escalates conflict beyond intent",
+            "reason": "External military posturing forces the Cuban leadership to react, but this reaction is constrained by the need to maintain internal party and military consensus. Each move by the state is a calculated response to external pressure that risks escalating tensions beyond the initial political goal.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 75.41666666666667,
+            "underused": true
+          },
+          {
+            "id": "hannah_arendt",
+            "role": "recommended",
+            "hook": "Thoughtlessness sustains the administrative machine",
+            "reason": "The bottleneck for the president is the pervasive clerical thoughtlessness within the bureaucracy, where officials prioritize procedural compliance over judging the reality of the country's needs. This makes systemic reform nearly impossible without a total collapse of the existing administrative structure.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 73.16666666666667,
+            "underused": false
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Bureaucracy replaces personal charisma",
+            "reason": "The transition from revolutionary figures to administrative leaders like Diaz-Canel represents the routinization of charisma. The party and military apparatus now provide the legitimate domination that was once held by the personal authority of the ruling family.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 72.75,
+            "underused": false
+          },
+          {
+            "id": "thomas_schelling",
+            "role": "recommended",
+            "hook": "Modest preferences create rigid collective patterns",
+            "reason": "The alignment of the triad is maintained because each faction prefers the status quo over the uncertainty of a power vacuum. Small, individual incentives to protect their specific institutional turf aggregate into a rigid, unified front against external threats.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 85,
+            "rank": 72.66666666666667,
+            "underused": true
+          }
+        ],
+        "approved": {
+          "bronislaw_malinowski": {
+            "thinkerId": "bronislaw_malinowski",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "reciprocal partnership"
+            ],
+            "headline": "Lifelong obligations keep a divided ruling elite together",
+            "textsReferenced": [
+              "Argonauts of the Western Pacific"
+            ],
+            "reading": [
+              "During the First World War, Polish-born anthropologist Bronisław Malinowski spent extended fieldwork in the Trobriand Islands off New Guinea, studying how dispersed island communities avoided conflict without a central state.\n\nHe observed captains trading shell necklaces and armbands in a wide maritime circuit that offered no material profit. Formal rules did not enforce peace; instead, recurring acts of *reciprocal partnership* bound rivals into lifelong mutual obligations. Participants sustained these ties because breaking an alliance forfeited prestige, security, and future protection.",
+              "Even after Raúl Castro handed the presidency to Miguel Díaz-Canel, governance in Cuba remains split among the ruling family, senior Communist Party officials, and military generals. Reporting leaves their private transactions opaque, yet Malinowski's account of reciprocal partnership suggests a clear incentive for why no single faction claims sole control.\n\nSuppose a general or party official tries to bypass the ruling family on a major security decision. Under a system of lifelong mutual obligation, breaking ranks forfeits the protection and career survival guaranteed by the wider coalition. Each broker gains lasting security only by honoring the influence of the other two.\n\nOutsiders watching public titles miss how power endures. Meanwhile, ordinary Cubans and excluded officials pay the price: they wait outside a closed loop of elite bargains where public office rarely means final authority."
+            ],
+            "stickyNote": "Public titles rarely reveal who rules when elites stay safe only by owing their rivals.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Elite unity might stem from mutual fear of collapse rather than trust built through reciprocal favors. If external pressure—such as recent US deliberations over potential military action—mainly drives generals and party leaders together, then shared survival under threat, rather than ongoing internal reciprocity, would better explain their alignment."
+            },
+            "passageKey": "q8",
+            "position": 1
+          },
+          "carl_von_clausewitz": {
+            "thinkerId": "carl_von_clausewitz",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "political purpose of war",
+              "reciprocal action"
+            ],
+            "headline": "Divided leaders turn foreign warnings into defensive theater",
+            "textsReferenced": [
+              "On War"
+            ],
+            "reading": [
+              "During the Napoleonic Wars, Prussian officer Carl von Clausewitz watched cabinets and generals argue over how far to push military campaigns without wrecking the state they served. Writing in Berlin after those upheavals, he treated force as an instrument of statecraft rather than an independent contest of arms.\n\nIn Clausewitz’s view, an overarching aim sets how much effort and risk a government will accept, a principle he called the *political purpose of war*. Yet no leader acts in isolation. Because an adversary answers every move with a countermove, *reciprocal action* can pull rivals toward harsher postures than their original goals justified.",
+              "Recent reports that Washington deliberated potential military action have coincided with Cuban air-raid drills and heightened military posturing. Under Clausewitz’s logic, reciprocal action begins the moment one capital’s warning forces the other to display readiness. In Havana, however, the political purpose of war is not set by a single ruler.\n\nPower sits across the ruling family, senior Communist Party officials, and generals leading the armed forces and security services. Reporting does not reveal their private deliberations, yet any shared military response must satisfy factions whose own standing rests on party authority, family legacy, or command of security. If party officials prefer restraint to avoid giving Washington a pretext while generals insist on visible readiness, public drills offer a middle course that signals resolve abroad without surrendering authority at home.\n\nThe danger in reciprocal action is that foreign planners read domestic compromise as pure hostility and answer in kind, pushing both sides past their initial aims."
+            ],
+            "stickyNote": "When rival factions share command, a defensive display meant to keep peace at home can still provoke abroad.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Air-raid drills may serve domestic mobilization rather than strategic signaling toward Washington. If Cuban leaders stage visible readiness mainly to discipline institutions and rally citizens during economic or political strain, even when foreign deliberations stay preliminary, then internal regime maintenance explains the posture better than an interactive spiral with the United States."
+            },
+            "passageKey": "study52",
+            "position": 2
+          },
+          "james_c_scott": {
+            "thinkerId": "james_c_scott",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "legibility"
+            ],
+            "headline": "An official title cannot map who really holds the veto",
+            "textsReferenced": [
+              "Seeing Like a State"
+            ],
+            "reading": [
+              "In the late twentieth century, political scientist James C. Scott studied why grand twentieth-century development schemes—from Prussian scientific forestry to Soviet collective farms—repeatedly failed the people they governed.\n\nRulers try to make complex societies readable from above through standardized registries, titles, and charts, a project Scott called *legibility*. Yet official maps strip away the unwritten habits, relationships, and practical know-how that actually make institutions run. When an executive issues orders based only on the formal chart, policy stalls against networks the chart does not record.",
+              "Holding the presidency gives Miguel Díaz-Canel the public face of Cuban authority, yet actual power sits across an opaque triad of the ruling family, senior Communist Party officials, and generals running the armed forces and security services. If a formal organizational chart shows a clear chain of command while real authority rests in unmapped faction networks, the presidency lacks legibility over its own apparatus.\n\nReporting does not disclose the private bargaining inside Havana's leadership. Still, Scott's framework points to a concrete bottleneck. Suppose Díaz-Canel issues an administrative directive—or a diplomatic opening—without securing quiet sign-off from the generals or family power brokers.\n\nOfficials down the line who answer to military or party patrons can slow-walk implementation while waiting for an informal signal, leaving citizens and foreign counterparts waiting on decrees that never take effect. The president loses the choice to govern by decree, while insiders keep an unwritten veto."
+            ],
+            "stickyNote": "When an official chart hides who holds power, formal orders stall until unwritten networks quietly approve.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Opaque governance may reflect deliberate constitution-building rather than a gap between formal charts and hidden realities. If the ruling family, party leadership, and generals intentionally designed the presidency as a coordinating spokesperson for their collective decisions, then Díaz-Canel is not colliding with an unreadable bureaucracy; he is performing a bounded role everyone at the top already understands."
+            },
+            "passageKey": "q2",
+            "position": 3
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
       }
     },
     "day": "2026-12-26",
-    "spent": 949620,
+    "spent": 2071368,
     "rejected": {
-      "aed94f9501d68f8b20257ad1da94ce79dc495c96ffa7c1b505171d40cfe6dcba": 1798314562585,
-      "5a1c77add4b6999d432a9754656f8dedd3b10bae52fa28f62150347a405babd7": 1798314562585,
-      "6072b60338f89d2cdb3ad35b154e16746b3706544c30acf4822fdf7587d7553e": 1798314562585,
       "43e2a6bbea68c924124f516db4a179acab86c3b0374c0d3bd16c551f660e9e7b": 1798328657118,
       "b72ccfca91d7abc71e7f2ca94a99376ed6f349f98eda5ed8017d471a1e09325a": 1798328657118,
       "f9133580b88b60d62cbf774cb60e8a4ef99a1f5adb5004ee90bf1c6dbf117f04": 1798328657118,

@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_4362f237d3bd",
+    "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+    "source": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+    "publishedAt": "2026-12-21T16:25:56.000Z",
+    "addedAt": "2026-12-26T19:50:14.923Z",
+    "snippet": "OpenAI and Anthropic independently refuted the exponential time hypothesis by demonstrating that the 3SAT problem can be solved faster than previously theorized. This result challenges foundational assumptions about computational complexity that underpin a wide range of scientific and economic models.",
+    "category": "Tech",
+    "editorial": {
+      "energy": false,
+      "theme": "science",
+      "topic": "computational-complexity",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "editorial",
+      "section": "science",
+      "structure": "science"
+    },
+    "thinkerIds": [
+      "david_hume",
+      "daniel_kahneman",
+      "michel_foucault"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+    "structure": "science",
+    "newsSummary": "OpenAI and Anthropic independently refuted the exponential time hypothesis by demonstrating that the 3SAT problem can be solved faster than previously theorized. This result challenges foundational assumptions about computational complexity that underpin a wide range of scientific and economic models.",
+    "recommended": [
+      {
+        "thinkerId": "david_hume",
+        "domain": "Knowledge and reasoning",
+        "name": "David Hume",
+        "lifespan": "1711–1776",
+        "discipline": "Epistemology",
+        "country": "United Kingdom",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/david_hume.jpg",
+        "hook": "Decades of failed shortcuts never proved a road was closed",
+        "whySelected": "Decades of failed shortcuts trained computer scientists to treat an unproved conjecture about 3SAT’s speed limit like a bedrock rule rather than a habit born of past experience."
+      },
+      {
+        "thinkerId": "daniel_kahneman",
+        "domain": "Psychology",
+        "name": "Daniel Kahneman",
+        "lifespan": "1934–2024",
+        "discipline": "Psychology",
+        "country": "United States",
+        "school": "Psychological Inquiry",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/daniel_kahneman.jpg",
+        "hook": "An algorithm finds the shortcut human minds stopped imagining",
+        "whySelected": "Because human minds could not picture a fast route through 3SAT, researchers mistook their own imaginative limits for mathematical difficulty until AI uncovered an unintuitive path requiring human translation."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "domain": "Society and institutions",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "When one collapsed boundary redraws an entire map of problems",
+        "whySelected": "Refuting the exponential time hypothesis shatters the classification grid sorting linked puzzles into tractable and intractable buckets, though unreported runtime speeds leave practical consequences uncertain."
+      }
+    ],
+    "watch": {
+      "supports": "If researchers who had abandoned fast exact algorithms for problems linked to 3SAT begin funding and publishing new attempts to solve them, that shift would favor Foucault's account of a redrawn disciplinary boundary.",
+      "weakens": "If historical surveys or correspondence show theorists routinely doubted the exponential time hypothesis privately and used it merely as a convenient publishing convention, that evidence would weaken Kahneman's explanation of intuitive blind spots and favor an institutional incentive account."
+    },
+    "relationship": "levels",
+    "disagreement": "Why did an unproved speed limit govern so much of computer science until AI models refuted it? Hume sees habit turning decades of failed attempts into an assumed boundary. Kahneman narrows that habit to human imagination, showing how hard it was to picture the unintuitive shortcut OpenAI and Anthropic found. Foucault scales that blind spot up to the discipline's map of linked problems, separating a failed human search from a proven impossibility across connected fields.",
+    "counterevidence": "If researchers who had abandoned fast exact algorithms for problems linked to 3SAT begin funding and publishing new attempts to solve them, that shift would favor Foucault's account of a redrawn disciplinary boundary. If historical surveys or correspondence show theorists routinely doubted the exponential time hypothesis privately and used it merely as a convenient publishing convention, that evidence would weaken Kahneman's explanation of intuitive blind spots and favor an institutional incentive account.",
+    "sharedBlindSpot": "All three essays focus on academic theorists and overlook the commercial incentives, computing power, and proprietary secrecy governing private AI laboratories like OpenAI and Anthropic when deciding whether to hoard or publish foundational mathematical discoveries."
+  },
+  "readings": {
+    "news_4362f237d3bd:david_hume": {
+      "thinkerId": "david_hume",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "custom"
+      ],
+      "headline": "Decades of failed shortcuts never proved a road was closed",
+      "textsReferenced": [
+        "An Enquiry Concerning Human Understanding"
+      ],
+      "reading": [
+        "In eighteenth-century Scotland, philosophers enthralled by Isaac Newton’s physics believed human reason could uncover the hidden necessities governing nature. David Hume questioned how far pure logic actually reaches when people predict what will happen next.\n\nHe drew a sharp line between mathematical deduction and expectations built from repeated experience. Seeing one event consistently follow another trains the mind into a comfortable psychological *custom*, leading us to assume the future will resemble the past. Yet no string of past observations logically guarantees that an unobserved boundary cannot be crossed.",
+        "For decades, every known attempt to solve the 3SAT logic problem hit a steep speed limit. Computer scientists formalized that repeated failure into the exponential time hypothesis, treating an unbroken empirical streak as a bedrock rule and building a vast theoretical apparatus atop it. Hume’s distinction between custom and proof explains why Russell Impagliazzo watched that apparatus collapse.\n\nUnlike physical events, mathematical truths actually can be proved by pure deduction—yet the hypothesis itself was never proved. It remained an unproved conjecture resting on historical experience with human-designed algorithms. Because Hume analyzed beliefs about physical nature while complexity theory studies timeless logical structures, the parallel is limited: researchers treated a persistent barrier in their past methods as an immovable property of computation itself.\n\nRecognizing this gap separates proven impossibility from habitual expectation. Whenever an industry or discipline builds models on an unproved limit—whether in cryptography or economic forecasting—it mistakes the boundaries of past ingenuity for a permanent law."
+      ],
+      "stickyNote": "A long streak of failed attempts builds a strong habit of mind, not a proof of impossibility.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Computer scientists did not blindly confuse habit with proof; they explicitly labeled the exponential time hypothesis a conjecture and used it conditionally to map how hundreds of problems connect if the limit holds. This strategic scaffolding outweighs Hume’s diagnosis if researchers mainly treated the hypothesis as a testable map of logical dependencies rather than a settled certainty."
+      },
+      "passageKey": "q4",
+      "position": 1
+    },
+    "news_4362f237d3bd:daniel_kahneman": {
+      "thinkerId": "daniel_kahneman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "cognitive accessibility"
+      ],
+      "headline": "An algorithm finds the shortcut human minds stopped imagining",
+      "textsReferenced": [
+        "Maps of Bounded Rationality"
+      ],
+      "reading": [
+        "In 2002, Daniel Kahneman used his Nobel Prize lecture to trace decades of joint experiments with Amos Tversky on why trained professionals misjudge uncertainty. Economics had long modeled decision-makers as purely logical calculators, overlooking how real human judgment operates under time and memory limits.\n\nKahneman argued that intuition depends on what springs effortlessly to mind, a mental shortcut he called *cognitive accessibility*. When people face an elusive question, they quietly swap in a simpler one they know how to answer. If no counterexample is easy to picture, an untested boundary begins to feel permanent.",
+        "Because human researchers could not picture a fast route through 3SAT’s logical switches, cognitive accessibility turned their own imaginative limit into a working benchmark for what algorithms could ever achieve. When OpenAI and Anthropic independently uncovered a much faster solution, the anomaly exposed a gap between human intuition and actual mathematical difficulty. Even Ryan Williams had to translate the AI breakthrough into a paper readable by humans.\n\nThat surprise carries concrete costs for researchers. Scholars who staked years of proofs on the old speed limit now watch their dependent theorems lose their foundation and must rebuild them. At the same time, algorithm designers across economics and science gain an unexpected opportunity to revisit problems they had set aside as unsolvable.\n\nWhenever experts judge a problem intractable simply because every familiar method stalls, an unintuitive path may still sit outside human reach."
+      ],
+      "stickyNote": "What experts cannot easily picture often masquerades as a hard limit of nature.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Academic incentives rather than mental shortcuts may explain why the assumption endured. Proving conditional theorems under a shared benchmark lets researchers publish results without first solving the hardest open problem in mathematics. That explanation outweighs cognitive accessibility if private surveys showed theorists actively doubted the speed limit even while building papers upon it."
+      },
+      "passageKey": "study49",
+      "position": 2
+    },
+    "news_4362f237d3bd:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "episteme"
+      ],
+      "headline": "When one collapsed boundary redraws an entire map of problems",
+      "textsReferenced": [
+        "The Order of Things"
+      ],
+      "reading": [
+        "Working in Paris in the mid-1960s, Michel Foucault examined how European biology, economics, and linguistics abruptly reorganized their classifications across centuries. Rather than tracing a smooth march toward objective truth, he asked what deep rules make particular scientific questions thinkable in a given era.\n\nEvery historical period relies on a hidden grid of order that sorts objects, connects fields, and decides which claims count as serious inquiry. Foucault called this underlying framework an *episteme*. When a foundational rule shifts, individual facts do not simply get corrected; the entire classification table dividing the possible from the impossible breaks apart.",
+        "Because 3SAT sits at the center of a vast network of computational puzzles across science, mathematics, and economics, refuting the exponential time hypothesis destroys a major classification grid. Researchers did not merely judge 3SAT itself too slow to crack quickly; they sorted countless related questions into tractable and intractable buckets by measuring them against that benchmark. Within this disciplinary episteme, showing a new problem reduced to 3SAT signaled where researchers should stop hunting for fast exact algorithms.\n\nComputer scientists must now reconsider how much of that surrounding map still holds. Unlike Foucault’s historical archives, algorithmic runtimes obey strict logical proof, so a single machine-generated counterexample topples the dependent apparatus immediately rather than fading slowly. Yet the practical boundary remains uncertain: reporting has not disclosed how fast the new 3SAT method actually runs, leaving theorists to reclassify which linked problems become solvable in practice and which merely shift their theoretical speed limits."
+      ],
+      "stickyNote": "A benchmark shapes a field less by answering one question than by deciding which other questions look futile.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Formal mathematics differs sharply from Foucault’s tacit historical grids because theorem dependencies are explicit, deductive, and deliberately conditional. If researchers treated 3SAT reductions purely as reversible logical if-then statements rather than settled boundaries on what questions were worth pursuing, the breakthrough triggers a routine recalculation of bounds rather than an upheaval in how the discipline defines credible inquiry."
+      },
+      "passageKey": "q7",
+      "position": 3
+    }
+  }
+}

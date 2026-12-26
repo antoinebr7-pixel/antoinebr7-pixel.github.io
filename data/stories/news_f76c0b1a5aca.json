@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_f76c0b1a5aca",
+    "title": "Robotics Companies Pivot to Wheeled Bases for Humanoid Robots",
+    "source": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+    "publishedAt": "2026-12-24T14:00:03.000Z",
+    "addedAt": "2026-12-26T19:50:14.923Z",
+    "snippet": "Robotics firms are replacing bipedal legs with wheeled bases to improve the commercial viability of human-like robots. This shift addresses the high energy costs and safety risks inherent in the dynamic balancing required by legged humanoid designs.",
+    "category": "Tech",
+    "editorial": {
+      "energy": false,
+      "theme": "science",
+      "topic": "robotics",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "emerging",
+      "section": "science",
+      "structure": "science"
+    },
+    "thinkerIds": [
+      "sun_tzu",
+      "joseph_schumpeter",
+      "bronislaw_malinowski"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Robotics Companies Pivot to Wheeled Bases for Humanoid Robots",
+    "structure": "science",
+    "newsSummary": "Robotics firms are replacing bipedal legs with wheeled bases to improve the commercial viability of human-like robots. This shift addresses the high energy costs and safety risks inherent in the dynamic balancing required by legged humanoid designs.",
+    "recommended": [
+      {
+        "thinkerId": "sun_tzu",
+        "domain": "Strategy and politics",
+        "name": "Sun Tzu",
+        "lifespan": "traditionally c. 544–496 BCE",
+        "discipline": "Political Theory",
+        "country": "China",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/sun_tzu.jpg",
+        "hook": "Robotics Companies Pivot to Wheeled Bases for Humanoid Robots",
+        "whySelected": "On flat factory floors, bipedal legs impose constant battery drain and falling hazards without adding useful mobility, leading firms to match wheeled bases to smooth terrain."
+      },
+      {
+        "thinkerId": "joseph_schumpeter",
+        "domain": "Political economy",
+        "name": "Joseph Schumpeter",
+        "lifespan": "1883–1950",
+        "discipline": "Economics",
+        "country": "Austria",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/joseph_schumpeter.jpg",
+        "hook": "Why a simpler machine outruns an impressive invention",
+        "whySelected": "Recombining a dexterous humanlike torso with stationary-efficient wheels could capture early industrial buyers before complex legged designs ever overcome their energy and safety costs."
+      },
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "domain": "Anthropology",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "hook": "Symbolic demos win applause while mundane wheels win the floor",
+        "whySelected": "Walking robot demos reassure spectators facing an uncertain technological future, whereas controllable factory floors reward operators who trade symbolic human legs for plain wheeled stability."
+      }
+    ],
+    "watch": {
+      "supports": "If warehouse and factory operators sign multi-unit commercial contracts for wheeled humanoids after 2027 while legged models remain confined to stage demos and pilot tests, that would favor Schumpeter's argument that simpler recombinations capture early industrial demand.",
+      "weakens": "If advances in battery density and balance controls allow bipedal robots to work full factory shifts safely alongside humans without toppling, that would undercut Sun Tzu's terrain penalty and reduce the commercial need for wheeled compromises."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why did robotics firms build walking machines before simpler wheeled hybrids? Sun Tzu notes that flat factory floors turn bipedal versatility into pure battery drain and toppling hazards. Malinowski reveals why legged prototypes appeared anyway: mimicking the full body projected confidence while commercial demand remained uncharted. Schumpeter reframes dropping that spectacle as market strategy, since pairing dexterous torsos with wheels may win cautious buyers before complex machines ever deploy.",
+    "counterevidence": "If warehouse and factory operators sign multi-unit commercial contracts for wheeled humanoids after 2027 while legged models remain confined to stage demos and pilot tests, that would favor Schumpeter's argument that simpler recombinations capture early industrial demand. If advances in battery density and balance controls allow bipedal robots to work full factory shifts safely alongside humans without toppling, that would undercut Sun Tzu's terrain penalty and reduce the commercial need for wheeled compromises.",
+    "sharedBlindSpot": "All three essays focus on locomotion while overlooking whether humanlike arms and hands are reliable, fast, or cheap enough to outperform existing single-purpose factory machines once the robot arrives at a workstation."
+  },
+  "readings": {
+    "news_f76c0b1a5aca:sun_tzu": {
+      "thinkerId": "sun_tzu",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "strategic assessment"
+      ],
+      "headline": "Robotics Companies Pivot to Wheeled Bases for Humanoid Robots",
+      "textsReferenced": [
+        "The Art of War"
+      ],
+      "reading": [
+        "During the wars of ancient China, rival states fielded massed infantry across shifting landscapes of rivers, passes, and plains. Commanders who marched with fixed formations regardless of the ground risked exhausting their armies before battle even began.\n\n*The Art of War* insists that no single form guarantees victory. Instead, an actor must begin with *strategic assessment*, weighing physical conditions—especially terrain—before committing resources. An approach that confers strength in rough country becomes a costly burden on level ground, because copying an ideal form mechanically ignores what the actual environment demands.",
+        "Robotics engineers long assumed that copying the full human body was the fastest way to place machines into human jobs. That belief treats the human workspace as uniform terrain.\n\nIn practice, bipedal legs drain power constantly just to stay upright and risk toppling onto nearby workers. Matching human lifting capacity requires larger batteries, heavier frames, and stronger motors in an escalating cycle of weight. On the flat, predictable floors of factories and warehouses, the versatility needed for stairs and narrow household doorways goes unused while the mechanical penalty remains constant.\n\nApplying *strategic assessment* explains why firms like Walden Robotics are mounting humanlike upper bodies on wheeled bases, with plans to scale production in 2027. Rather than treating military campaigns and factory automation as identical—since industrial buyers weigh unit economics rather than battlefield survival—the comparison highlights how environment dictates form. Where floors are smooth, wheels conserve battery power at rest and trade universal mobility for commercial readiness."
+      ],
+      "stickyNote": "A tool built for every environment pays a constant tax in the easy ones.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Bipedal robots may stall commercially not because engineers misread factory terrain, but because battery density and actuator efficiency are still immature. If lighter power sources and better balance control arrive quickly, legged designs could handle flat warehouses and rough spaces alike, turning wheeled bases into a brief stopgap rather than a lasting match to the environment."
+      },
+      "passageKey": "study51",
+      "position": 1
+    },
+    "news_f76c0b1a5aca:joseph_schumpeter": {
+      "thinkerId": "joseph_schumpeter",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "creative destruction"
+      ],
+      "headline": "Why a simpler machine outruns an impressive invention",
+      "textsReferenced": [
+        "Capitalism, Socialism and Democracy"
+      ],
+      "reading": [
+        "Writing during the Second World War after watching giant industrial corporations remake Western economies, Joseph Schumpeter challenged economists who measured competition mainly through price cuts on identical goods.\n\nReal economic upheaval comes when firms recombine existing parts, methods, or markets into a design that undercuts the old model's cost structure from within. Schumpeter called this churning renewal *creative destruction*. Notice that the decisive commercial breakthrough does not have to be the most technically complex invention; it only needs to reorganize production around what buyers can profitably deploy.",
+        "Bipedal demonstrations dazzled observers, yet an awkward engineering anomaly keeps legged humanoids out of large-scale commercial work: standing still drains their batteries, and falling remains inevitable enough to set tough requirements across every component. Prospective customers also hesitate to place a machine that could topple near human workers.\n\nFirms such as Walden Robotics, which plans to scale production of its wheeled model in 2027, treat that anomaly as a chance for creative destruction inside a young industry. Rather than perfecting robotic legs, they recombine a dexterous humanlike torso with a simple wheeled base that consumes no power when stationary. Notice that bipedal robots are not yet entrenched commercial incumbents, so no established fleet is being wiped out today.\n\nStill, if flat warehouses and factories make up most early buyers, a stripped-down hybrid could capture the commercial market before fully legged designs ever pay for their own complexity."
+      ],
+      "stickyNote": "Commercial disruption often favors the stripped-down recombination that buyers can trust today over the technical marvel they still fear.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Wheeled humanoids may face stiffer competition from specialized, non-humanoid factory machines than from bipedal robots. If purpose-built arms, conveyors, and wheeled carts already move and assemble goods more cheaply than a two-armed torso on wheels, neither humanoid design will displace existing industrial automation, and the commercial battle between legs and wheels will stay confined to niche tasks."
+      },
+      "passageKey": "royal1",
+      "position": 2
+    },
+    "news_f76c0b1a5aca:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "magical ritual"
+      ],
+      "headline": "Symbolic demos win applause while mundane wheels win the floor",
+      "textsReferenced": [
+        "Magic, Science and Religion"
+      ],
+      "reading": [
+        "During the First World War, Polish-born anthropologist Bronisław Malinowski spent years doing fieldwork in the Trobriand Islands off New Guinea, observing how islanders combined practical skill with ceremony.\n\nHe noticed a sharp divide in how people handle risk. When fishing in a calm, predictable lagoon, islanders relied purely on ordinary skill and experience. Only when venturing onto the dangerous, unpredictable open sea did they perform elaborate *magical ritual* to manage anxiety over outcomes they could not control.\n\nPeople turn to symbolic performance where mastery ends, and return to plain technique wherever conditions are controllable.",
+        "High-profile demonstrations of walking robots work much like open-sea *magical ritual*: when nobody knows how fast general-purpose machines will enter unmapped human spaces, mimicking the full human body projects confidence to investors and spectators. Yet engineers and buyers must reconsider what happens once the work moves inside a predictable warehouse or factory.\n\nOn flat industrial floors, outcomes are controllable, and symbolic form carries a literal price. A factory buyer who chooses legs pays for power burned just to stand upright, while floor workers bear the physical danger of a heavy machine falling on them. Choosing a wheeled base forfeits the chance to climb stairs or navigate narrow home doorways, closing off domestic jobs for now.\n\nIn exchange, industrial operators gain a calmer lagoon—where plain mechanical stability lets humanlike arms get to work without staging a risky balancing act."
+      ],
+      "stickyNote": "Grand symbolic designs comfort us when a technology's future is uncertain, while controllable workplaces reward plain reliability.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Early bipedal demonstrations may have been rational engineering prototypes rather than symbolic performances. If developers initially targeted unstructured homes or stair-filled buildings where wheels fail, then shifting to wheeled bases marks a commercial decision to serve easier factory customers first, not an abandonment of ritualized design."
+      },
+      "passageKey": "q6",
+      "position": 3
+    }
+  }
+}
