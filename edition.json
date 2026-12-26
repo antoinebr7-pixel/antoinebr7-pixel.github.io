@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T19:50:14.923Z",
+  "generatedAt": "2026-12-26T23:48:53.431Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 5,
-  "totalStories": 199,
+  "lastRefreshAdded": 2,
+  "totalStories": 201,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,12 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "thomas_schelling",
+    "peter_sloterdijk",
+    "john_stuart_mill",
+    "william_james",
+    "karl_popper",
+    "thomas_aquinas",
     "john_locke",
     "gilles_deleuze",
     "james_c_scott",
@@ -40,10 +46,7 @@
     "friedrich_hayek",
     "thomas_hobbes",
     "claude_levi_strauss",
-    "william_james",
-    "karl_popper",
     "erving_goffman",
-    "peter_sloterdijk",
     "john_rawls",
     "soren_kierkegaard",
     "ludwig_wittgenstein",
@@ -54,10 +57,8 @@
     "clifford_geertz",
     "john_maynard_keynes",
     "michel_serres",
-    "john_stuart_mill",
     "jane_jacobs",
     "mary_douglas",
-    "thomas_aquinas",
     "margaret_mead",
     "hannah_arendt",
     "marcel_mauss",
@@ -69,7 +70,6 @@
     "augustine",
     "max_weber",
     "rene_descartes",
-    "thomas_schelling",
     "stanley_milgram",
     "marshall_mcluhan",
     "carl_von_clausewitz",
@@ -77,6 +77,79 @@
     "plato"
   ],
   "thinkerStoryMap": {
+    "thomas_schelling": [
+      "news_b148e765d6f7",
+      "news_0521a4231da5",
+      "news_6a70e6fd2eeb",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_4aeeb1e36c83"
+    ],
+    "peter_sloterdijk": [
+      "news_b148e765d6f7",
+      "news_1ee91c1af99a",
+      "news_f1a8d9a6aed3",
+      "news_b50b506ce6da",
+      "news_e2fba54385df",
+      "news_60e65a36dd50",
+      "news_7ec9ad69672d"
+    ],
+    "john_stuart_mill": [
+      "news_b148e765d6f7",
+      "news_cd08b46b4445",
+      "news_bca29f4c702f",
+      "news_6a70e6fd2eeb",
+      "news_265688612e7d",
+      "news_e2fba54385df",
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "william_james": [
+      "news_8048ed735ccb",
+      "news_c293390e9559"
+    ],
+    "karl_popper": [
+      "news_8048ed735ccb",
+      "news_c293390e9559",
+      "news_cd08b46b4445",
+      "news_c226af966fa2",
+      "news_b95d23b86cd5",
+      "news_ea391c4edbe5",
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "thomas_aquinas": [
+      "news_8048ed735ccb",
+      "news_4970fd73c487",
+      "news_c82eef00548e"
+    ],
     "john_locke": [
       "news_aefd940150bf",
       "news_3c68e7d4b5aa",
@@ -459,41 +532,6 @@
       "news_d51bca0e9a9a",
       "news_2ba05b27d445"
     ],
-    "william_james": [
-      "news_c293390e9559"
-    ],
-    "karl_popper": [
-      "news_c293390e9559",
-      "news_cd08b46b4445",
-      "news_c226af966fa2",
-      "news_b95d23b86cd5",
-      "news_ea391c4edbe5",
-      "news_6b076e27d8b9",
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "erving_goffman": [
       "news_c293390e9559",
       "news_2365eb09e71c",
@@ -501,14 +539,6 @@
       "news_fa053249b66f",
       "news_4ea2e534eed6",
       "news_05f461b2e565"
-    ],
-    "peter_sloterdijk": [
-      "news_1ee91c1af99a",
-      "news_f1a8d9a6aed3",
-      "news_b50b506ce6da",
-      "news_e2fba54385df",
-      "news_60e65a36dd50",
-      "news_7ec9ad69672d"
     ],
     "john_rawls": [
       "news_1ee91c1af99a",
@@ -622,19 +652,6 @@
       "news_fe541884152b",
       "news_6a70e6fd2eeb"
     ],
-    "john_stuart_mill": [
-      "news_cd08b46b4445",
-      "news_bca29f4c702f",
-      "news_6a70e6fd2eeb",
-      "news_265688612e7d",
-      "news_e2fba54385df",
-      "news_8067c6c3f340",
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
-    ],
     "jane_jacobs": [
       "news_7f89d8d4eade",
       "news_f1a8d9a6aed3"
@@ -645,10 +662,6 @@
       "news_ba526362b626",
       "news_265688612e7d",
       "news_02c2637af5a5"
-    ],
-    "thomas_aquinas": [
-      "news_4970fd73c487",
-      "news_c82eef00548e"
     ],
     "margaret_mead": [
       "news_593ad10a988c",
@@ -767,13 +780,6 @@
       "news_8592ab5b8b06",
       "news_1423b7d86862"
     ],
-    "thomas_schelling": [
-      "news_0521a4231da5",
-      "news_6a70e6fd2eeb",
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_4aeeb1e36c83"
-    ],
     "stanley_milgram": [
       "news_fa053249b66f"
     ],
@@ -800,6 +806,60 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_b148e765d6f7",
+      "title": "Media Outlets Pushing Readers Out of Their Echo Chambers",
+      "source": "Courrier International",
+      "url": "https://www.courrierinternational.com/article/lien-social-ces-medias-qui-nous-poussent-a-sortir-de-notre-bulle_292440",
+      "publishedAt": "2026-12-26T16:31:07.000Z",
+      "addedAt": "2026-12-26T23:48:53.431Z",
+      "snippet": "Media organizations are implementing editorial strategies to facilitate dialogue between individuals with opposing viewpoints to counter ideological echo chambers. These initiatives aim to replace algorithmic isolation with curated exposure to diverse perspectives to mitigate societal polarization.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "media-polarization",
+        "region": "global",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "thomas_schelling",
+        "peter_sloterdijk",
+        "john_stuart_mill"
+      ]
+    },
+    {
+      "id": "news_8048ed735ccb",
+      "title": "Mapping the Turbulent Dynamics of Human Consciousness",
+      "source": "Aeon",
+      "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+      "publishedAt": "2026-12-22T11:00:00.000Z",
+      "addedAt": "2026-12-26T23:48:53.431Z",
+      "snippet": "Researchers are developing whole-brain models that integrate individual anatomy with physical and mathematical principles to simulate brain activity. This framework aims to move beyond static imaging by creating causal models that allow scientists to probe the mechanisms underlying human thought and suffering.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "neuroscience",
+        "region": "global",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "william_james",
+        "karl_popper",
+        "thomas_aquinas"
+      ]
+    },
     {
       "id": "news_aefd940150bf",
       "title": "New Mexico Attorney General Raúl Torrez Challenges Big Tech Through State Litigation",
@@ -5457,14 +5517,446 @@
         },
         "rejectedIds": [],
         "edit": null
+      },
+      "news_ec53ca9ae7f9": {
+        "expires": 1798415639221,
+        "fingerprint": "64c3f9cd3176cb54ff82e848f7922ded12654e8610a9c886b3c83f6c732e68f8",
+        "route": {
+          "englishTitle": "Dune and the Evolution of Cross-Cultural World-Building",
+          "newsSummary": "The article examines how Frank Herbert synthesized diverse cultural influences to construct the fictional universe of Dune in 1965. It contrasts this mid-century creative practice with contemporary debates regarding the ethics of borrowing from histories outside an author own experience.",
+          "tension": "How can speculative fiction authors balance the creative necessity of synthesizing diverse cultural motifs with modern demands for authentic representation and ethical engagement?",
+          "candidates": [
+            {
+              "id": "claude_levi_strauss",
+              "role": "recommended",
+              "hook": "Bricolage repurposes cultural fragments into new narratives",
+              "reason": "Bricolage describes how authors assemble inherited historical and symbolic fragments to construct new worlds, making it easier to understand how Herbert synthesized disparate cultural motifs without necessarily claiming ownership of the original traditions.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "frantz_fanon",
+              "role": "recommended",
+              "hook": "Colonial hierarchies shape how cultures are perceived",
+              "reason": "Fanon explains how dominant cultures often treat marginalized histories as static folklore or exotic resources, providing a framework to critique how speculative fiction might inadvertently reproduce colonial power dynamics through world-building.",
+              "steps": [
+                2
+              ],
+              "human": true,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "clifford_geertz",
+              "role": "recommended",
+              "hook": "Thick description reveals layered local meanings",
+              "reason": "Geertz highlights that symbols and rituals are not mere costumes but are deeply embedded in local social contexts, helping readers understand why contemporary audiences now demand more than surface-level aesthetic borrowing from authors.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "simone_de_beauvoir",
+              "role": "blindsided",
+              "hook": "Dominant subjects define others as objects",
+              "reason": "The assumption that creative world-building is a neutral act of imagination struggles here because the author position as a dominant subject often naturalizes the Other as a resource for their own narrative project.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 80
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Solidarity dissolves as urban affluence grows",
+              "reason": "Ibn Khaldun provides a structural law for how group cohesion changes over generations, which helps explain the cyclical rise and fall of the desert-born Fremen culture depicted in the novel.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 65
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Epistemes determine what knowledge registers as credible",
+              "reason": "Foucault shows how each era operates within an underlying episteme that dictates which cultural representations are accepted as truth, explaining why mid-century world-building standards differ so sharply from today.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "margaret_mead",
+              "role": "recommended",
+              "hook": "Prefigurative cultures leave elders as strangers",
+              "reason": "Mead explains how rapid social change shifts the burden of learning from elders to youth, illustrating why contemporary readers feel a disconnect with mid-century literary tropes that no longer reflect their lived reality.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "rene_girard",
+              "role": "recommended",
+              "hook": "Mimetic desire turns models into rivals",
+              "reason": "Girard explains how desire is triangular, suggesting that authors often borrow from prestigious cultures because they seek the status associated with those traditions, which can lead to resentment when the borrowing is perceived as appropriation.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 70
+            },
+            {
+              "id": "ludwig_wittgenstein",
+              "role": "recommended",
+              "hook": "Language games define meaning through use",
+              "reason": "Wittgenstein clarifies that deep disagreements over cultural representation often stem from incompatible language games, where the same term or symbol carries entirely different rules and weights for different communities.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "marcel_mauss",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The debt of the creator",
+              "reason": "Herbert borrowed cultural motifs as gifts from history, but modern readers now demand a reciprocal accounting of the source.",
+              "mechanism": "Obligatory reciprocity",
+              "specificity": 85,
+              "originality": 90,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "ibn_rushd",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Demonstration vs. fiction",
+              "reason": "Herbert used Islamic traditions as a dialectical tool, but modern standards require authors to distinguish between respectful inquiry and aesthetic extraction.",
+              "mechanism": "Figurative interpretation",
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "friedrich_nietzsche",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "The morality of the borrower",
+              "reason": "Herbert's world-building reflects a mid-century drive to create new values, which today is scrutinized as a form of cultural ressentiment.",
+              "mechanism": "Ressentiment",
+              "specificity": 70,
+              "originality": 95,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "max_weber",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "The routinization of world-building",
+              "reason": "Herbert's creative process was a charismatic act that has now become a standardized, bureaucratic expectation in speculative fiction.",
+              "mechanism": "Routinization of charisma",
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "marshall_mcluhan",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The medium of the desert",
+              "reason": "The desert planet is not just a setting but a medium that reshapes the reader's sensory experience of power and scarcity.",
+              "mechanism": "Medium as message",
+              "specificity": 90,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "The chains of representation",
+              "reason": "Herbert's depiction of Fremen society creates a tension between authentic cultural struggle and the author's own institutional distance.",
+              "mechanism": "Amour-propre",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "augustine",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Disordered loves in Arrakis",
+              "reason": "Herbert's world-building prioritizes the aesthetic glory of the setting over the justice owed to the cultures he depicts.",
+              "mechanism": "Disordered love",
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 90,
+              "role": "recommended"
+            },
+            {
+              "id": "michel_serres",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "The parasite of inspiration",
+              "reason": "Herbert acts as a parasite on Middle Eastern history, extracting information to build a system while the original source remains interrupted.",
+              "mechanism": "Parasite",
+              "specificity": 85,
+              "originality": 95,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "vyasa",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "The duty of the author",
+              "reason": "Herbert's creative detachment from the consequences of his cultural borrowing mirrors the struggle of acting without attachment to results.",
+              "mechanism": "Detachment from results",
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 70,
+              "role": "recommended"
+            }
+          ],
+          "structure": "culture",
+          "questions": [
+            "How did Frank Herbert integrate specific elements from Middle Eastern and Islamic traditions into the social structure of his fictional desert planet?",
+            "In what ways does the modern literary landscape depart from the mid-century practice of borrowing cultural motifs for speculative world-building?",
+            "How are reader expectations for authenticity and representation changing the way contemporary authors approach the depiction of cultures outside their own experience?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "frantz_fanon",
+            "role": "recommended",
+            "hook": "Colonial hierarchies shape how cultures are perceived",
+            "reason": "Fanon explains how dominant cultures often treat marginalized histories as static folklore or exotic resources, providing a framework to critique how speculative fiction might inadvertently reproduce colonial power dynamics through world-building.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 84.75,
+            "underused": true
+          },
+          {
+            "id": "ibn_khaldun",
+            "role": "recommended",
+            "hook": "Solidarity dissolves as urban affluence grows",
+            "reason": "Ibn Khaldun provides a structural law for how group cohesion changes over generations, which helps explain the cyclical rise and fall of the desert-born Fremen culture depicted in the novel.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 65,
+            "rank": 78.5,
+            "underused": false
+          },
+          {
+            "id": "rene_girard",
+            "role": "recommended",
+            "hook": "Mimetic desire turns models into rivals",
+            "reason": "Girard explains how desire is triangular, suggesting that authors often borrow from prestigious cultures because they seek the status associated with those traditions, which can lead to resentment when the borrowing is perceived as appropriation.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 80,
+            "contrast": 70,
+            "rank": 76.17857142857143,
+            "underused": false
+          },
+          {
+            "id": "margaret_mead",
+            "role": "recommended",
+            "hook": "Prefigurative cultures leave elders as strangers",
+            "reason": "Mead explains how rapid social change shifts the burden of learning from elders to youth, illustrating why contemporary readers feel a disconnect with mid-century literary tropes that no longer reflect their lived reality.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 75.33333333333333,
+            "underused": true
+          },
+          {
+            "id": "claude_levi_strauss",
+            "role": "recommended",
+            "hook": "Bricolage repurposes cultural fragments into new narratives",
+            "reason": "Bricolage describes how authors assemble inherited historical and symbolic fragments to construct new worlds, making it easier to understand how Herbert synthesized disparate cultural motifs without necessarily claiming ownership of the original traditions.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 70,
+            "rank": 73.91666666666667,
+            "underused": false
+          },
+          {
+            "id": "simone_de_beauvoir",
+            "role": "blindsided",
+            "hook": "Dominant subjects define others as objects",
+            "reason": "The assumption that creative world-building is a neutral act of imagination struggles here because the author position as a dominant subject often naturalizes the Other as a resource for their own narrative project.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 73.75,
+            "underused": false
+          },
+          {
+            "id": "clifford_geertz",
+            "role": "recommended",
+            "hook": "Thick description reveals layered local meanings",
+            "reason": "Geertz highlights that symbols and rituals are not mere costumes but are deeply embedded in local social contexts, helping readers understand why contemporary audiences now demand more than surface-level aesthetic borrowing from authors.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 71.41666666666667,
+            "underused": false
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Epistemes determine what knowledge registers as credible",
+            "reason": "Foucault shows how each era operates within an underlying episteme that dictates which cultural representations are accepted as truth, explaining why mid-century world-building standards differ so sharply from today.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 69.55555555555556,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "rene_girard": {
+            "thinkerId": "rene_girard",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "mediator of desire"
+            ],
+            "headline": "Borrowing an admired tradition turns models into rivals when boundaries disappear",
+            "textsReferenced": [
+              "Deceit, Desire, and the Novel"
+            ],
+            "reading": [
+              "Teaching European literature in postwar American universities, René Girard doubted the modern belief that human beings invent their own wants from scratch. Reading Cervantes, Stendhal, and Proust in 1961, he noticed characters repeatedly choosing goals only after seeing someone admired pursue them first.\n\nDesire does not move in a straight line from a person to an object; it requires a model who points out what is worth valuing, a guide Girard called the *mediator of desire*. When social distance keeps the model unreachable, admiration stays peaceful. Once those boundaries shrink, the imitator and the model start reaching for the same recognition, turning homage into rivalry.",
+              "Frank Herbert built the fictional universe of *Dune* by drawing heavily on Middle Eastern and Islamic traditions to give his speculative world depth and authority. In 1965, wide cultural and publishing separation let an American novelist treat distant histories like an untouchable mediator of desire, admiring and adapting their prestige without entering direct competition over who gets to tell those stories.\n\nToday, the literary world shares a single global market. Writers from the traditions that once served as distant source material publish on the same shelves and compete for the same readership and cultural authority. Under Girard's logic, contemporary arguments over cross-cultural world-building intensify not because writers suddenly stopped admiring outside traditions, but because the buffer vanished.\n\nWhat once looked like flattering imitation from afar can register as a rival claiming ownership of the model's own heritage.\n\nReaders watching creative debates can look past simple bad manners to ask whether shrinking distance has placed admirer and model in competition for the same voice."
+            ],
+            "stickyNote": "Admiration turns contentious when the distance separating borrower and model disappears into a shared market.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Creative borrowing may simply reflect practical storytelling Craft rather than triangular status-seeking: speculative writers mix historical motifs because recognizable human patterns make invented ecologies believable. If controversies fall mainly on inaccurate caricature rather than prestige competition, standard concerns about craft and historical distortion explain the friction better than mimetic rivalry."
+            },
+            "passageKey": "q6",
+            "position": 1
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
       }
     },
     "day": "2026-12-26",
-    "spent": 2071368,
+    "spent": 2884193,
     "rejected": {
-      "43e2a6bbea68c924124f516db4a179acab86c3b0374c0d3bd16c551f660e9e7b": 1798328657118,
-      "b72ccfca91d7abc71e7f2ca94a99376ed6f349f98eda5ed8017d471a1e09325a": 1798328657118,
-      "f9133580b88b60d62cbf774cb60e8a4ef99a1f5adb5004ee90bf1c6dbf117f04": 1798328657118,
       "25ced7f5d796d5cd20acefef5442b9afdf2de1644d4b5ca6d15fbaa9fd92c978": 1798348756158,
       "1f63028e5623db23d3545eba73916f4cfbb9ae9bd31bb97d5927e8a7a5de3272": 1798348756158,
       "a38edf5224df5c445eafa3522343e5dfa67fb5079a7fd9ded49839516df29a76": 1798348756158,
