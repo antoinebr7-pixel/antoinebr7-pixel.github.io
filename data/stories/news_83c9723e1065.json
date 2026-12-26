@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_83c9723e1065",
+    "title": "DOTr investigates holiday fare surges on ride-hailing apps",
+    "source": "Rappler",
+    "url": "https://www.rappler.com/philippines/dotr-investigates-fare-surges-ride-hailing-apps-december-2026/",
+    "publishedAt": "2026-12-26T09:25:02.000Z",
+    "addedAt": "2026-12-26T11:49:26.729Z",
+    "snippet": "The Department of Transportation is investigating reports of excessive surge pricing on ride-hailing platforms during the holiday season. Officials are considering increasing the allowable fleet size for transport network vehicle services to address supply shortages while enforcing caps on fare increases.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "economy",
+      "topic": "ride-hailing-regulation",
+      "region": "asia",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "economy",
+      "structure": "economy"
+    },
+    "thinkerIds": [
+      "laozi",
+      "niccolo_machiavelli",
+      "ester_boserup"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "DOTr investigates holiday fare surges on ride-hailing apps",
+    "structure": "economy",
+    "newsSummary": "The Department of Transportation is investigating reports of excessive surge pricing on ride-hailing platforms during the holiday season. Officials are considering increasing the allowable fleet size for transport network vehicle services to address supply shortages while enforcing caps on fare increases.",
+    "recommended": [
+      {
+        "thinkerId": "laozi",
+        "domain": "Faith and practice",
+        "name": "Laozi",
+        "lifespan": "c. 6th–4th c. BCE",
+        "discipline": "Philosophy",
+        "country": "China",
+        "school": "Classical & Ancient Ethics",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/laozi.jpg",
+        "hook": "When capping the price shrinks the supply of rides",
+        "whySelected": "Capping holiday surge fares while limiting legal vehicle fleets can push frustrated riders and commuters off regulated apps into unmonitored street deals."
+      },
+      {
+        "thinkerId": "niccolo_machiavelli",
+        "domain": "Strategy and politics",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "hook": "Why a state without its own transit bends to private apps",
+        "whySelected": "Because unfinished mass transit leaves officials dependent on private ride-hailing fleets, enforcing strict driver caps risks stranding the commuters regulators must serve."
+      },
+      {
+        "thinkerId": "ester_boserup",
+        "domain": "Political economy",
+        "name": "Ester Boserup",
+        "lifespan": "1910–1999",
+        "discipline": "Economics",
+        "country": "Denmark",
+        "school": "Population & Development",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ester_boserup.jpg",
+        "hook": "More cars on fixed roads make drivers work harder for each fare",
+        "whySelected": "Expanding legal ride-hailing fleets on fixed city roads may ease holiday fares by making drivers work longer in gridlock for lower off-peak pay."
+      }
+    ],
+    "watch": {
+      "supports": "If raising fleet caps lowers off-peak hourly driver earnings and lengthens trip times once holiday demand fades, Boserup's account of diminishing returns on fixed roads would gain support.",
+      "weakens": "If audits show riders left apps mainly to avoid high platform commissions rather than government fare ceilings, Laozi's link between strict price caps and informal street rides would weaken in favor of stricter platform oversight."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why fine a ride-hailing app for exceeding driver limits, only to consider raising those limits weeks later? Strict fare and fleet caps can push rides off-app into unmonitored street deals, as Laozi warns. Machiavelli shows why officials yield: without public transit, enforcing limits strands commuters. Yet Boserup reveals the catch—packing more legal drivers onto fixed roads lowers peak fares by making workers grind longer in off-peak traffic.",
+    "counterevidence": "If raising fleet caps lowers off-peak hourly driver earnings and lengthens trip times once holiday demand fades, Boserup's account of diminishing returns on fixed roads would gain support. If audits show riders left apps mainly to avoid high platform commissions rather than government fare ceilings, Laozi's link between strict price caps and informal street rides would weaken in favor of stricter platform oversight.",
+    "sharedBlindSpot": "All three essays overlook how ride-hailing platforms set driver commissions and algorithms, which determine how much of any holiday fare or fleet expansion actually reaches drivers versus company revenues."
+  },
+  "readings": {
+    "news_83c9723e1065:laozi": {
+      "thinkerId": "laozi",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "restraint"
+      ],
+      "headline": "When capping the price shrinks the supply of rides",
+      "textsReferenced": [
+        "Dao De Jing"
+      ],
+      "reading": [
+        "The text attributed to Laozi took shape during China's Spring and Autumn and Warring States eras, a world of rival kingdoms, heavy taxes, and rulers anxious to command unruly populations through multiplying decrees.\n\nIn the *Dao De Jing*, Laozi compares governing a large state to cooking a delicate fish: too much stirring breaks it apart. Rather than producing neat obedience, *restraint* in rule prevents authorities from multiplying the very evasion they hope to stamp out. When officials pile prohibitions and rigid limits onto everyday exchanges, people quietly slip outside the law to satisfy urgent needs.",
+        "Capping holiday surge fares while simultaneously restricting the number of legal vehicles squeezes the ride-hailing market from both sides. Officials reported that motorcycle taxi riders have left registered companies to operate independently as illegal habal-habal drivers, risking license revocation.\n\nReporting does not say why individual riders left, yet Laozi's warning about over-stirring points to a plausible link between tight rules and informal markets. If a regulated fare ceiling prevents legal rides from paying enough during holiday gridlock, or if strict driver quotas block newcomers, unmet commuter demand does not vanish. Instead, constraint can push transactions off the apps, where riders and passengers negotiate directly without fare caps or official oversight.\n\nThreatening penalties for unapproved surge rates and unlicensed rides treats the symptom while tightening the squeeze. Without *restraint* toward rigid caps—which officials now partly recognize in considering a larger legal fleet—enforcement risks trading visible app surges for an unmonitored street market."
+      ],
+      "stickyNote": "Rigid caps on price and supply rarely erase peak demand; they push the market somewhere harder to govern.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "App platforms with concentrated market power may raise holiday fares or charge high driver commissions well beyond what is needed to attract riders onto the road. If riders leave registered companies primarily to escape platform fees rather than government fare caps, or if platforms breach caps despite ample driver availability, strict price enforcement protects commuters rather than causing scarcity."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_83c9723e1065:niccolo_machiavelli": {
+      "thinkerId": "niccolo_machiavelli",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "mercenary arms"
+      ],
+      "headline": "Why a state without its own transit bends to private apps",
+      "textsReferenced": [
+        "The Prince"
+      ],
+      "reading": [
+        "During the Italian Wars of the early sixteenth century, Niccolò Machiavelli served the Florentine Republic as foreign armies repeatedly shattered Italian city-states that had hired private commanders instead of training citizen troops.\n\nIn *The Prince*, he argued that relying on outside forces—what he called *mercenary arms*—hollows out a ruler's independent strength. Private contractors serve their own profit rather than the state's duty. When calm conditions turn into a crisis, a government that outsourced a vital public function discovers it cannot command the capacity citizens suddenly depend on, forcing officials to toggle awkwardly between punishment and concession.",
+        "With major public rail and bus projects still under development, Philippine officials openly acknowledge having little choice but to rely on private ride-hailing fleets to move commuters. That dependence turns transport apps into something akin to Machiavelli's *mercenary arms*: private operators filling a core civic gap on commercial terms.\n\nThis structural reliance explains why regulators look caught between contradictory moves. Weeks after authorities fined one motorcycle-taxi platform hundreds of millions of pesos for onboarding drivers past its legal limit, the transportation chief is considering raising fleet caps to ease holiday fare spikes. Because the state lacks sufficient mass transit of its own, strict caps risk stranding holiday travelers, while looser caps risk worsening daily road congestion.\n\nUnlike sixteenth-century soldiers who could seize a city outright, ride-hailing apps remain subject to state licensing, yet regulators still lose leverage whenever enforcing a limit punishes the very commuters they must serve."
+      ],
+      "stickyNote": "Outsourcing an essential public service leaves regulators negotiating from weakness whenever peak demand arrives.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Static fleet ceilings may simply reflect deliberate road-space rationing in gridlocked cities rather than hazardous dependence on private firms. If traffic data show that onboarding more ride-hailing vehicles slows existing buses and commuters faster than it clears holiday ride queues, then tight caps and heavy fines represent sound urban planning during a temporary seasonal spike, not lost state leverage."
+      },
+      "passageKey": "study21",
+      "position": 2
+    },
+    "news_83c9723e1065:ester_boserup": {
+      "thinkerId": "ester_boserup",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "agricultural intensification"
+      ],
+      "headline": "More cars on fixed roads make drivers work harder for each fare",
+      "textsReferenced": [
+        "The Conditions of Agricultural Growth"
+      ],
+      "reading": [
+        "Working at the United Nations and studying rural economies across Asia during the mid-twentieth century, Danish economist Ester Boserup challenged gloomier forecasts of famine. Rising populations did not automatically starve; instead, crowding pushed communities to farm fixed land more heavily.\n\nYet squeezing extra harvests out of the same acreage by shortening rest periods and weeding constantly carried a hidden human price. Under *agricultural intensification*, total food output rose, but farmers often endured falling returns per hour of labor, working much longer days just to sustain their households.",
+        "Squeezing more vehicles onto Manila's unexpanded roads to ease commuter shortages follows a comparable trade-off to *agricultural intensification* on fixed land. Because major mass transit projects remain unfinished and private cars are too costly for many households, officials are considering raising the legal cap on ride-hailing fleets to bring down holiday fares.\n\nIf regulators approve a larger permanent fleet, commuters waiting for rides gain relief and lower prices during peak rushes. Yet road capacity stays fixed, and holiday demand eventually fades. Unlike farmers who eat what they harvest, ride-hailing drivers sell perishable hours in a congested city.\n\nPack more registered drivers onto finite streets, and two costs plausibly fall on existing workers. During off-peak weeks, more drivers split the same pool of passengers while lower fares shrink each trip's payout. If added vehicles also slow traffic, every driver spends longer burning fuel in gridlock to earn the same daily income."
+      ],
+      "stickyNote": "Expanding the workforce on a fixed bottleneck lowers prices for buyers by making each worker labor longer for less.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Unmet commuter demand in Manila may be large enough year-round—not just during December—to absorb thousands of extra vehicles without reducing trips per driver. Evidence that platforms already onboarded excess riders while driver hourly earnings stayed stable would show the market was genuinely undersupplied rather than pushed into harder labor for diminishing hourly pay."
+      },
+      "passageKey": "study45",
+      "position": 3
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_b1e4cb13124b",
+    "title": "The Iranian women defying singing ban",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/f2ab7116-36d9-4e14-b683-532a79d6292c",
+    "publishedAt": "2026-12-26T05:00:29.000Z",
+    "addedAt": "2026-12-26T11:49:26.729Z",
+    "snippet": "A new generation of female Iranian singers is actively circumventing state prohibitions against public and solo vocal performances. These artists are utilizing private venues and digital platforms to share their work, navigating significant risks of legal scrutiny and harassment.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "culture",
+      "topic": "artistic-freedom",
+      "region": "middle-east",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "culture",
+      "structure": "culture"
+    },
+    "thinkerIds": [
+      "baruch_spinoza",
+      "simone_de_beauvoir",
+      "alexis_de_tocqueville"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The Iranian women defying singing ban",
+    "structure": "culture",
+    "newsSummary": "A new generation of female Iranian singers is actively circumventing state prohibitions against public and solo vocal performances. These artists are utilizing private venues and digital platforms to share their work, navigating significant risks of legal scrutiny and harassment.",
+    "recommended": [
+      {
+        "thinkerId": "baruch_spinoza",
+        "domain": "Metaphysics",
+        "name": "Baruch Spinoza",
+        "lifespan": "1632–1677",
+        "discipline": "Epistemology",
+        "country": "Netherlands",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/baruch_spinoza.jpg",
+        "hook": "A ban removes the stage without silencing the impulse",
+        "whySelected": "Because state prohibitions block public stages without erasing human artistic drive, female Iranian soloists redirect performances into private gatherings and digital platforms while bearing personal legal risks."
+      },
+      {
+        "thinkerId": "simone_de_beauvoir",
+        "domain": "Ethics and freedom",
+        "name": "Simone de Beauvoir",
+        "lifespan": "1908–1986",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_de_beauvoir.jpg",
+        "hook": "Uploading a solo breaks the boundary between private life and public voice",
+        "whySelected": "Broadcasting private recordings online lets restricted female vocalists break the spatial boundary confining them offstage, claiming public artistic recognition without official permits despite harassment and career suppression."
+      },
+      {
+        "thinkerId": "alexis_de_tocqueville",
+        "domain": "Strategy and politics",
+        "name": "Alexis de Tocqueville",
+        "lifespan": "1805–1859",
+        "discipline": "Political Theory",
+        "country": "France",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/alexis_de_tocqueville.jpg",
+        "hook": "When a solitary rule-breaker sees she is part of a chorus",
+        "whySelected": "Digital platforms link isolated singers and listeners across closed rooms, turning solitary rule-breaking into shared peer visibility that alters expectations of what young vocalists will risk."
+      }
+    ],
+    "watch": {
+      "supports": "If emerging Iranian female vocalists frequently collaborate, cross-post, or credit peers like Hiwa Seyfizade when releasing new recordings, that pattern would favor Tocqueville's view that visible peer networks shift expectations around personal risk.",
+      "weakens": "If singers continue uploading solos primarily on isolated accounts or monetized foreign channels without interacting with domestic female peers, that pattern would weaken Tocqueville's peer-visibility explanation and favor Spinoza's focus on individual artistic drive adapting to blocked venues."
+    },
+    "relationship": "levels",
+    "disagreement": "Why do young Iranian women risk harassment and career suppression to publish solo songs? Spinoza sees a persistent artistic drive relocating when state bans close formal halls. Beauvoir shows that moving online does more than change venues: broadcasting from closed rooms erases the spatial line keeping female voices private. Tocqueville reveals how those public posts link isolated artists, showing that a relocated impulse becomes a shared norm once peers witness one another taking the chance.",
+    "counterevidence": "If emerging Iranian female vocalists frequently collaborate, cross-post, or credit peers like Hiwa Seyfizade when releasing new recordings, that pattern would favor Tocqueville's view that visible peer networks shift expectations around personal risk. If singers continue uploading solos primarily on isolated accounts or monetized foreign channels without interacting with domestic female peers, that pattern would weaken Tocqueville's peer-visibility explanation and favor Spinoza's focus on individual artistic drive adapting to blocked venues.",
+    "sharedBlindSpot": "All three essays overlook the commercial intermediaries and technical gatekeepers—such as platform operators, internet censors, and male musicians or producers—whose cooperation or interference shapes whether female soloists can actually record and reach listeners."
+  },
+  "readings": {
+    "news_b1e4cb13124b:baruch_spinoza": {
+      "thinkerId": "baruch_spinoza",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "conatus"
+      ],
+      "headline": "A ban removes the stage without silencing the impulse",
+      "textsReferenced": [
+        "Ethics"
+      ],
+      "reading": [
+        "In the seventeenth-century Dutch Republic, religious and civic authorities frequently restricted dissident books and unorthodox preaching to preserve public order. Living under the threat of censorship after his expulsion from Amsterdam's Jewish community, Baruch Spinoza studied how social prohibitions reshape human behavior rather than erasing underlying impulses.\n\nIn the *Ethics*, he observed that every living thing strives to maintain and express its own nature, an active drive he called *conatus*. External rules can block an action in a specific setting, yet that underlying drive persists and adapts to the surrounding constraints.",
+        "Iranian authorities enforce a long-standing convention banning women from singing in public as soloists, blocking access to formal concert halls. Because external force alters physical opportunities more readily than human *conatus*, singers such as Hiwa Seyfizade redirect their artistic drive into private gatherings and digital platforms.\n\nThe social rule determines the venue rather than extinguishing the music. When the state closes the public stage, performers lose institutional protection and stable careers, yet gain direct audiences online. However, circumventing the rule shifts the cost squarely onto the individual artist.\n\nWomen who publish or host solo performances bear personal risks of harassment, legal scrutiny, and career suppression, while audiences gain access to prohibited art at comparatively little cost.\n\nWatch where a prohibition pushes an impulse rather than assuming the impulse disappears. Whether these informal venues will eventually alter Iranian state policy remains unknown."
+      ],
+      "stickyNote": "A prohibition rarely erases a human drive; it mostly determines who pays the price for relocating it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Instead of an enduring drive redirecting around an obstacle, the shift could reflect a practical change in enforcement costs. If authorities simply lack the capacity or priority to police digital platforms as strictly as physical concert halls, reduced surveillance—rather than the persistence of artistic striving—would better explain why solo performances appear online."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_b1e4cb13124b:simone_de_beauvoir": {
+      "thinkerId": "simone_de_beauvoir",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "the Other",
+        "situated freedom"
+      ],
+      "headline": "Uploading a solo breaks the boundary between private life and public voice",
+      "textsReferenced": [
+        "The Second Sex"
+      ],
+      "reading": [
+        "In late-1940s Paris, French women had just gained the vote, yet civil codes and social custom still confined most wives to domestic roles dependent on husbands.\n\nSimone de Beauvoir argued that dominant institutions treat men as the default independent actors while relegating women to a secondary, bounded role she called *the Other*. Laws and customs rarely erase a person's capacity to act, yet they narrow her *situated freedom* by dictating where her presence is legitimate. Breaking that assigned role requires stepping into public recognition despite material barriers.",
+        "Posting a solo performance online collapses the spatial boundary that previously kept tolerated private singing separate from banned public artistry. Under Iran's official restrictions, female soloists lose legal access to public stages, confining their independent voices to closed rooms where they do not claim equal civic standing as *the Other*.\n\nWhen singers broadcast online, they exercise *situated freedom* by turning domestic or private recordings into public cultural acts. They gain an open audience without obtaining a state permit, breaking the norm that a woman's solo voice belongs offstage. Yet the performers alone bear the price of this exposure.\n\nBecause the law itself has not changed, claiming public recognition invites harassment, legal scrutiny, and the suppression of formal artistic careers while male soloists face no comparable barrier."
+      ],
+      "stickyNote": "Technology changes defiance when it lets restricted people claim a public audience from inside a private room.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Rather than an existential rejection of a subordinate gender role, singers might upload recordings primarily to build commercial audiences and sustain a livelihood where formal venues are closed. Evidence that performers focus on monetizable platforms or professional networking while avoiding broader cultural confrontation would favor economic adaptation over deliberate status defiance."
+      },
+      "passageKey": "study7",
+      "position": 2
+    },
+    "news_b1e4cb13124b:alexis_de_tocqueville": {
+      "thinkerId": "alexis_de_tocqueville",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "civil association"
+      ],
+      "headline": "When a solitary rule-breaker sees she is part of a chorus",
+      "textsReferenced": [
+        "Democracy in America"
+      ],
+      "reading": [
+        "Touring the United States in 1831 after revolution shook France's centralized monarchy, Alexis de Tocqueville studied how ordinary citizens resisted overbearing power without aristocratic patrons. He marvelled at communities where residents organized schools, newspapers, and causes on their own rather than waiting for state permission.\n\nScattered individuals easily assume their private frustrations are rare, leaving each person afraid to act alone. When citizens link their efforts through a voluntary *civil association*, they make shared convictions visible to one another. Seeing peers act transforms what once felt like reckless solitary defiance into a normal expectation of mutual support, even though unlike legal clubs in nineteenth-century America, informal networks under state censorship carry severe legal penalties.",
+        "Visibility among peers alters how a younger generation weighs the price of artistic expression. When an Iranian vocalist shares a solo recording on a digital platform or sings in a private gathering, she still personally bears the risk of harassment, legal scrutiny, and a suppressed career, while listeners gain access to voices barred from official stages. Yet digital platforms link artists and audiences across closed rooms, functioning as an informal civil association where performers no longer stand in isolation.\n\nWatching contemporaries like Hiwa Seyfizade publish solo work shifts expectations of what a female artist can reasonably claim. Each visible performance signals to hesitant singers that audiences exist and peers are taking the same chance. While the reporting does not show whether online visibility changes official law, breaking the isolation of banned performers reduces the social loneliness that once reinforced legal silence."
+      ],
+      "stickyNote": "Shared visibility turns a lonely act of defiance into an ordinary expectation among peers.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Visible defiance could stem from demographic turnover or broader political grievances that harden individual resolve independently of peer networks. If interviews showed singers posting work without following other female vocalists or interacting with shared online audiences, personal conviction rather than mutual visibility through informal association would better explain why they accept legal and career risks."
+      },
+      "passageKey": "study37",
+      "position": 3
+    }
+  }
+}

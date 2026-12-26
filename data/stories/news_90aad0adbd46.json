@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_90aad0adbd46",
+    "title": "United Nations appoints caretaker leader after failure to select permanent secretary-general",
+    "source": "The Conversation",
+    "url": "https://theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220",
+    "publishedAt": "2026-12-22T16:15:43.000Z",
+    "addedAt": "2026-12-26T11:49:26.729Z",
+    "snippet": "The United Nations has appointed Guyanese diplomat Catherine Pollard as a two-month caretaker secretary-general starting January 1, 2027. This decision follows the Security Council's failure to reach a consensus on a permanent successor to outgoing chief António Guterres.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "power",
+      "topic": "un-governance",
+      "region": "global",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "power",
+      "structure": "chain"
+    },
+    "thinkerIds": [
+      "albert_hirschman",
+      "bronislaw_malinowski",
+      "ibn_khaldun"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "United Nations appoints caretaker leader after failure to select permanent secretary-general",
+    "structure": "chain",
+    "newsSummary": "The United Nations has appointed Guyanese diplomat Catherine Pollard as a two-month caretaker secretary-general starting January 1, 2027. This decision follows the Security Council's failure to reach a consensus on a permanent successor to outgoing chief António Guterres.",
+    "recommended": [
+      {
+        "thinkerId": "albert_hirschman",
+        "domain": "Political economy",
+        "name": "Albert O. Hirschman",
+        "lifespan": "1915–2012",
+        "discipline": "Economics",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/albert_hirschman.jpg",
+        "hook": "When states cannot walk out, they block the door.",
+        "whySelected": "Because governments cannot afford the diplomatic cost of leaving the United Nations, dissatisfied powers may use veto and delay as cheap internal leverage."
+      },
+      {
+        "thinkerId": "bronislaw_malinowski",
+        "domain": "Anthropology",
+        "name": "Bronisław Malinowski",
+        "lifespan": "1884–1942",
+        "discipline": "Anthropology",
+        "country": "Poland",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/bronislaw_malinowski.jpg",
+        "hook": "Ceremony keeps the lights on when diplomats lose the steering wheel.",
+        "whySelected": "Appointing a two-month caretaker acts as reassuring procedural ceremony when diplomats lose the consensus required to solve deeper financial and structural stalls."
+      },
+      {
+        "thinkerId": "ibn_khaldun",
+        "domain": "Society and institutions",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "Can an aging alliance outlive the crisis that built it?",
+        "whySelected": "Eight decades after its founding crisis, eroding solidarity may leave states guarding charter privileges while starving the organization of money and decisive leadership."
+      }
+    ],
+    "watch": {
+      "supports": "If member states let temporary caretaker extensions recur while channeling new crisis funding and diplomatic missions into outside regional coalitions, it would support Ibn Khaldun's concept of fading group feeling because starving the secretariat while retaining formal privileges reflects eroding founding solidarity.",
+      "weakens": "If Security Council members publicly tie their consent for a permanent secretary-general to specific structural concessions and conditional funding pledges during the two-month window, it would weaken Ibn Khaldun's account of fading group feeling in favor of Hirschman's mechanism of voice, showing that powers still prize the institution enough to bargain intensely from within."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why appoint a two-month caretaker while the United Nations lacks funds and permanent direction? Hirschman explains why undisclosed holdouts stay inside to block consensus, yet Malinowski reveals how that protest stays polite: diplomats use interim ceremony to hide helplessness. Ibn Khaldun exposes the deeper danger behind procedural calm, distinguishing active bargaining within a captive club from an aging alliance keeping its seats while real cooperation moves elsewhere.",
+    "counterevidence": "If member states let temporary caretaker extensions recur while channeling new crisis funding and diplomatic missions into outside regional coalitions, it would support Ibn Khaldun's concept of fading group feeling because starving the secretariat while retaining formal privileges reflects eroding founding solidarity. If Security Council members publicly tie their consent for a permanent secretary-general to specific structural concessions and conditional funding pledges during the two-month window, it would weaken Ibn Khaldun's account of fading group feeling in favor of Hirschman's mechanism of voice, showing that powers still prize the institution enough to bargain intensely from within.",
+    "sharedBlindSpot": "All three essays treat member states as the sole decisive actors, overlooking how career UN bureaucrats and Catherine Pollard herself might use internal administrative rules to protect programs or shape negotiations during the leadership gap."
+  },
+  "readings": {
+    "news_90aad0adbd46:albert_hirschman": {
+      "thinkerId": "albert_hirschman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "exit",
+        "voice"
+      ],
+      "headline": "When states cannot walk out, they block the door.",
+      "textsReferenced": [
+        "Exit, Voice, and Loyalty"
+      ],
+      "reading": [
+        "Working as a development economist in the late 1960s, Albert O. Hirschman studied why declining public services like state railways often failed to recover even as passengers grew frustrated.\n\nEconomists usually assume dissatisfied people leave for a better rival, an option Hirschman called *exit*. Yet leaving is not always possible or cheap. People who stay behind must push for change from the inside, trying to alter an unsatisfactory arrangement rather than flee it—a strategy he called *voice*.\n\nWhen leaving carries too high a price, trapped members often protest fiercely because internal pressure becomes their only remaining leverage.",
+        "Leaving the United Nations entirely would strip a government of global standing and diplomatic protections, closing off exit as a practical response to frustration. When the Security Council cannot agree on a permanent successor and settles for a two-month caretaker, Hirschman’s framework suggests looking at who gains leverage by holding out. Since states cannot easily leave a struggling organization, dissatisfied powers may use voice not to repair the body promptly, but to withhold consent until their demands are met.\n\nReporting does not disclose which members blocked a consensus or why. Still, the structural incentive is recognizable across captive institutions: when walking away costs too much, the power to delay becomes a cheap tool of protest. Diplomats preserve their bargaining chip, while countries relying on UN programs wait under temporary management without long-term leadership or clear financial direction."
+      ],
+      "stickyNote": "Institutions nobody can afford to leave invite obstruction from members who see deadlock as their loudest remaining protest.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The deadlock might reflect sheer diplomatic indifference or irreconcilable rivalries over specific candidates rather than an attempt to change the institution. If Security Council members simply prefer a weak, drifting Secretariat that cannot interfere with their independent foreign policies, blocking a permanent chief would serve to neutralize the UN rather than reform it from within."
+      },
+      "passageKey": "study59",
+      "position": 1
+    },
+    "news_90aad0adbd46:bronislaw_malinowski": {
+      "thinkerId": "bronislaw_malinowski",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "magical ritual"
+      ],
+      "headline": "Ceremony keeps the lights on when diplomats lose the steering wheel.",
+      "textsReferenced": [
+        "Magic, Science and Religion"
+      ],
+      "reading": [
+        "During the First World War, Polish-born anthropologist Bronisław Malinowski conducted prolonged fieldwork in the Trobriand Islands off New Guinea, studying how islanders navigated daily economic and physical perils.\n\nHe noticed that fishermen relied strictly on practical skill inside calm, predictable lagoons, yet performed elaborate spells before venturing onto the dangerous open ocean. People deploy practical competence where they control outcomes, and turn to *magical ritual* precisely where uncertainty and helplessness take over. Rather than replacing practical work, standardized ceremony calms collective anxiety and preserves group coordination when real mastery fails.",
+        "Recommending and formally appointing an interim chief through the Security Council and General Assembly preserves the outward choreography of global governance even while the political machinery to choose a permanent leader stalls. In Malinowski's terms, a caretaker appointment acts like *magical ritual* in open water: diplomats cannot command consensus or instantly repair a cash-strapped, structurally stifled organization, so they execute a familiar procedural ceremony to prevent an unnerving void at the top. Catherine Pollard inherits a daunting portfolio without the multi-year mandate needed to reorganize departments or secure long-term funding.\n\nMeanwhile, agency staff and the populations awaiting UN action must wait out the hiatus, bearing the cost of deferred structural decisions while member states buy two more months of orderly appearance."
+      ],
+      "stickyNote": "Institutions lean hardest on formal procedure precisely when they lose the power to solve the underlying problem.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Installing a caretaker might be a purely practical administrative stopgap rather than a reassuring ceremony. If Pollard possesses full legal authority to sign budgets, keep staff paid, and prevent operations from halting legally at midnight on December 31, the appointment solves a concrete bureaucratic problem—much like lagoon fishing—and evidence of substantive interim decisions would favor this administrative explanation."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_90aad0adbd46:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "group feeling"
+      ],
+      "headline": "Can an aging alliance outlive the crisis that built it?",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "In fourteenth-century North Africa, Ibn Khaldun served and observed dynasties across Tunis and the wider Maghreb as ruling houses rose from frontier alliances, grew comfortable in courtly life, and splintered under financial strain.\n\nIn *The Muqaddimah*, he argued that political orders endure only while bound by shared sacrifice and urgent mutual defense, a cohesive force he called *group feeling*. Across generations, rulers inherit formal offices after memory of the founding danger fades. Bureaucracies remain expensive, contributors withhold revenue, and inherited rules persist without the solidarity required to enforce collective decisions.",
+        "An organization strapped for cash and hampered by an outdated structure faces more than a temporary scheduling delay when it cannot choose a permanent leader. Applying Ibn Khaldun's dynastic logic to an international body requires mapping sovereign states onto rival tribal elites: states control voluntary budgets and council votes rather than troops, yet cooperation still rests on *group feeling* forged in a shared founding emergency.\n\nEight decades removed from 1945, governments inherit seats and procedural privileges without the existential shock that originally compelled compromise. Why fund or empower an apparatus when urgent mutual need has ebbed? Unlike a medieval dynasty that collapses when mercenaries go unpaid, a treaty body without its own tax base can persist indefinitely as an underfunded forum.\n\nIf that solidarity continues to erode, the bottleneck is durable: states preserve the charter's privileges while starving the secretariat of both decisive leadership and money, shifting real crisis management to outside coalitions."
+      ],
+      "stickyNote": "Institutions outlast the emergencies that forged them, leaving intact rules that members no longer sacrifice to uphold.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The leadership impasse and cash crunch might reflect a multipolar shift in power rather than fading generational memory. If rising and established powers care intensely about the UN's future—fighting over the top post precisely because the office still carries real global weight—then fierce competition over institutional redesign, evidenced by active reform bargaining and conditional funding pledges, would better explain the deadlock."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}
