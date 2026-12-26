@@ -1,0 +1,158 @@
+{
+  "story": {
+    "id": "news_7826bde6e606",
+    "title": "The Misunderstood Story of Two of America’s Most Famous Songs",
+    "source": "The Atlantic",
+    "url": "https://www.theatlantic.com/ideas/2026/12/irving-berlin-woody-guthrie/689965/",
+    "publishedAt": "2026-12-25T12:00:00.000Z",
+    "addedAt": "2026-12-26T04:32:22.154Z",
+    "snippet": "Public anthems like God Bless America and This Land Is Your Land are now sung as generic patriotic symbols, stripped of their original 1930s political context. Recent research indicates that the perceived ideological rivalry between Irving Berlin and Woody Guthrie is a modern oversimplification.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "culture",
+      "topic": "american-folklore",
+      "region": "us",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "editorial",
+      "section": "culture",
+      "structure": "culture"
+    },
+    "thinkerIds": [
+      "ludwig_wittgenstein",
+      "claude_levi_strauss",
+      "rene_girard"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The Misunderstood Story of Two of America’s Most Famous Songs",
+    "structure": "culture",
+    "newsSummary": "Public anthems like God Bless America and This Land Is Your Land are now sung as generic patriotic symbols, stripped of their original 1930s political context. Recent research indicates that the perceived ideological rivalry between Irving Berlin and Woody Guthrie is a modern oversimplification.",
+    "recommended": [
+      {
+        "thinkerId": "ludwig_wittgenstein",
+        "domain": "Knowledge and reasoning",
+        "name": "Ludwig Wittgenstein",
+        "lifespan": "1889–1951",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ludwig_wittgenstein.jpg",
+        "hook": "A song changes its meaning when the crowd changes the ritual.",
+        "whySelected": "Moving Berlin's and Guthrie's lyrics into school assemblies and ballpark stretches replaces 1930s prewar debates with modern civic routines, leading listeners to misread distinct current uses as an old duel."
+      },
+      {
+        "thinkerId": "claude_levi_strauss",
+        "domain": "Anthropology",
+        "name": "Claude Lévi-Strauss",
+        "lifespan": "1908–2009",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/claude_levi_strauss.jpg",
+        "hook": "Why memory turns messy allies into clean opposites",
+        "whySelected": "Public memory flattens two songwriters who faced overlapping 1930s anxieties into a myth of comfort versus protest so audiences can balance unresolved national tensions inside one civic tradition."
+      },
+      {
+        "thinkerId": "rene_girard",
+        "domain": "Psychology",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "hook": "When overlapping anthems merge, listeners invent a sharper fight",
+        "whySelected": "As both anthems merged into the same rallies and parades, partisans exaggerated a mild draft response into a fierce rivalry to protect clear boundaries between rebel protest and patriotism."
+      }
+    ],
+    "watch": {
+      "supports": "If archival curricula and event programs show the feud narrative emerged only after schools and stadiums began assigning the two songs to separate ceremonial slots, that sequence would favor Wittgenstein's account of changing social routines.",
+      "weakens": "If historical concert reviews show fans and critics polarized the songwriters most intensely during periods when identical rallies sang both anthems together, that pattern would undercut Wittgenstein's separate-rituals account and favor Girard's rivalry over blurred boundaries."
+    },
+    "relationship": "competing",
+    "disagreement": "Why did a measured 1930s response harden into a legend of bitter musical enemies? Wittgenstein traces the confusion to modern rituals that give each song a separate civic job, though Berlin never commented publicly on Guthrie. Lévi-Strauss sees those separate jobs as a single myth pairing comfort with protest to tidy up prewar anxieties. Girard counters that partisans exaggerate conflict precisely when shared parades erase the line between flag-waving and dissent.",
+    "counterevidence": "If archival curricula and event programs show the feud narrative emerged only after schools and stadiums began assigning the two songs to separate ceremonial slots, that sequence would favor Wittgenstein's account of changing social routines. If historical concert reviews show fans and critics polarized the songwriters most intensely during periods when identical rallies sang both anthems together, that pattern would undercut Wittgenstein's separate-rituals account and favor Girard's rivalry over blurred boundaries.",
+    "sharedBlindSpot": "All three essays overlook the music publishers, textbook editors, and broadcasters whose licensing choices and verse cuts determined which versions of these songs reached classrooms and commercials."
+  },
+  "readings": {
+    "news_7826bde6e606:ludwig_wittgenstein": {
+      "thinkerId": "ludwig_wittgenstein",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "social routine",
+        "practical rules"
+      ],
+      "headline": "A song changes its meaning when the crowd changes the ritual.",
+      "textsReferenced": [
+        "Philosophical Investigations"
+      ],
+      "reading": [
+        "Returning to Cambridge in the 1930s after years away from academic philosophy, Ludwig Wittgenstein abandoned his earlier quest for a single logical structure beneath all human speech.\n\nInstead of treating words as fixed labels pasted onto objects, he watched how speakers actually deploy expressions to get things done—giving orders, telling jokes, or offering prayers. He called these rule-governed social activities *language games*. In a vast number of cases, an expression's meaning is simply its practical use inside a specific activity.\n\nMove the exact same words into a different routine, and they perform a different job.",
+        "Singing an anthem during a seventh-inning stretch or a grade-school assembly places the lyrics inside a routine of civic unison, not a prewar argument over foreign intervention and immigrant loyalty. When audiences repeat Irving Berlin's and Woody Guthrie's words in TV ads and parades, the practical rules of those settings govern what the songs mean today.\n\nConfusion starts when historians or fans assume a lyric carries one permanent attitude across every setting. Because later listeners use the two songs in distinct modern rituals—treating one as a comforting salute and the other as a protest standard—they read a sharp ideological duel back into the 1930s. Yet the reporting suggests Berlin was not blind to that decade's dark politics, nor was Guthrie simply snarling at him, even if Berlin never commented publicly on Guthrie's response.\n\nRecognizing the shift in social routine lets listeners separate a song's current ceremonial job from the specific debate its author actually entered."
+      ],
+      "stickyNote": "Words do not carry their history automatically; a new ritual quietly assigns them a new job.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The lyrics themselves may have changed in popular performance, altering what audiences hear. If songbooks and broadcasts cut Guthrie's sharper lines, editorial pruning—not just a new ceremonial routine—explains why the songs flattened into generic symbols."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_7826bde6e606:claude_levi_strauss": {
+      "thinkerId": "claude_levi_strauss",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "myth",
+        "binary oppositions"
+      ],
+      "headline": "Why memory turns messy allies into clean opposites",
+      "textsReferenced": [
+        "The Structural Study of Myth"
+      ],
+      "reading": [
+        "Working in mid-twentieth-century Paris after conducting ethnographic fieldwork in Brazil, Claude Lévi-Strauss asked why distant cultures keep retelling strikingly similar stories with swapped characters.\n\nHe argued that a *myth* gets its meaning not from any single figure or event, but from how a story pairs and contrasts its parts. Communities organize messy, painful realities into neat *binary oppositions*—pairs like insider and outsider, or abundance and hunger. By sorting ambiguous history into sharp contrasts and then pairing them together, public storytelling offers a tidy symbolic balance for real social tensions that politics never fully solved.",
+        "Biographers and musicians long cast Irving Berlin’s song as a naive, smug plea and Woody Guthrie’s first draft response as a snarling rejoinder. The Atlantic reports that this clean legend departs from 1930s reality: Berlin was not blind to dark prewar politics, including attacks questioning an immigrant Jew’s loyalty, and Guthrie was less angry at Berlin than fans assume.\n\nViewed as a *myth*, the popular memory of the two songwriters works precisely because it flattens their complicated overlap into *binary oppositions*. Prewar America wrestled with unresolved contradictions between national ideals, bitter economic hardship, and suspicions over who counted as American. Splitting the two songs into pure comfort versus pure protest lets later audiences organize that tangled anxiety into two neat halves, then sing both side by side as a single civic tradition.\n\nWhenever public memory turns complicated contemporaries into strict foils, check what messy historical tension that tidy contrast helps audiences avoid."
+      ],
+      "stickyNote": "Public memory often invents clean rivalries to tidy up history's unresolved contradictions.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Commercial marketing and genre boundaries offer a simpler explanation than deep symbolic structure. Record labels, biographers, and folk revivalists had practical incentives to package Guthrie as a fiery rebel against Tin Pan Alley polish. If archival marketing bills and liner notes created the contrast to sell records to distinct audiences, commercial branding—not a collective need to balance national contradictions—drove the legend."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_7826bde6e606:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "mimetic desire",
+        "mimetic rivalry"
+      ],
+      "headline": "When overlapping anthems merge, listeners invent a sharper fight",
+      "textsReferenced": [
+        "Introduction to the Grasset collection"
+      ],
+      "reading": [
+        "Teaching European literature at mid-century American universities after growing up in wartime France, René Girard studied why characters in classic novels fought most fiercely when their social positions grew hard to tell apart.\n\nPeople learn what to value by copying a prestigious model, a pattern he called *mimetic desire*. When two claimants reach for the same prize—such as the moral right to speak for a nation—their outward differences blur. The closer they stand, the harder onlookers and followers work to exaggerate small distinctions into a bitter *mimetic rivalry* out of proportion to the dispute itself.",
+        "As both songs migrated into the same parades, labor protests, and campaigns, listeners lost an obvious boundary between a protest anthem and a flag-waver. When two songs compete for the identical prize—defining who belongs to America—mimetic desire turns shared ambition into heightened friction, though Berlin himself left no public comment on Guthrie. Notice who pays and who gains from inflating a mild draft response into a fierce mimetic rivalry.\n\nCritics, performers, and fans who champion Guthrie gain a clear rebel credential only if Berlin pays the price of being reduced to a smug foil, while Berlin's defenders dismiss Guthrie as merely ironic. Modern listeners lose the ability to hear patriotism and social conscience within the same song. Whenever cultural symbols blur together in daily use, partisans rescue their expectations of distinct camps by exaggerating how angrily the creators disagreed."
+      ],
+      "stickyNote": "The closer two voices move toward the same public role, the harder partisans work to cast them as enemies.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Incomplete archival evidence could explain the exaggerated feud without rivalrous projection. Because Berlin never commented publicly on Guthrie's song and early drafts circulated unevenly, later writers had to infer each songwriter's attitude from sparse anecdotes. If newly uncovered letters showed historians simply misread thin records rather than actively polarizing similar songs, ordinary source gaps would outweigh imitated conflict."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}

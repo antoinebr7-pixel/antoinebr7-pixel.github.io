@@ -1,0 +1,161 @@
+{
+  "story": {
+    "id": "news_d59a0749b94f",
+    "title": "Persistent Inflation Pressures U.S. Consumers Despite Falling Energy Costs",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/23/business/economy/inflation-pce-interest-rates.html",
+    "publishedAt": "2026-12-24T17:34:55.000Z",
+    "addedAt": "2026-12-26T04:32:22.154Z",
+    "snippet": "U.S. inflation remained high in November 2026, with the PCE index rising 3.8 percent annually. Core inflation reached a three-year high of 3.4 percent as businesses failed to pass energy savings to consumers, signaling potential further interest rate increases.",
+    "category": "Economy",
+    "editorial": {
+      "energy": false,
+      "theme": "economy",
+      "topic": "inflation",
+      "region": "us",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "economy",
+      "structure": "economy"
+    },
+    "thinkerIds": [
+      "adam_smith",
+      "michel_foucault",
+      "marcus_aurelius"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Persistent Inflation Pressures U.S. Consumers Despite Falling Energy Costs",
+    "structure": "economy",
+    "newsSummary": "U.S. inflation remained high in November 2026, with the PCE index rising 3.8 percent annually. Core inflation reached a three-year high of 3.4 percent as businesses failed to pass energy savings to consumers, signaling potential further interest rate increases.",
+    "recommended": [
+      {
+        "thinkerId": "adam_smith",
+        "domain": "Political economy",
+        "name": "Adam Smith",
+        "lifespan": "1723–1790",
+        "discipline": "Economics",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/adam_smith.jpg",
+        "hook": "Cheap fuel cannot lower prices until sellers must fight for buyers",
+        "whySelected": "Because strong consumer demand provides plenty of buyers, businesses can keep retail prices steady and retain energy savings instead of undercutting competitors, reducing household purchasing power."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "domain": "Society and institutions",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "What happens when firms price for the central bank's benchmark?",
+        "whySelected": "Watching the central bank's inflation gauge, firms may hold onto energy savings as cash buffers against anticipated rate hikes, creating defensive habits that sustain high prices."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "marcus_aurelius",
+      "domain": "Ethics and freedom",
+      "name": "Marcus Aurelius",
+      "lifespan": "121–180 CE",
+      "discipline": "Philosophy",
+      "country": "Italy",
+      "school": "Classical & Ancient Ethics",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/marcus_aurelius.jpg",
+      "hook": "Private cushions shift the next bill onto the household",
+      "whyBlindsided": "Firms retaining energy savings cannot rely on voluntary restraint because cutting prices alone sacrifices margin without stopping economy-wide rate hikes, leaving households paying twice."
+    },
+    "watch": {
+      "supports": "Corporate surveys or earnings-call disclosures showing firms retaining energy cost savings to build cash reserves ahead of expected Federal Reserve interest rate increases would support Michel Foucault's *governmentality* mechanism, because it shows managers adapting pricing behavior around an official statistical benchmark and anticipated policy triggers.",
+      "weakens": "Retail prices dropping promptly once consumer spending slows—even while core PCE readings remain above the 2 percent target—would weaken Michel Foucault's *governmentality* explanation by indicating that competitive pressure for buyers drives price cuts, favoring Adam Smith's account of *exchange and specialization* across the *extent of the market*."
+    },
+    "investmentThesis": {
+      "thesis": "Because businesses have been slow to pass energy cost savings on to shoppers, persistent core inflation could prompt early 2027 interest rate increases that squeeze household budgets and push consumers toward discount sellers.",
+      "watch": "Watch for rising consumer migration toward private-label goods or slower originations in auto and credit-card lending during early 2027.",
+      "breaks": "Broad retail discounting or steady discretionary spending on financed goods despite higher borrowing rates would undermine this explanation."
+    },
+    "relationship": "levels",
+    "disagreement": "Why do falling energy bills fail to lower checkout prices? Strong consumer spending lets sellers keep fuel savings without losing shoppers, as Adam Smith explains. Michel Foucault shows this pricing choice is also forward-looking: managers watching the Federal Reserve's inflation target may hoard savings to prepare for tighter credit. That defensive habit breaks Marcus Aurelius's ethic of voluntary civic restraint, shifting both sticky retail prices and potential rate increases onto households.",
+    "counterevidence": "Corporate surveys or earnings-call disclosures showing firms retaining energy cost savings to build cash reserves ahead of expected Federal Reserve interest rate increases would support Michel Foucault's *governmentality* mechanism, because it shows managers adapting pricing behavior around an official statistical benchmark and anticipated policy triggers. Retail prices dropping promptly once consumer spending slows—even while core PCE readings remain above the 2 percent target—would weaken Michel Foucault's *governmentality* explanation by indicating that competitive pressure for buyers drives price cuts, favoring Adam Smith's account of *exchange and specialization* across the *extent of the market*.",
+    "sharedBlindSpot": "All three essays treat workers purely as household shoppers, overlooking how wage bargaining and non-energy operating expenses like labor or insurance could absorb energy savings before firms ever boost profits."
+  },
+  "readings": {
+    "news_d59a0749b94f:adam_smith": {
+      "thinkerId": "adam_smith",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "exchange and specialization",
+        "extent of the market"
+      ],
+      "headline": "Cheap fuel cannot lower prices until sellers must fight for buyers",
+      "textsReferenced": [
+        "The Wealth of Nations"
+      ],
+      "reading": [
+        "In eighteenth-century Britain, expanding trade networks and early workshops were transforming isolated towns into a connected commercial society, yet royal monopolies and guild restrictions still protected many sellers from rivals.\n\nWriting in *The Wealth of Nations*, Adam Smith argued that strangers coordinate daily life because people share a steady habit of trading their specialized output for what others make. He traced this system to *exchange and specialization*, limited always by the *extent of the market*. Wide markets reward efficient producers, yet buyers receive lower prices only when sellers must undercut competitors to win customers.",
+        "Falling energy bills reduce what firms spend to run trucks, heat buildings, and power machines. In an actively contested market, one seller trims retail prices to capture a rival's shoppers, forcing others to follow.\n\nIn the November inflation report, businesses were slow to pass energy cost savings on to consumers, even as the broader economy grew at a 4.3 percent annual rate. Under *exchange and specialization*, households trade fixed monthly wages for a narrow basket of goods produced by strangers. When vigorous consumer spending expands the *extent of the market*, sellers face plenty of eager buyers without needing to discount.\n\nFirms can keep shelf prices steady and pocket the cheaper energy input rather than competing on price.\n\nEach retained dollar leaves household budgets buying fewer real goods. If sticky prices then prompt the Federal Reserve to raise interest rates further, families also face tighter credit to cool demand that sellers never had to court with lower prices."
+      ],
+      "stickyNote": "Input savings reach shoppers only when sellers risk losing customers by keeping prices high.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Firms may be holding prices steady to offset rising wages, insurance, or long-term supply contracts locked in before energy prices fell, rather than lacking competitive pressure. Company financial filings showing flat or shrinking profit margins alongside rising non-energy operating expenses would support that cost-recovery explanation over weak price competition."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_d59a0749b94f:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "governmentality"
+      ],
+      "headline": "What happens when firms price for the central bank's benchmark?",
+      "textsReferenced": [
+        "Security, Territory, Population"
+      ],
+      "reading": [
+        "Lecturing at the Collège de France in late-1970s Paris, Michel Foucault traced how modern states shifted from ruling subjects solely by royal decree to managing large populations through statistics and economic expertise.\n\nInstead of forbidding specific prices or actions, modern governance tracks collective averages—birth rates, grain flows, risk curves—and adjusts conditions to steer aggregate behavior toward an acceptable band. Foucault called this steering through statistical benchmarks *governmentality*. People and institutions do not merely submit to the benchmark; they adapt their daily calculations around how authorities read and respond to the number.",
+        "The Federal Reserve tracks Personal Consumption Expenditures against a 2 percent inflation target, while core prices excluding food and energy hit a three-year high. Under *governmentality*, the central bank never orders individual shops to mark down goods. Instead, the published gauge turns aggregate consumer spending into a policy trigger: persistent readings above the target lead markets to anticipate further rate increases.\n\nThat anticipation can foster an unexpected adaptation. Reporting shows businesses were slow to pass lower energy costs on to shoppers, though it does not specify each firm's internal pricing rules. If managers expect an above-target gauge to trigger tighter credit, holding onto cheaper energy savings becomes a way to build cash buffers before borrowing costs rise.\n\nReaders can spot the same dynamic whenever schools, hospitals, or firms manage to an official metric—producing defensive habits that complicate the outcome authorities sought."
+      ],
+      "stickyNote": "Official benchmarks do not just measure an economy; they train institutions to hedge against the next policy move.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Businesses may simply be responding to strong immediate consumer demand rather than positioning around central bank benchmarks and future credit tightening. If internal corporate surveys or pricing records showed managers keeping prices high strictly because order books remained full—ignoring inflation releases and rate forecasts altogether—direct demand responsiveness would explain the stickiness better than benchmark adaptation."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_d59a0749b94f:marcus_aurelius": {
+      "thinkerId": "marcus_aurelius",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "bee and hive"
+      ],
+      "headline": "Private cushions shift the next bill onto the household",
+      "textsReferenced": [
+        "Meditations"
+      ],
+      "reading": [
+        "During the second century, Marcus Aurelius ruled the Roman Empire through frontier wars, fiscal strain, and devastating plague. Writing private notes to steady his own conduct, he questioned how individual ambition erodes shared stability.\n\nHe argued that people mistake private advantage for genuine security when they forget their dependence on the surrounding community. Using the image of a *bee and hive*, he taught that any action harming the shared civic whole ultimately injures the individual member. Yet his ethic relied on personal conscience to restrain self-serving gain.",
+        "When businesses retain energy savings rather than cutting retail prices, individual firms gain a financial buffer while shoppers keep paying elevated bills. Applying the logic of the bee and hive, a Stoic observer would warn that firms hoarding those savings weaken the broader economy they rely on, since persistent core inflation prompts markets to expect further Federal Reserve interest rate increases. Even if corporate managers accept that shared stability matters, modern market incentives break Marcus's reliance on voluntary restraint.\n\nAn ancient magistrate could curb his own appetite without losing office, whereas a company lowering prices unilaterally surrenders margin without preventing economy-wide credit tightening. Consequently, the distribution of gains and costs splits sharply. Firms pocket immediate energy savings, while households pay twice: first at the checkout counter, and potentially again through higher borrowing costs on mortgages, cars, and credit cards if rates rise in early 2027."
+      ],
+      "stickyNote": "When separate actors build private buffers against uncertainty, the resulting policy response lands hardest on households without pricing power.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Delayed retail price cuts may simply reflect mechanical timing lags in distribution networks and quarterly inventory cycles rather than firms deliberately hoarding energy savings as a buffer. If wholesale and retail data showed consumer prices consistently dropping two or three months after fuel costs fall, ordinary supply-chain lags would explain the gap without strategic margin preservation."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}

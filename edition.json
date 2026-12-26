@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T20:01:43.905Z",
+  "generatedAt": "2026-12-26T04:32:22.154Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 3,
-  "totalStories": 184,
+  "lastRefreshAdded": 5,
+  "totalStories": 189,
   "categories": [
     "All",
     "World",
@@ -13,27 +13,36 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "william_james",
+    "karl_popper",
+    "erving_goffman",
+    "peter_sloterdijk",
+    "john_rawls",
+    "soren_kierkegaard",
+    "ludwig_wittgenstein",
+    "claude_levi_strauss",
+    "rene_girard",
+    "adam_smith",
+    "michel_foucault",
+    "marcus_aurelius",
+    "ibn_khaldun",
+    "confucius",
+    "clifford_geertz",
     "sun_tzu",
     "john_maynard_keynes",
     "michel_serres",
-    "michel_foucault",
-    "karl_popper",
     "john_stuart_mill",
-    "clifford_geertz",
     "friedrich_hayek",
     "jane_jacobs",
     "aristotle",
     "mary_douglas",
     "thomas_aquinas",
-    "rene_girard",
     "margaret_mead",
     "edgar_morin",
-    "ibn_khaldun",
     "albert_hirschman",
     "hannah_arendt",
     "joseph_schumpeter",
     "marcel_mauss",
-    "ludwig_wittgenstein",
     "thomas_hobbes",
     "carl_jung",
     "david_hume",
@@ -42,9 +51,7 @@
     "franz_boas",
     "simone_de_beauvoir",
     "alexis_de_tocqueville",
-    "erving_goffman",
     "friedrich_nietzsche",
-    "claude_levi_strauss",
     "karl_marx",
     "jean_jacques_rousseau",
     "simone_weil",
@@ -56,65 +63,24 @@
     "john_locke",
     "thomas_schelling",
     "bronislaw_malinowski",
-    "peter_sloterdijk",
     "stanley_milgram",
     "laozi",
     "thomas_malthus",
     "marshall_mcluhan",
     "daniel_kahneman",
-    "adam_smith",
     "ester_boserup",
     "carl_von_clausewitz",
     "nagarjuna",
     "plato",
-    "john_rawls",
     "baruch_spinoza",
-    "frantz_fanon",
-    "confucius",
-    "marcus_aurelius"
+    "frantz_fanon"
   ],
   "thinkerStoryMap": {
-    "sun_tzu": [
-      "news_aaeff3489c01",
-      "news_839037381cdf"
-    ],
-    "john_maynard_keynes": [
-      "news_aaeff3489c01",
-      "news_1c3b2d69c72f",
-      "news_2ca5f4a211e6"
-    ],
-    "michel_serres": [
-      "news_aaeff3489c01",
-      "news_fe541884152b",
-      "news_6a70e6fd2eeb"
-    ],
-    "michel_foucault": [
-      "news_cd08b46b4445",
-      "news_5445b4c2d962",
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
+    "william_james": [
+      "news_c293390e9559"
     ],
     "karl_popper": [
+      "news_c293390e9559",
       "news_cd08b46b4445",
       "news_c226af966fa2",
       "news_b95d23b86cd5",
@@ -145,6 +111,201 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
+    "erving_goffman": [
+      "news_c293390e9559",
+      "news_2365eb09e71c",
+      "news_cdc8ec20d06f",
+      "news_fa053249b66f",
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
+    "peter_sloterdijk": [
+      "news_1ee91c1af99a",
+      "news_f1a8d9a6aed3",
+      "news_b50b506ce6da",
+      "news_e2fba54385df",
+      "news_60e65a36dd50",
+      "news_7ec9ad69672d"
+    ],
+    "john_rawls": [
+      "news_1ee91c1af99a",
+      "news_a0eeaf142823",
+      "news_a02ab9a738d3",
+      "news_60e65a36dd50",
+      "news_fd71f9023329",
+      "news_7d4f04b336b0",
+      "news_e4266384f927",
+      "news_9b646e5d89c7"
+    ],
+    "soren_kierkegaard": [
+      "news_1ee91c1af99a"
+    ],
+    "ludwig_wittgenstein": [
+      "news_7826bde6e606",
+      "news_5445b4c2d962",
+      "news_6d2161ebfdea",
+      "news_370ae4eed8e9",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_60e65a36dd50",
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "claude_levi_strauss": [
+      "news_7826bde6e606",
+      "news_181ac8bd8faa",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_d51bca0e9a9a",
+      "news_2ba05b27d445"
+    ],
+    "rene_girard": [
+      "news_7826bde6e606",
+      "news_593ad10a988c",
+      "news_024ff453978a",
+      "news_2365eb09e71c",
+      "news_6440325fcbb3",
+      "news_c1bbba7c6990",
+      "news_4b6d7a829871",
+      "news_e2fba54385df",
+      "news_8ec4b80c545f",
+      "news_c231dc40c468",
+      "news_4bb09ca6a90a",
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "adam_smith": [
+      "news_d59a0749b94f",
+      "news_a6bbd9e4c3bc",
+      "news_4e5fa57ca4c8",
+      "news_747527e5b3eb",
+      "news_5a6703e94e37",
+      "news_1a527e21ae66",
+      "news_e2aca2abddcc"
+    ],
+    "michel_foucault": [
+      "news_d59a0749b94f",
+      "news_cd08b46b4445",
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "marcus_aurelius": [
+      "news_d59a0749b94f",
+      "news_4bb09ca6a90a",
+      "news_f0d73489c9f7",
+      "news_d51bca0e9a9a",
+      "news_9860c284886b",
+      "news_edaf76629e27",
+      "news_cca57dc957f0",
+      "news_ddeb7c0f6f1f",
+      "news_3b340bc77779",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "ibn_khaldun": [
+      "news_c345b5c398f5",
+      "news_5a22b9f64916",
+      "news_c1bbba7c6990",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_cc6b9b0a3f66",
+      "news_ea77a38d589a",
+      "news_c231dc40c468",
+      "news_f0d73489c9f7",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "confucius": [
+      "news_c345b5c398f5",
+      "news_4bb09ca6a90a",
+      "news_1fb7566bb9ae",
+      "news_1f6c9809066b",
+      "news_a4c195369a3e",
+      "news_9187c1829f93",
+      "news_2027b80d6555",
+      "news_5dc4af01cf11",
+      "news_8b8560e11635",
+      "news_1423b7d86862",
+      "news_e4c63ff116d9"
+    ],
+    "clifford_geertz": [
+      "news_c345b5c398f5",
+      "news_7f89d8d4eade",
+      "news_bef041d93398",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "sun_tzu": [
+      "news_aaeff3489c01",
+      "news_839037381cdf"
+    ],
+    "john_maynard_keynes": [
+      "news_aaeff3489c01",
+      "news_1c3b2d69c72f",
+      "news_2ca5f4a211e6"
+    ],
+    "michel_serres": [
+      "news_aaeff3489c01",
+      "news_fe541884152b",
+      "news_6a70e6fd2eeb"
+    ],
     "john_stuart_mill": [
       "news_cd08b46b4445",
       "news_bca29f4c702f",
@@ -157,18 +318,6 @@
       "news_5895115c4745",
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
-    ],
-    "clifford_geertz": [
-      "news_7f89d8d4eade",
-      "news_bef041d93398",
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
     ],
     "friedrich_hayek": [
       "news_7f89d8d4eade",
@@ -219,31 +368,6 @@
       "news_4970fd73c487",
       "news_c82eef00548e"
     ],
-    "rene_girard": [
-      "news_593ad10a988c",
-      "news_024ff453978a",
-      "news_2365eb09e71c",
-      "news_6440325fcbb3",
-      "news_c1bbba7c6990",
-      "news_4b6d7a829871",
-      "news_e2fba54385df",
-      "news_8ec4b80c545f",
-      "news_c231dc40c468",
-      "news_4bb09ca6a90a",
-      "news_9187c1829f93",
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
     "margaret_mead": [
       "news_593ad10a988c",
       "news_b2ddf19a0b91",
@@ -264,33 +388,6 @@
       "news_c82eef00548e",
       "news_9992e0de1589",
       "news_082113cd4f5f"
-    ],
-    "ibn_khaldun": [
-      "news_5a22b9f64916",
-      "news_c1bbba7c6990",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_cc6b9b0a3f66",
-      "news_ea77a38d589a",
-      "news_c231dc40c468",
-      "news_f0d73489c9f7",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_1f6c9809066b",
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
     ],
     "albert_hirschman": [
       "news_5a22b9f64916",
@@ -327,20 +424,6 @@
       "news_c226af966fa2",
       "news_0521a4231da5",
       "news_aacb1c1ec0f6"
-    ],
-    "ludwig_wittgenstein": [
-      "news_5445b4c2d962",
-      "news_6d2161ebfdea",
-      "news_370ae4eed8e9",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_60e65a36dd50",
-      "news_f064e58ee124",
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
     ],
     "thomas_hobbes": [
       "news_5445b4c2d962",
@@ -421,13 +504,6 @@
       "news_2365eb09e71c",
       "news_b8ac8cb84ffb"
     ],
-    "erving_goffman": [
-      "news_2365eb09e71c",
-      "news_cdc8ec20d06f",
-      "news_fa053249b66f",
-      "news_4ea2e534eed6",
-      "news_05f461b2e565"
-    ],
     "friedrich_nietzsche": [
       "news_181ac8bd8faa",
       "news_d8e0f8434b59",
@@ -442,13 +518,6 @@
       "news_9cf552e23663",
       "news_c6d02b705737",
       "news_3bdfe4c0afce"
-    ],
-    "claude_levi_strauss": [
-      "news_181ac8bd8faa",
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_d51bca0e9a9a",
-      "news_2ba05b27d445"
     ],
     "karl_marx": [
       "news_181ac8bd8faa",
@@ -631,13 +700,6 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "peter_sloterdijk": [
-      "news_f1a8d9a6aed3",
-      "news_b50b506ce6da",
-      "news_e2fba54385df",
-      "news_60e65a36dd50",
-      "news_7ec9ad69672d"
-    ],
     "stanley_milgram": [
       "news_fa053249b66f"
     ],
@@ -667,14 +729,6 @@
       "news_aacb1c1ec0f6",
       "news_1c3b2d69c72f"
     ],
-    "adam_smith": [
-      "news_a6bbd9e4c3bc",
-      "news_4e5fa57ca4c8",
-      "news_747527e5b3eb",
-      "news_5a6703e94e37",
-      "news_1a527e21ae66",
-      "news_e2aca2abddcc"
-    ],
     "ester_boserup": [
       "news_b95d23b86cd5",
       "news_aacb1c1ec0f6",
@@ -697,15 +751,6 @@
       "news_ff1e0c3261ee",
       "news_cc0925ff7d5b"
     ],
-    "john_rawls": [
-      "news_a0eeaf142823",
-      "news_a02ab9a738d3",
-      "news_60e65a36dd50",
-      "news_fd71f9023329",
-      "news_7d4f04b336b0",
-      "news_e4266384f927",
-      "news_9b646e5d89c7"
-    ],
     "baruch_spinoza": [
       "news_70fde036e144",
       "news_ee3d09541a0a",
@@ -719,33 +764,144 @@
       "news_6c4df83b7c1f",
       "news_e5923a404bad",
       "news_79fecba76e51"
-    ],
-    "confucius": [
-      "news_4bb09ca6a90a",
-      "news_1fb7566bb9ae",
-      "news_1f6c9809066b",
-      "news_a4c195369a3e",
-      "news_9187c1829f93",
-      "news_2027b80d6555",
-      "news_5dc4af01cf11",
-      "news_8b8560e11635",
-      "news_1423b7d86862",
-      "news_e4c63ff116d9"
-    ],
-    "marcus_aurelius": [
-      "news_4bb09ca6a90a",
-      "news_f0d73489c9f7",
-      "news_d51bca0e9a9a",
-      "news_9860c284886b",
-      "news_edaf76629e27",
-      "news_cca57dc957f0",
-      "news_ddeb7c0f6f1f",
-      "news_3b340bc77779",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
     ]
   },
   "stories": [
+    {
+      "id": "news_c293390e9559",
+      "title": "Roxane Gay Defends The Rumpus Against Accusations of A.I. Use",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/22/books/roxane-gay-the-rumpus-ai.html",
+      "publishedAt": "2026-12-24T01:17:21.000Z",
+      "addedAt": "2026-12-26T04:32:22.154Z",
+      "snippet": "Roxane Gay publicly defended the literary magazine The Rumpus after critics alleged the publication used artificial intelligence in its editorial work. The dispute highlights growing skepticism in the literary community regarding the role of automated tools in creative and editorial processes.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "ai-literary-bias",
+        "region": "us",
+        "ai": true,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "william_james",
+        "karl_popper",
+        "erving_goffman"
+      ]
+    },
+    {
+      "id": "news_1ee91c1af99a",
+      "title": "Boomers, we do not want to clear out your houses full of junk",
+      "source": "Courrier International",
+      "url": "https://www.courrierinternational.com/article/societe-boomeurs-nous-ne-voulons-pas-vider-vos-maisons-pleines-de-cochonneries_292421",
+      "publishedAt": "2026-12-26T04:07:03.000Z",
+      "addedAt": "2026-12-26T04:32:22.154Z",
+      "snippet": "Younger generations are facing significant anxiety and logistical burdens as they confront the prospect of inheriting and disposing of vast household accumulations from their Baby Boomer parents. This tension highlights a growing mismatch between the large, item-filled family homes of the past and the smaller, often insecure living spaces available to younger cohorts today.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "generational-wealth",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "peter_sloterdijk",
+        "john_rawls",
+        "soren_kierkegaard"
+      ]
+    },
+    {
+      "id": "news_7826bde6e606",
+      "title": "The Misunderstood Story of Two of America’s Most Famous Songs",
+      "source": "The Atlantic",
+      "url": "https://www.theatlantic.com/ideas/2026/12/irving-berlin-woody-guthrie/689965/",
+      "publishedAt": "2026-12-25T12:00:00.000Z",
+      "addedAt": "2026-12-26T04:32:22.154Z",
+      "snippet": "Public anthems like God Bless America and This Land Is Your Land are now sung as generic patriotic symbols, stripped of their original 1930s political context. Recent research indicates that the perceived ideological rivalry between Irving Berlin and Woody Guthrie is a modern oversimplification.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "american-folklore",
+        "region": "us",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "ludwig_wittgenstein",
+        "claude_levi_strauss",
+        "rene_girard"
+      ]
+    },
+    {
+      "id": "news_d59a0749b94f",
+      "title": "Persistent Inflation Pressures U.S. Consumers Despite Falling Energy Costs",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/23/business/economy/inflation-pce-interest-rates.html",
+      "publishedAt": "2026-12-24T17:34:55.000Z",
+      "addedAt": "2026-12-26T04:32:22.154Z",
+      "snippet": "U.S. inflation remained high in November 2026, with the PCE index rising 3.8 percent annually. Core inflation reached a three-year high of 3.4 percent as businesses failed to pass energy savings to consumers, signaling potential further interest rate increases.",
+      "category": "Economy",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "inflation",
+        "region": "us",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "adam_smith",
+        "michel_foucault",
+        "marcus_aurelius"
+      ]
+    },
+    {
+      "id": "news_c345b5c398f5",
+      "title": "Zamfara Governor Lawal issues Christmas message calling for peace and unity",
+      "source": "Premium Times",
+      "url": "https://www.premiumtimesng.com/promoted/934866-christmas-lawal-greets-christians-urges-prayers-for-peace-in-zamfara.html",
+      "publishedAt": "2026-12-26T00:49:47.000Z",
+      "addedAt": "2026-12-26T04:32:22.154Z",
+      "snippet": "Governor Dauda Lawal issued a Christmas message to Christians in Zamfara State, urging collective prayer for regional stability. The address also highlighted 38 billion naira in administration spending within the Anka Local Government Area as part of his ongoing political agenda.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "religious-observance",
+        "region": "africa",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "ibn_khaldun",
+        "confucius",
+        "clifford_geertz"
+      ]
+    },
     {
       "id": "news_aaeff3489c01",
       "title": "Bombardier Lowers 2026 Delivery and Revenue Forecasts Following Labor Disruptions",
@@ -4037,9 +4193,474 @@
     }
   ],
   "editorialBudget": {
-    "pending": {},
+    "pending": {
+      "news_4dc489a6deb6": {
+        "expires": 1798345991290,
+        "fingerprint": "99153782ccbb638586449cc2c4691ee9b921b36670407cfc4741bfb6d968371f",
+        "route": {
+          "englishTitle": "Love Is Blind South Africa fuels debate over paying bride prices",
+          "newsSummary": "A contestant on the reality show Love Is Blind South Africa publicly rejected the traditional lobola bride price practice, sparking a national debate. The controversy highlights a tension between preserving cultural identity and adapting marriage customs to modern economic and personal values.",
+          "tension": "The conflict between maintaining traditional social rituals as a foundation for family unity and the modern desire for individual autonomy and economic freedom.",
+          "candidates": [
+            {
+              "id": "marcel_mauss",
+              "role": "recommended",
+              "hook": "Gifts create lasting social bonds beyond price",
+              "reason": "Mauss explains that ceremonial exchanges like lobola are not simple market transactions but social glue that creates reciprocal obligations between families. When the practice shifts toward high-cost financial demands, it loses its original function of building trust and becomes a source of resentment.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "confucius",
+              "role": "recommended",
+              "hook": "Rituals lose meaning when titles become hollow",
+              "reason": "Confucius argues that governance and social order rely on rituals (li) that correspond to real responsibilities. If the practice of lobola no longer reflects the actual bond between families but instead becomes a transactional burden, it loses its moral efficacy and invites public rejection.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 75
+            },
+            {
+              "id": "simone_de_beauvoir",
+              "role": "recommended",
+              "hook": "Freedom is stifled by fixed gender roles",
+              "reason": "Beauvoir suggests that institutions often define individuals through historical roles that treat them as objects rather than autonomous subjects. The debate over lobola reflects a struggle where women seek to escape being defined as property, asserting their freedom against traditional expectations.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 85
+            },
+            {
+              "id": "marcel_mauss",
+              "role": "recommended",
+              "hook": "Reciprocity requires shared meaning to function",
+              "reason": "The cost of lobola creates a concrete financial barrier for young men, which can prevent them from forming families. This everyday cost illustrates how a ritual intended to unite families can inadvertently exclude them when the economic conditions of the participants change.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 65,
+              "contrast": 60
+            },
+            {
+              "id": "confucius",
+              "role": "recommended",
+              "hook": "Trust is more vital than material wealth",
+              "reason": "Confucius emphasizes that public confidence is the foundation of any institution. When a tradition like lobola is perceived as an expensive transaction rather than a ritual of union, it erodes the trust necessary for the institution of marriage to stand.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "simone_de_beauvoir",
+              "role": "recommended",
+              "hook": "Autonomy requires rejecting inherited labels",
+              "reason": "Beauvoir would argue that the pressure to participate in lobola is an attempt to force individuals into a pre-existing social script. The rejection of this script is a necessary step for individuals to define their own future and relationships.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "bronislaw_malinowski",
+              "role": "recommended",
+              "hook": "Rituals persist by meeting concrete human needs",
+              "reason": "Malinowski suggests that customs survive because they satisfy psychological or social needs. If lobola no longer meets the need for family bonding but instead creates financial stress, it will naturally face calls for reform or abandonment.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "karl_marx",
+              "role": "recommended",
+              "hook": "Commodity fetishism hides social relations",
+              "reason": "Marx would note that the transformation of a gift-exchange into a price-based transaction disguises the social relations between families as a mere market value, leading to the feeling that the bride is being bought.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "john_stuart_mill",
+              "role": "recommended",
+              "hook": "Customs become dead dogma without contestation",
+              "reason": "Mill argues that traditions must be constantly tested to remain meaningful. The public debate on the show serves as a necessary contestation that prevents lobola from becoming a rigid, unexamined rule that suppresses individual choice.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 70
+            },
+            {
+              "id": "franz_boas",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Cultural practices are not static relics.",
+              "reason": "Boas emphasizes that outward outcomes like lobola emerge from specific historical paths, explaining why Mojo's rejection feels like a rupture rather than a simple choice.",
+              "mechanism": "Historical particularism",
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "claude_levi_strauss",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Marriage rituals as symbolic binary oppositions.",
+              "reason": "The debate over lobola functions as a 'bricolage' where participants repurpose traditional symbols to resolve the contradiction between modern autonomy and ancestral identity.",
+              "mechanism": "Structural binary opposition",
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "vyasa",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "Duty versus the desire for personal autonomy.",
+              "reason": "Mojo's refusal mirrors the struggle of acting according to one's own values while facing the social pressure of established roles, as seen in the Bhagavad Gita's focus on duty.",
+              "mechanism": "Detachment from results",
+              "specificity": 80,
+              "originality": 65,
+              "contrast": 90,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "When tradition becomes a chain.",
+              "reason": "Rousseau's concept of amour-propre explains why the commodification of lobola turns a family-bonding ritual into a status-driven competition that breeds resentment.",
+              "mechanism": "Status resentment",
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "john_rawls",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Fairness behind a veil of ignorance.",
+              "reason": "If young men and women were unaware of their family wealth, they might renegotiate lobola to ensure it doesn't create an insurmountable barrier to marriage.",
+              "mechanism": "Difference principle",
+              "specificity": 90,
+              "originality": 80,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "frantz_fanon",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "The struggle for authentic cultural renewal.",
+              "reason": "Fanon warns against 'museumized nostalgia'; the debate reflects the tension between keeping lobola as a living practice versus a static, potentially oppressive, custom.",
+              "mechanism": "Decolonization of identity",
+              "specificity": 85,
+              "originality": 90,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "david_hume",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "Custom is not proof of necessity.",
+              "reason": "Hume notes that constant conjunction (the repetition of lobola) creates a psychological expectation of 'ought,' even when the original economic conditions have shifted.",
+              "mechanism": "Psychological custom",
+              "specificity": 75,
+              "originality": 60,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "thomas_aquinas",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "When a gift becomes an exploitative bargain.",
+              "reason": "Aquinas distinguishes between a gift meant to unite and a transaction that exploits a party's need, mirroring the critique that lobola has become a 'price' for a daughter.",
+              "mechanism": "Commutative justice",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "marshall_mcluhan",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "The medium amplifies the conflict.",
+              "reason": "By placing lobola negotiations on a reality show, the medium itself changes the scale of the debate, turning a private family matter into a public, polarized spectacle.",
+              "mechanism": "Medium as message",
+              "specificity": 95,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            }
+          ],
+          "structure": "culture",
+          "questions": [
+            "How does the public rejection of lobola by a contestant like Mojo challenge the social convention that marriage customs are essential to maintaining cultural identity?",
+            "In what ways does the shift from symbolic gift-giving to high-cost financial transactions represent a departure from the original norm of family bonding?",
+            "How are changing expectations regarding gender equality and personal autonomy influencing whether couples view traditional bride prices as a meaningful union or an outdated commodification?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "simone_de_beauvoir",
+            "role": "recommended",
+            "hook": "Freedom is stifled by fixed gender roles",
+            "reason": "Beauvoir suggests that institutions often define individuals through historical roles that treat them as objects rather than autonomous subjects. The debate over lobola reflects a struggle where women seek to escape being defined as property, asserting their freedom against traditional expectations.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 80,
+            "contrast": 85,
+            "rank": 84.08333333333333,
+            "underused": false
+          },
+          {
+            "id": "confucius",
+            "role": "recommended",
+            "hook": "Rituals lose meaning when titles become hollow",
+            "reason": "Confucius argues that governance and social order rely on rituals (li) that correspond to real responsibilities. If the practice of lobola no longer reflects the actual bond between families but instead becomes a transactional burden, it loses its moral efficacy and invites public rejection.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 85,
+            "contrast": 75,
+            "rank": 79.75,
+            "underused": true
+          },
+          {
+            "id": "simone_de_beauvoir",
+            "role": "recommended",
+            "hook": "Autonomy requires rejecting inherited labels",
+            "reason": "Beauvoir would argue that the pressure to participate in lobola is an attempt to force individuals into a pre-existing social script. The rejection of this script is a necessary step for individuals to define their own future and relationships.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 75.33333333333333,
+            "underused": false
+          },
+          {
+            "id": "marcel_mauss",
+            "role": "recommended",
+            "hook": "Gifts create lasting social bonds beyond price",
+            "reason": "Mauss explains that ceremonial exchanges like lobola are not simple market transactions but social glue that creates reciprocal obligations between families. When the practice shifts toward high-cost financial demands, it loses its original function of building trust and becomes a source of resentment.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 70,
+            "rank": 74.75,
+            "underused": false
+          },
+          {
+            "id": "karl_marx",
+            "role": "recommended",
+            "hook": "Commodity fetishism hides social relations",
+            "reason": "Marx would note that the transformation of a gift-exchange into a price-based transaction disguises the social relations between families as a mere market value, leading to the feeling that the bride is being bought.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 74.67857142857143,
+            "underused": false
+          },
+          {
+            "id": "marcel_mauss",
+            "role": "recommended",
+            "hook": "Reciprocity requires shared meaning to function",
+            "reason": "The cost of lobola creates a concrete financial barrier for young men, which can prevent them from forming families. This everyday cost illustrates how a ritual intended to unite families can inadvertently exclude them when the economic conditions of the participants change.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 65,
+            "contrast": 60,
+            "rank": 68.75,
+            "underused": false
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "Rituals persist by meeting concrete human needs",
+            "reason": "Malinowski suggests that customs survive because they satisfy psychological or social needs. If lobola no longer meets the need for family bonding but instead creates financial stress, it will naturally face calls for reform or abandonment.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 65.4090909090909,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "marcel_mauss": {
+            "thinkerId": "marcel_mauss",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "obligatory reciprocity"
+            ],
+            "headline": "Refusing a gift refuses the relationship behind it",
+            "textsReferenced": [
+              "The Gift"
+            ],
+            "reading": [
+              "In Paris after the First World War, Marcel Mauss watched European governments rebuild fractured economies while studying ethnographic accounts from Polynesia and the Pacific Northwest. He noticed that older societies maintained peace and social rank without impersonal cash markets.\n\nMauss observed that ceremonial gifts appear optional on the surface yet enforce strict social duties. Offering, receiving, and returning items binds groups into lasting alliances, a cycle he called *obligatory reciprocity*. Declining to participate does not just save wealth; it rejects the social bond itself.",
+              "When Mojo refused lobola negotiations on television, many viewers saw a warning sign rather than a simple budget choice. Under *obligatory reciprocity*, stepping out of a ceremonial exchange breaks the recognized bridge between two families.\n\nYet the custom now carries heavy financial stakes that strain its unifying purpose. Commentator Marj Kupps notes that steep family demands make marriage difficult for young men, forcing grooms with limited savings to wait or forfeit formal recognition. When Kupps prepared to marry, her father bypassed this barrier by asking her fiancé to offer only what he had saved.\n\nAdjusting the payment preserved the alliance while removing the financial obstacle. Whether Mojo declined out of principle or cost remains unclear before the reunion broadcast, though his refusal shows how easily a unifying ritual turns exclusionary when families cannot agree on its terms."
+            ],
+            "stickyNote": "A ceremonial gift builds an alliance only while participants can afford the obligation to give.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Mojo and other young couples may reject lobola simply because they view marriage as a private contract between two individuals rather than an alliance between extended families. If young South Africans increasingly refuse even purely symbolic, low-cost exchanges like the one Kupps's father offered, individual autonomy would explain the shift better than financial strain breaking down group duty."
+            },
+            "passageKey": "q6",
+            "position": 1
+          },
+          "karl_marx": {
+            "thinkerId": "karl_marx",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "commodity fetishism"
+            ],
+            "headline": "When cash measures a union, kinship starts looking like a purchase",
+            "textsReferenced": [
+              "Capital"
+            ],
+            "reading": [
+              "Working in nineteenth-century London during rapid industrial expansion, Karl Marx watched market prices overtake older customs of craft, land, and obligation.\n\nIn *Capital*, he analyzed how commercial exchange changes human connections. When people relate primarily through buying and selling, concrete bonds of work and duty start to appear as prices attached to objects. Marx called this *commodity fetishism*.\n\nHe focused on factory goods and wage labor, yet the underlying shift reaches further: whenever money becomes the yardstick of a human tie, a social relationship easily disguises itself as the cash value of a thing.",
+              "Researcher Pretty Mubaiwa notes that lobola originally forged ties between families through gifts, yet critics cited by the BBC warn it has increasingly turned into an expensive transaction that leaves some women feeling bought. Under *commodity fetishism*, substituting high cash demands for symbolic tokens does more than strain a groom's budget; it rewrites how participants perceive the marriage itself.\n\nIn a market economy, negotiating a sum of money triggers the habits of commercial trade, where cash transfers ownership of an asset. Unlike Marx's factory owners, families negotiating lobola are not buying labor power to extract profit, so a bride does not literally become marketable property. Still, once a union is measured in currency, the visible price tag can overshadow the kinship pledge behind it.\n\nEven defenders of the custom must actively resist this drift, as when one father refused to set a fixed price on his daughter."
+            ],
+            "stickyNote": "Put a price tag on a social bond, and the price starts defining the bond.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Critics who feel lobola treats women like property may be reacting to patriarchal authority within traditional family structures rather than the shift from gifts to cash. If women feel equally owned when families exchange traditional non-monetary gifts without their consent, gender hierarchy rather than monetary pricing drives the objection."
+            },
+            "passageKey": "q9",
+            "position": 2
+          },
+          "simone_de_beauvoir": {
+            "thinkerId": "simone_de_beauvoir",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "the Other"
+            ],
+            "headline": "Can a bride enter marriage freely while relatives bargain over her?",
+            "textsReferenced": [
+              "The Second Sex"
+            ],
+            "reading": [
+              "Writing in post-war Paris shortly after French women first voted in 1945, Simone de Beauvoir examined how laws and marriage customs persisted in treating women as dependents long after formal rights expanded.\n\nIn *The Second Sex*, she observed that patriarchal institutions cast men as independent decision-makers while assigning woman the position of *the Other*—someone defined by her relation to men and family rather than her own choices. Customs that transfer a bride from one household to another treat her as a passive value exchanged between active parties, denying her equal authorship of the bond.",
+              "Critics cited by the BBC argue that lobola can leave brides feeling bought, while some viewers insist young couples should not be bound by customs they no longer identify with. Casting a woman as the Other happens through the structure of the negotiation itself, even before any cash changes hands. When a groom's relatives bargain with a bride's father over what the groom must contribute, the two families act as the principals while the woman becomes the occasion of their agreement.\n\nEven when a parent refuses to set a fixed sum—as Marj Kupps's father did by asking her fiancé simply to pay what he saved—the bride still waits on terms settled around her rather than entering a symmetrical partnership. Women who expect equal standing in modern work and public life lose agency when marriage begins with relatives transferring responsibility for them. Yet whether South African brides broadly reject the custom or adapt it on their own terms remains unknown from the reporting."
+            ],
+            "stickyNote": "A tradition treats someone as an equal only when she negotiates as a partner, not as the prize.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Many South African women actively defend lobola as a mark of respect and cultural belonging, as Kupps did by calling Mojo's refusal a red flag. If brides themselves demand the custom to secure family recognition and hold grooms accountable, the ritual may function for them as chosen cultural leverage rather than passive objectification."
+            },
+            "passageKey": "study7",
+            "position": 3
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
+      }
+    },
     "day": "2026-12-25",
-    "spent": 56664,
+    "spent": 1134418,
     "rejected": {
       "aed94f9501d68f8b20257ad1da94ce79dc495c96ffa7c1b505171d40cfe6dcba": 1798314562585,
       "5a1c77add4b6999d432a9754656f8dedd3b10bae52fa28f62150347a405babd7": 1798314562585,

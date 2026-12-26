@@ -1,0 +1,161 @@
+{
+  "story": {
+    "id": "news_1ee91c1af99a",
+    "title": "Boomers, we do not want to clear out your houses full of junk",
+    "source": "Courrier International",
+    "url": "https://www.courrierinternational.com/article/societe-boomeurs-nous-ne-voulons-pas-vider-vos-maisons-pleines-de-cochonneries_292421",
+    "publishedAt": "2026-12-26T04:07:03.000Z",
+    "addedAt": "2026-12-26T04:32:22.154Z",
+    "snippet": "Younger generations are facing significant anxiety and logistical burdens as they confront the prospect of inheriting and disposing of vast household accumulations from their Baby Boomer parents. This tension highlights a growing mismatch between the large, item-filled family homes of the past and the smaller, often insecure living spaces available to younger cohorts today.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "generational-wealth",
+      "region": "europe",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "emerging",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "peter_sloterdijk",
+      "john_rawls",
+      "soren_kierkegaard"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Boomers, we do not want to clear out your houses full of junk",
+    "structure": "everyday",
+    "newsSummary": "Younger generations are facing significant anxiety and logistical burdens as they confront the prospect of inheriting and disposing of vast household accumulations from their Baby Boomer parents. This tension highlights a growing mismatch between the large, item-filled family homes of the past and the smaller, often insecure living spaces available to younger cohorts today.",
+    "recommended": [
+      {
+        "thinkerId": "peter_sloterdijk",
+        "domain": "Media and culture",
+        "name": "Peter Sloterdijk",
+        "lifespan": "born 1947",
+        "discipline": "Philosophy",
+        "country": "Germany",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/peter_sloterdijk.jpg",
+        "hook": "Heirlooms lose their magic when heirs run out of room",
+        "whySelected": "Both generations may recognize that figurines and china outlived stable homeownership, yet polite pretence keeps clutter intact until cramped rentals make storage physically impossible."
+      },
+      {
+        "thinkerId": "john_rawls",
+        "domain": "Strategy and politics",
+        "name": "John Rawls",
+        "lifespan": "1921–2002",
+        "discipline": "Political Theory",
+        "country": "United States",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_rawls.jpg",
+        "hook": "Inheritance passes down liabilities disguised as family treasures",
+        "whySelected": "Housing rules that gave older homeowners cheap storage quietly pass deferred sorting, travel, and clearance costs onto younger heirs with the least room to absorb them."
+      },
+      {
+        "thinkerId": "soren_kierkegaard",
+        "domain": "Ethics and freedom",
+        "name": "Søren Kierkegaard",
+        "lifespan": "1813–1855",
+        "discipline": "Philosophy",
+        "country": "Denmark",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/soren_kierkegaard.jpg",
+        "hook": "Throwing out a parent's clutter forces a lonely verdict on love",
+        "whySelected": "Without a spare cabinet to postpone judgment, cramped living spaces force an heir to decide alone whether discarding a parent's keepsakes betrays loyalty or protects livable space."
+      }
+    ],
+    "watch": {
+      "supports": "If heirs who receive full cash coverage for professional house clearance still report intense guilt when choosing which keepsakes to discard, Kierkegaard's account of solitary personal judgment would gain support.",
+      "weakens": "If younger heirs who buy spacious houses still refuse inherited china and hire clearance firms without hesitation, Rawls's housing-scarcity explanation and Kierkegaard's account of agonizing guilt would weaken relative to shifting consumer tastes."
+    },
+    "investmentThesis": {
+      "thesis": "If adult children living in smaller homes increasingly inherit large households of low-resale items, demand could shift toward paid house-clearance and downsizing services because heirs lack space to store keepsakes.",
+      "watch": "Look for longer booking queues, rising fee quotes, or new service packages from estate-clearance and waste-removal firms targeting older homeowners and executors.",
+      "breaks": "If families clear homes themselves or secondhand marketplaces easily absorb inherited china and figurines at steady prices, paid clearance demand would stay flat."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why does a parent's collection of tea sets and figurines stir dread in adult children long before a house needs clearing? Cramped rentals collapse three buffers at once. Sloterdijk shows how scarce shelves end the polite pretence protecting family keepsakes. Rawls reveals that this space shortage also dumps decades of deferred sorting and disposal costs onto tenants. Stripped of custom and space, Kierkegaard shows how every discarded box becomes a lonely test of loyalty.",
+    "counterevidence": "If heirs who receive full cash coverage for professional house clearance still report intense guilt when choosing which keepsakes to discard, Kierkegaard's account of solitary personal judgment would gain support. If younger heirs who buy spacious houses still refuse inherited china and hire clearance firms without hesitation, Rawls's housing-scarcity explanation and Kierkegaard's account of agonizing guilt would weaken relative to shifting consumer tastes.",
+    "sharedBlindSpot": "All three essays overlook the inherited house itself as a financial asset whose eventual sale proceeds, tax rules, or division among siblings may offset or intensify the burden of clearing its contents."
+  },
+  "readings": {
+    "news_1ee91c1af99a:peter_sloterdijk": {
+      "thinkerId": "peter_sloterdijk",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "cynical reason"
+      ],
+      "headline": "Heirlooms lose their magic when heirs run out of room",
+      "textsReferenced": [
+        "Critique of Cynical Reason"
+      ],
+      "reading": [
+        "In West Germany during the early 1980s, citizens lived beneath Cold War nuclear threats while enjoying unprecedented consumer abundance, skeptical of grand political promises yet unwilling to give up material comforts.\n\nPeter Sloterdijk observed that modern people rarely suffer from naive delusion. Instead, they adopt *cynical reason*—a clear-eyed awareness that old rituals or ideals no longer hold their original promise, paired with an ironic habit of playing along anyway for emotional comfort or social survival. People maintain routines and hoard symbols of stability long after the secure world those habits assumed has vanished.",
+        "A tea set, figurine, or bottle of cologne promises domestic permanence only when an owner expects a stable house to display it. As the British columnist observes, adult children who cannot afford their own homes dread inheriting these collections because they have nowhere to put them.\n\nApplied to household habits, *cynical reason* helps explain why both generations stay stuck around family clutter. Older homeowners often recognize that china cabinets and decorative trinkets hold little practical value for renters, yet keep curating them as reassuring props of a settled life. Younger tenants see through the sentimental myth of the family heirloom just as clearly.\n\nStill, in everyday visits, many nod politely or accept boxes they cannot store rather than shatter a parent's domestic illusion.\n\nSquare footage forces this quiet truce to end. When a lease restricts storage to a few shelves, keeping an object purely out of ironic politeness becomes physically impossible, turning tolerated keepsakes into immediate logistical waste."
+      ],
+      "stickyNote": "Sentimental clutter survives on polite pretence until a smaller apartment makes pretence too expensive to store.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "This tension may not involve ironic self-preservation or fading domestic myths at all. A straightforward economic mismatch—high housing costs per square foot combined with cheap mass-produced goods that hold zero resale value—could fully explain why heirs reject bulky keepsakes, even in families that never treated figurines or cologne bottles as symbols of permanence."
+      },
+      "passageKey": "study12",
+      "position": 1
+    },
+    "news_1ee91c1af99a:john_rawls": {
+      "thinkerId": "john_rawls",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "basic structure",
+        "veil of ignorance"
+      ],
+      "headline": "Inheritance passes down liabilities disguised as family treasures",
+      "textsReferenced": [
+        "A Theory of Justice"
+      ],
+      "reading": [
+        "Writing at Harvard during the upheavals of postwar American liberalism, John Rawls questioned whether individual choices remain fair when background rules quietly tilt life prospects over decades.\n\nInstead of judging isolated personal habits, Rawls focused on how major legal and economic arrangements—such as property ownership, housing markets, and inheritance rules—distribute opportunities and burdens across lives. He called this interlocking framework the *basic structure* of society. To test whether such background rules are fair, he asked what people would endorse behind a *veil of ignorance*, without knowing which social position or generation they would occupy.",
+        "When older homeowners leave behind rooms of possessions, the background housing market turns a private bequest into an unequal obligation. As the British columnist observes, adult children who cannot buy homes of their own dread inheriting tea sets and figurines because they have nowhere to keep them.\n\nLooked at as part of the basic structure, inheritance transfers unpaid obligations alongside assets. An older cohort enjoyed housing rules and prices that allowed decades of spacious storage, deferring the cost of sorting and discarding goods. Younger heirs who rent or live in cramped flats pay that deferred bill in lost weekends, travel, storage or clearance costs, and forfeited living space.\n\nBehind a veil of ignorance, where no one knows whether they will inherit a large house or rent a small room, rational citizens would notice how housing scarcity shifts cleanup costs onto people with the least room to absorb them.\n\nThat lens stops short of making household clutter a constitutional injustice, since families can refuse or sell items, unlike citizens bound by state law."
+      ],
+      "stickyNote": "A society's housing rules quietly decide whether an inheritance arrives as a gift or a cleanup bill.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "This anxiety might stem from shifting consumer tastes rather than unfair background institutions. If younger cohorts simply prefer minimalist living and digital habits over physical collections, they would still resent clearing out inherited china and figurines even if spacious, affordable houses were readily available to them."
+      },
+      "passageKey": "study27",
+      "position": 2
+    },
+    "news_1ee91c1af99a:soren_kierkegaard": {
+      "thinkerId": "soren_kierkegaard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "individual commitment"
+      ],
+      "headline": "Throwing out a parent's clutter forces a lonely verdict on love",
+      "textsReferenced": [
+        "Fear and Trembling"
+      ],
+      "reading": [
+        "Writing in 1840s Copenhagen amid booming newspapers and middle-class conformity, Søren Kierkegaard attacked thinkers who treated moral and spiritual decisions like cheap goods anyone could acquire without personal pain.\n\nIn *Fear and Trembling*, he explores decisions where shared social rules stop offering clear guidance. When public standards run out, a person faces *individual commitment*: acting alone without a formula to prove the decision was right. In religious life, Kierkegaard reserved this ordeal for faith before God.\n\nYet any binding personal loyalty can expose a lighter version of the same solitude whenever custom no longer tells someone what devotion requires.",
+        "Dread arrives long before a house needs clearing because an heir already sees the solitary judgments waiting inside every cupboard. In the British columnist's account, adult children who cannot buy homes of their own worry now about what to do with their parents' accumulated belongings.\n\nSocial convention once absorbed that decision: an heir kept the family china in a spare cabinet and postponed judgment. Cramped rentals remove that shelter and force *individual commitment* onto each object. No rulebook or resale price can prove whether discarding a parent's prized collection betrays filial loyalty or simply protects a livable room.\n\nUnlike Kierkegaard's solitary believer before God, an heir answers to memory, siblings, and rent rather than divine command. Even so, the adult child pays an emotional price alone: bearing guilt for throwing things away, or losing scarce living space to avoid making the cut."
+      ],
+      "stickyNote": "Cramped homes hurt heirs twice: once in lost space, and again in having to judge every keepsake alone.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The columnist's dread may stem from anticipated unpaid labor and bereavement logistics rather than agonizing moral judgment. If adult children feel no guilt about discarding unwanted possessions and simply resent spending weekends hauling boxes during a period of grief—especially when hiring estate-clearance services removes the anxiety—time and exhaustion would explain the reaction better than lonely choice."
+      },
+      "passageKey": "study42",
+      "position": 3
+    }
+  }
+}
