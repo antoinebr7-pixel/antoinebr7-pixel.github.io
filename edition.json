@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T04:08:49.223Z",
+  "generatedAt": "2026-12-27T11:53:18.288Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 2,
-  "totalStories": 203,
+  "totalStories": 205,
   "categories": [
     "All",
     "World",
@@ -13,17 +13,21 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "friedrich_nietzsche",
+    "marcel_mauss",
+    "karl_popper",
+    "ibn_khaldun",
+    "karl_marx",
+    "thomas_hobbes",
     "rene_girard",
     "carl_von_clausewitz",
     "simone_weil",
     "erving_goffman",
-    "friedrich_nietzsche",
     "clifford_geertz",
     "thomas_schelling",
     "peter_sloterdijk",
     "john_stuart_mill",
     "william_james",
-    "karl_popper",
     "thomas_aquinas",
     "john_locke",
     "gilles_deleuze",
@@ -35,7 +39,6 @@
     "franz_boas",
     "edgar_morin",
     "aristotle",
-    "karl_marx",
     "vyasa",
     "david_hume",
     "daniel_kahneman",
@@ -44,13 +47,11 @@
     "simone_de_beauvoir",
     "alexis_de_tocqueville",
     "albert_hirschman",
-    "ibn_khaldun",
     "laozi",
     "niccolo_machiavelli",
     "ester_boserup",
     "frantz_fanon",
     "friedrich_hayek",
-    "thomas_hobbes",
     "claude_levi_strauss",
     "john_rawls",
     "soren_kierkegaard",
@@ -64,7 +65,6 @@
     "mary_douglas",
     "margaret_mead",
     "hannah_arendt",
-    "marcel_mauss",
     "carl_jung",
     "immanuel_kant",
     "jean_jacques_rousseau",
@@ -77,6 +77,146 @@
     "plato"
   ],
   "thinkerStoryMap": {
+    "friedrich_nietzsche": [
+      "news_a978adca15c0",
+      "news_c983a8f4cf63",
+      "news_181ac8bd8faa",
+      "news_d8e0f8434b59",
+      "news_6b3a340a1969",
+      "news_c2295ad9baef",
+      "news_ea77a38d589a",
+      "news_7b19124d3a38",
+      "news_8aa2c56dfd89",
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "marcel_mauss": [
+      "news_a978adca15c0",
+      "news_c226af966fa2",
+      "news_0521a4231da5",
+      "news_aacb1c1ec0f6"
+    ],
+    "karl_popper": [
+      "news_a978adca15c0",
+      "news_8048ed735ccb",
+      "news_c293390e9559",
+      "news_cd08b46b4445",
+      "news_c226af966fa2",
+      "news_b95d23b86cd5",
+      "news_ea391c4edbe5",
+      "news_6b076e27d8b9",
+      "news_9366106f2fea",
+      "news_1c3b2d69c72f",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_4aeeb1e36c83",
+      "news_dee42bd0a43f",
+      "news_5a6703e94e37",
+      "news_a0eeaf142823",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_f99227bea280",
+      "news_c231dc40c468",
+      "news_f064e58ee124",
+      "news_30490b16fbf3",
+      "news_7b19124d3a38",
+      "news_d55007c7ea03",
+      "news_a3729b63a68a",
+      "news_80c73472b5e0",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "ibn_khaldun": [
+      "news_78ab34e69d4a",
+      "news_90aad0adbd46",
+      "news_c345b5c398f5",
+      "news_5a22b9f64916",
+      "news_c1bbba7c6990",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_cc6b9b0a3f66",
+      "news_ea77a38d589a",
+      "news_c231dc40c468",
+      "news_f0d73489c9f7",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
+    "karl_marx": [
+      "news_78ab34e69d4a",
+      "news_bd974959a708",
+      "news_181ac8bd8faa",
+      "news_23dfd5a5903c",
+      "news_4e5fa57ca4c8",
+      "news_1a527e21ae66",
+      "news_6b3a340a1969",
+      "news_a756711a9ee4",
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
+    ],
+    "thomas_hobbes": [
+      "news_78ab34e69d4a",
+      "news_0ce9bbc305fb",
+      "news_5445b4c2d962",
+      "news_fa053249b66f",
+      "news_ba3c8ccb5fea",
+      "news_cdc65ada102b",
+      "news_ea391c4edbe5",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_e39b10e31a54",
+      "news_2ca5f4a211e6",
+      "news_747527e5b3eb",
+      "news_e2812fc2da33",
+      "news_6de7c5a19744",
+      "news_8067c6c3f340",
+      "news_ee3d09541a0a",
+      "news_9dc83024d562",
+      "news_7524857b0741",
+      "news_2027b80d6555",
+      "news_c3020f8df528",
+      "news_1416b84769b4",
+      "news_f424e1cf7230",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
     "rene_girard": [
       "news_641deb86ac1b",
       "news_7826bde6e606",
@@ -138,22 +278,6 @@
       "news_4ea2e534eed6",
       "news_05f461b2e565"
     ],
-    "friedrich_nietzsche": [
-      "news_c983a8f4cf63",
-      "news_181ac8bd8faa",
-      "news_d8e0f8434b59",
-      "news_6b3a340a1969",
-      "news_c2295ad9baef",
-      "news_ea77a38d589a",
-      "news_7b19124d3a38",
-      "news_8aa2c56dfd89",
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
-    ],
     "clifford_geertz": [
       "news_c983a8f4cf63",
       "news_c345b5c398f5",
@@ -202,39 +326,6 @@
     "william_james": [
       "news_8048ed735ccb",
       "news_c293390e9559"
-    ],
-    "karl_popper": [
-      "news_8048ed735ccb",
-      "news_c293390e9559",
-      "news_cd08b46b4445",
-      "news_c226af966fa2",
-      "news_b95d23b86cd5",
-      "news_ea391c4edbe5",
-      "news_6b076e27d8b9",
-      "news_9366106f2fea",
-      "news_1c3b2d69c72f",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_4aeeb1e36c83",
-      "news_dee42bd0a43f",
-      "news_5a6703e94e37",
-      "news_a0eeaf142823",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_f99227bea280",
-      "news_c231dc40c468",
-      "news_f064e58ee124",
-      "news_30490b16fbf3",
-      "news_7b19124d3a38",
-      "news_d55007c7ea03",
-      "news_a3729b63a68a",
-      "news_80c73472b5e0",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
     ],
     "thomas_aquinas": [
       "news_8048ed735ccb",
@@ -383,31 +474,6 @@
       "news_f6591f923ff3",
       "news_10c8d488984e"
     ],
-    "karl_marx": [
-      "news_bd974959a708",
-      "news_181ac8bd8faa",
-      "news_23dfd5a5903c",
-      "news_4e5fa57ca4c8",
-      "news_1a527e21ae66",
-      "news_6b3a340a1969",
-      "news_a756711a9ee4",
-      "news_1fb7566bb9ae",
-      "news_81166b41557d",
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
-    ],
     "vyasa": [
       "news_bd974959a708"
     ],
@@ -488,35 +554,6 @@
       "news_83cc098c403c",
       "news_6d2161ebfdea"
     ],
-    "ibn_khaldun": [
-      "news_90aad0adbd46",
-      "news_c345b5c398f5",
-      "news_5a22b9f64916",
-      "news_c1bbba7c6990",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_cc6b9b0a3f66",
-      "news_ea77a38d589a",
-      "news_c231dc40c468",
-      "news_f0d73489c9f7",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_1f6c9809066b",
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
-    ],
     "laozi": [
       "news_83c9723e1065",
       "news_5e66b60de2ff",
@@ -587,32 +624,6 @@
       "news_7f89d8d4eade",
       "news_05f461b2e565",
       "news_e39b10e31a54"
-    ],
-    "thomas_hobbes": [
-      "news_0ce9bbc305fb",
-      "news_5445b4c2d962",
-      "news_fa053249b66f",
-      "news_ba3c8ccb5fea",
-      "news_cdc65ada102b",
-      "news_ea391c4edbe5",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_e39b10e31a54",
-      "news_2ca5f4a211e6",
-      "news_747527e5b3eb",
-      "news_e2812fc2da33",
-      "news_6de7c5a19744",
-      "news_8067c6c3f340",
-      "news_ee3d09541a0a",
-      "news_9dc83024d562",
-      "news_7524857b0741",
-      "news_2027b80d6555",
-      "news_c3020f8df528",
-      "news_1416b84769b4",
-      "news_f424e1cf7230",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "claude_levi_strauss": [
       "news_0ce9bbc305fb",
@@ -730,11 +741,6 @@
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
     ],
-    "marcel_mauss": [
-      "news_c226af966fa2",
-      "news_0521a4231da5",
-      "news_aacb1c1ec0f6"
-    ],
     "carl_jung": [
       "news_7b4868e1fabf"
     ],
@@ -812,6 +818,60 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_a978adca15c0",
+      "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/27/arts/design/basquiat-hidden-imagery-miami.html",
+      "publishedAt": "2026-12-27T10:01:34.000Z",
+      "addedAt": "2026-12-27T11:53:18.288Z",
+      "snippet": "A technical study and exhibition have revealed previously invisible layers within Jean-Michel Basquiat's paintings. These findings suggest that the artist frequently obscured initial sketches and phrases during his creative process.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "art-history",
+        "region": "us",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "friedrich_nietzsche",
+        "marcel_mauss",
+        "karl_popper"
+      ]
+    },
+    {
+      "id": "news_78ab34e69d4a",
+      "title": "Inside Ukraine’s $12bn scam call centre industry",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/7d3612fb-a1e5-4bb0-bb82-91c6a6107d0b",
+      "publishedAt": "2026-12-27T05:00:11.000Z",
+      "addedAt": "2026-12-27T11:53:18.288Z",
+      "snippet": "An investigative report identifies a large-scale fraudulent call center industry operating within Ukraine. Organized criminal networks are leveraging telecommunications infrastructure to conduct widespread financial scams.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "scam-centers",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "ibn_khaldun",
+        "karl_marx",
+        "thomas_hobbes"
+      ]
+    },
     {
       "id": "news_641deb86ac1b",
       "title": "Squishy Toy Injuries Surge 600 Percent Amid Viral Microwaving Trend",
@@ -4618,470 +4678,6 @@
   ],
   "editorialBudget": {
     "pending": {
-      "news_4dc489a6deb6": {
-        "expires": 1798345991290,
-        "fingerprint": "99153782ccbb638586449cc2c4691ee9b921b36670407cfc4741bfb6d968371f",
-        "route": {
-          "englishTitle": "Love Is Blind South Africa fuels debate over paying bride prices",
-          "newsSummary": "A contestant on the reality show Love Is Blind South Africa publicly rejected the traditional lobola bride price practice, sparking a national debate. The controversy highlights a tension between preserving cultural identity and adapting marriage customs to modern economic and personal values.",
-          "tension": "The conflict between maintaining traditional social rituals as a foundation for family unity and the modern desire for individual autonomy and economic freedom.",
-          "candidates": [
-            {
-              "id": "marcel_mauss",
-              "role": "recommended",
-              "hook": "Gifts create lasting social bonds beyond price",
-              "reason": "Mauss explains that ceremonial exchanges like lobola are not simple market transactions but social glue that creates reciprocal obligations between families. When the practice shifts toward high-cost financial demands, it loses its original function of building trust and becomes a source of resentment.",
-              "steps": [
-                2
-              ],
-              "human": false,
-              "mechanism": 85,
-              "specificity": 80,
-              "originality": 75,
-              "contrast": 70
-            },
-            {
-              "id": "confucius",
-              "role": "recommended",
-              "hook": "Rituals lose meaning when titles become hollow",
-              "reason": "Confucius argues that governance and social order rely on rituals (li) that correspond to real responsibilities. If the practice of lobola no longer reflects the actual bond between families but instead becomes a transactional burden, it loses its moral efficacy and invites public rejection.",
-              "steps": [
-                1
-              ],
-              "human": false,
-              "mechanism": 80,
-              "specificity": 70,
-              "originality": 85,
-              "contrast": 75
-            },
-            {
-              "id": "simone_de_beauvoir",
-              "role": "recommended",
-              "hook": "Freedom is stifled by fixed gender roles",
-              "reason": "Beauvoir suggests that institutions often define individuals through historical roles that treat them as objects rather than autonomous subjects. The debate over lobola reflects a struggle where women seek to escape being defined as property, asserting their freedom against traditional expectations.",
-              "steps": [
-                3
-              ],
-              "human": true,
-              "mechanism": 90,
-              "specificity": 85,
-              "originality": 80,
-              "contrast": 85
-            },
-            {
-              "id": "marcel_mauss",
-              "role": "recommended",
-              "hook": "Reciprocity requires shared meaning to function",
-              "reason": "The cost of lobola creates a concrete financial barrier for young men, which can prevent them from forming families. This everyday cost illustrates how a ritual intended to unite families can inadvertently exclude them when the economic conditions of the participants change.",
-              "steps": [
-                1
-              ],
-              "human": true,
-              "mechanism": 75,
-              "specificity": 70,
-              "originality": 65,
-              "contrast": 60
-            },
-            {
-              "id": "confucius",
-              "role": "recommended",
-              "hook": "Trust is more vital than material wealth",
-              "reason": "Confucius emphasizes that public confidence is the foundation of any institution. When a tradition like lobola is perceived as an expensive transaction rather than a ritual of union, it erodes the trust necessary for the institution of marriage to stand.",
-              "steps": [
-                2
-              ],
-              "human": false,
-              "mechanism": 70,
-              "specificity": 65,
-              "originality": 70,
-              "contrast": 65
-            },
-            {
-              "id": "simone_de_beauvoir",
-              "role": "recommended",
-              "hook": "Autonomy requires rejecting inherited labels",
-              "reason": "Beauvoir would argue that the pressure to participate in lobola is an attempt to force individuals into a pre-existing social script. The rejection of this script is a necessary step for individuals to define their own future and relationships.",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "mechanism": 85,
-              "specificity": 75,
-              "originality": 75,
-              "contrast": 80
-            },
-            {
-              "id": "bronislaw_malinowski",
-              "role": "recommended",
-              "hook": "Rituals persist by meeting concrete human needs",
-              "reason": "Malinowski suggests that customs survive because they satisfy psychological or social needs. If lobola no longer meets the need for family bonding but instead creates financial stress, it will naturally face calls for reform or abandonment.",
-              "steps": [
-                1
-              ],
-              "human": false,
-              "mechanism": 75,
-              "specificity": 70,
-              "originality": 70,
-              "contrast": 65
-            },
-            {
-              "id": "karl_marx",
-              "role": "recommended",
-              "hook": "Commodity fetishism hides social relations",
-              "reason": "Marx would note that the transformation of a gift-exchange into a price-based transaction disguises the social relations between families as a mere market value, leading to the feeling that the bride is being bought.",
-              "steps": [
-                2
-              ],
-              "human": false,
-              "mechanism": 80,
-              "specificity": 75,
-              "originality": 80,
-              "contrast": 75
-            },
-            {
-              "id": "john_stuart_mill",
-              "role": "recommended",
-              "hook": "Customs become dead dogma without contestation",
-              "reason": "Mill argues that traditions must be constantly tested to remain meaningful. The public debate on the show serves as a necessary contestation that prevents lobola from becoming a rigid, unexamined rule that suppresses individual choice.",
-              "steps": [
-                3
-              ],
-              "human": false,
-              "mechanism": 70,
-              "specificity": 65,
-              "originality": 70,
-              "contrast": 70
-            },
-            {
-              "id": "franz_boas",
-              "steps": [
-                1,
-                2,
-                3
-              ],
-              "human": true,
-              "hook": "Cultural practices are not static relics.",
-              "reason": "Boas emphasizes that outward outcomes like lobola emerge from specific historical paths, explaining why Mojo's rejection feels like a rupture rather than a simple choice.",
-              "mechanism": "Historical particularism",
-              "specificity": 85,
-              "originality": 70,
-              "contrast": 80,
-              "role": "recommended"
-            },
-            {
-              "id": "claude_levi_strauss",
-              "steps": [
-                1,
-                2,
-                3
-              ],
-              "human": false,
-              "hook": "Marriage rituals as symbolic binary oppositions.",
-              "reason": "The debate over lobola functions as a 'bricolage' where participants repurpose traditional symbols to resolve the contradiction between modern autonomy and ancestral identity.",
-              "mechanism": "Structural binary opposition",
-              "specificity": 75,
-              "originality": 85,
-              "contrast": 75,
-              "role": "recommended"
-            },
-            {
-              "id": "vyasa",
-              "steps": [
-                1,
-                3
-              ],
-              "human": true,
-              "hook": "Duty versus the desire for personal autonomy.",
-              "reason": "Mojo's refusal mirrors the struggle of acting according to one's own values while facing the social pressure of established roles, as seen in the Bhagavad Gita's focus on duty.",
-              "mechanism": "Detachment from results",
-              "specificity": 80,
-              "originality": 65,
-              "contrast": 90,
-              "role": "recommended"
-            },
-            {
-              "id": "jean_jacques_rousseau",
-              "steps": [
-                1,
-                3
-              ],
-              "human": true,
-              "hook": "When tradition becomes a chain.",
-              "reason": "Rousseau's concept of amour-propre explains why the commodification of lobola turns a family-bonding ritual into a status-driven competition that breeds resentment.",
-              "mechanism": "Status resentment",
-              "specificity": 70,
-              "originality": 75,
-              "contrast": 85,
-              "role": "recommended"
-            },
-            {
-              "id": "john_rawls",
-              "steps": [
-                2,
-                3
-              ],
-              "human": false,
-              "hook": "Fairness behind a veil of ignorance.",
-              "reason": "If young men and women were unaware of their family wealth, they might renegotiate lobola to ensure it doesn't create an insurmountable barrier to marriage.",
-              "mechanism": "Difference principle",
-              "specificity": 90,
-              "originality": 80,
-              "contrast": 70,
-              "role": "recommended"
-            },
-            {
-              "id": "frantz_fanon",
-              "steps": [
-                1,
-                3
-              ],
-              "human": true,
-              "hook": "The struggle for authentic cultural renewal.",
-              "reason": "Fanon warns against 'museumized nostalgia'; the debate reflects the tension between keeping lobola as a living practice versus a static, potentially oppressive, custom.",
-              "mechanism": "Decolonization of identity",
-              "specificity": 85,
-              "originality": 90,
-              "contrast": 80,
-              "role": "recommended"
-            },
-            {
-              "id": "david_hume",
-              "steps": [
-                1,
-                2
-              ],
-              "human": false,
-              "hook": "Custom is not proof of necessity.",
-              "reason": "Hume notes that constant conjunction (the repetition of lobola) creates a psychological expectation of 'ought,' even when the original economic conditions have shifted.",
-              "mechanism": "Psychological custom",
-              "specificity": 75,
-              "originality": 60,
-              "contrast": 70,
-              "role": "recommended"
-            },
-            {
-              "id": "thomas_aquinas",
-              "steps": [
-                2,
-                3
-              ],
-              "human": true,
-              "hook": "When a gift becomes an exploitative bargain.",
-              "reason": "Aquinas distinguishes between a gift meant to unite and a transaction that exploits a party's need, mirroring the critique that lobola has become a 'price' for a daughter.",
-              "mechanism": "Commutative justice",
-              "specificity": 80,
-              "originality": 75,
-              "contrast": 85,
-              "role": "recommended"
-            },
-            {
-              "id": "marshall_mcluhan",
-              "steps": [
-                1,
-                2
-              ],
-              "human": false,
-              "hook": "The medium amplifies the conflict.",
-              "reason": "By placing lobola negotiations on a reality show, the medium itself changes the scale of the debate, turning a private family matter into a public, polarized spectacle.",
-              "mechanism": "Medium as message",
-              "specificity": 95,
-              "originality": 85,
-              "contrast": 75,
-              "role": "recommended"
-            }
-          ],
-          "structure": "culture",
-          "questions": [
-            "How does the public rejection of lobola by a contestant like Mojo challenge the social convention that marriage customs are essential to maintaining cultural identity?",
-            "In what ways does the shift from symbolic gift-giving to high-cost financial transactions represent a departure from the original norm of family bonding?",
-            "How are changing expectations regarding gender equality and personal autonomy influencing whether couples view traditional bride prices as a meaningful union or an outdated commodification?"
-          ]
-        },
-        "pool": [
-          {
-            "id": "simone_de_beauvoir",
-            "role": "recommended",
-            "hook": "Freedom is stifled by fixed gender roles",
-            "reason": "Beauvoir suggests that institutions often define individuals through historical roles that treat them as objects rather than autonomous subjects. The debate over lobola reflects a struggle where women seek to escape being defined as property, asserting their freedom against traditional expectations.",
-            "steps": [
-              3
-            ],
-            "human": true,
-            "mechanism": 90,
-            "specificity": 85,
-            "originality": 80,
-            "contrast": 85,
-            "rank": 84.08333333333333,
-            "underused": false
-          },
-          {
-            "id": "confucius",
-            "role": "recommended",
-            "hook": "Rituals lose meaning when titles become hollow",
-            "reason": "Confucius argues that governance and social order rely on rituals (li) that correspond to real responsibilities. If the practice of lobola no longer reflects the actual bond between families but instead becomes a transactional burden, it loses its moral efficacy and invites public rejection.",
-            "steps": [
-              1
-            ],
-            "human": false,
-            "mechanism": 80,
-            "specificity": 70,
-            "originality": 85,
-            "contrast": 75,
-            "rank": 79.75,
-            "underused": true
-          },
-          {
-            "id": "simone_de_beauvoir",
-            "role": "recommended",
-            "hook": "Autonomy requires rejecting inherited labels",
-            "reason": "Beauvoir would argue that the pressure to participate in lobola is an attempt to force individuals into a pre-existing social script. The rejection of this script is a necessary step for individuals to define their own future and relationships.",
-            "steps": [
-              3
-            ],
-            "human": false,
-            "mechanism": 85,
-            "specificity": 75,
-            "originality": 75,
-            "contrast": 80,
-            "rank": 75.33333333333333,
-            "underused": false
-          },
-          {
-            "id": "marcel_mauss",
-            "role": "recommended",
-            "hook": "Gifts create lasting social bonds beyond price",
-            "reason": "Mauss explains that ceremonial exchanges like lobola are not simple market transactions but social glue that creates reciprocal obligations between families. When the practice shifts toward high-cost financial demands, it loses its original function of building trust and becomes a source of resentment.",
-            "steps": [
-              2
-            ],
-            "human": false,
-            "mechanism": 85,
-            "specificity": 80,
-            "originality": 75,
-            "contrast": 70,
-            "rank": 74.75,
-            "underused": false
-          },
-          {
-            "id": "karl_marx",
-            "role": "recommended",
-            "hook": "Commodity fetishism hides social relations",
-            "reason": "Marx would note that the transformation of a gift-exchange into a price-based transaction disguises the social relations between families as a mere market value, leading to the feeling that the bride is being bought.",
-            "steps": [
-              2
-            ],
-            "human": false,
-            "mechanism": 80,
-            "specificity": 75,
-            "originality": 80,
-            "contrast": 75,
-            "rank": 74.67857142857143,
-            "underused": false
-          },
-          {
-            "id": "marcel_mauss",
-            "role": "recommended",
-            "hook": "Reciprocity requires shared meaning to function",
-            "reason": "The cost of lobola creates a concrete financial barrier for young men, which can prevent them from forming families. This everyday cost illustrates how a ritual intended to unite families can inadvertently exclude them when the economic conditions of the participants change.",
-            "steps": [
-              1
-            ],
-            "human": true,
-            "mechanism": 75,
-            "specificity": 70,
-            "originality": 65,
-            "contrast": 60,
-            "rank": 68.75,
-            "underused": false
-          },
-          {
-            "id": "bronislaw_malinowski",
-            "role": "recommended",
-            "hook": "Rituals persist by meeting concrete human needs",
-            "reason": "Malinowski suggests that customs survive because they satisfy psychological or social needs. If lobola no longer meets the need for family bonding but instead creates financial stress, it will naturally face calls for reform or abandonment.",
-            "steps": [
-              1
-            ],
-            "human": false,
-            "mechanism": 75,
-            "specificity": 70,
-            "originality": 70,
-            "contrast": 65,
-            "rank": 65.4090909090909,
-            "underused": false
-          }
-        ],
-        "approved": {
-          "marcel_mauss": {
-            "thinkerId": "marcel_mauss",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "obligatory reciprocity"
-            ],
-            "headline": "Refusing a gift refuses the relationship behind it",
-            "textsReferenced": [
-              "The Gift"
-            ],
-            "reading": [
-              "In Paris after the First World War, Marcel Mauss watched European governments rebuild fractured economies while studying ethnographic accounts from Polynesia and the Pacific Northwest. He noticed that older societies maintained peace and social rank without impersonal cash markets.\n\nMauss observed that ceremonial gifts appear optional on the surface yet enforce strict social duties. Offering, receiving, and returning items binds groups into lasting alliances, a cycle he called *obligatory reciprocity*. Declining to participate does not just save wealth; it rejects the social bond itself.",
-              "When Mojo refused lobola negotiations on television, many viewers saw a warning sign rather than a simple budget choice. Under *obligatory reciprocity*, stepping out of a ceremonial exchange breaks the recognized bridge between two families.\n\nYet the custom now carries heavy financial stakes that strain its unifying purpose. Commentator Marj Kupps notes that steep family demands make marriage difficult for young men, forcing grooms with limited savings to wait or forfeit formal recognition. When Kupps prepared to marry, her father bypassed this barrier by asking her fiancé to offer only what he had saved.\n\nAdjusting the payment preserved the alliance while removing the financial obstacle. Whether Mojo declined out of principle or cost remains unclear before the reunion broadcast, though his refusal shows how easily a unifying ritual turns exclusionary when families cannot agree on its terms."
-            ],
-            "stickyNote": "A ceremonial gift builds an alliance only while participants can afford the obligation to give.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Mojo and other young couples may reject lobola simply because they view marriage as a private contract between two individuals rather than an alliance between extended families. If young South Africans increasingly refuse even purely symbolic, low-cost exchanges like the one Kupps's father offered, individual autonomy would explain the shift better than financial strain breaking down group duty."
-            },
-            "passageKey": "q6",
-            "position": 1
-          },
-          "karl_marx": {
-            "thinkerId": "karl_marx",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "commodity fetishism"
-            ],
-            "headline": "When cash measures a union, kinship starts looking like a purchase",
-            "textsReferenced": [
-              "Capital"
-            ],
-            "reading": [
-              "Working in nineteenth-century London during rapid industrial expansion, Karl Marx watched market prices overtake older customs of craft, land, and obligation.\n\nIn *Capital*, he analyzed how commercial exchange changes human connections. When people relate primarily through buying and selling, concrete bonds of work and duty start to appear as prices attached to objects. Marx called this *commodity fetishism*.\n\nHe focused on factory goods and wage labor, yet the underlying shift reaches further: whenever money becomes the yardstick of a human tie, a social relationship easily disguises itself as the cash value of a thing.",
-              "Researcher Pretty Mubaiwa notes that lobola originally forged ties between families through gifts, yet critics cited by the BBC warn it has increasingly turned into an expensive transaction that leaves some women feeling bought. Under *commodity fetishism*, substituting high cash demands for symbolic tokens does more than strain a groom's budget; it rewrites how participants perceive the marriage itself.\n\nIn a market economy, negotiating a sum of money triggers the habits of commercial trade, where cash transfers ownership of an asset. Unlike Marx's factory owners, families negotiating lobola are not buying labor power to extract profit, so a bride does not literally become marketable property. Still, once a union is measured in currency, the visible price tag can overshadow the kinship pledge behind it.\n\nEven defenders of the custom must actively resist this drift, as when one father refused to set a fixed price on his daughter."
-            ],
-            "stickyNote": "Put a price tag on a social bond, and the price starts defining the bond.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Critics who feel lobola treats women like property may be reacting to patriarchal authority within traditional family structures rather than the shift from gifts to cash. If women feel equally owned when families exchange traditional non-monetary gifts without their consent, gender hierarchy rather than monetary pricing drives the objection."
-            },
-            "passageKey": "q9",
-            "position": 2
-          },
-          "simone_de_beauvoir": {
-            "thinkerId": "simone_de_beauvoir",
-            "editorialVersion": "v3",
-            "keyConcepts": [
-              "the Other"
-            ],
-            "headline": "Can a bride enter marriage freely while relatives bargain over her?",
-            "textsReferenced": [
-              "The Second Sex"
-            ],
-            "reading": [
-              "Writing in post-war Paris shortly after French women first voted in 1945, Simone de Beauvoir examined how laws and marriage customs persisted in treating women as dependents long after formal rights expanded.\n\nIn *The Second Sex*, she observed that patriarchal institutions cast men as independent decision-makers while assigning woman the position of *the Other*—someone defined by her relation to men and family rather than her own choices. Customs that transfer a bride from one household to another treat her as a passive value exchanged between active parties, denying her equal authorship of the bond.",
-              "Critics cited by the BBC argue that lobola can leave brides feeling bought, while some viewers insist young couples should not be bound by customs they no longer identify with. Casting a woman as the Other happens through the structure of the negotiation itself, even before any cash changes hands. When a groom's relatives bargain with a bride's father over what the groom must contribute, the two families act as the principals while the woman becomes the occasion of their agreement.\n\nEven when a parent refuses to set a fixed sum—as Marj Kupps's father did by asking her fiancé simply to pay what he saved—the bride still waits on terms settled around her rather than entering a symmetrical partnership. Women who expect equal standing in modern work and public life lose agency when marriage begins with relatives transferring responsibility for them. Yet whether South African brides broadly reject the custom or adapt it on their own terms remains unknown from the reporting."
-            ],
-            "stickyNote": "A tradition treats someone as an equal only when she negotiates as a partner, not as the prize.",
-            "blindsidedNote": {
-              "heading": "Where this interpretation could fail",
-              "text": "Many South African women actively defend lobola as a mark of respect and cultural belonging, as Kupps did by calling Mojo's refusal a red flag. If brides themselves demand the custom to secure family recognition and hold grooms accountable, the ritual may function for them as chosen cultural leverage rather than passive objectification."
-            },
-            "passageKey": "study7",
-            "position": 3
-          }
-        },
-        "rejectedIds": [],
-        "edit": null
-      },
       "news_26d3a23d5ac7": {
         "expires": 1798401406631,
         "fingerprint": "9edb5ce077011b6a682ef641f7215d582d81bd3b5fceba1e99d5250b063f9c2f",
@@ -6013,14 +5609,530 @@
         },
         "rejectedIds": [],
         "edit": null
+      },
+      "news_f375a193b928": {
+        "expires": 1798459045242,
+        "fingerprint": "4e5427290eaa0df111ec1db9b6af9244ec5f7118c7067cdc84d1c9ba91f9592b",
+        "route": {
+          "englishTitle": "AI Is Slowing the Hiring of Young Workers",
+          "newsSummary": "Artificial intelligence adoption is contributing to a decline in hiring rates for entry-level workers across various industries. Economists now suggest that companies are increasingly substituting junior roles with automated tools, potentially disrupting traditional career development pipelines for new graduates.",
+          "tension": "How can organizations maintain long-term workforce expertise when entry-level roles, which serve as the primary training ground for future specialists, are being eliminated to achieve immediate efficiency gains?",
+          "candidates": [
+            {
+              "id": "joseph_schumpeter",
+              "role": "recommended",
+              "hook": "Innovation destroys incumbents while creating new voids",
+              "reason": "Creative destruction explains how AI tools render traditional junior roles obsolete, forcing a painful transition where the skills required for entry-level work are no longer valued by the market.",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "ibn_khaldun",
+              "role": "recommended",
+              "hook": "Generational discipline fades without foundational hardship",
+              "reason": "The loss of entry-level roles removes the foundational discipline necessary for professional growth, suggesting that future senior leaders will lack the practical experience forged in early-career labor.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 85,
+              "contrast": 70
+            },
+            {
+              "id": "gilles_deleuze",
+              "role": "recommended",
+              "hook": "Continuous modulation replaces the factory training model",
+              "reason": "Control societies replace the factory-style apprenticeship with continuous data-driven modulation, where young workers are evaluated by scores rather than mentored through structured career progression.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "margaret_mead",
+              "role": "blindsided",
+              "hook": "Elders lose the ability to teach youth",
+              "reason": "Mead assumes that elders possess the knowledge required to guide the youth, but AI adoption creates a prefigurative shift where the experience of senior workers becomes irrelevant to the automated tasks now dominating entry-level positions.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 85
+            },
+            {
+              "id": "karl_marx",
+              "role": "recommended",
+              "hook": "Fixed capital displaces living labor power",
+              "reason": "The substitution of automation for junior labor expands productivity while creating a precarious reserve army of young workers who are denied the opportunity to sell their labor for experience.",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Bureaucratic efficiency replaces substantive human ends",
+              "reason": "Instrumental rationalization drives companies to optimize for immediate cost-reduction metrics, ignoring the substantive human end of developing a skilled and sustainable workforce.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "aristotle",
+              "role": "blindsided",
+              "hook": "Virtue requires habituated practice in particulars",
+              "reason": "Aristotle assumes that professional judgment is trained through habituated practice in concrete roles; the removal of these roles makes it impossible for young workers to acquire the practical wisdom (phronesis) required for future institutional stability.",
+              "steps": [
+                1,
+                2
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 90
+            },
+            {
+              "id": "john_maynard_keynes",
+              "role": "recommended",
+              "hook": "Speculation on efficiency displaces long-term enterprise",
+              "reason": "Companies prioritize short-term speculative gains from AI-driven headcount reduction, failing to invest in the long-term enterprise of training the next generation of workers.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 85
+            },
+            {
+              "id": "confucius",
+              "role": "recommended",
+              "hook": "Titles without responsibilities erode civic bearings",
+              "reason": "When entry-level titles are eliminated or hollowed out by automation, the traditional path for young people to assume social and professional responsibilities is severed, leading to a loss of civic and vocational bearings.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "immanuel_kant",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The human as a mere input",
+              "reason": "Kant argues that treating individuals as replaceable tools for efficiency violates their agency, mirroring the article's concern that junior roles are being automated away.",
+              "mechanism": "Categorical imperative applied to labor",
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "john_rawls",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Justice behind the veil",
+              "reason": "Rawls's Difference Principle suggests that AI-driven efficiency is only ethical if it improves the prospects of the least advantaged, such as entry-level workers.",
+              "mechanism": "Institutional fairness audit",
+              "specificity": 90,
+              "originality": 70,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "vyasa",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "Duty without the fruit",
+              "reason": "The Gita emphasizes performing one's role regardless of the outcome, highlighting the crisis for graduates whose 'duty' (entry-level work) is being removed by AI.",
+              "mechanism": "Detachment from professional results",
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 90,
+              "role": "recommended"
+            },
+            {
+              "id": "simone_de_beauvoir",
+              "steps": [
+                1,
+                2
+              ],
+              "human": true,
+              "hook": "The junior as the Other",
+              "reason": "Beauvoir’s framework explains how institutions define junior workers as 'the Other' to be optimized or discarded, denying them the future-projecting agency of a career.",
+              "mechanism": "Situational freedom constraints",
+              "specificity": 80,
+              "originality": 90,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "maimonides",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Preventing dependence",
+              "reason": "Maimonides prioritizes preventing poverty through employment over charity; AI replacing junior roles removes the 'ladder' of independence, creating long-term systemic reliance.",
+              "mechanism": "Ladder of economic independence",
+              "specificity": 85,
+              "originality": 95,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "thomas_malthus",
+              "steps": [
+                1,
+                3
+              ],
+              "human": false,
+              "hook": "Subsistence of the career",
+              "reason": "Malthus's logic on population and subsistence applies to the 'supply' of entry-level roles; if AI outpaces the creation of new roles, the labor market faces a structural bottleneck.",
+              "mechanism": "Growth vs. subsistence limits",
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "michel_serres",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "The AI as a parasite",
+              "reason": "Serres views the parasite as an interrupter that forces system reorganization; AI acts as a parasite on the junior-senior knowledge exchange, forcing a new, less efficient communication channel.",
+              "mechanism": "Systemic noise and reorganization",
+              "specificity": 75,
+              "originality": 90,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "The decay of civic agency",
+              "reason": "Rousseau warns that when individuals lose their productive role in society, they fall into apathy; AI-driven unemployment for youth risks creating a generation detached from civic contribution.",
+              "mechanism": "Amour-propre and social alienation",
+              "specificity": 80,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "gautama_buddha",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "Craving the entry-level",
+              "reason": "The Buddha notes that clinging to fixed roles as the only path to security causes suffering when conditions change; the article reflects this fragility in the modern job market.",
+              "mechanism": "Attachment to impermanent structures",
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            }
+          ],
+          "structure": "economy",
+          "questions": [
+            "How does the scarcity of entry-level positions created by AI adoption change the way a recent graduate approaches their first job search?",
+            "What specific adaptations are companies making to their training programs when they replace junior roles with automated tools?",
+            "Who receives the immediate financial gains from reduced headcount, and who bears the long-term costs of a workforce lacking foundational experience?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "joseph_schumpeter",
+            "role": "recommended",
+            "hook": "Innovation destroys incumbents while creating new voids",
+            "reason": "Creative destruction explains how AI tools render traditional junior roles obsolete, forcing a painful transition where the skills required for entry-level work are no longer valued by the market.",
+            "steps": [
+              1,
+              2,
+              3
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 80,
+            "underused": false
+          },
+          {
+            "id": "aristotle",
+            "role": "blindsided",
+            "hook": "Virtue requires habituated practice in particulars",
+            "reason": "Aristotle assumes that professional judgment is trained through habituated practice in concrete roles; the removal of these roles makes it impossible for young workers to acquire the practical wisdom (phronesis) required for future institutional stability.",
+            "steps": [
+              1,
+              2
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 75,
+            "contrast": 90,
+            "rank": 79.83333333333333,
+            "underused": false
+          },
+          {
+            "id": "karl_marx",
+            "role": "recommended",
+            "hook": "Fixed capital displaces living labor power",
+            "reason": "The substitution of automation for junior labor expands productivity while creating a precarious reserve army of young workers who are denied the opportunity to sell their labor for experience.",
+            "steps": [
+              1,
+              3
+            ],
+            "human": true,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 78.67857142857143,
+            "underused": false
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Bureaucratic efficiency replaces substantive human ends",
+            "reason": "Instrumental rationalization drives companies to optimize for immediate cost-reduction metrics, ignoring the substantive human end of developing a skilled and sustainable workforce.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 80,
+            "rank": 75.36111111111111,
+            "underused": true
+          },
+          {
+            "id": "gilles_deleuze",
+            "role": "recommended",
+            "hook": "Continuous modulation replaces the factory training model",
+            "reason": "Control societies replace the factory-style apprenticeship with continuous data-driven modulation, where young workers are evaluated by scores rather than mentored through structured career progression.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 74.36111111111111,
+            "underused": false
+          },
+          {
+            "id": "margaret_mead",
+            "role": "blindsided",
+            "hook": "Elders lose the ability to teach youth",
+            "reason": "Mead assumes that elders possess the knowledge required to guide the youth, but AI adoption creates a prefigurative shift where the experience of senior workers becomes irrelevant to the automated tasks now dominating entry-level positions.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 85,
+            "rank": 74.33333333333333,
+            "underused": true
+          },
+          {
+            "id": "john_maynard_keynes",
+            "role": "recommended",
+            "hook": "Speculation on efficiency displaces long-term enterprise",
+            "reason": "Companies prioritize short-term speculative gains from AI-driven headcount reduction, failing to invest in the long-term enterprise of training the next generation of workers.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 72.75,
+            "underused": true
+          },
+          {
+            "id": "michel_serres",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "hook": "Parasitic efficiency",
+            "reason": "Serres would argue that AI acts as a parasite on the labor ecosystem, consuming the 'noise' of entry-level trial and error that is essential for the system's long-term evolution and knowledge transmission.",
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 95,
+            "contrast": 90,
+            "rank": 82
+          },
+          {
+            "id": "simone_de_beauvoir",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "hook": "The apprenticeship trap",
+            "reason": "Beauvoir highlights how young workers are denied the status of 'subject' by being relegated to a fixed, subordinate role that is now being automated away, leaving them without the agency to transition into professional adulthood.",
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 81.25
+          },
+          {
+            "id": "jean_jacques_rousseau",
+            "role": "recommended",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "hook": "The loss of civic independence",
+            "reason": "Rousseau would observe that by removing entry-level roles, corporations force young people into a state of private dependence on automated systems, undermining the civic freedom gained through independent labor and skill mastery.",
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 77
+          }
+        ],
+        "approved": {
+          "joseph_schumpeter": {
+            "thinkerId": "joseph_schumpeter",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "creative destruction"
+            ],
+            "headline": "Automation removes the bottom rung of the career ladder",
+            "textsReferenced": [
+              "Capitalism, Socialism and Democracy"
+            ],
+            "reading": [
+              "Writing in the United States during the Second World War, Austrian-born economist Joseph Schumpeter analyzed an industrial order reshaped by mass production and giant corporations. He watched railroads, steel mills, and electrical grids wipe out older trades that had seemed permanent.\n\nMost economists treated markets as quiet balancing scales where firms competed chiefly by trimming prices. Schumpeter argued that capitalism never sits still. Its true engine is internal upheaval: new technologies, products, or methods of organization continually overthrow established business routines from within, a turbulent cycle he called *creative destruction*.",
+              "Economists once skeptical that artificial intelligence hurt new graduates are increasingly convinced it is slowing entry-level hiring. Viewed as creative destruction, software does not simply trim payroll costs; it reorganizes production so the traditional starter job disappears.\n\nJunior roles historically bundled paid output with paid apprenticeship. When companies hand routine drafting, coding, or research to automated tools, entry-level openings become scarce. That scarcity changes how a recent graduate must approach a first job search.\n\nCompeting to perform basic tasks faster or cheaper than software is a losing bid, because the market no longer buys that rung of labor.\n\nIf this hiring slowdown persists, new graduates face pressure to bypass generalist starter roles and demonstrate judgment or specialized oversight that used to require years inside a firm. The hidden cost falls on career entry itself: a system that eliminates paid beginners may eventually struggle to produce seasoned veterans."
+            ],
+            "stickyNote": "When technology deletes beginner tasks, scarcity shifts from finding workers to creating paid ways to learn.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Slowing graduate recruitment could reflect ordinary cyclical caution rather than permanent structural replacement. High interest rates, post-expansion overhiring, or lower employee turnover often freeze junior hiring first while leaving underlying job tasks intact. If entry-level hiring rebounds quickly when broader economic growth accelerates, routine business-cycle belt-tightening would explain the slump better than technological upheaval."
+            },
+            "passageKey": "royal1",
+            "position": 1
+          },
+          "max_weber": {
+            "thinkerId": "max_weber",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "instrumental rationalization"
+            ],
+            "headline": "Why spreadsheets cut trainees before counting tomorrow's managers",
+            "textsReferenced": [
+              "Economy and Society"
+            ],
+            "reading": [
+              "In imperial Germany around 1900, sprawling state ministries and industrial corporations replaced personal patronage with standardized files, fixed rules, and salaried clerks. Max Weber studied how these modern organizations gained power not by lagging behind, but by running with machine-like speed and precision.\n\nWeber saw a profound shift in how institutions make choices. Decisions increasingly organize around calculating the fastest, cheapest means to hit an immediate target, a process he called *instrumental rationalization*. When managers judge success strictly by measurable output and unit cost, broader human or long-term institutional goals that resist tidy accounting quietly disappear from the decision.",
+              "Even previously skeptical economists now see evidence that artificial intelligence is slowing the hiring of new graduates. Through Weber's framework of instrumental rationalization, this shift reflects how modern firms adapt when software meets quarterly budget pressure.\n\nA department head gets measured on immediate unit cost, turnaround speed, and headcount efficiency. Automated tools complete routine entry-level tasks quickly and predictably, whereas training a recent graduate requires supervisory hours that show up on today's ledger only as friction. Reporting does not yet show how individual firms are redesigning internal training, which leaves open a stark organizational adaptation: managers may trim junior hiring simply to satisfy current performance metrics without building a parallel apprenticeship track.\n\nIf each division optimizes its own budget this way, the firm becomes locally sharper while starving its future bench of experienced judgment. Organizations often adapt first to what their accounting systems reward."
+            ],
+            "stickyNote": "Organizations easily automate away the messy beginner work that quietly manufactures tomorrow's seasoned judgment.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Firms might not be blind to future talent needs at all; they may deliberately treat experienced judgment as something cheaper to poach later from competitors, universities, or specialized vendors. Evidence that companies are funding structured mid-career training or partnering with schools to teach AI-era supervision would point to calculated outsourcing rather than short-sighted metric chasing."
+            },
+            "passageKey": "q7",
+            "position": 2
+          },
+          "michel_serres": {
+            "thinkerId": "michel_serres",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "parasite",
+              "noise"
+            ],
+            "headline": "Software takes the starter paycheck while graduates wait outside",
+            "textsReferenced": [
+              "The Parasite"
+            ],
+            "reading": [
+              "Writing in late-twentieth-century France amid rapid advances in telecommunications and computing, Michel Serres examined how networks carry both messages and interruptions. He noticed that in French, a single word names a biological organism, a social freeloader, and static on a wire.\n\nFrom this triple meaning, Serres argued that a third party who intercepts an existing flow without returning the same kind of value acts as a *parasite*. In *The Parasite*, he added that living systems endure only by tolerating *noise*—small glitches, friction, and trial-and-error interruptions that force people to adjust. Removing every disturbance makes an exchange cleaner today while starving it of adaptation.",
+              "As economists grow convinced that artificial intelligence is slowing hiring for new graduates, automated software steps directly between employers and young applicants as a *parasite* on the career pipeline. Previously, a firm paid a newcomer a wage and endured beginner mistakes in exchange for basic output and a stream of future experienced staff. Now software vendors and corporate budgets capture the immediate savings from reduced headcount, while graduates wait outside the labor market and lose the paid chance to fumble toward competence.\n\nSerres helps readers recognize what vanishes alongside that starter paycheck: productive *noise*. A junior employee's awkward draft or misunderstood instruction interrupts a senior colleague, forcing veterans to explain unwritten rules and test stale habits. If automated tools smooth away those daily frictions, today's executives pocket cleaner margins, while future teams and customers may pay the deferred cost when fewer workers have earned hands-on judgment."
+            ],
+            "stickyNote": "Eliminating beginner mistakes saves money today by taxing the friction that teaches people how to judge tomorrow.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Automation might expand what small teams can attempt rather than hollowing out experience. Suppose cheaper software lets young graduates skip repetitive drudgery, launch independent ventures, or enter smaller firms that previously could not afford trainees at all. Evidence that young workers are gaining substantive decision-making roles earlier in smaller organizations would weaken the claim that automation mostly extracts from newcomers."
+            },
+            "passageKey": "q6",
+            "position": 3
+          }
+        },
+        "rejectedIds": [
+          "margaret_mead"
+        ],
+        "edit": null
       }
     },
-    "day": "2026-12-26",
-    "spent": 3672449,
+    "day": "2026-12-27",
+    "spent": 578710,
     "rejected": {
-      "25ced7f5d796d5cd20acefef5442b9afdf2de1644d4b5ca6d15fbaa9fd92c978": 1798348756158,
-      "1f63028e5623db23d3545eba73916f4cfbb9ae9bd31bb97d5927e8a7a5de3272": 1798348756158,
-      "a38edf5224df5c445eafa3522343e5dfa67fb5079a7fd9ded49839516df29a76": 1798348756158,
       "12067550c285ff4e0f74d10f616100d924ea414fc5bfff9185387ad08bd7db48": 1798380865571,
       "20c057cae7d2c825fe716dfd1b57a92bd0bc28aa63a0c0fc1f404613b23c0f73": 1798380865571,
       "ce516b05b547f7db3f9dc67ccef5b03df63895469b5f01fc121e6120e9e82304": 1798380865571,

@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_78ab34e69d4a",
+    "title": "Inside Ukraine’s $12bn scam call centre industry",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/7d3612fb-a1e5-4bb0-bb82-91c6a6107d0b",
+    "publishedAt": "2026-12-27T05:00:11.000Z",
+    "addedAt": "2026-12-27T11:53:18.288Z",
+    "snippet": "An investigative report identifies a large-scale fraudulent call center industry operating within Ukraine. Organized criminal networks are leveraging telecommunications infrastructure to conduct widespread financial scams.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "economy",
+      "topic": "scam-centers",
+      "region": "europe",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "editorial",
+      "section": "economy",
+      "structure": "economy"
+    },
+    "thinkerIds": [
+      "ibn_khaldun",
+      "karl_marx",
+      "thomas_hobbes"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Inside Ukraine’s $12bn scam call centre industry",
+    "structure": "economy",
+    "newsSummary": "An investigative report identifies a large-scale fraudulent call center industry operating within Ukraine. Organized criminal networks are leveraging telecommunications infrastructure to conduct widespread financial scams.",
+    "recommended": [
+      {
+        "thinkerId": "ibn_khaldun",
+        "domain": "Society and institutions",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "When wartime scarcity builds loyalty inside an illegal office",
+        "whySelected": "When wartime disruption makes stable lawful employment scarce, criminal offices can win workers' practical compliance by offering steady paychecks and mutual economic survival."
+      },
+      {
+        "thinkerId": "karl_marx",
+        "domain": "Political economy",
+        "name": "Karl Marx",
+        "lifespan": "1818–1883",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/karl_marx.png",
+        "hook": "Corporate trappings can turn organized fraud into ordinary desk work",
+        "whySelected": "By housing financial scams behind desks, shifts, and corporate routines, criminal organizers can disguise predation as ordinary employment until recruits are already absorbed."
+      },
+      {
+        "thinkerId": "thomas_hobbes",
+        "domain": "Strategy and politics",
+        "name": "Thomas Hobbes",
+        "lifespan": "1588–1679",
+        "discipline": "Political Theory",
+        "country": "United Kingdom",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/thomas_hobbes.jpg",
+        "hook": "Laws without reach let borderless scammers pocket the spoils",
+        "whySelected": "When wartime strain and cross-border limits weaken legal enforcement across phone lines, remote organizers can pocket illicit revenues while distant victims absorb the losses."
+      }
+    ],
+    "watch": {
+      "supports": "If worker interviews show recruits initially believed they were accepting standard sales jobs and stayed primarily because alternative local wages vanished, that would favor Ibn Khaldun's scarcity account alongside Karl Marx's corporate-disguise mechanism.",
+      "weakens": "If cross-border task forces swiftly dismantle Ukrainian scam offices and recover stolen funds without domestic economic recovery, that would undermine Thomas Hobbes's enforcement-gap explanation and point instead toward internal recruitment incentives."
+    },
+    "relationship": "levels",
+    "disagreement": "How can a billion-dollar fraud ring function like an ordinary daytime job during wartime? Wartime scarcity pushes desperate workers toward any reliable paycheck, as Ibn Khaldun notes, yet Karl Marx shows that familiar office routines turn that survival bargain into normalized desk labor. Thomas Hobbes reveals why bosses keep those proceeds: cross-border gaps block swift policing, leaving callers legally exposed and foreign victims bearing losses wherever formal authority fractures.",
+    "counterevidence": "If worker interviews show recruits initially believed they were accepting standard sales jobs and stayed primarily because alternative local wages vanished, that would favor Ibn Khaldun's scarcity account alongside Karl Marx's corporate-disguise mechanism. If cross-border task forces swiftly dismantle Ukrainian scam offices and recover stolen funds without domestic economic recovery, that would undermine Thomas Hobbes's enforcement-gap explanation and point instead toward internal recruitment incentives.",
+    "sharedBlindSpot": "None of the three essays examines the telecommunications providers, payment processors, and banks whose infrastructure routes the calls and transfers the stolen funds, or their financial incentives to police fraudulent traffic."
+  },
+  "readings": {
+    "news_78ab34e69d4a:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "group feeling"
+      ],
+      "headline": "When wartime scarcity builds loyalty inside an illegal office",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "Across fourteenth-century North Africa, Ibn Khaldun served turbulent courts shaken by plague, dynastic collapse, and nomadic raids. Watching cities lose their material security taught him to study how survival shapes human allegiance.\n\nIn *The Muqaddimah*, he argued that harsh material scarcity pushes vulnerable people to rely on tight mutual protection and shared loyalty, a bond he called *group feeling* (*asabiyyah*). Originally explaining how frontier tribes protect one another and eventually seize royal authority, the principle tracks a durable trade-off: when broader civic order cannot secure basic livelihoods, smaller, tightly bound factions step in to offer protection and demand obedience.",
+        "Walking into a Ukrainian office that looked like an ordinary corporate job, a worker named Dmytro instead entered a criminal underworld running financial scams during wartime. When war disrupts ordinary livelihoods, the scarcity of stable, lawful work narrows a job seeker's choices and raises the immediate cost of walking away. Criminal networks fill that material gap by offering a paycheck and an organized workplace.\n\nInside such an operation, group feeling forms around shared economic survival and mutual protection from outsiders, rather than kinship or frontier conquest. The recruit gains steady income, while victims abroad pay the financial price and lawful employers lose labor. Unlike Ibn Khaldun's desert clans, a call center does not seek legitimate political rule.\n\nYet readers can spot the same underlying bargain whenever formal economies falter: whichever organization reliably feeds people under strain often captures their day-to-day compliance, even when its work violates wider civic norms."
+      ],
+      "stickyNote": "When lawful livelihoods dry up, the faction that guarantees a paycheck often wins people's practical loyalty.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Workers like Dmytro might remain in fraudulent offices out of simple deception or high commissions rather than scarcity-driven solidarity. If evidence showed recruits regularly turned down comparable legal wages in safe cities to chase fast illicit bonuses, individual financial opportunism would explain recruitment far better than wartime economic strain."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_78ab34e69d4a:karl_marx": {
+      "thinkerId": "karl_marx",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "commodity fetishism"
+      ],
+      "headline": "Corporate trappings can turn organized fraud into ordinary desk work",
+      "textsReferenced": [
+        "Capital"
+      ],
+      "reading": [
+        "In Victorian London, Karl Marx studied how industrial capitalism turned exhausting factory labor into neat shopfront displays and clean price tags. Buyers saw polished goods, while the coercion, long hours, and unequal ownership behind them vanished from view.\n\nMarx observed that markets routinely make human relationships of control and extraction look like neutral transactions between ordinary things, a disguise he called *commodity fetishism*. Extending that insight to the workplace itself reveals how familiar institutional routines—contracts, desks, and performance targets—can normalize who actually directs the work and takes the proceeds.",
+        "Ukrainian criminal networks adapted to recruitment challenges by housing financial scams inside offices built with the trappings of an ordinary corporate job. Instead of hiding in back rooms, organizers mimic legitimate businesses to lower a newcomer's moral and legal alarm.\n\nJust as commodity fetishism disguises human extraction behind ordinary market appearances, corporate routines here disguise criminal predation as standard white-collar employment. When an operation borrows desks, shifts, and office hierarchy, recruits like Dmytro lose clear visibility into the criminal underworld they are entering until they are already inside. Organizers gain compliant, replaceable callers without relying solely on open threats, while frontline workers bear the immediate legal exposure and ethical compromise of executing the calls.\n\nBy the time an employee recognizes the operation's true nature, the routine of an ordinary workday has already absorbed them into organized fraud."
+      ],
+      "stickyNote": "Familiar office routines can disguise criminal extraction as just another day at a desk.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Corporate trappings might serve primarily to deceive landlords, banks, and local police rather than to disguise labor relations for recruits. If investigators found that callers knew the job was fraudulent before applying and valued the office facade merely as protection against raids, external evasion would explain the adaptation better than worker mystification."
+      },
+      "passageKey": "q9",
+      "position": 2
+    },
+    "news_78ab34e69d4a:thomas_hobbes": {
+      "thinkerId": "thomas_hobbes",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "enforcement"
+      ],
+      "headline": "Laws without reach let borderless scammers pocket the spoils",
+      "textsReferenced": [
+        "Leviathan"
+      ],
+      "reading": [
+        "Writing during the upheaval of the English Civil War, Thomas Hobbes saw firsthand how quickly legal promises dissolve when state authority fractures. In a kingdom torn by competing armies, written agreements offered no safety to ordinary citizens.\n\nHobbes argued in Leviathan that rules protect people only when a shared sovereign holds credible power to punish violators. Without reliable *enforcement*, agreements and laws remain mere words that cannot restrain predatory behavior. Where no decisive arbiter compels compliance, opportunists seize gains with impunity while unprotected outsiders absorb the losses.",
+        "Telecommunications networks allow organized criminal rings inside a country at war to reach victims far beyond the practical reach of local policing. Because wartime demands strain domestic state capacity and fragmented jurisdictions slow cross-border pursuits, anti-fraud laws lose reliable enforcement across phone lines. Criminal organizers capture the gains of a multibillion-dollar scam industry precisely because the expected penalty for taking someone else's savings is significantly diminished.\n\nMeanwhile, the targets answering the phone bear the financial costs directly. When a caller extracts money across jurisdictions or behind wartime disruption, the victim waits on police and courts that hold no swift authority over the remote office. Frontline recruits face daily legal jeopardy at their desks, consumers lose their savings without recourse, and the network bosses pocket the revenue generated in the gap between written law and actual reach."
+      ],
+      "stickyNote": "Where no single authority can punish theft swiftly, criminals pocket the gains while distant victims pay the price.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "These scam centers might persist because corrupt local insiders actively shield them rather than because wartime strain or jurisdictional limits block policing. If investigators found domestic authorities routinely shutting down similar rings whenever bribes stopped flowing, deliberate protection rackets would explain who captures the gains better than absent enforcement capacity."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}
