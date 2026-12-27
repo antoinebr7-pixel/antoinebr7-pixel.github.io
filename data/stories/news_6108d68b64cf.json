@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_6108d68b64cf",
+    "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+    "source": "Global Voices",
+    "url": "https://globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist/",
+    "publishedAt": "2026-12-26T08:23:49.000Z",
+    "addedAt": "2026-12-27T19:51:29.870Z",
+    "snippet": "Onyekachi Ogbu is leveraging digital platforms and artificial intelligence to increase the visibility and technological integration of the Igbo language. These efforts aim to overcome digital infrastructure barriers that currently limit the use of indigenous languages in online spaces.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "culture",
+      "topic": "language-preservation",
+      "region": "africa",
+      "ai": true,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "culture",
+      "structure": "culture"
+    },
+    "thinkerIds": [
+      "ludwig_wittgenstein",
+      "franz_boas",
+      "simone_de_beauvoir"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+    "structure": "culture",
+    "newsSummary": "Onyekachi Ogbu is leveraging digital platforms and artificial intelligence to increase the visibility and technological integration of the Igbo language. These efforts aim to overcome digital infrastructure barriers that currently limit the use of indigenous languages in online spaces.",
+    "recommended": [
+      {
+        "thinkerId": "ludwig_wittgenstein",
+        "domain": "Knowledge and reasoning",
+        "name": "Ludwig Wittgenstein",
+        "lifespan": "1889–1951",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ludwig_wittgenstein.jpg",
+        "hook": "Software turns living speech into fixed rules",
+        "whySelected": "Translating spoken Igbo into machine-readable rules creates new conventions for fluency that could quietly standardize how learners write and speak."
+      },
+      {
+        "thinkerId": "franz_boas",
+        "domain": "Anthropology",
+        "name": "Franz Boas",
+        "lifespan": "1858–1942",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/franz_boas.jpg",
+        "hook": "What happens when software treats one standard as universal?",
+        "whySelected": "Global computing defaults reflect the history of European scripts rather than universal laws, risking pressure to compress Igbo's regional dialects into uniform datasets."
+      },
+      {
+        "thinkerId": "simone_de_beauvoir",
+        "domain": "Ethics and freedom",
+        "name": "Simone de Beauvoir",
+        "lifespan": "1908–1986",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_de_beauvoir.jpg",
+        "hook": "A language stays alive only when people can build tomorrow in it",
+        "whySelected": "Building glossaries and digital interfaces aims to give Igbo speakers the practical tools required to work, study, and create online rather than only preserve tradition."
+      }
+    ],
+    "watch": {
+      "supports": "If Igbo learners increasingly adopt standardized vocabulary from digital platforms in everyday writing while dropping regional dialect terms, that shift would favor Wittgenstein's account of software reshaping language conventions.",
+      "weakens": "If new Igbo translation tools and online classes see low everyday uptake because students still conduct technical and academic work in English, that outcome would weaken Beauvoir's focus on missing digital tools and point toward economic and credential incentives."
+    },
+    "relationship": "complementary",
+    "disagreement": "Can digitizing Igbo expand what speakers build online without narrowing how they talk? Simone de Beauvoir sees glossaries and software providing material agency for modern work, though adoption remains undocumented. Yet Franz Boas shows computing defaults favor single-standard European archives, pressuring regional dialects into uniform datasets. Through Ludwig Wittgenstein, that technical compromise changes everyday fluency: infrastructure built to liberate a marginalized tongue can quietly standardize what counts as correct speech.",
+    "counterevidence": "If Igbo learners increasingly adopt standardized vocabulary from digital platforms in everyday writing while dropping regional dialect terms, that shift would favor Wittgenstein's account of software reshaping language conventions. If new Igbo translation tools and online classes see low everyday uptake because students still conduct technical and academic work in English, that outcome would weaken Beauvoir's focus on missing digital tools and point toward economic and credential incentives.",
+    "sharedBlindSpot": "All three essays overlook Nigerian schools, universities, and state language policies, which determine formal literacy credentials and shape whether families value Igbo literacy alongside English."
+  },
+  "readings": {
+    "news_6108d68b64cf:ludwig_wittgenstein": {
+      "thinkerId": "ludwig_wittgenstein",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "language games"
+      ],
+      "headline": "Software turns living speech into fixed rules",
+      "textsReferenced": [
+        "Philosophical Investigations"
+      ],
+      "reading": [
+        "Teaching philosophy in mid-twentieth-century Cambridge, Ludwig Wittgenstein abandoned his earlier quest for a single, logically perfect blueprint of human speech. After years spent working as an Austrian village schoolteacher and hospital porter, he turned his attention to how ordinary people actually talk, joke, and give orders.\n\nWords do not get their life from dictionary labels attached to objects. Instead, speaking is woven into shared practical activities, which Wittgenstein called *language games*. Just as chess pieces gain their power from the rules of the board, a word acquires meaning through its everyday use inside a community's social conventions.",
+        "Building glossaries, coining neologisms, and training artificial intelligence for Igbo requires translating spoken habits into machine-readable rules. Through projects like OnyiÌgbò, Onyekachi Ogbu works across both dialect-focused content and natural language processing to bring the language online. Yet software engineers cannot simply upload a living culture; they must formalize how words behave so algorithms can parse them.\n\nIn Wittgenstein's terms, coding a language creates new language games alongside traditional ones. In face-to-face conversation, speakers bend meanings using tone, local dialects, and shared history. Automated translation and AI models, by contrast, reward repeatable patterns and standardized vocabulary.\n\nAs digital platforms become the place where people learn and write Igbo, those machine-friendly conventions may quietly reshape how speakers use the language. Whether Ogbu's digital tools will preserve fluid local usage or nudge learners toward a narrower standard remains unknown from the reporting."
+      ],
+      "stickyNote": "Digitizing a language does not just record how people speak; it introduces new rules for what counts as fluency.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The main obstacle to Igbo thriving online may be basic infrastructure rather than distorted social conventions. If speakers simply lack keyboards, fonts, training data, and accessible educational platforms, then building glossaries and AI tools expands practical everyday use instead of restricting it. Evidence that learners adopt online tools while keeping rich local dialects alive offline would favor this simpler view, though the long-term impact on language usage is not yet established by the available evidence."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_6108d68b64cf:franz_boas": {
+      "thinkerId": "franz_boas",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "local history",
+        "dialect diversity"
+      ],
+      "headline": "What happens when software treats one standard as universal?",
+      "textsReferenced": [
+        "The Mind of Primitive Man"
+      ],
+      "reading": [
+        "In the early twentieth century, European and American institutions routinely ranked languages and societies along a single ladder of human progress. Working as a German-American anthropologist among Indigenous communities of the Pacific Northwest, Franz Boas argued against treating Western technical dominance as proof of superior human capacity.\n\nIn *The Mind of Primitive Man*, Boas dismantled this *ethnocentrism*—the habit of judging every society by the standards and tools of one's own. Observed gaps in technological reach or written output do not reflect a language's inherent limits. Instead, they reflect contingent *historical particularism*: the distinct economic, political, and environmental paths that gave certain populations control over dominant tools while leaving others outside the system.",
+        "Global software systems treat languages with vast digitized archives and single written standards as the natural baseline for communication. When Igbo faces technological barriers online, an uncritical observer might mistake missing digital presence for a limitation of the language itself rather than an artifact of how computing infrastructure grew around English and European scripts.\n\nOnyekachi Ogbu's work exposes how contingent that digital baseline actually is. By pairing dialect-focused content with natural language processing and data conferences, his initiatives refuse to treat global tech defaults as universal laws. Yet adapting Igbo for machine translation and AI training introduces a structural tension.\n\nSoftware pipelines typically favor uniform datasets, whereas Igbo thrives across distinct regional dialects shaped by local history. If developers must compress dialectal variety to meet the engineering norms of major world languages, gaining digital visibility could quietly narrow which versions of Igbo are treated as standard. How current projects balance dialect diversity against unified training data remains a central challenge for the field."
+      ],
+      "stickyNote": "Technological defaults often disguise one region's historical head start as a universal standard for every language.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The digital gap facing Igbo may stem from commercial market incentives rather than cultural bias in software design. Technology firms invest first where uniform text corpora already exist and advertising returns are largest. Evidence that automated tools rapidly absorb regional Igbo dialects once audio and text collection becomes cheap enough would show unit economics, not standardization pressure, drives the barrier."
+      },
+      "passageKey": "study30",
+      "position": 2
+    },
+    "news_6108d68b64cf:simone_de_beauvoir": {
+      "thinkerId": "simone_de_beauvoir",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "situated freedom"
+      ],
+      "headline": "A language stays alive only when people can build tomorrow in it",
+      "textsReferenced": [
+        "The Ethics of Ambiguity"
+      ],
+      "reading": [
+        "In liberated postwar Paris, intellectuals debated what moral freedom meant after Nazi occupation had stripped millions of legal protection and material survival. Writing in 1947, Simone de Beauvoir rejected abstract declarations of autonomy that ignored who held power, money, and education.\n\nShe argued that human liberty is always *situated freedom*. Legal permission to act means little when social structures withhold the concrete tools people need to pursue new projects. Real agency requires material conditions that let individuals shape an open future alongside others rather than merely preserve an inherited past.",
+        "Coining new technical vocabulary and building software tools changes what an Igbo speaker can reasonably expect to do in the language. Without digital dictionaries, translation interfaces, and natural language processing, native speakers face a daily choice: switch to a dominant language for modern work and science, or confine Igbo to private life. Those speakers bear the hidden cost of missing infrastructure, losing the choice to study, transact, or innovate in their mother tongue.\n\nUnder *situated freedom*, permission to speak a language is hollow without the practical instruments to project it into new domains. By organizing data conferences, developing glossaries, and running online classes, advocates aim to shift Igbo literacy from passive cultural preservation toward active digital creation. Whether these initiatives gain broad everyday adoption remains undocumented, yet providing working digital tools gives learners and writers an opportunity to treat Igbo as a vehicle for future ambition."
+      ],
+      "stickyNote": "Permission to speak a language means little without the tools to work and invent in it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Low online Igbo literacy could reflect household preferences for global economic mobility rather than missing digital tools. Families and students often invest study time in languages tied directly to formal employment or university credentials. Evidence that speakers still choose English online even after rich Igbo software, glossaries, and educational platforms become widely accessible would favor career incentives over material infrastructure constraints."
+      },
+      "passageKey": "q6",
+      "position": 3
+    }
+  }
+}

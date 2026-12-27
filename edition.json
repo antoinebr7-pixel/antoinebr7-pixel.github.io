@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T11:53:18.288Z",
+  "generatedAt": "2026-12-27T19:51:29.870Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 2,
-  "totalStories": 205,
+  "totalStories": 207,
   "categories": [
     "All",
     "World",
@@ -13,9 +13,14 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "ludwig_wittgenstein",
+    "franz_boas",
+    "simone_de_beauvoir",
+    "karl_popper",
+    "gilles_deleuze",
+    "john_maynard_keynes",
     "friedrich_nietzsche",
     "marcel_mauss",
-    "karl_popper",
     "ibn_khaldun",
     "karl_marx",
     "thomas_hobbes",
@@ -30,13 +35,11 @@
     "william_james",
     "thomas_aquinas",
     "john_locke",
-    "gilles_deleuze",
     "james_c_scott",
     "sun_tzu",
     "joseph_schumpeter",
     "bronislaw_malinowski",
     "thomas_malthus",
-    "franz_boas",
     "edgar_morin",
     "aristotle",
     "vyasa",
@@ -44,7 +47,6 @@
     "daniel_kahneman",
     "michel_foucault",
     "baruch_spinoza",
-    "simone_de_beauvoir",
     "alexis_de_tocqueville",
     "albert_hirschman",
     "laozi",
@@ -55,11 +57,9 @@
     "claude_levi_strauss",
     "john_rawls",
     "soren_kierkegaard",
-    "ludwig_wittgenstein",
     "adam_smith",
     "marcus_aurelius",
     "confucius",
-    "john_maynard_keynes",
     "michel_serres",
     "jane_jacobs",
     "mary_douglas",
@@ -77,30 +77,40 @@
     "plato"
   ],
   "thinkerStoryMap": {
-    "friedrich_nietzsche": [
-      "news_a978adca15c0",
-      "news_c983a8f4cf63",
-      "news_181ac8bd8faa",
-      "news_d8e0f8434b59",
-      "news_6b3a340a1969",
-      "news_c2295ad9baef",
-      "news_ea77a38d589a",
-      "news_7b19124d3a38",
-      "news_8aa2c56dfd89",
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
+    "ludwig_wittgenstein": [
+      "news_6108d68b64cf",
+      "news_7826bde6e606",
+      "news_5445b4c2d962",
+      "news_6d2161ebfdea",
+      "news_370ae4eed8e9",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_60e65a36dd50",
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
       "news_9cf552e23663",
-      "news_c6d02b705737",
+      "news_f6591f923ff3"
+    ],
+    "franz_boas": [
+      "news_6108d68b64cf",
+      "news_4469a61aff98",
+      "news_024ff453978a",
+      "news_6de7c5a19744",
+      "news_18b5a17372f2"
+    ],
+    "simone_de_beauvoir": [
+      "news_6108d68b64cf",
+      "news_b1e4cb13124b",
+      "news_024ff453978a",
+      "news_cdc8ec20d06f",
+      "news_1f6c9809066b",
+      "news_fd71f9023329",
       "news_3bdfe4c0afce"
     ],
-    "marcel_mauss": [
-      "news_a978adca15c0",
-      "news_c226af966fa2",
-      "news_0521a4231da5",
-      "news_aacb1c1ec0f6"
-    ],
     "karl_popper": [
+      "news_c2bcb72f3f37",
       "news_a978adca15c0",
       "news_8048ed735ccb",
       "news_c293390e9559",
@@ -133,6 +143,53 @@
       "news_0b8d2f355d61",
       "news_ed470ac94601",
       "news_680f66eaa28b"
+    ],
+    "gilles_deleuze": [
+      "news_c2bcb72f3f37",
+      "news_aefd940150bf",
+      "news_3e64b829b7f5",
+      "news_b2ddf19a0b91",
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "john_maynard_keynes": [
+      "news_c2bcb72f3f37",
+      "news_aaeff3489c01",
+      "news_1c3b2d69c72f",
+      "news_2ca5f4a211e6"
+    ],
+    "friedrich_nietzsche": [
+      "news_a978adca15c0",
+      "news_c983a8f4cf63",
+      "news_181ac8bd8faa",
+      "news_d8e0f8434b59",
+      "news_6b3a340a1969",
+      "news_c2295ad9baef",
+      "news_ea77a38d589a",
+      "news_7b19124d3a38",
+      "news_8aa2c56dfd89",
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "marcel_mauss": [
+      "news_a978adca15c0",
+      "news_c226af966fa2",
+      "news_0521a4231da5",
+      "news_aacb1c1ec0f6"
     ],
     "ibn_khaldun": [
       "news_78ab34e69d4a",
@@ -348,23 +405,6 @@
       "news_8b8560e11635",
       "news_e4e0c536b220"
     ],
-    "gilles_deleuze": [
-      "news_aefd940150bf",
-      "news_3e64b829b7f5",
-      "news_b2ddf19a0b91",
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "james_c_scott": [
       "news_aefd940150bf",
       "news_4d17c9ded033",
@@ -426,12 +466,6 @@
     "thomas_malthus": [
       "news_4469a61aff98",
       "news_bca29f4c702f"
-    ],
-    "franz_boas": [
-      "news_4469a61aff98",
-      "news_024ff453978a",
-      "news_6de7c5a19744",
-      "news_18b5a17372f2"
     ],
     "edgar_morin": [
       "news_4469a61aff98",
@@ -527,14 +561,6 @@
       "news_70fde036e144",
       "news_ee3d09541a0a",
       "news_1ae395fb05ad"
-    ],
-    "simone_de_beauvoir": [
-      "news_b1e4cb13124b",
-      "news_024ff453978a",
-      "news_cdc8ec20d06f",
-      "news_1f6c9809066b",
-      "news_fd71f9023329",
-      "news_3bdfe4c0afce"
     ],
     "alexis_de_tocqueville": [
       "news_b1e4cb13124b",
@@ -647,21 +673,6 @@
     "soren_kierkegaard": [
       "news_1ee91c1af99a"
     ],
-    "ludwig_wittgenstein": [
-      "news_7826bde6e606",
-      "news_5445b4c2d962",
-      "news_6d2161ebfdea",
-      "news_370ae4eed8e9",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_60e65a36dd50",
-      "news_f064e58ee124",
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
-    ],
     "adam_smith": [
       "news_d59a0749b94f",
       "news_a6bbd9e4c3bc",
@@ -696,11 +707,6 @@
       "news_8b8560e11635",
       "news_1423b7d86862",
       "news_e4c63ff116d9"
-    ],
-    "john_maynard_keynes": [
-      "news_aaeff3489c01",
-      "news_1c3b2d69c72f",
-      "news_2ca5f4a211e6"
     ],
     "michel_serres": [
       "news_aaeff3489c01",
@@ -818,6 +824,60 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_6108d68b64cf",
+      "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+      "source": "Global Voices",
+      "url": "https://globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist/",
+      "publishedAt": "2026-12-26T08:23:49.000Z",
+      "addedAt": "2026-12-27T19:51:29.870Z",
+      "snippet": "Onyekachi Ogbu is leveraging digital platforms and artificial intelligence to increase the visibility and technological integration of the Igbo language. These efforts aim to overcome digital infrastructure barriers that currently limit the use of indigenous languages in online spaces.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "language-preservation",
+        "region": "africa",
+        "ai": true,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "ludwig_wittgenstein",
+        "franz_boas",
+        "simone_de_beauvoir"
+      ]
+    },
+    {
+      "id": "news_c2bcb72f3f37",
+      "title": "Kawasaki Heavy Industries CEO Dismisses Humanoid Robots for Routine Factory Work",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/b60effa4-4885-4f2b-856d-54e16a80b160",
+      "publishedAt": "2026-12-27T02:00:10.000Z",
+      "addedAt": "2026-12-27T19:51:29.870Z",
+      "snippet": "Kawasaki Heavy Industries CEO Yasuhiko Hashimoto argued that humanoid robots are inefficient for high-volume assembly lines compared to specialized machinery. Data shows that most humanoid shipments currently serve entertainment and research rather than industrial manufacturing tasks.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "robotics-manufacturing",
+        "region": "asia",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "karl_popper",
+        "gilles_deleuze",
+        "john_maynard_keynes"
+      ]
+    },
     {
       "id": "news_a978adca15c0",
       "title": "New Basquiat Exhibition in Miami Illuminates Hidden Imagery in His Paintings",
@@ -6128,17 +6188,356 @@
           "margaret_mead"
         ],
         "edit": null
+      },
+      "news_2b3d57009bc6": {
+        "expires": 1798487698431,
+        "fingerprint": "6f824fb5a0a253472fab360f9b53b8fd2a29957c3d85d5e0614d844820e312d0",
+        "route": {
+          "englishTitle": "Cameroon stunned after deadly crowd crush at French rapper Tiakola concert",
+          "newsSummary": "At least 21 people died and 31 were injured during a crowd crush at the Ngoa-Ekelle Military Stadium in Yaoundé on December 26, 2026. Following this tragedy and a previous security failure in Abidjan, artist Tiakola canceled his remaining African tour dates.",
+          "tension": "How do institutions balance the demand for large-scale public spectacle with the physical safety of the crowds they attract?",
+          "candidates": [
+            {
+              "id": "thomas_hobbes",
+              "role": "recommended",
+              "hook": "Covenants without the sword are but words",
+              "reason": "When event organizers and stadium authorities fail to enforce clear entry protocols, the resulting vacuum of order forces individuals into a competitive security dilemma where survival depends on pushing ahead of others.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "james_c_scott",
+              "role": "recommended",
+              "hook": "Official measures often ignore local realities",
+              "reason": "Standardized event planning often relies on simplified maps and capacity metrics that fail to account for the actual, unpredictable behavior of crowds at specific local venues.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 75
+            },
+            {
+              "id": "vyasa",
+              "role": "recommended",
+              "hook": "The example set by leaders shapes conduct",
+              "reason": "The cancellation of the tour leaves fans who invested time and hope in the event to process a sudden, profound loss, highlighting how the withdrawal of a public figure impacts the collective morale of a community.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 80,
+              "contrast": 70
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Bureaucratic calculation can mask substantive ends",
+              "reason": "The tragedy exposes how reliance on procedural metrics for crowd control can fail to address the substantive human safety requirements of a high-pressure environment.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 65,
+              "contrast": 85
+            },
+            {
+              "id": "bronislaw_malinowski",
+              "role": "recommended",
+              "hook": "Rituals flourish where outcomes are uncertain",
+              "reason": "Large concerts function as modern rituals where the imponderabilia of actual crowd movement often defy the formal security charts provided by organizers.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 80
+            },
+            {
+              "id": "jane_jacobs",
+              "role": "recommended",
+              "hook": "Informal trust sustains local public safety",
+              "reason": "The loss of life at the stadium represents a failure of the informal, everyday social coordination that usually keeps public spaces safe for ordinary citizens.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70
+            },
+            {
+              "id": "rene_girard",
+              "role": "blindsided",
+              "hook": "Mimetic desire turns rivals into obstacles",
+              "reason": "Girard would argue that the crowd crush is a crisis of undifferentiation where fans, driven by the same desire to enter, become mirror-image rivals, yet the theory struggles to explain why specific stadium infrastructure fails to contain this known human tendency.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 60,
+              "specificity": 70,
+              "originality": 90,
+              "contrast": 85
+            },
+            {
+              "id": "karl_popper",
+              "role": "blindsided",
+              "hook": "Piecemeal engineering must be falsifiable",
+              "reason": "Popper would advocate for piecemeal security reforms that can be tested and corrected, but the recurring nature of stadium tragedies suggests that institutional learning is blocked by immunizing stratagems that blame individual bad luck rather than systemic design.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 65,
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "albert_hirschman",
+              "role": "blindsided",
+              "hook": "Exit can destroy the incentive for voice",
+              "reason": "Hirschman would suggest that the artist's exit (canceling the tour) removes the most powerful voice capable of demanding better security standards, yet the theory struggles to account for the moral necessity of withdrawal when the cost of voice is further loss of life.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 85,
+              "contrast": 80
+            },
+            {
+              "id": "marcus_aurelius",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Stripping the tragedy of its emotional adjectives",
+              "reason": "The article describes the event as 'sidéré' (stunned), but Aurelius suggests that by stripping away the labels of 'tragedy' or 'shock' to view the physical movement of the crowd as a causal event, one can better identify the specific failures in entry management.",
+              "mechanism": "Separating objective physical events from the emotional narrative of national shock.",
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 60,
+              "role": "recommended"
+            },
+            {
+              "id": "margaret_mead",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The prefigurative gap in concert safety",
+              "reason": "Mead notes that when social change outpaces generational memory, elders become strangers; here, the rapid rise of 'mélo' rap culture and digital-age crowd surges outpaces the traditional stadium safety protocols designed for older, more predictable event types.",
+              "mechanism": "The mismatch between legacy security infrastructure and the high-velocity, digital-native fan culture.",
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "michel_serres",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The crowd as a parasitic interruption",
+              "reason": "Serres views noise and interference as systems that force reorganization; the crowd crush acts as a violent 'noise' in the channel of the concert, forcing the artist to cancel the tour to reorganize the system of his African performances.",
+              "mechanism": "The crowd surge functions as a system-breaking interruption that forces a total reset of the tour's communication and logistics.",
+              "specificity": 75,
+              "originality": 90,
+              "contrast": 80,
+              "role": "recommended"
+            }
+          ],
+          "structure": "everyday",
+          "questions": [
+            "How do standard entry procedures at the Ngoa-Ekelle Military Stadium fail to manage the pressure of thousands of fans arriving simultaneously?",
+            "What hidden mechanisms in event planning allow for the gap between expected crowd size and the actual security capacity provided on the ground?",
+            "How does the sudden cancellation of a tour affect the fans who were waiting to enter the stadium and the broader community processing the loss?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "thomas_hobbes",
+            "role": "recommended",
+            "hook": "Covenants without the sword are but words",
+            "reason": "When event organizers and stadium authorities fail to enforce clear entry protocols, the resulting vacuum of order forces individuals into a competitive security dilemma where survival depends on pushing ahead of others.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 79.46428571428571,
+            "underused": false
+          },
+          {
+            "id": "jane_jacobs",
+            "role": "recommended",
+            "hook": "Informal trust sustains local public safety",
+            "reason": "The loss of life at the stadium represents a failure of the informal, everyday social coordination that usually keeps public spaces safe for ordinary citizens.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 80,
+            "originality": 75,
+            "contrast": 70,
+            "rank": 76.58333333333333,
+            "underused": true
+          },
+          {
+            "id": "james_c_scott",
+            "role": "recommended",
+            "hook": "Official measures often ignore local realities",
+            "reason": "Standardized event planning often relies on simplified maps and capacity metrics that fail to account for the actual, unpredictable behavior of crowds at specific local venues.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 72.25,
+            "underused": false
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "Rituals flourish where outcomes are uncertain",
+            "reason": "Large concerts function as modern rituals where the imponderabilia of actual crowd movement often defy the formal security charts provided by organizers.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 70,
+            "specificity": 75,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 68.92857142857143,
+            "underused": false
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Bureaucratic calculation can mask substantive ends",
+            "reason": "The tragedy exposes how reliance on procedural metrics for crowd control can fail to address the substantive human safety requirements of a high-pressure environment.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 65,
+            "contrast": 85,
+            "rank": 66.86111111111111,
+            "underused": true
+          },
+          {
+            "id": "rene_girard",
+            "role": "recommended",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "hook": "Mimetic contagion in the crush",
+            "reason": "The stampede illustrates a mimetic crisis where the shared desire to enter the stadium transforms individual fans into a singular, undifferentiated mass, leading to the violent collapse of social distance.",
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 90,
+            "contrast": 85,
+            "rank": 79.5
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "hook": "The architecture of control",
+            "reason": "The stadium acts as a disciplinary space where the transition from orderly queueing to lethal panic reveals how surveillance and barriers fail to govern bodies when the crowd exceeds the capacity of the security apparatus.",
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 79.375
+          },
+          {
+            "id": "erving_goffman",
+            "role": "recommended",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "hook": "The breakdown of front-stage order",
+            "reason": "The tragedy represents a total collapse of the 'front-stage' performance of a concert, where the failure of security protocols exposes the fragile, invisible scripts that usually keep thousands of strangers from trampling one another.",
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 69.25
+          }
+        ],
+        "approved": {
+          "thomas_hobbes": {
+            "thinkerId": "thomas_hobbes",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "diffidence"
+            ],
+            "headline": "When a peaceful queue turns into a fight for footing",
+            "textsReferenced": [
+              "Leviathan"
+            ],
+            "reading": [
+              "Thomas Hobbes wrote from exile in Paris while the English Civil War tore apart a country’s legal and political authority. He had watched familiar institutions lose their power to restrain neighbors from turning on one another.\n\nHobbes argued that chaos does not require wicked people. Even peaceful individuals grow anxious when no reliable authority guarantees that everyone will follow the same rules. Driven by this mutual distrust, which he called *diffidence*, rational people conclude that waiting patiently leaves them exposed, so they move preemptively to protect themselves before others do.",
+              "An investigation by Cameroon’s territorial administration minister will examine the exact security lapses at the Ngoa-Ekelle Military Stadium entrance. While the specific breakdown remains under review, Hobbes’s logic explains how an ordinary habit like standing in line can collapse when thousands of concertgoers converge on a bottleneck.\n\nSuppose a stadium queue lacks visible barriers or credible stewards keeping entrants in order. If Hobbes is right, a crush need not start with malice or recklessness. Once people at the gate suspect that others can surge ahead unchecked, *diffidence* changes each person’s everyday calculation.\n\nWaiting calmly starts to look dangerous, whether one fears losing admission or getting trapped against the crowd behind. Stepping forward early becomes a defensive reflex. When hundreds of people make that same self-protective move at once, individual caution compounds into collective catastrophe, prompting Tiakola and his label to cancel the rest of the tour rather than trust fragile venue protocols again."
+            ],
+            "stickyNote": "Orderly habits survive only while people trust that waiting patiently will not leave them trapped.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Crowd disasters are often driven by physical fluid dynamics rather than individual choice. If the investigation finds that narrow gates, locked exits, or sudden rear-crowd pressure compressed fans before anyone near the front could decide how to act, physical architecture—not preemptive distrust among individuals—would explain the fatal surge."
+            },
+            "passageKey": "primary",
+            "position": 1
+          }
+        },
+        "rejectedIds": [
+          "bronislaw_malinowski"
+        ],
+        "edit": null
       }
     },
     "day": "2026-12-27",
-    "spent": 578710,
-    "rejected": {
-      "12067550c285ff4e0f74d10f616100d924ea414fc5bfff9185387ad08bd7db48": 1798380865571,
-      "20c057cae7d2c825fe716dfd1b57a92bd0bc28aa63a0c0fc1f404613b23c0f73": 1798380865571,
-      "ce516b05b547f7db3f9dc67ccef5b03df63895469b5f01fc121e6120e9e82304": 1798380865571,
-      "1473400f34ac49992cd72d4a9b70a065ea8b30db747ece01235e2529278e5253": 1798381059874,
-      "6c0d242044633208f62f5fdededba9a027f634fce9c94cf50929c3e613631882": 1798381059874,
-      "5216ecb2c1a7a66b0384ae2061fda53592ff0d77c2512cca3a8e99ac95f57852": 1798381059874
-    }
+    "spent": 1444672,
+    "rejected": {}
   }
 }
