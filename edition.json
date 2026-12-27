@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T23:48:53.431Z",
+  "generatedAt": "2026-12-27T04:08:49.223Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 2,
-  "totalStories": 201,
+  "totalStories": 203,
   "categories": [
     "All",
     "World",
@@ -13,6 +13,12 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "rene_girard",
+    "carl_von_clausewitz",
+    "simone_weil",
+    "erving_goffman",
+    "friedrich_nietzsche",
+    "clifford_geertz",
     "thomas_schelling",
     "peter_sloterdijk",
     "john_stuart_mill",
@@ -46,15 +52,12 @@
     "friedrich_hayek",
     "thomas_hobbes",
     "claude_levi_strauss",
-    "erving_goffman",
     "john_rawls",
     "soren_kierkegaard",
     "ludwig_wittgenstein",
-    "rene_girard",
     "adam_smith",
     "marcus_aurelius",
     "confucius",
-    "clifford_geertz",
     "john_maynard_keynes",
     "michel_serres",
     "jane_jacobs",
@@ -64,19 +67,107 @@
     "marcel_mauss",
     "carl_jung",
     "immanuel_kant",
-    "friedrich_nietzsche",
     "jean_jacques_rousseau",
-    "simone_weil",
     "augustine",
     "max_weber",
     "rene_descartes",
     "stanley_milgram",
     "marshall_mcluhan",
-    "carl_von_clausewitz",
     "nagarjuna",
     "plato"
   ],
   "thinkerStoryMap": {
+    "rene_girard": [
+      "news_641deb86ac1b",
+      "news_7826bde6e606",
+      "news_593ad10a988c",
+      "news_024ff453978a",
+      "news_2365eb09e71c",
+      "news_6440325fcbb3",
+      "news_c1bbba7c6990",
+      "news_4b6d7a829871",
+      "news_e2fba54385df",
+      "news_8ec4b80c545f",
+      "news_c231dc40c468",
+      "news_4bb09ca6a90a",
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "carl_von_clausewitz": [
+      "news_641deb86ac1b",
+      "news_f736ddc8abd9",
+      "news_896856b97b47",
+      "news_b22710d2efc7",
+      "news_1b1771192c53",
+      "news_73271f95b5f9"
+    ],
+    "simone_weil": [
+      "news_641deb86ac1b",
+      "news_a1262b139d80",
+      "news_bef041d93398",
+      "news_839037381cdf",
+      "news_b50b506ce6da",
+      "news_d51bca0e9a9a",
+      "news_fc81df095e11",
+      "news_8067c6c3f340",
+      "news_8aa2c56dfd89",
+      "news_edaf76629e27",
+      "news_d154244b7f1e",
+      "news_cca57dc957f0",
+      "news_5b8b9855a214",
+      "news_e4e0c536b220",
+      "news_ed470ac94601"
+    ],
+    "erving_goffman": [
+      "news_c983a8f4cf63",
+      "news_c293390e9559",
+      "news_2365eb09e71c",
+      "news_cdc8ec20d06f",
+      "news_fa053249b66f",
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
+    "friedrich_nietzsche": [
+      "news_c983a8f4cf63",
+      "news_181ac8bd8faa",
+      "news_d8e0f8434b59",
+      "news_6b3a340a1969",
+      "news_c2295ad9baef",
+      "news_ea77a38d589a",
+      "news_7b19124d3a38",
+      "news_8aa2c56dfd89",
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "clifford_geertz": [
+      "news_c983a8f4cf63",
+      "news_c345b5c398f5",
+      "news_7f89d8d4eade",
+      "news_bef041d93398",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
     "thomas_schelling": [
       "news_b148e765d6f7",
       "news_0521a4231da5",
@@ -532,14 +623,6 @@
       "news_d51bca0e9a9a",
       "news_2ba05b27d445"
     ],
-    "erving_goffman": [
-      "news_c293390e9559",
-      "news_2365eb09e71c",
-      "news_cdc8ec20d06f",
-      "news_fa053249b66f",
-      "news_4ea2e534eed6",
-      "news_05f461b2e565"
-    ],
     "john_rawls": [
       "news_1ee91c1af99a",
       "news_a0eeaf142823",
@@ -567,32 +650,6 @@
       "news_49f821c44566",
       "news_9cf552e23663",
       "news_f6591f923ff3"
-    ],
-    "rene_girard": [
-      "news_7826bde6e606",
-      "news_593ad10a988c",
-      "news_024ff453978a",
-      "news_2365eb09e71c",
-      "news_6440325fcbb3",
-      "news_c1bbba7c6990",
-      "news_4b6d7a829871",
-      "news_e2fba54385df",
-      "news_8ec4b80c545f",
-      "news_c231dc40c468",
-      "news_4bb09ca6a90a",
-      "news_9187c1829f93",
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
     ],
     "adam_smith": [
       "news_d59a0749b94f",
@@ -628,19 +685,6 @@
       "news_8b8560e11635",
       "news_1423b7d86862",
       "news_e4c63ff116d9"
-    ],
-    "clifford_geertz": [
-      "news_c345b5c398f5",
-      "news_7f89d8d4eade",
-      "news_bef041d93398",
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
     ],
     "john_maynard_keynes": [
       "news_aaeff3489c01",
@@ -706,40 +750,9 @@
       "news_c8e47f53e00f",
       "news_f424e1cf7230"
     ],
-    "friedrich_nietzsche": [
-      "news_181ac8bd8faa",
-      "news_d8e0f8434b59",
-      "news_6b3a340a1969",
-      "news_c2295ad9baef",
-      "news_ea77a38d589a",
-      "news_7b19124d3a38",
-      "news_8aa2c56dfd89",
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
-    ],
     "jean_jacques_rousseau": [
       "news_a1262b139d80",
       "news_9860c284886b"
-    ],
-    "simone_weil": [
-      "news_a1262b139d80",
-      "news_bef041d93398",
-      "news_839037381cdf",
-      "news_b50b506ce6da",
-      "news_d51bca0e9a9a",
-      "news_fc81df095e11",
-      "news_8067c6c3f340",
-      "news_8aa2c56dfd89",
-      "news_edaf76629e27",
-      "news_d154244b7f1e",
-      "news_cca57dc957f0",
-      "news_5b8b9855a214",
-      "news_e4e0c536b220",
-      "news_ed470ac94601"
     ],
     "augustine": [
       "news_6440325fcbb3"
@@ -787,13 +800,6 @@
       "news_81582fa7ba10",
       "news_e5607095ca14"
     ],
-    "carl_von_clausewitz": [
-      "news_f736ddc8abd9",
-      "news_896856b97b47",
-      "news_b22710d2efc7",
-      "news_1b1771192c53",
-      "news_73271f95b5f9"
-    ],
     "nagarjuna": [
       "news_747527e5b3eb",
       "news_02c2637af5a5"
@@ -806,6 +812,61 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_641deb86ac1b",
+      "title": "Squishy Toy Injuries Surge 600 Percent Amid Viral Microwaving Trend",
+      "source": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/smart-news/squishies-are-at-the-top-of-kids-christmas-lists-but-poison-control-logged-21007-potentially-dangerous-exposures-to-the-toys-in-2026-180990111/",
+      "publishedAt": "2026-12-23T19:34:17.000Z",
+      "addedAt": "2026-12-27T04:08:49.223Z",
+      "snippet": "Reported exposures to squishy toys rose to 21,007 in 2026, a 600 percent increase from the previous year. The surge follows a viral social media trend encouraging children to microwave the gel-filled toys, which can cause them to explode and inflict burns.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "everyday-life",
+        "region": "us",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "rene_girard",
+        "carl_von_clausewitz",
+        "simone_weil"
+      ]
+    },
+    {
+      "id": "news_c983a8f4cf63",
+      "title": "Archaeologists in Greece Unearth Massive Pebble Mosaic at Aristotle's Gymnasium",
+      "source": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/smart-news/archaeologists-in-greece-unearthed-a-pebble-mosaic-floor-of-blooming-flowers-and-nymphs-at-the-gymnasium-where-aristotle-tutored-alexander-the-great-180990113/",
+      "publishedAt": "2026-12-23T21:24:19.000Z",
+      "addedAt": "2026-12-27T04:08:49.223Z",
+      "snippet": "Archaeologists discovered a 1,615-square-foot pebble mosaic at the Mieza gymnasium where Aristotle tutored Alexander the Great. The floor features intricate floral designs and nymphs, mirroring iconography found at the royal palace of Aigai.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "archaeology",
+        "region": "europe",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "editorialEvent": "aristotle-gymnasium-mosaic",
+      "thinkerIds": [
+        "erving_goffman",
+        "friedrich_nietzsche",
+        "clifford_geertz"
+      ]
+    },
     {
       "id": "news_b148e765d6f7",
       "title": "Media Outlets Pushing Readers Out of Their Echo Chambers",
@@ -5955,7 +6016,7 @@
       }
     },
     "day": "2026-12-26",
-    "spent": 2884193,
+    "spent": 3672449,
     "rejected": {
       "25ced7f5d796d5cd20acefef5442b9afdf2de1644d4b5ca6d15fbaa9fd92c978": 1798348756158,
       "1f63028e5623db23d3545eba73916f4cfbb9ae9bd31bb97d5927e8a7a5de3272": 1798348756158,

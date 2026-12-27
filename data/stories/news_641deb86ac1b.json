@@ -1,0 +1,162 @@
+{
+  "story": {
+    "id": "news_641deb86ac1b",
+    "title": "Squishy Toy Injuries Surge 600 Percent Amid Viral Microwaving Trend",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/squishies-are-at-the-top-of-kids-christmas-lists-but-poison-control-logged-21007-potentially-dangerous-exposures-to-the-toys-in-2026-180990111/",
+    "publishedAt": "2026-12-23T19:34:17.000Z",
+    "addedAt": "2026-12-27T04:08:49.223Z",
+    "snippet": "Reported exposures to squishy toys rose to 21,007 in 2026, a 600 percent increase from the previous year. The surge follows a viral social media trend encouraging children to microwave the gel-filled toys, which can cause them to explode and inflict burns.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "everyday-life",
+      "region": "us",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "rene_girard",
+      "carl_von_clausewitz",
+      "simone_weil"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Squishy Toy Injuries Surge 600 Percent Amid Viral Microwaving Trend",
+    "structure": "everyday",
+    "newsSummary": "Reported exposures to squishy toys rose to 21,007 in 2026, a 600 percent increase from the previous year. The surge follows a viral social media trend encouraging children to microwave the gel-filled toys, which can cause them to explode and inflict burns.",
+    "recommended": [
+      {
+        "thinkerId": "rene_girard",
+        "domain": "Psychology",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "hook": "We borrow our wants from the people we watch",
+        "whySelected": "Viral videos and peer popularity turn ordinary gel toys into imitated status objects, pushing children to copy online heating prompts despite printed warnings."
+      },
+      {
+        "thinkerId": "carl_von_clausewitz",
+        "domain": "Strategy and politics",
+        "name": "Carl von Clausewitz",
+        "lifespan": "1780–1831",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Strategic Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/carl_von_clausewitz.jpg",
+        "hook": "A tiny aim can wake forces no warning label stops",
+        "whySelected": "A modest attempt to soften a squishy crosses a hidden thermal threshold, where sealed gel melts and expands until internal pressure bursts the shell."
+      },
+      {
+        "thinkerId": "simone_weil",
+        "domain": "Ethics and freedom",
+        "name": "Simone Weil",
+        "lifespan": "1909–1943",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_weil.jpg",
+        "hook": "Soothing labels fade when an object meets heat",
+        "whySelected": "Marketing sealed chemical gels as soothing comfort tools hides their physical properties, leaving children vulnerable to burns when online dares outrun material understanding."
+      }
+    ],
+    "watch": {
+      "supports": "Emergency-room interviews showing injured children heated squishies specifically after watching viral softening videos would support Girard's claim that imitated models override printed safety labels.",
+      "weakens": "Poison-center breakdowns showing most of the 21,007 exposures came from toddlers biting food-shaped shells at room temperature would weaken Clausewitz's hidden-heating account and point to deceptive product shapes instead."
+    },
+    "investmentThesis": {
+      "thesis": "If burn and exposure reports keep climbing despite federal warnings, discount retailers that rely on squishy toys to drive store traffic may face recalls, tighter supplier standards, or falling parent demand.",
+      "watch": "Watch for major toy sellers removing gel-filled squishies from checkout displays, adding prominent microwave-hazard labels, or tightening age guidelines with suppliers.",
+      "breaks": "Continued brisk holiday restocking without product removals, lawsuits, or mandatory federal design rules would show the craze outlasting safety concerns."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why does a palm-sized stress toy suddenly send thousands of children to poison centers? Girard shows how peer popularity and viral videos teach children not only to buy squishies, but to heat them for a promised upgrade. Clausewitz explains why that tiny tweak turns violent once trapped gel expands inside an opaque shell. Weil connects both: soothing marketing hides what sealed products actually contain, making copied habits dangerous whenever users stop seeing raw materials.",
+    "counterevidence": "Emergency-room interviews showing injured children heated squishies specifically after watching viral softening videos would support Girard's claim that imitated models override printed safety labels. Poison-center breakdowns showing most of the 21,007 exposures came from toddlers biting food-shaped shells at room temperature would weaken Clausewitz's hidden-heating account and point to deceptive product shapes instead.",
+    "sharedBlindSpot": "None of the essays examines the responsibility of social media platforms whose algorithms amplify hazardous heating videos to children or regulators' leverage over Toymakers' food-like designs."
+  },
+  "readings": {
+    "news_641deb86ac1b:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "mediator of desire"
+      ],
+      "headline": "We borrow our wants from the people we watch",
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel"
+      ],
+      "reading": [
+        "Teaching European literature at mid-century American universities, René Girard noticed that classic novelists repeatedly undermined the modern belief in spontaneous, self-made preferences. From Cervantes to Proust, fictional characters rarely chose lovers, status symbols, or ambitions on their own.\n\nInstead, people learn what to want by watching someone they admire or envy. Girard called this third party the *mediator of desire*. Desire forms a triangle connecting the person, the object, and the model whose attention lends that object prestige.\n\nBecause the value comes from the model's apparent satisfaction rather than the item itself, ordinary things can suddenly command intense devotion.",
+        "Clinical therapist Sara Loftin notes that children flock to squishies largely because peers already have them, driving $840 million in national sales over ten months. Marketing pitches promise stress relief, yet a palm-sized rubber gel pack holds little inherent magic. Its pull comes from serving as a mediator of desire on the playground and online.\n\nOnce an object's appeal depends on imitation, habits around owning it shift too. Viral videos function as distant models, demonstrating not just what to buy, but how to experience it. When a video claims heating the toy creates superior softness, a child following that prompt is chasing the model's promised upgrade, not weighing thermal physics.\n\nThe child bears the physical cost—burns or eye injuries when trapped gel expands—while parents and safety agencies lose the protective margin of printed warnings. Readers can spot this pattern whenever a mundane habit turns hazardous because copying the crowd overrides reading the label."
+      ],
+      "stickyNote": "Warnings struggle when a crowd's demonstration tells us what an ordinary object is supposed to feel like.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Children may simply be experimenting out of ordinary sensory curiosity—testing what happens when a soft, food-shaped object gets warm—or biting into toys that resemble snacks. If poison control data showed most exposures involved unsupervised toddlers ingesting gel or older kids heating toys without having seen online videos, physical curiosity and deceptive product shapes would explain the surge better than social imitation."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_641deb86ac1b:carl_von_clausewitz": {
+      "thinkerId": "carl_von_clausewitz",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "purpose",
+        "friction"
+      ],
+      "headline": "A tiny aim can wake forces no warning label stops",
+      "textsReferenced": [
+        "On War"
+      ],
+      "reading": [
+        "After Prussia's catastrophic defeat by Napoleon in 1806, Prussian officer Carl von Clausewitz spent years analyzing why disciplined armies and modest state plans collapsed in real campaigns.\n\nIn war, leaders choose an initial *political purpose* to calibrate how much effort and risk an operation deserves. Yet Clausewitz noticed that once force enters the real world, resistant materials, hidden hazards, and sudden chain reactions introduce *friction* that pushes events past that modest goal. An action meant to stay small only remains small if the medium absorbs the shock rather than multiplying it.",
+        "A child placing a squishy in a microwave pursues a tiny, bounded purpose: softening a palm-sized toy to make it more malleable. Safety guidelines on leading brands assume users stay near room-temperature play, where latex, silicone, and minimally toxic gels remain benign.\n\nCrossing into the microwave changes the physical regime. Surgeon Colleen Ryan explains that heating makes internal gel melt, degrade, and expand while pressure builds inside the rubber or plastic shell. Like a commander applying force against an army that reacts back, the child controls the timer button, not the sealed chemical buildup.\n\nUnlike an adversary, however, a gel core makes no counter-move and offers no warning skirmish before bursting. Friction here is hidden inside an opaque shell until pressure exceeds the casing, turning a minor tweak in texture into an explosive burn hazard."
+      ],
+      "stickyNote": "Modest intentions offer little protection when an action crosses a hidden physical threshold.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Most poison control reports might not involve runaway heating at all. Because recorded exposures also include ingestion and eye injuries—and the available reporting does not break down the total by cause—sheer sales volume and ordinary mishandling of fragile gel shells could explain the jump better than hidden thermal buildup."
+      },
+      "passageKey": "q1",
+      "position": 2
+    },
+    "news_641deb86ac1b:simone_weil": {
+      "thinkerId": "simone_weil",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "liberty",
+        "thought and action"
+      ],
+      "headline": "Soothing labels fade when an object meets heat",
+      "textsReferenced": [
+        "Oppression and Liberty"
+      ],
+      "reading": [
+        "In 1934, French philosopher Simone Weil took leave from teaching to work on factory assembly lines in Paris, testing theories of modern industry against physical exhaustion and mechanical danger.\n\nIn Oppression and Liberty, she argues that genuine *liberty* is not getting whatever a person craves, nor accepting comfort handed down from afar. It resides in a clear relationship between *thought and action*, where people understand the material conditions and physical necessities of the tools they handle. When modern production separates daily users from how things actually work, desire outruns understanding and invites sudden injury.",
+        "Retailers market squishies to ease anxiety and sharpen focus, wrapping sealed polyvinyl alcohol, silicone, and gel inside friendly shapes of snacks or animals. That soothing framing encourages parents and children to treat the object purely through their wishes—as harmless emotional comfort—while obscuring its physical properties. Separating thought and action leaves the child paying the price when online videos suggest heating the toy.\n\nPressing start on a microwave without grasping how trapped gel expands strips away liberty at the moment a child tries to customize a toy. Instead of guiding a predictable tool, the child meets blind material necessity in the form of serious burns or eye injuries, while parents face emergency medical care. Recognizing this gap shifts attention from chasing every viral dare to teaching children what sealed everyday products are actually made of before they experiment."
+      ],
+      "stickyNote": "Marketing sells an object by how it feels, hiding what its materials actually do under stress.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Children may understand that microwaving a sealed gel toy could melt or burst it, yet still take the risk for thrills or online attention. If injured older kids reported heating squishies precisely to watch them swell or pop rather than expecting a harmlessly softer stress toy, deliberate risk-taking would explain the burns better than obscured material reality."
+      },
+      "passageKey": "q7",
+      "position": 3
+    }
+  }
+}
