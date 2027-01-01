@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_9b4343dc2748",
+    "title": "How AI is Changing Movies and TV, According to Christopher Nolan, the South Park Creators and Others",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2027/01/01/movies/ai-movies-tv-film-hollywood-directors-executives.html",
+    "publishedAt": "2027-01-01T10:00:41.000Z",
+    "addedAt": "2027-01-01T19:57:21.704Z",
+    "snippet": "The entertainment industry is increasingly integrating artificial intelligence into creative workflows, shifting production methods and hiring patterns. While widespread job loss has not occurred, these tools are generating significant anxiety among creative professionals and altering entry-level career paths.",
+    "category": "Tech",
+    "editorial": {
+      "energy": false,
+      "theme": "culture",
+      "topic": "ai-media",
+      "region": "us",
+      "ai": true,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "culture",
+      "structure": "culture"
+    },
+    "thinkerIds": [
+      "edgar_morin",
+      "margaret_mead",
+      "simone_weil"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "How AI is Changing Movies and TV, According to Christopher Nolan, the South Park Creators and Others",
+    "structure": "culture",
+    "newsSummary": "The entertainment industry is increasingly integrating artificial intelligence into creative workflows, shifting production methods and hiring patterns. While widespread job loss has not occurred, these tools are generating significant anxiety among creative professionals and altering entry-level career paths.",
+    "recommended": [
+      {
+        "thinkerId": "edgar_morin",
+        "domain": "Knowledge and reasoning",
+        "name": "Edgar Morin",
+        "lifespan": "1921–2026",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/edgar_morin.jpg",
+        "hook": "Automating the small tasks can quietly erase the craft",
+        "whySelected": "Automating routine production tasks has not caused mass layoffs yet, though it risks breaking the hidden training loop through which beginners acquire creative judgment."
+      },
+      {
+        "thinkerId": "margaret_mead",
+        "domain": "Anthropology",
+        "name": "Margaret Mead",
+        "lifespan": "1901–1978",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/margaret_mead.jpg",
+        "hook": "When veterans hold the power to hire for an unfamiliar future",
+        "whySelected": "Shifting entry-level hiring leaves newcomers waiting on veteran gatekeepers from a manual era, though fluent beginners could still gain leverage translating unfamiliar workflows."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "simone_weil",
+      "domain": "Ethics and freedom",
+      "name": "Simone Weil",
+      "lifespan": "1909–1943",
+      "discipline": "Philosophy",
+      "country": "France",
+      "school": "Existentialism & Critique of Modernity",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/simone_weil.jpg",
+      "hook": "Can an algorithm obey a director without shrinking authorship?",
+      "whyBlindsided": "Weil expected automation to sever thought from execution, yet flexible production software still lets established directors choose, reject, or embed tools inside human authorship."
+    },
+    "watch": {
+      "supports": "If studios report shortages of mid-level editors and assistant directors able to troubleshoot sets after automating entry-level chores, that outcome would support Edgar Morin's account of blind intelligence severing the recursive feedback that trains future craft judgment.",
+      "weakens": "If veteran producers master AI software themselves and simply hire fewer junior assistants per project to trim budgets without relying on youth expertise, that outcome would weaken Margaret Mead's account of a prefigurative culture in favor of ordinary cost-cutting driven by financial incentives."
+    },
+    "relationship": "levels",
+    "disagreement": "How can artificial intelligence leave established directors feeling creatively free while already shifting entry-level hiring? Simone Weil feared automated tools would strip authors of active judgment, yet veteran filmmakers currently steer software at will. Edgar Morin shows why that flexibility is fragile: routine chores quietly train tomorrow's collaborators. Margaret Mead adds that veterans still control hiring without a map for beginners, meaning authorship can survive at the top while its pipeline erodes underneath.",
+    "counterevidence": "If studios report shortages of mid-level editors and assistant directors able to troubleshoot sets after automating entry-level chores, that outcome would support Edgar Morin's account of blind intelligence severing the recursive feedback that trains future craft judgment. If veteran producers master AI software themselves and simply hire fewer junior assistants per project to trim budgets without relying on youth expertise, that outcome would weaken Margaret Mead's account of a prefigurative culture in favor of ordinary cost-cutting driven by financial incentives.",
+    "sharedBlindSpot": "All three essays focus on set workflows and creators while overlooking how entertainment unions, intellectual property rules, and financing contracts determine which tasks studios are legally or commercially allowed to automate."
+  },
+  "readings": {
+    "news_9b4343dc2748:edgar_morin": {
+      "thinkerId": "edgar_morin",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "blind intelligence",
+        "recursive feedback"
+      ],
+      "headline": "Automating the small tasks can quietly erase the craft",
+      "textsReferenced": [
+        "Seven Complex Lessons in Education for the Future"
+      ],
+      "reading": [
+        "In late twentieth-century Paris, French sociologist Edgar Morin watched academic disciplines and policy institutions split into ever narrower specialties. Experts solved isolated technical problems while missing how finance, ecology, and technology collided in real life.\n\nMorin argued that breaking a living system into disconnected parts creates *blind intelligence*. When institutions treat components as standalone variables, they sever the *recursive feedback* by which an action reshapes the people and rules that produced it. Efficiency inside one narrow compartment can quietly weaken the surrounding whole.",
+        "In Hollywood, studios and creators are adopting artificial intelligence for practical production tasks without causing widespread job losses so far. Yet the reporting notes that these workflow changes are already shifting hiring patterns for younger workers entering film and television.\n\nMorin's concept of blind intelligence exposes the hidden cost of treating creative conventions as separate, automatable chores. Routine entry-level tasks look purely technical on a budget sheet, easy to detach from directing or writing. On a working set, however, an old convention does double duty: it finishes today's footage and trains tomorrow's collaborators.\n\nIf studios automate the bottom rungs of production, they risk breaking the recursive feedback through which an industry reproduces its own judgment. Established filmmakers like Christopher Nolan or Brit Marling still rely on shared craft standards. A workflow optimized task by task could leave future productions faster at execution yet starved of experienced human judgment."
+      ],
+      "stickyNote": "A task that looks routine on a spreadsheet often carries the hidden training loop of a craft.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Routine production work may simply reconfigure rather than sever training loops. If newcomers learn storytelling judgment by directing, editing, and troubleshooting AI tools directly—much as earlier cohorts adapted to digital editing—hiring shifts would reflect a new entry path rather than blind intelligence eroding the wider craft."
+      },
+      "passageKey": "q5",
+      "position": 1
+    },
+    "news_9b4343dc2748:margaret_mead": {
+      "thinkerId": "margaret_mead",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "prefigurative culture"
+      ],
+      "headline": "When veterans hold the power to hire for an unfamiliar future",
+      "textsReferenced": [
+        "Culture and Commitment"
+      ],
+      "reading": [
+        "Writing in 1970 amid nuclear anxiety, television, and global youth protests, anthropologist Margaret Mead saw a break in human history. Older generations had grown up before computers and satellites, leaving them unable to use their own youth as a reliable map for their children.\n\nHistorically, elders passed unchanged skills down to the young. Mead argued that rapid technological shifts produce a *prefigurative culture*, where young people inhabit an unfamiliar future first and adults must learn alongside them. Veteran authority no longer guarantees relevant guidance because past experience cannot predict tomorrow's conditions.",
+        "Younger workers trying to enter film and television are already feeling shifts in hiring patterns as studios integrate artificial intelligence into creative workflows. Established figures like Christopher Nolan or Matt Stone and Trey Parker navigate these tools from positions of earned authority, while newcomers bear the immediate risk of a changing job market.\n\nIn a prefigurative culture, departing from manual norms creates a double bind for beginners. Senior executives and directors still decide who gets hired, yet their own early careers unfolded under production rules that no longer dictate daily entry-level work. Newcomers lose a predictable path forward and must wait on elders who cannot hand down a proven career map, while younger workers fluent in new tools may gain unexpected leverage if veterans rely on them to translate emerging workflows.\n\nBecause the reporting surveys industry sentiment rather than long-term employment outcomes, whether newcomers lose seats or pioneer new roles remains undecided."
+      ],
+      "stickyNote": "Rapid technological change creates a sharp bind when elders no longer know the map for newcomers yet still guard the gate.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Shifting entry-level hiring could reflect ordinary cost-cutting during production slowdowns rather than a generational gap in knowledge. If veteran producers fully understand the new software and simply choose to hire fewer assistants per project to trim budgets, financial incentives rather than unfamiliarity with the future would explain the squeeze on younger workers."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_9b4343dc2748:simone_weil": {
+      "thinkerId": "simone_weil",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "technical command"
+      ],
+      "headline": "Can an algorithm obey a director without shrinking authorship?",
+      "textsReferenced": [
+        "Oppression and Liberty"
+      ],
+      "reading": [
+        "In 1930s France, philosopher Simone Weil took jobs on industrial assembly lines to experience factory discipline directly. She studied why modern machinery crushed workers even when owners promised efficiency and material progress.\n\nIn *Oppression and Liberty*, Weil defines genuine freedom through the bond between thought and action. When an organization separates planning from execution, workers merely obey automated tempos while managers become captives of the system they oversee. She called this concentration of planning *technical command*, arguing that machines built to replace human judgment turn operators and directors alike into passive cogs.",
+        "As artificial intelligence enters film and television workflows, prominent creators including Christopher Nolan, Brit Marling, and the *South Park* duo Matt Stone and Trey Parker are weighing what human authorship will mean next. Weil assumes that handing execution over to automated systems severs thought from action, turning creative judgment into passive supervision.\n\nWithin her framework, defenders of her view could argue that studio pressure for speed severs the vocational habits that bind an author's vision to physical craft, even before widespread job losses appear. Yet the reported landscape strains her assembly-line model. Unlike a factory press dictating one fixed motion, practical AI tools in production remain malleable instruments that established filmmakers actively debate, select, or reject.\n\nWhen auteurs can embed software inside their own iterative choices, technical command need not strip the director of thought, even as expectations around authorship shift."
+      ],
+      "stickyNote": "Tools threaten authorship only when they separate deciding what to make from the act of making it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Weil's critique could still prove right over time if software vendors standardize storytelling choices inside closed commercial models. Should executives eventually require creators to accept automated script or visual defaults to secure financing, today's flexible studio tools would harden into the exact divide between distant planning and mechanical execution that she feared."
+      },
+      "passageKey": "q7",
+      "position": 3
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "story": {
+    "id": "news_f548f228fcf8",
+    "title": "How Betting Apps Have Hooked a New Generation of Teenage Gamblers",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/business/media/how-betting-apps-have-hooked-a-new-generation-of-teenage-gamblers-7578910d?mod=pls_whats_news_us_business_f",
+    "publishedAt": "2026-12-31T18:36:00.000Z",
+    "addedAt": "2027-01-01T19:57:21.704Z",
+    "snippet": "Online gambling among minors has surged as sports betting becomes a normalized feature of digital media and fandom. Financial and network data reveal that teenagers are increasingly bypassing age-verification safeguards to place bets using personal debit cards and school internet connections.",
+    "category": "Economy",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "gambling-addiction",
+      "region": "us",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "emerging": true,
+      "change": "access",
+      "selectionPath": "editorial",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "rene_girard",
+      "gilles_deleuze",
+      "jane_jacobs"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "How Betting Apps Have Hooked a New Generation of Teenage Gamblers",
+    "structure": "everyday",
+    "newsSummary": "Online gambling among minors has surged as sports betting becomes a normalized feature of digital media and fandom. Financial and network data reveal that teenagers are increasingly bypassing age-verification safeguards to place bets using personal debit cards and school internet connections.",
+    "recommended": [
+      {
+        "thinkerId": "rene_girard",
+        "domain": "Psychology",
+        "name": "René Girard",
+        "lifespan": "1923–2015",
+        "discipline": "Anthropology",
+        "country": "France",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/rene_girard.jpg",
+        "hook": "Fandom shifts when everyone admires a bettor",
+        "whySelected": "Ubiquitous promotions across social feeds, broadcasts, and pizza boxes could supply teenagers with admired models, framing sports betting as the badge of an insider rather than a solitary financial gamble."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "The casino no longer needs a front door",
+        "whySelected": "While exact technical failures remain unspecified, valid debit cards and network requests replace physical school and casino walls with coded gates that treat classroom teenagers as authorized financial signals."
+      },
+      {
+        "thinkerId": "jane_jacobs",
+        "domain": "Society and institutions",
+        "name": "Jane Jacobs",
+        "lifespan": "1916–2006",
+        "discipline": "Political Theory",
+        "country": "Canada",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/jane_jacobs.jpg",
+        "hook": "Adults in the room cannot watch a hidden screen",
+        "whySelected": "Mobile screens sever classroom presence from visible conduct, hiding student wagers from casual adult supervision and forcing educators into managing network filters and delayed wellness interventions."
+      }
+    ],
+    "watch": {
+      "supports": "If school counselors find teenagers wagering primarily on televised tournaments to share screenshots with classmates while teachers remain unaware, Girard's social imitation and Jacobs's invisible-screen thesis would gain support.",
+      "weakens": "If requiring strict age coding on teen debit cards sharply cuts underage wagers despite ongoing sports promotions, traditional gatekeeping would undermine Deleuze's claim of borderless digital modulation and curb Girard's peer ritual."
+    },
+    "investmentThesis": {
+      "thesis": "If regulators or parents pressure financial institutions and schools over underage wagers, card issuers and school districts may adopt stricter merchant-category blocks, age-verification software, and network filtering services.",
+      "watch": "Look for youth debit-card providers announcing default gambling blocks, betting platforms signing new identity-verification contracts, or school districts expanding content-filtering procurements.",
+      "breaks": "This dynamic would weaken if platforms voluntarily tightened existing signup checks enough to halt minor transactions without new bank or school controls."
+    },
+    "relationship": "levels",
+    "disagreement": "How does an adult gambling market settle quietly inside a high school classroom? Girard suggests pervasive promotions teach teenagers to copy admired sports insiders, turning wagers into shared fandom. Yet social imitation turns into real bets because, as Deleuze notes, debit cards let commercial networks bypass physical school boundaries. Once inside, Jacobs shows that quiet screens defeat casual adult oversight. A public cultural habit becomes a private crisis whenever digital payment credentials outrun physical supervision.",
+    "counterevidence": "If school counselors find teenagers wagering primarily on televised tournaments to share screenshots with classmates while teachers remain unaware, Girard's social imitation and Jacobs's invisible-screen thesis would gain support. If requiring strict age coding on teen debit cards sharply cuts underage wagers despite ongoing sports promotions, traditional gatekeeping would undermine Deleuze's claim of borderless digital modulation and curb Girard's peer ritual.",
+    "sharedBlindSpot": "All three essays overlook the commercial incentives of banks, card networks, and betting operators, along with parents who fund or monitor teen debit accounts before money reaches an app."
+  },
+  "readings": {
+    "news_f548f228fcf8:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "mediator of desire"
+      ],
+      "headline": "Fandom shifts when everyone admires a bettor",
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel"
+      ],
+      "reading": [
+        "Teaching European literature at American universities in 1961, René Girard examined why modern consumer society kept promising individual autonomy while producing uniform obsessions.\n\nIn Deceit, Desire, and the Novel, he argued that people rarely choose what to want on their own. Instead, they borrow appetites from an admired model—an actor he called the *mediator of desire*. People pursue an object not for its inherent utility, but because possessing it promises the social stature of the person who already values it.",
+        "When betting promotions appear across social feeds, television broadcasts, and pizza boxes, they supply teenagers with a visible mediator of desire. The wager ceases to look like an isolated financial calculation and starts to look like the emblem of an authentic sports insider.\n\nBecause the reporting tracks aggregate card transactions and network requests rather than individual motives, Girard's mechanism offers a plausible explanation for how routine marketing shifts everyday habits. A teenager does not need to crave risk itself; watching commentators, creators, or older peers treat odds as the language of major tournaments teaches minors what genuine participation looks like. Bypassing age gates becomes a way to claim that adult status.\n\nOnce a peer group adopts the habit, each friend reinforces the model for the next, turning a regulated commercial product into a shared social ritual before anyone weighs the monetary cost."
+      ],
+      "stickyNote": "Marketing succeeds fastest when it sells the identity of an insider rather than the odds of a payout.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Teenagers might place bets primarily for solitary, variable-reward stimulation or pure financial speculation rather than borrowed social prestige. This competing explanation would gain weight if evidence showed minors mostly wagered in secret on obscure events ignored by their peers and favorite sports personalities, hiding their activity rather than sharing it."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_f548f228fcf8:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "enclosures",
+        "continuous modulation"
+      ],
+      "headline": "The casino no longer needs a front door",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in Paris in 1990, Gilles Deleuze observed traditional postwar institutions—schools, factories, hospitals—entering a deep crisis as early computer networks and financial systems expanded.\n\nEarlier societies regulated people by moving them sequentially through bounded physical spaces, or *enclosures*, each with fixed rules and clear walls. Modern networks replace those walls with *continuous modulation*: fluid, code-governed systems where passwords, payment credentials, and data streams grant or deny entry anywhere at any moment. Power shifts from guarding a physical doorway to tracking and routing digital transactions.",
+        "Traditional age limits treated the casino and the school as separate enclosures. A physical bouncer checked identification at one door while teachers supervised students behind another. When teenagers use personal debit cards to place wagers and attempt to reach betting sites over school networks, continuous modulation bypasses both boundaries at once.\n\nIn a digital payment and platform environment, authority rests on coded credentials rather than physical presence. Because the reporting does not detail the specific technical flaws that let minors thwart age-verification safeguards, Deleuze's framework cannot diagnose the exact software failure. Still, it illuminates the structural shift: if a valid debit card clears and a network request goes through, the system registers an authorized financial signal rather than a minor sitting in a classroom.\n\nEducators and parents can no longer rely on walls or schedules to pause adult markets. Wherever a connected device meets a payment rail, the commercial gate travels directly inside the school."
+      ],
+      "stickyNote": "Physical walls lose their authority when a valid payment credential decides who enters the market.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Teenage online gambling may reflect weak enforcement of ordinary legal rules rather than an unstoppable shift toward borderless digital networks. This competing explanation would hold if straightforward friction at payment processors or stricter identity checks at account signup sharply curtailed underage transactions, proving traditional gatekeeping still works when institutions apply it to software."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_f548f228fcf8:jane_jacobs": {
+      "thinkerId": "jane_jacobs",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "eyes on the street"
+      ],
+      "headline": "Adults in the room cannot watch a hidden screen",
+      "textsReferenced": [
+        "The Death and Life of Great American Cities"
+      ],
+      "reading": [
+        "In mid-twentieth-century New York, urban planners tore down dense city blocks for isolated towers and empty plazas, assuming formal policing and clean separation kept residents safe. Jane Jacobs fought those clearances, studying how crowded sidewalks actually protected children and strangers.\n\nSafety did not come primarily from guards or locked gates. It emerged when shopkeepers, residents, and passersby naturally watched shared public space during daily routines—a continuous, unforced oversight she called *eyes on the street*. Remove visible public activity, and ordinary adults lose the ability to spot trouble early and step in.",
+        "Attempts to reach betting sites over school internet networks move high-stakes risk out of shared physical view, leaving students to absorb financial losses and distracted class hours alone while teachers lose the chance to intervene early. On a city sidewalk or in a school hallway, adults and peers notice physical trouble—an argument, a dice game, an unfamiliar visitor—simply by sharing the space.\n\nMobile screens break that link between physical presence and visible action. A teenager can sit quietly at a desk while placing wagers that bring psychological strain and academic disruption. Unlike Jacobs's neighborhood sidewalks, where casual observers hold no formal authority over passersby, teachers carry explicit responsibility for student welfare.\n\nYet because *eyes on the street* only register visible conduct, educators are forced out of informal, everyday guidance and into managing network filters and after-the-fact wellness crises after money and attention are already spent."
+      ],
+      "stickyNote": "Physical supervision fails when the riskier parts of teenage life look identical to quiet screen time.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "School-day gambling might thrive not because screens hide behavior from adults, but because students treat betting openly as harmless group entertainment that overwhelmed staff hesitate to confront. That explanation would carry more weight if observations showed teenagers loudly comparing live wagers in hallways and cafeterias within plain view of teachers who chose not to intervene."
+      },
+      "passageKey": "study50",
+      "position": 3
+    }
+  }
+}
