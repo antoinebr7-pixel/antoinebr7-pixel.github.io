@@ -1,0 +1,162 @@
+{
+  "story": {
+    "id": "news_dd0d672c58dd",
+    "title": "The cheap parts behind Cuba’s very crude drone programme",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/8d3a855b-b053-4413-8759-54abc226d652",
+    "publishedAt": "2027-01-01T05:00:19.000Z",
+    "addedAt": "2027-01-01T11:56:33.382Z",
+    "snippet": "The United States conducted military strikes against Cuba's Granma Military Industrial Enterprise on December 28, 2026, citing intelligence that Cuban drones posed a threat to Florida. Experts characterize the drone program as crude, relying on inexpensive commercial parts rather than sophisticated engineering.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "power",
+      "topic": "drone-warfare",
+      "region": "latin-america",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "power",
+      "structure": "chain"
+    },
+    "thinkerIds": [
+      "gilles_deleuze",
+      "daniel_kahneman",
+      "hannah_arendt"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The cheap parts behind Cuba’s very crude drone programme",
+    "structure": "chain",
+    "newsSummary": "The United States conducted military strikes against Cuba's Granma Military Industrial Enterprise on December 28, 2026, citing intelligence that Cuban drones posed a threat to Florida. Experts characterize the drone program as crude, relying on inexpensive commercial parts rather than sophisticated engineering.",
+    "recommended": [
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "When weapons assemble from retail parts, bombing the factory misses the supply",
+        "whySelected": "Because Cuba assembles drones from cheap retail electronics rather than closed industrial plants, flattening Havana's Granma facility destroys a building while leaving the commercial supply available."
+      },
+      {
+        "thinkerId": "daniel_kahneman",
+        "domain": "Psychology",
+        "name": "Daniel Kahneman",
+        "lifespan": "1934–2024",
+        "discipline": "Psychology",
+        "country": "United States",
+        "school": "Psychological Inquiry",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/daniel_kahneman.jpg",
+        "hook": "A vivid picture of damage outruns a technical count of odds",
+        "whySelected": "While defense experts weigh modest technical limits, alleged intelligence about damaged Florida property creates a vivid picture that makes inaction politically costly."
+      },
+      {
+        "thinkerId": "hannah_arendt",
+        "domain": "Strategy and politics",
+        "name": "Hannah Arendt",
+        "lifespan": "1906–1975",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/hannah_arendt.jpg",
+        "hook": "Bombs can flatten a building without restoring compliance",
+        "whySelected": "Bombing the Granma site destroys hardware immediately, yet vows of Cuban resistance and departure warnings for Americans suggest physical force may narrow compliance rather than secure control."
+      }
+    ],
+    "watch": {
+      "supports": "If Cuba resumes assembling crude drones at smaller workshops using imported commercial electronics while bilateral diplomacy remains frozen, that outcome would support Deleuze's account of dispersed supply chains and Arendt's distinction between physical destruction and compliance.",
+      "weakens": "If imagery and regional monitoring show Cuba permanently halts drone assembly after losing scarce munitions or technicians at the Granma facility, that result would weaken Deleuze's emphasis on replaceable retail parts and Arendt's claim that force fails to deter."
+    },
+    "investmentThesis": {
+      "thesis": "Because Cuba's drone effort relies on inexpensive commercial parts, electronics distributors and regional freight operators could face stricter export screening and higher compliance costs if regulators move to restrict dual-use shipments.",
+      "watch": "Watch for new export-control rules, customs delays, or carrier surcharges on small motors, sensors, and controllers moving through Caribbean trade hubs.",
+      "breaks": "If authorities impose no new trade checks and commercial electronics continue flowing under existing shipping terms, compliance costs would remain unchanged."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why bomb a Havana factory when experts call Cuba's drones crude? Deleuze notes that retail electronics move weapon-making outside closed plants, so flattening the Granma site leaves cheap parts available. Kahneman shows why Washington might strike anyway: picturing damaged Florida property overshadows modest technical limits. Arendt adds the political cost, as bombing dispersed hardware cannot force cooperation and instead triggers vows of resistance. Cheap civilian parts make vivid threats easier to strike than to contain.",
+    "counterevidence": "If Cuba resumes assembling crude drones at smaller workshops using imported commercial electronics while bilateral diplomacy remains frozen, that outcome would support Deleuze's account of dispersed supply chains and Arendt's distinction between physical destruction and compliance. If imagery and regional monitoring show Cuba permanently halts drone assembly after losing scarce munitions or technicians at the Granma facility, that result would weaken Deleuze's emphasis on replaceable retail parts and Arendt's claim that force fails to deter.",
+    "sharedBlindSpot": "All three essays overlook the third-country manufacturers, export regulators, and shipping intermediaries whose commercial rules determine how easily dual-use electronics actually reach sanctioned military workshops in Cuba."
+  },
+  "readings": {
+    "news_dd0d672c58dd:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "enclosure",
+        "continuous modulation"
+      ],
+      "headline": "When weapons assemble from retail parts, bombing the factory misses the supply",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in Paris in 1990, Gilles Deleuze observed that the great brick institutions of industrial life—the walled factory, the garrison, the closed school—were losing their monopoly over production and order as computerized commerce spread.\n\nEarlier power depended on fixed physical *enclosure*, a distinct mold where authorities gathered workers, tools, and secrets behind gates that could be guarded or shut down. Newer technical systems operate through *continuous modulation*, shifting output across dispersed markets, open supply chains, and adaptable parts that never stay trapped inside one building.",
+        "Cuba's drone effort relies on inexpensive commercial parts rather than specialized indigenous engineering. That detail changes the strategic condition before a single drone flies, regardless of whether experts or US intelligence are correct about the threat to Florida. In an older arms race, precision strike capability lived inside heavy industrial enclosure: dedicated plants, scarce machine tools, and tightly guarded state supply lines.\n\nDestroying the plant could halt the capability. Off-the-shelf electronics replace that bottleneck with continuous modulation across global civilian retail networks. Motors, sensors, and controllers circulate everywhere for ordinary trade and can be recombined on modest budgets, as non-state groups such as Yemen's Houthis have also shown.\n\nFlattening Havana's Granma Military Industrial Enterprise destroys a physical site, yet the underlying commercial components remain cheap and widely purchasable. When capability leaks out of closed factories into everyday trade, bombing buildings struggles to restore containment."
+      ],
+      "stickyNote": "Cheap civilian supply chains let small arsenals form outside the factories traditional strikes are built to destroy.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Military capability still depends on physical bottlenecks beyond cheap electronics, including explosives, launch crews, testing grounds, and assembly workshops. If intelligence showed the Granma facility housed scarce warheads, trained technicians, or centralized command equipment that Cuba cannot easily replace on commercial markets, striking a single building would degrade real capacity rather than chase dispersed parts."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_dd0d672c58dd:daniel_kahneman": {
+      "thinkerId": "daniel_kahneman",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "cognitive accessibility"
+      ],
+      "headline": "A vivid picture of damage outruns a technical count of odds",
+      "textsReferenced": [
+        "Maps of Bounded Rationality"
+      ],
+      "reading": [
+        "In 2002, Daniel Kahneman stood before the Nobel committee to summarize decades of psychological experiments conducted alongside Amos Tversky. At a time when standard economics assumed decision-makers calmly weighed exact probabilities, their research mapped the predictable shortcuts of everyday human judgment.\n\nWhen people evaluate an uncertain hazard, they rarely compute statistical odds from scratch. Instead, they rely on how easily a concrete scenario springs to mind, a mental shortcut Kahneman called *cognitive accessibility*. Vivid, specific images of harm crowd out dry technical constraints, making a dramatic outcome feel far more urgent than a detached engineering review would suggest.",
+        "Defense experts look at Cuba's drone program and see crude assembly built from inexpensive hardware, whereas the US administration cited alleged intelligence that those drones could hit property in Florida. Those two evaluations lean on entirely different kinds of mental evidence.\n\nCognitive accessibility helps explain why the gap produces such starkly different reactions. An analyst inspecting basic electronics evaluates technical limits, range, and payload capacity, which keep the threat looking modest. Mention damaged property in Florida, however, and an immediate, concrete image of domestic destruction leaps to mind for officials and voters alike.\n\nOnce that vivid picture dominates public judgment, doing nothing carries a steep political risk if even one crude device gets through. The cost of acting on that accessible scenario falls immediately on people on the ground: workers at the destroyed Havana facility lose their workplace, and American citizens in Cuba face sudden warnings to consider leaving the island."
+      ],
+      "stickyNote": "A threat that is easy to picture often commands a harsher response than its technical limits justify.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Political incentives rather than intuitive psychology could explain the strike. Officials may invoke threats to Florida property as deliberate strategic messaging to justify a pre-planned operation, regardless of how vivid the danger feels. Declassified briefings showing commanders calculated low odds of an actual strike while choosing domestic talking points for public support would favor deliberate calculation over intuitive bias."
+      },
+      "passageKey": "study49",
+      "position": 2
+    },
+    "news_dd0d672c58dd:hannah_arendt": {
+      "thinkerId": "hannah_arendt",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "collective power",
+        "violence"
+      ],
+      "headline": "Bombs can flatten a building without restoring compliance",
+      "textsReferenced": [
+        "On Violence"
+      ],
+      "reading": [
+        "Writing in the United States during the late 1960s, Hannah Arendt watched the Vietnam War drag on while riots and campus uprisings shook American cities. Commentators across the political spectrum treated force as the ultimate form of political rule.\n\nArendt broke that habit by separating force from genuine political strength. What she called *collective power* arises only when people agree to act together and uphold shared institutions. *Violence*, by contrast, relies on physical implements to compel obedience when cooperation fails.\n\nBecause weapons can destroy structures and lives without generating durable agreement, rulers often reach for dramatic force precisely when their ability to persuade or command voluntary compliance is slipping.",
+        "Imagery confirms the physical destruction of Havana's Granma facility, yet the diplomatic aftermath points to narrowing compliance rather than control: the Cuban president vowed resistance while Washington urged American citizens to consider leaving the island. In Arendt's terms, violence destroys hardware immediately, whereas collective power governs what people and neighboring states willingly do next. Flattening a plant cannot stop rivals from tapping global commercial markets, nor does it build the diplomatic backing needed to police those parts.\n\nInstead, a unilateral strike when experts openly question the underlying threat risks rallying domestic support around Havana's leadership. The immediate costs fall on ordinary people caught inside the narrowed diplomatic space. Americans in Cuba face sudden pressure to uproot their lives or forfeit safety, while residents near targeted sites bear the physical shock of escalation that hardens political defiance rather than producing compliance."
+      ],
+      "stickyNote": "Destroying a rival's hardware with force rarely builds the cooperation needed to govern what happens next.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Military deterrence rather than eroding political sway could explain the strike. States sometimes destroy early-stage weapons facilities not to win consent, but to raise the material cost of future attacks and establish a credible threshold of force. Evidence that Havana quietly halts drone assembly or restricts deployments to avoid further bombardment would favor deterrence over Arendt's separation of force and compliance."
+      },
+      "passageKey": "q4",
+      "position": 3
+    }
+  }
+}

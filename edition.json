@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T19:51:29.870Z",
+  "generatedAt": "2027-01-01T11:56:33.382Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 2,
-  "totalStories": 207,
+  "lastRefreshAdded": 5,
+  "totalStories": 212,
   "categories": [
     "All",
     "World",
@@ -13,21 +13,30 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "karl_marx",
+    "niccolo_machiavelli",
+    "rene_girard",
+    "gilles_deleuze",
+    "daniel_kahneman",
+    "hannah_arendt",
+    "david_hume",
+    "laozi",
+    "soren_kierkegaard",
+    "erving_goffman",
+    "maimonides",
+    "max_weber",
+    "mary_douglas",
+    "karl_popper",
     "ludwig_wittgenstein",
     "franz_boas",
     "simone_de_beauvoir",
-    "karl_popper",
-    "gilles_deleuze",
     "john_maynard_keynes",
     "friedrich_nietzsche",
     "marcel_mauss",
     "ibn_khaldun",
-    "karl_marx",
     "thomas_hobbes",
-    "rene_girard",
     "carl_von_clausewitz",
     "simone_weil",
-    "erving_goffman",
     "clifford_geertz",
     "thomas_schelling",
     "peter_sloterdijk",
@@ -43,33 +52,25 @@
     "edgar_morin",
     "aristotle",
     "vyasa",
-    "david_hume",
-    "daniel_kahneman",
     "michel_foucault",
     "baruch_spinoza",
     "alexis_de_tocqueville",
     "albert_hirschman",
-    "laozi",
-    "niccolo_machiavelli",
     "ester_boserup",
     "frantz_fanon",
     "friedrich_hayek",
     "claude_levi_strauss",
     "john_rawls",
-    "soren_kierkegaard",
     "adam_smith",
     "marcus_aurelius",
     "confucius",
     "michel_serres",
     "jane_jacobs",
-    "mary_douglas",
     "margaret_mead",
-    "hannah_arendt",
     "carl_jung",
     "immanuel_kant",
     "jean_jacques_rousseau",
     "augustine",
-    "max_weber",
     "rene_descartes",
     "stanley_milgram",
     "marshall_mcluhan",
@@ -77,39 +78,216 @@
     "plato"
   ],
   "thinkerStoryMap": {
-    "ludwig_wittgenstein": [
-      "news_6108d68b64cf",
-      "news_7826bde6e606",
-      "news_5445b4c2d962",
-      "news_6d2161ebfdea",
-      "news_370ae4eed8e9",
-      "news_65798aafe7c5",
-      "news_9354cfed4cbb",
-      "news_60e65a36dd50",
-      "news_f064e58ee124",
-      "news_a3729b63a68a",
-      "news_64fa7f19dff3",
-      "news_49f821c44566",
-      "news_9cf552e23663",
-      "news_f6591f923ff3"
+    "karl_marx": [
+      "news_1d867955302d",
+      "news_78ab34e69d4a",
+      "news_bd974959a708",
+      "news_181ac8bd8faa",
+      "news_23dfd5a5903c",
+      "news_4e5fa57ca4c8",
+      "news_1a527e21ae66",
+      "news_6b3a340a1969",
+      "news_a756711a9ee4",
+      "news_1fb7566bb9ae",
+      "news_81166b41557d",
+      "news_d5fb3d828a56",
+      "news_a4c195369a3e",
+      "news_fb3aa901ee9f",
+      "news_9187c1829f93",
+      "news_1ae395fb05ad",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_7d4f04b336b0",
+      "news_18b5a17372f2",
+      "news_ff1e0c3261ee",
+      "news_e4266384f927",
+      "news_3b340bc77779",
+      "news_5b8b9855a214",
+      "news_c8e47f53e00f"
     ],
-    "franz_boas": [
-      "news_6108d68b64cf",
-      "news_4469a61aff98",
-      "news_024ff453978a",
-      "news_6de7c5a19744",
-      "news_18b5a17372f2"
-    ],
-    "simone_de_beauvoir": [
-      "news_6108d68b64cf",
-      "news_b1e4cb13124b",
-      "news_024ff453978a",
+    "niccolo_machiavelli": [
+      "news_1d867955302d",
+      "news_a79b09eb6d07",
+      "news_83c9723e1065",
+      "news_4270f569e6a3",
+      "news_6440325fcbb3",
       "news_cdc8ec20d06f",
-      "news_1f6c9809066b",
+      "news_282c61c56294",
+      "news_5e66b60de2ff",
+      "news_e60af591080b",
+      "news_f736ddc8abd9",
+      "news_cdc65ada102b",
+      "news_c1bbba7c6990",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_83cc098c403c",
+      "news_cc6b9b0a3f66",
+      "news_9366106f2fea",
+      "news_70fde036e144",
+      "news_f0e1c23f0868",
+      "news_a02ab9a738d3",
+      "news_d5fb3d828a56",
+      "news_565b8ed323a7",
+      "news_fb3aa901ee9f",
+      "news_cc60a6523967",
+      "news_7d4f04b336b0",
+      "news_c2ef8a6d19b9",
+      "news_2027b80d6555",
+      "news_d55007c7ea03",
+      "news_01c31f7951dc",
+      "news_ddeb7c0f6f1f",
+      "news_373c6fb08155",
+      "news_1416b84769b4",
+      "news_333039a998e2",
+      "news_10c8d488984e"
+    ],
+    "rene_girard": [
+      "news_1d867955302d",
+      "news_641deb86ac1b",
+      "news_7826bde6e606",
+      "news_593ad10a988c",
+      "news_024ff453978a",
+      "news_2365eb09e71c",
+      "news_6440325fcbb3",
+      "news_c1bbba7c6990",
+      "news_4b6d7a829871",
+      "news_e2fba54385df",
+      "news_8ec4b80c545f",
+      "news_c231dc40c468",
+      "news_4bb09ca6a90a",
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "gilles_deleuze": [
+      "news_dd0d672c58dd",
+      "news_c2bcb72f3f37",
+      "news_aefd940150bf",
+      "news_3e64b829b7f5",
+      "news_b2ddf19a0b91",
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "daniel_kahneman": [
+      "news_dd0d672c58dd",
+      "news_4362f237d3bd",
+      "news_81582fa7ba10",
+      "news_aacb1c1ec0f6",
+      "news_1c3b2d69c72f"
+    ],
+    "hannah_arendt": [
+      "news_dd0d672c58dd",
+      "news_5a22b9f64916",
+      "news_7b4868e1fabf",
+      "news_3e64b829b7f5",
+      "news_73271f95b5f9",
+      "news_dee42bd0a43f",
+      "news_7b7997fc05b5",
+      "news_d5fb3d828a56",
+      "news_993fe8d63ef2",
+      "news_ed5c6b1c80df",
+      "news_e4e0c536b220"
+    ],
+    "david_hume": [
+      "news_a79b09eb6d07",
+      "news_4362f237d3bd",
+      "news_7b4868e1fabf",
+      "news_4aeeb1e36c83",
+      "news_f60ff2d7d437",
+      "news_565b8ed323a7",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_373c6fb08155"
+    ],
+    "laozi": [
+      "news_a79b09eb6d07",
+      "news_83c9723e1065",
+      "news_5e66b60de2ff",
+      "news_4fda262cc2a9",
+      "news_2b1212342fe2",
+      "news_e5607095ca14",
+      "news_8ec4b80c545f",
+      "news_a02ab9a738d3",
+      "news_993fe8d63ef2",
+      "news_18b5a17372f2",
+      "news_d55007c7ea03",
+      "news_ed5c6b1c80df",
+      "news_333039a998e2",
+      "news_3026155f49ff"
+    ],
+    "soren_kierkegaard": [
+      "news_31b46d802210",
+      "news_1ee91c1af99a"
+    ],
+    "erving_goffman": [
+      "news_31b46d802210",
+      "news_c983a8f4cf63",
+      "news_c293390e9559",
+      "news_2365eb09e71c",
+      "news_cdc8ec20d06f",
+      "news_fa053249b66f",
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
+    "maimonides": [
+      "news_31b46d802210"
+    ],
+    "max_weber": [
+      "news_b0646a3e9b71",
+      "news_bef041d93398",
+      "news_23dfd5a5903c",
+      "news_f736ddc8abd9",
+      "news_4ea2e534eed6",
+      "news_b8ac8cb84ffb",
+      "news_cc6b9b0a3f66",
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
       "news_fd71f9023329",
-      "news_3bdfe4c0afce"
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "mary_douglas": [
+      "news_b0646a3e9b71",
+      "news_4970fd73c487",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_265688612e7d",
+      "news_02c2637af5a5"
     ],
     "karl_popper": [
+      "news_b0646a3e9b71",
       "news_c2bcb72f3f37",
       "news_a978adca15c0",
       "news_8048ed735ccb",
@@ -144,23 +322,37 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "gilles_deleuze": [
-      "news_c2bcb72f3f37",
-      "news_aefd940150bf",
-      "news_3e64b829b7f5",
-      "news_b2ddf19a0b91",
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
+    "ludwig_wittgenstein": [
+      "news_6108d68b64cf",
+      "news_7826bde6e606",
+      "news_5445b4c2d962",
+      "news_6d2161ebfdea",
+      "news_370ae4eed8e9",
+      "news_65798aafe7c5",
+      "news_9354cfed4cbb",
+      "news_60e65a36dd50",
+      "news_f064e58ee124",
+      "news_a3729b63a68a",
+      "news_64fa7f19dff3",
+      "news_49f821c44566",
+      "news_9cf552e23663",
+      "news_f6591f923ff3"
+    ],
+    "franz_boas": [
+      "news_6108d68b64cf",
+      "news_4469a61aff98",
+      "news_024ff453978a",
+      "news_6de7c5a19744",
+      "news_18b5a17372f2"
+    ],
+    "simone_de_beauvoir": [
+      "news_6108d68b64cf",
+      "news_b1e4cb13124b",
+      "news_024ff453978a",
+      "news_cdc8ec20d06f",
+      "news_1f6c9809066b",
+      "news_fd71f9023329",
+      "news_3bdfe4c0afce"
     ],
     "john_maynard_keynes": [
       "news_c2bcb72f3f37",
@@ -221,32 +413,6 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
-    "karl_marx": [
-      "news_78ab34e69d4a",
-      "news_bd974959a708",
-      "news_181ac8bd8faa",
-      "news_23dfd5a5903c",
-      "news_4e5fa57ca4c8",
-      "news_1a527e21ae66",
-      "news_6b3a340a1969",
-      "news_a756711a9ee4",
-      "news_1fb7566bb9ae",
-      "news_81166b41557d",
-      "news_d5fb3d828a56",
-      "news_a4c195369a3e",
-      "news_fb3aa901ee9f",
-      "news_9187c1829f93",
-      "news_1ae395fb05ad",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_7d4f04b336b0",
-      "news_18b5a17372f2",
-      "news_ff1e0c3261ee",
-      "news_e4266384f927",
-      "news_3b340bc77779",
-      "news_5b8b9855a214",
-      "news_c8e47f53e00f"
-    ],
     "thomas_hobbes": [
       "news_78ab34e69d4a",
       "news_0ce9bbc305fb",
@@ -274,33 +440,6 @@
       "news_b9a9ce8e0689",
       "news_ce7faf18797b"
     ],
-    "rene_girard": [
-      "news_641deb86ac1b",
-      "news_7826bde6e606",
-      "news_593ad10a988c",
-      "news_024ff453978a",
-      "news_2365eb09e71c",
-      "news_6440325fcbb3",
-      "news_c1bbba7c6990",
-      "news_4b6d7a829871",
-      "news_e2fba54385df",
-      "news_8ec4b80c545f",
-      "news_c231dc40c468",
-      "news_4bb09ca6a90a",
-      "news_9187c1829f93",
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
     "carl_von_clausewitz": [
       "news_641deb86ac1b",
       "news_f736ddc8abd9",
@@ -325,15 +464,6 @@
       "news_5b8b9855a214",
       "news_e4e0c536b220",
       "news_ed470ac94601"
-    ],
-    "erving_goffman": [
-      "news_c983a8f4cf63",
-      "news_c293390e9559",
-      "news_2365eb09e71c",
-      "news_cdc8ec20d06f",
-      "news_fa053249b66f",
-      "news_4ea2e534eed6",
-      "news_05f461b2e565"
     ],
     "clifford_geertz": [
       "news_c983a8f4cf63",
@@ -511,23 +641,6 @@
     "vyasa": [
       "news_bd974959a708"
     ],
-    "david_hume": [
-      "news_4362f237d3bd",
-      "news_7b4868e1fabf",
-      "news_4aeeb1e36c83",
-      "news_f60ff2d7d437",
-      "news_565b8ed323a7",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_373c6fb08155"
-    ],
-    "daniel_kahneman": [
-      "news_4362f237d3bd",
-      "news_81582fa7ba10",
-      "news_aacb1c1ec0f6",
-      "news_1c3b2d69c72f"
-    ],
     "michel_foucault": [
       "news_4362f237d3bd",
       "news_d59a0749b94f",
@@ -580,55 +693,6 @@
       "news_83cc098c403c",
       "news_6d2161ebfdea"
     ],
-    "laozi": [
-      "news_83c9723e1065",
-      "news_5e66b60de2ff",
-      "news_4fda262cc2a9",
-      "news_2b1212342fe2",
-      "news_e5607095ca14",
-      "news_8ec4b80c545f",
-      "news_a02ab9a738d3",
-      "news_993fe8d63ef2",
-      "news_18b5a17372f2",
-      "news_d55007c7ea03",
-      "news_ed5c6b1c80df",
-      "news_333039a998e2",
-      "news_3026155f49ff"
-    ],
-    "niccolo_machiavelli": [
-      "news_83c9723e1065",
-      "news_4270f569e6a3",
-      "news_6440325fcbb3",
-      "news_cdc8ec20d06f",
-      "news_282c61c56294",
-      "news_5e66b60de2ff",
-      "news_e60af591080b",
-      "news_f736ddc8abd9",
-      "news_cdc65ada102b",
-      "news_c1bbba7c6990",
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_83cc098c403c",
-      "news_cc6b9b0a3f66",
-      "news_9366106f2fea",
-      "news_70fde036e144",
-      "news_f0e1c23f0868",
-      "news_a02ab9a738d3",
-      "news_d5fb3d828a56",
-      "news_565b8ed323a7",
-      "news_fb3aa901ee9f",
-      "news_cc60a6523967",
-      "news_7d4f04b336b0",
-      "news_c2ef8a6d19b9",
-      "news_2027b80d6555",
-      "news_d55007c7ea03",
-      "news_01c31f7951dc",
-      "news_ddeb7c0f6f1f",
-      "news_373c6fb08155",
-      "news_1416b84769b4",
-      "news_333039a998e2",
-      "news_10c8d488984e"
-    ],
     "ester_boserup": [
       "news_83c9723e1065",
       "news_b95d23b86cd5",
@@ -669,9 +733,6 @@
       "news_7d4f04b336b0",
       "news_e4266384f927",
       "news_9b646e5d89c7"
-    ],
-    "soren_kierkegaard": [
-      "news_1ee91c1af99a"
     ],
     "adam_smith": [
       "news_d59a0749b94f",
@@ -717,13 +778,6 @@
       "news_7f89d8d4eade",
       "news_f1a8d9a6aed3"
     ],
-    "mary_douglas": [
-      "news_4970fd73c487",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_265688612e7d",
-      "news_02c2637af5a5"
-    ],
     "margaret_mead": [
       "news_593ad10a988c",
       "news_b2ddf19a0b91",
@@ -734,18 +788,6 @@
       "news_79fecba76e51",
       "news_9cf552e23663",
       "news_c6d02b705737"
-    ],
-    "hannah_arendt": [
-      "news_5a22b9f64916",
-      "news_7b4868e1fabf",
-      "news_3e64b829b7f5",
-      "news_73271f95b5f9",
-      "news_dee42bd0a43f",
-      "news_7b7997fc05b5",
-      "news_d5fb3d828a56",
-      "news_993fe8d63ef2",
-      "news_ed5c6b1c80df",
-      "news_e4e0c536b220"
     ],
     "carl_jung": [
       "news_7b4868e1fabf"
@@ -768,30 +810,6 @@
     ],
     "augustine": [
       "news_6440325fcbb3"
-    ],
-    "max_weber": [
-      "news_bef041d93398",
-      "news_23dfd5a5903c",
-      "news_f736ddc8abd9",
-      "news_4ea2e534eed6",
-      "news_b8ac8cb84ffb",
-      "news_cc6b9b0a3f66",
-      "news_6d2161ebfdea",
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
     ],
     "rene_descartes": [
       "news_3c68e7d4b5aa",
@@ -824,6 +842,144 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_1d867955302d",
+      "title": "Trump to hit Canadian cars with 35% tariff in escalation of trade war",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063",
+      "publishedAt": "2027-01-01T03:19:36.000Z",
+      "addedAt": "2027-01-01T11:56:33.382Z",
+      "snippet": "The incoming U.S. administration announced a 35% tariff on all vehicles imported from Canada. This policy aims to leverage economic pressure on trade partners but threatens to disrupt integrated supply chains and increase vehicle prices for North American consumers.",
+      "category": "Economy",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "trade-war",
+        "region": "other-americas",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "editorialEvent": "us-canada-tariff-2027",
+      "thinkerIds": [
+        "karl_marx",
+        "niccolo_machiavelli",
+        "rene_girard"
+      ]
+    },
+    {
+      "id": "news_dd0d672c58dd",
+      "title": "The cheap parts behind Cuba’s very crude drone programme",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/8d3a855b-b053-4413-8759-54abc226d652",
+      "publishedAt": "2027-01-01T05:00:19.000Z",
+      "addedAt": "2027-01-01T11:56:33.382Z",
+      "snippet": "The United States conducted military strikes against Cuba's Granma Military Industrial Enterprise on December 28, 2026, citing intelligence that Cuban drones posed a threat to Florida. Experts characterize the drone program as crude, relying on inexpensive commercial parts rather than sophisticated engineering.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "power",
+        "topic": "drone-warfare",
+        "region": "latin-america",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "power",
+        "structure": "chain"
+      },
+      "thinkerIds": [
+        "gilles_deleuze",
+        "daniel_kahneman",
+        "hannah_arendt"
+      ]
+    },
+    {
+      "id": "news_a79b09eb6d07",
+      "title": "Iran Invites Regional Powers to Tehran Amidst U.S. Strike Threats",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html",
+      "publishedAt": "2027-01-01T11:31:28.000Z",
+      "addedAt": "2027-01-01T11:56:33.382Z",
+      "snippet": "Iran has invited foreign ministers from Egypt, Pakistan, Qatar, Saudi Arabia, and Turkey to Tehran to discuss an independent regional security mechanism. This diplomatic move follows a 10-month military stalemate and signals an attempt to deter potential U.S. strikes.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "power",
+        "topic": "geopolitics",
+        "region": "middle-east",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "power",
+        "structure": "chain"
+      },
+      "editorialEvent": "iran-regional-talks",
+      "thinkerIds": [
+        "niccolo_machiavelli",
+        "david_hume",
+        "laozi"
+      ]
+    },
+    {
+      "id": "news_31b46d802210",
+      "title": "The Men Who Taught Me How to Drive",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2027/01/01/style/modern-love-the-men-who-taught-me-how-to-drive.html",
+      "publishedAt": "2027-01-01T05:00:19.000Z",
+      "addedAt": "2027-01-01T11:56:33.382Z",
+      "snippet": "A 30-year-old author recounts the personal experience of learning to drive and the interpersonal dynamics with their instructors. The essay explores the emotional challenges of acquiring a new skill as an adult and the vulnerability inherent in late-life learning.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "everyday-life",
+        "region": "us",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "soren_kierkegaard",
+        "erving_goffman",
+        "maimonides"
+      ]
+    },
+    {
+      "id": "news_b0646a3e9b71",
+      "title": "What to Know About the UK’s New Smoking Ban, And Who It Affects",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2027/01/01/world/europe/uk-smoking-ban-tobacco.html",
+      "publishedAt": "2027-01-01T05:01:05.000Z",
+      "addedAt": "2027-01-01T11:56:33.382Z",
+      "snippet": "The United Kingdom is introducing a law that permanently prohibits the sale of tobacco to anyone born after January 1, 2009. This policy creates a rolling age restriction that will eventually phase out legal tobacco sales for future generations.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "tobacco-regulation",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "editorialEvent": "uk-smoking-ban",
+      "thinkerIds": [
+        "max_weber",
+        "mary_douglas",
+        "karl_popper"
+      ]
+    },
     {
       "id": "news_6108d68b64cf",
       "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
@@ -4737,9 +4893,464 @@
     }
   ],
   "editorialBudget": {
-    "pending": {},
-    "day": "2026-12-31",
-    "spent": 55963,
+    "pending": {
+      "news_b68ca68d72e8": {
+        "expires": 1798891041626,
+        "fingerprint": "8bde7c391100187f20baff74800e29ef36bc5e37c6db4341466a09be1099e08b",
+        "route": {
+          "englishTitle": "Women in North Macedonia demand justice as femicides expose institutional failures",
+          "newsSummary": "Protests have erupted in North Macedonia following a rise in femicides and perceived institutional failures to address gender-based violence. Activists and citizens are demanding accountability after seven women were killed in the first 11 months of 2026.",
+          "tension": "How can a society maintain public trust when its legal institutions fail to protect citizens from predictable, lethal domestic violence?",
+          "candidates": [
+            {
+              "id": "simone_de_beauvoir",
+              "role": "recommended",
+              "hook": "Freedom is hollow without material protection",
+              "reason": "Formal legal autonomy is meaningless when institutions fail to provide the material safety required for individuals to project their lives into an open future, effectively leaving victims trapped in roles defined by their abusers.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Bureaucracy replaces justice with procedural indifference",
+              "reason": "The state's monopoly on legitimate coercion becomes a source of systemic failure when administrative staff prioritize procedural metrics over the substantive human end of protecting life, creating a steel-hard casing that ignores individual suffering.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 90,
+              "specificity": 85,
+              "originality": 75,
+              "contrast": 85
+            },
+            {
+              "id": "hannah_arendt",
+              "role": "recommended",
+              "hook": "Thoughtlessness in office enables systemic harm",
+              "reason": "The human consequence of institutional failure is the erosion of the public sphere, where activists are forced to repeatedly perform the labor of demanding basic rights because officials treat violence as a procedural nuisance rather than a crisis of reality.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "thomas_hobbes",
+              "role": "recommended",
+              "hook": "Covenants without the sword are words",
+              "reason": "When the state fails to act as a credible arbiter against domestic violence, the social contract dissolves, forcing individuals into desperate, preemptive actions to escape their partners.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 70,
+              "originality": 60,
+              "contrast": 70
+            },
+            {
+              "id": "michel_foucault",
+              "role": "recommended",
+              "hook": "Biopower manages populations but ignores individuals",
+              "reason": "Modern governance often focuses on aggregate statistical norms rather than the specific, brutal realities of domestic violence, leaving victims outside the scope of state protection.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 65
+            },
+            {
+              "id": "albert_hirschman",
+              "role": "recommended",
+              "hook": "Voice is the only repair for failing institutions",
+              "reason": "When victims cannot exit a violent situation, the only remaining mechanism for institutional change is the voice of activists, whose protests serve as a vital, albeit exhausting, signal of systemic failure.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 80,
+              "originality": 70,
+              "contrast": 75
+            },
+            {
+              "id": "rene_girard",
+              "role": "blindsided",
+              "hook": "Violence escalates when boundaries blur",
+              "reason": "The assumption that legal systems can neutrally arbitrate domestic disputes struggles when the state itself is perceived as complicit or indifferent, causing the public to converge in mimetic outrage against the institution as a scapegoat for systemic crisis.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 80,
+              "originality": 90,
+              "contrast": 85
+            },
+            {
+              "id": "confucius",
+              "role": "blindsided",
+              "hook": "Titles without responsibility destroy public trust",
+              "reason": "The assumption that legal decrees alone can maintain order fails when the officials holding the titles of protectors do not act with the corresponding rightness, causing citizens to lose their bearings and trust in the state.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "marcus_aurelius",
+              "role": "blindsided",
+              "hook": "Duty remains even when others fail",
+              "reason": "The assumption that an individual can maintain agency by separating their judgment from external shocks struggles when the community itself is under threat, as the cost of others' refusal to cooperate becomes a fatal burden on the innocent.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 70,
+              "specificity": 70,
+              "originality": 65,
+              "contrast": 75
+            },
+            {
+              "id": "margaret_mead",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Gender scripts as rigid traps",
+              "reason": "Mead argues societies institutionalize narrow temperaments as natural gender scripts, which explains why North Macedonian women face fatal consequences when they attempt to break free from violent domestic roles.",
+              "mechanism": "Societies selectively institutionalize narrow human temperaments as natural gender scripts, generating acute backlash whenever economic roles outgrow those scripts.",
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "baruch_spinoza",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "The contagion of fear and violence",
+              "reason": "Spinoza’s theory of the imitation of affects explains how the brutal nature of the reported femicides spreads fear and solidarity through the North Macedonian public, forcing a collective reaction.",
+              "mechanism": "Each thing strives to persist. When we imagine someone like us experiencing an emotion, we can come to feel it ourselves. Look at how the circle of people we identify with spreads fear, anger, or solidarity.",
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "jane_jacobs",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The breakdown of informal street safety",
+              "reason": "Jacobs emphasizes that safety relies on informal networks and eyes on the street; the femicides suggest these local mechanisms have failed, leaving women isolated in their homes.",
+              "mechanism": "Repeated casual encounters allow neighbors to build trust without close friendships.",
+              "specificity": 75,
+              "originality": 70,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "immanuel_kant",
+              "steps": [
+                1,
+                2
+              ],
+              "human": false,
+              "hook": "Humanity as a means, not an end",
+              "reason": "The brutal violence described treats victims as disposable objects, violating the categorical imperative to treat human beings as ends in themselves, which the state fails to uphold.",
+              "mechanism": "Using human beings merely as replaceable inputs for macroeconomic targets, algorithmic growth, or strategic deterrence violates rational agency (Formula of Humanity).",
+              "specificity": 65,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "The decay of civic agency",
+              "reason": "Rousseau’s critique of representative systems explains why the North Macedonian public feels forced to protest; they perceive that their political representatives have abandoned the general will for private interests.",
+              "mechanism": "When citizens outsource all political action to distant representatives between elections, civic agency decays into apathy punctuated by populist revolt.",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "mary_douglas",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "Violence as a boundary violation",
+              "reason": "Douglas suggests that society defines itself by what it deems 'dirty' or out of place; the public outrage reflects a struggle to re-establish boundaries against the 'impurity' of gender-based violence.",
+              "mechanism": "A group reveals its boundaries through what it treats as dirty or out of place.",
+              "specificity": 70,
+              "originality": 90,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "alexis_de_tocqueville",
+              "steps": [
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The necessity of voluntary associations",
+              "reason": "The formation of the 'Nitu edna povekje' network demonstrates Tocqueville’s observation that citizens must form independent associations to address failures where the state remains unresponsive.",
+              "mechanism": "Voluntary associations teach citizens to coordinate without waiting for officials.",
+              "specificity": 85,
+              "originality": 65,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "frantz_fanon",
+              "steps": [
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Compartmentalized justice",
+              "reason": "Fanon’s concept of a compartmentalized legal order explains how the state protects certain zones while leaving women in marginalized, domestic spaces vulnerable to unchecked violence.",
+              "mechanism": "Power operates through a compartmentalized spatial and legal order—separating protected zones governed by negotiation from marginalized zones governed by raw policing.",
+              "specificity": 75,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "gautama_buddha",
+              "steps": [
+                1,
+                3
+              ],
+              "human": true,
+              "hook": "The trap of permanent identity",
+              "reason": "The desperation of the mother and daughter reflects the suffering caused by clinging to rigid social roles and the fear of losing one's sense of self under oppressive conditions.",
+              "mechanism": "Clinging to an identity can turn a change in rank into a threat to the self.",
+              "specificity": 60,
+              "originality": 80,
+              "contrast": 70,
+              "role": "recommended"
+            }
+          ],
+          "structure": "everyday",
+          "questions": [
+            "How does the recurring pattern of domestic violence in North Macedonia force individuals like the mother and daughter mentioned to make desperate, fatal choices to escape their partners?",
+            "What hidden mechanisms within the local legal or social systems allow these instances of extreme violence to persist despite public outcry and organized protests?",
+            "What is the human consequence for the survivors and activists who must repeatedly gather in the streets to demand basic protections that remain unfulfilled by institutional authorities?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Bureaucracy replaces justice with procedural indifference",
+            "reason": "The state's monopoly on legitimate coercion becomes a source of systemic failure when administrative staff prioritize procedural metrics over the substantive human end of protecting life, creating a steel-hard casing that ignores individual suffering.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 90,
+            "specificity": 85,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 81.11111111111111,
+            "underused": true
+          },
+          {
+            "id": "simone_de_beauvoir",
+            "role": "recommended",
+            "hook": "Freedom is hollow without material protection",
+            "reason": "Formal legal autonomy is meaningless when institutions fail to provide the material safety required for individuals to project their lives into an open future, effectively leaving victims trapped in roles defined by their abusers.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 81,
+            "underused": false
+          },
+          {
+            "id": "rene_girard",
+            "role": "blindsided",
+            "hook": "Violence escalates when boundaries blur",
+            "reason": "The assumption that legal systems can neutrally arbitrate domestic disputes struggles when the state itself is perceived as complicit or indifferent, causing the public to converge in mimetic outrage against the institution as a scapegoat for systemic crisis.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 90,
+            "contrast": 85,
+            "rank": 80.25,
+            "underused": false
+          },
+          {
+            "id": "hannah_arendt",
+            "role": "recommended",
+            "hook": "Thoughtlessness in office enables systemic harm",
+            "reason": "The human consequence of institutional failure is the erosion of the public sphere, where activists are forced to repeatedly perform the labor of demanding basic rights because officials treat violence as a procedural nuisance rather than a crisis of reality.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 79.66666666666667,
+            "underused": false
+          },
+          {
+            "id": "confucius",
+            "role": "blindsided",
+            "hook": "Titles without responsibility destroy public trust",
+            "reason": "The assumption that legal decrees alone can maintain order fails when the officials holding the titles of protectors do not act with the corresponding rightness, causing citizens to lose their bearings and trust in the state.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 80,
+            "rank": 74.25,
+            "underused": true
+          },
+          {
+            "id": "albert_hirschman",
+            "role": "recommended",
+            "hook": "Voice is the only repair for failing institutions",
+            "reason": "When victims cannot exit a violent situation, the only remaining mechanism for institutional change is the voice of activists, whose protests serve as a vital, albeit exhausting, signal of systemic failure.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 71.83333333333333,
+            "underused": false
+          },
+          {
+            "id": "thomas_hobbes",
+            "role": "recommended",
+            "hook": "Covenants without the sword are words",
+            "reason": "When the state fails to act as a credible arbiter against domestic violence, the social contract dissolves, forcing individuals into desperate, preemptive actions to escape their partners.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 60,
+            "contrast": 70,
+            "rank": 71.26923076923077,
+            "underused": false
+          },
+          {
+            "id": "marcus_aurelius",
+            "role": "blindsided",
+            "hook": "Duty remains even when others fail",
+            "reason": "The assumption that an individual can maintain agency by separating their judgment from external shocks struggles when the community itself is under threat, as the cost of others' refusal to cooperate becomes a fatal burden on the innocent.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 70,
+            "specificity": 70,
+            "originality": 65,
+            "contrast": 75,
+            "rank": 70.75,
+            "underused": true
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Biopower manages populations but ignores individuals",
+            "reason": "Modern governance often focuses on aggregate statistical norms rather than the specific, brutal realities of domestic violence, leaving victims outside the scope of state protection.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 68.375,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "thomas_hobbes": {
+            "thinkerId": "thomas_hobbes",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "covenants",
+              "diffidence"
+            ],
+            "headline": "A law that never arrives turns a home into a frontier",
+            "textsReferenced": [
+              "Leviathan"
+            ],
+            "reading": [
+              "During the English Civil War, Thomas Hobbes lived in Parisian exile while his country fractured and royal authority collapsed.\n\nIn *Leviathan*, he argued that written laws and promises cannot protect anyone unless a trusted authority reliably enforces them. Without that credible backing—what he called *covenants* backed by a public sword—people fall into *diffidence*, an acute distrust of what others might do next. Even inside a peaceful city, anyone left without reliable protection must calculate safety alone.",
+              "Protesters in Skopje accuse institutions of failing to deliver legal protection and justice as lawmakers stall legislative reforms. In one reported case, a mother and her six-year-old daughter jumped from a balcony to escape a violent partner. When victims doubt that police or courts will intervene in time, formal covenants on paper offer no actual shelter.\n\nHobbes helps explain how an institutional gap changes daily decisions before any emergency begins. Diffidence becomes an everyday habit: people hide their movements, test exit routes, or avoid reporting abuse because an unenforced complaint can provoke retaliation without providing a shield. What looks from the outside like a sudden, desperate act often sits atop long private calculations made wherever public enforcement stops at the front door.\n\nThe state remains intact on paper, yet inside the household individuals are abandoned to self-help."
+            ],
+            "stickyNote": "Unenforced protections do not leave people neutral; they force vulnerable people to plan their own perilous escapes.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Intimate partner violence may persist not because formal deterrence is weak, but because deeply rooted social norms and economic dependence trap victims long before they seek police help. Evidence that prompt arrests and strict sentencing still fail to reduce repeat abuse—or that victims avoid reporting even to responsive authorities—would favor that social explanation over an enforcement-credibility account."
+            },
+            "passageKey": "primary",
+            "position": 1
+          }
+        },
+        "rejectedIds": [
+          "max_weber"
+        ],
+        "edit": null
+      }
+    },
+    "day": "2027-01-01",
+    "spent": 1027549,
     "rejected": {}
   }
 }

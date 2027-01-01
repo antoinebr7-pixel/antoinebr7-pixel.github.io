@@ -1,0 +1,158 @@
+{
+  "story": {
+    "id": "news_1d867955302d",
+    "title": "Trump to hit Canadian cars with 35% tariff in escalation of trade war",
+    "source": "Financial Times",
+    "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063",
+    "publishedAt": "2027-01-01T03:19:36.000Z",
+    "addedAt": "2027-01-01T11:56:33.382Z",
+    "snippet": "The incoming U.S. administration announced a 35% tariff on all vehicles imported from Canada. This policy aims to leverage economic pressure on trade partners but threatens to disrupt integrated supply chains and increase vehicle prices for North American consumers.",
+    "category": "Economy",
+    "editorial": {
+      "energy": false,
+      "theme": "economy",
+      "topic": "trade-war",
+      "region": "other-americas",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "economy",
+      "structure": "economy"
+    },
+    "editorialEvent": "us-canada-tariff-2027",
+    "thinkerIds": [
+      "karl_marx",
+      "niccolo_machiavelli",
+      "rene_girard"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Trump to hit Canadian cars with 35% tariff in escalation of trade war",
+    "structure": "economy",
+    "newsSummary": "The incoming U.S. administration announced a 35% tariff on all vehicles imported from Canada. This policy aims to leverage economic pressure on trade partners but threatens to disrupt integrated supply chains and increase vehicle prices for North American consumers.",
+    "recommended": [
+      {
+        "thinkerId": "karl_marx",
+        "domain": "Political economy",
+        "name": "Karl Marx",
+        "lifespan": "1818–1883",
+        "discipline": "Political Theory",
+        "country": "Germany",
+        "school": "Critical Theory, Sociology & Post-Colonialism",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/karl_marx.png",
+        "hook": "Lots full of cars can still mean nobody can afford to drive",
+        "whySelected": "If implemented, a 35 percent border tax could price commuting households out of abundant showroom inventory, turning higher sticker floors into unsold vehicle backlogs."
+      },
+      {
+        "thinkerId": "niccolo_machiavelli",
+        "domain": "Strategy and politics",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "hook": "Borrowing a neighbor's factory works until the border turns into a weapon",
+        "whySelected": "Cross-border auto plants cut costs during friendly eras, yet expose manufacturers to slow, expensive operational workarounds when political leaders suddenly tax external capacity."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "rene_girard",
+      "domain": "Psychology",
+      "name": "René Girard",
+      "lifespan": "1923–2015",
+      "discipline": "Anthropology",
+      "country": "France",
+      "school": "Anthropology & Mimetic Theory",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/rene_girard.jpg",
+      "hook": "What happens when winning a trade fight costs more than the cars?",
+      "whyBlindsided": "Unilateral tariff pressure challenges mimetic rivalry because integrated supply chains inflict immediate domestic losses on buyers, workers, and shareholders before reciprocal escalation begins."
+    },
+    "watch": {
+      "supports": "If sticker prices jump while unsold Canadian-built inventory piles up on U.S. dealer lots, that outcome would favor Marx's realization-crisis explanation because higher price floors outrun household wages.",
+      "weakens": "If bilateral negotiations or corporate lobbying secure exemptions that preserve cross-border assembly before tariffs take effect, that result would undermine Machiavelli's view of exposed external capacity and favor durable mutual integration."
+    },
+    "relationship": "levels",
+    "disagreement": "How can a planned border tax hurt domestic car buyers and manufacturers before Canada even retaliates? Marx shows that raising price floors creates artificial scarcity for working commuters even when dealer lots stay full. Machiavelli explains why automakers cannot quickly escape that squeeze: cross-border plants cannot relocate overnight, forcing costly operational rerouting. Girard's expectation of symmetrical pride falters here, revealing how integrated production turns unilateral political leverage into an immediate domestic bill.",
+    "counterevidence": "If sticker prices jump while unsold Canadian-built inventory piles up on U.S. dealer lots, that outcome would favor Marx's realization-crisis explanation because higher price floors outrun household wages. If bilateral negotiations or corporate lobbying secure exemptions that preserve cross-border assembly before tariffs take effect, that result would undermine Machiavelli's view of exposed external capacity and favor durable mutual integration.",
+    "sharedBlindSpot": "All three essays overlook auto lenders, used-car dealers, and public transit agencies, whose loan terms, secondary inventory pricing, and commuter capacity determine how households absorb or bypass pricier new cars."
+  },
+  "readings": {
+    "news_1d867955302d:karl_marx": {
+      "thinkerId": "karl_marx",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "use value",
+        "realization crisis"
+      ],
+      "headline": "Lots full of cars can still mean nobody can afford to drive",
+      "textsReferenced": [
+        "Capital"
+      ],
+      "reading": [
+        "In mid-nineteenth-century London, Karl Marx studied an industrial economy capable of producing mountains of textiles and iron while factory workers struggled to buy basic goods.\n\nHe distinguished an object's practical usefulness—its *use value*—from its price in the market. Factories do not run simply to satisfy human needs; they run to turn finished goods back into cash and profit. When prices climb above what working households earn, goods remain physically abundant yet become artificially scarce because sellers cannot complete that final sale, triggering what Marxists call a *realization crisis*.",
+        "A planned 35 percent tariff on Canadian-built vehicles threatens to inflame an existing affordability crisis without removing a single car from a factory lot. If implemented as announced, the border tax immediately raises the price floor required for automakers and dealers to recoup costs across integrated North American supply chains.\n\nFor everyday buyers, scarcity arrives through the sticker price rather than an empty showroom. Working households who rely on a car to commute either pay more, stretch into costlier financing, wait in the used-car market, or lose the choice to buy altogether. The vehicle's use value—getting a family to work—remains unchanged, yet access shrinks.\n\nSuppose dealers cannot pass the full tariff onto strapped buyers without stalling sales. Unsold inventory then backs up onto manufacturers, turning a household budget squeeze into a broader realization crisis where finished cars sit idle beside commuters who still need them."
+      ],
+      "stickyNote": "Artificial scarcity appears whenever policy lifts a product's price floor above the wages of the people meant to buy it.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Tariffs could instead operate as a short-term bargaining threat that wins exemptions before taking effect, or domestic automakers might absorb part of the levy and shift buyers toward untaxed American-assembled models. Rapid substitution with stable overall unit sales and modest price changes would weaken the realization-crisis reading."
+      },
+      "passageKey": "q9",
+      "position": 1
+    },
+    "news_1d867955302d:niccolo_machiavelli": {
+      "thinkerId": "niccolo_machiavelli",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "auxiliary arms",
+        "adaptation"
+      ],
+      "headline": "Borrowing a neighbor's factory works until the border turns into a weapon",
+      "textsReferenced": [
+        "The Prince"
+      ],
+      "reading": [
+        "In early sixteenth-century Florence, Italian city-states routinely hired foreign armies and borrowed allied troops rather than training their own citizens. Niccolò Machiavelli served the Florentine republic before losing office in 1512, watching French and Spanish forces dominate a divided peninsula.\n\nIn *The Prince*, he argued that relying on outside forces leaves a ruler helpless when crises arrive. Borrowed capabilities—what he called *auxiliary arms*—obey another master's priorities. Whether a state outsources defense or essential production, dependence on external capacity surrenders leverage the moment alliances fracture and circumstances demand swift *adaptation*.",
+        "Drawing a sharp rebuke from Mark Carney, the planned 35 percent tariff treats cross-border car plants as a liability rather than a shared efficiency. For decades, North American automakers treated the border as a routine administrative line, routing parts and final assembly across two countries to cut costs. Those external plants act like *auxiliary arms*: productive during stable eras, yet exposed whenever political terms abruptly shift.\n\nIf the tariff takes effect, manufacturers must choose which costly *adaptation* to attempt first. Moving entire assembly lines takes years of capital investment, while halting Canadian imports immediately forfeits market share. Automakers may therefore prioritize quicker operational shifts—rerouting existing factory capacity toward domestic sales, splitting supply lines by national market, or lobbying for component-level relief—unlike sixteenth-century armies that could march home overnight, leaving industrial autonomy slow and expensive to rebuild."
+      ],
+      "stickyNote": "Efficiency built across friendly borders becomes a point of vulnerability the moment allies start taxing dependence.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Cross-border manufacturing differs from foreign armies because shared physical investments bind both sides to mutual profit rather than one-sided dependence. If corporate lobbying and Canadian pressure force rapid bilateral concessions or preserve seamless assembly before plants actually relocate, deep institutional integration will have proven more durable than national coercion."
+      },
+      "passageKey": "study21",
+      "position": 2
+    },
+    "news_1d867955302d:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "mimetic rivalry"
+      ],
+      "headline": "What happens when winning a trade fight costs more than the cars?",
+      "textsReferenced": [
+        "Introduction to the Grasset collection"
+      ],
+      "reading": [
+        "Teaching European literature at American universities during the Cold War, René Girard questioned why modern societies pursuing material abundance still slid into destructive rivalries. He looked past official economic justifications to study how competition itself reshapes human wants.\n\nPeople and institutions rarely choose goals in isolation; they want an object or status because a rival values it. Once two sides lock onto the same prize, *mimetic rivalry* takes over: defeating the opponent begins to matter more than the disputed asset, driving retaliation out of proportion to material self-interest.",
+        "Escalating a North American trade dispute with a planned 35 percent tariff on Canadian-built cars—prompting a rebuke from Mark Carney—looks at first like *mimetic rivalry* pushing conflict past shared economic gain. Under that logic, political leaders receive symbolic dominance while cross-border automakers, assembly workers, and car buyers bear the disrupted supply chains and higher prices.\n\nYet this account assumes two symmetrical rivals mirror each other until pride eclipses material calculation. A Girardian might argue that political prestige still outweighs corporate balance sheets once public confrontation begins. Even so, the announcement remains unilateral economic pressure rather than a mutual spiral of matching blows.\n\nBecause integrated North American auto supply chains tie shareholder margins and retail affordability directly to cross-border parts and assembly, immediate financial losses hit domestic firms and households before any tit-for-tat rivalry even forms, leaving material bargaining harder to dismiss."
+      ],
+      "stickyNote": "Political prestige is easy to claim at a podium because factories and households pay the invoice later.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A transactional fiscal or industrial reading holds that policymakers deliberately accept short-term consumer and supply-chain costs to raise tariff revenue or force long-term domestic plant investment. Consistent implementation paired with measurable shifts in capital expenditure toward U.S. factories—without tit-for-tat diplomatic posturing—would favor calculated industrial strategy over prestige-driven escalation."
+      },
+      "passageKey": "primary",
+      "position": 3
+    }
+  }
+}
