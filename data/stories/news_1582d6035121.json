@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_1582d6035121",
+    "title": "The Debate Over Medical Assistance in Dying",
+    "source": "Wall Street Journal",
+    "url": "https://www.wsj.com/opinion/the-debate-over-medical-assistance-in-dying-3db2bf16?mod=rss_worldnews",
+    "publishedAt": "2027-01-01T16:58:00.000Z",
+    "addedAt": "2027-01-01T23:50:14.181Z",
+    "snippet": "Public discourse in Canada is increasingly polarized over the expansion and ethical implications of the Medical Assistance in Dying program. The debate centers on whether the program provides compassionate relief or functions as a coercive alternative to adequate social support.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "medical-ethics",
+      "region": "other-americas",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "emerging",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "simone_de_beauvoir",
+      "karl_popper",
+      "max_weber"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "The Debate Over Medical Assistance in Dying",
+    "structure": "everyday",
+    "newsSummary": "Public discourse in Canada is increasingly polarized over the expansion and ethical implications of the Medical Assistance in Dying program. The debate centers on whether the program provides compassionate relief or functions as a coercive alternative to adequate social support.",
+    "recommended": [
+      {
+        "thinkerId": "simone_de_beauvoir",
+        "domain": "Ethics and freedom",
+        "name": "Simone de Beauvoir",
+        "lifespan": "1908–1986",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_de_beauvoir.jpg",
+        "hook": "A right on paper cannot replace a roof overhead",
+        "whySelected": "If inadequate housing and meager benefits restrict daily life, a formal legal right to assisted dying could pressure impoverished or disabled applicants by narrowing their viable options for living."
+      },
+      {
+        "thinkerId": "karl_popper",
+        "domain": "Knowledge and reasoning",
+        "name": "Karl Popper",
+        "lifespan": "1902–1994",
+        "discipline": "Epistemology",
+        "country": "Austria",
+        "school": "Rationalism, Empiricism & Analytic Epistemology",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/karl_popper.jpg",
+        "hook": "Grand ideals hide whether a law relieves pain or hides neglect",
+        "whySelected": "Judging Canada's assisted dying law as one grand moral verdict obscures specific administrative gaps—such as delayed mental health care—that case-level tracking could isolate and repair."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "max_weber",
+      "domain": "Society and institutions",
+      "name": "Max Weber",
+      "lifespan": "1864–1920",
+      "discipline": "Political Theory",
+      "country": "Germany",
+      "school": "Critical Theory, Sociology & Post-Colonialism",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/max_weber.jpg",
+      "hook": "Clean legal rules cannot settle what a life needs",
+      "whyBlindsided": "Standardized eligibility rules aim to protect applicants from arbitrary clinical bias, yet efficient paperwork can process an irreversible exit far faster than bespoke housing or psychiatric care."
+    },
+    "watch": {
+      "supports": "If case-level audits found applicants seeking assisted dying drop after faster access to supportive housing and disability benefits, that outcome would favor Beauvoir's view that material deprivation shapes the choice.",
+      "weakens": "If clinical reviews showed approvals varying widely by individual physician judgment rather than uniform criteria, that evidence would undercut Weber's emphasis on standardized procedures and favor Popper's call for targeted error tracking."
+    },
+    "relationship": "levels",
+    "disagreement": "Why can one assisted dying approval look like compassionate relief to proponents and systemic abandonment to critics? Beauvoir notes that scarce shelter or benefits narrow practical choices before consent begins. Weber shows why agencies worsen this imbalance: eligibility checklists run fast while bespoke lifelong care moves slowly. Popper adds that polarized moral verdicts hide whether clean paperwork tracks autonomous relief or just an easier administrative exit.",
+    "counterevidence": "If case-level audits found applicants seeking assisted dying drop after faster access to supportive housing and disability benefits, that outcome would favor Beauvoir's view that material deprivation shapes the choice. If clinical reviews showed approvals varying widely by individual physician judgment rather than uniform criteria, that evidence would undercut Weber's emphasis on standardized procedures and favor Popper's call for targeted error tracking.",
+    "sharedBlindSpot": "All three essays overlook the family caregivers and frontline clinicians who absorb the daily emotional and practical strain when public mental health and disability services fall short."
+  },
+  "readings": {
+    "news_1582d6035121:simone_de_beauvoir": {
+      "thinkerId": "simone_de_beauvoir",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "situated freedom",
+        "open future"
+      ],
+      "headline": "A right on paper cannot replace a roof overhead",
+      "textsReferenced": [
+        "The Ethics of Ambiguity"
+      ],
+      "reading": [
+        "Writing in Paris after the Second World War, Simone de Beauvoir confronted a shattered Europe arguing over how to rebuild human liberty. Abstract promises of legal rights had done little to protect vulnerable people when institutions collapsed.\n\nBeauvoir argued that human agency is never purely internal. People exercise *situated freedom* within concrete bodily, economic, and social limits. Granting someone a legal choice means little if society withholds the material means to imagine and build an *open future*.\n\nGenuine liberty requires others to secure the practical conditions that make living viable.",
+        "In the debate over Canada's assisted dying law, disability rights advocates warn that inadequate housing and meagre benefits can turn a legal option into a coercive exit. When a state guarantees the formal right to end one's life faster than it provides stable shelter or daily care, the burden falls directly on impoverished patients with disabilities or mental illness.\n\nUnder Beauvoir's framework, situated freedom shapes how a person weighs medical assistance against scarce social support. Suppose an applicant waits months for accessible housing while medical termination remains readily available; the missing support closes off an open future before the person ever signs a consent form. Observers can spot this pattern whenever institutions mistake an uncoerced signature for genuine autonomy.\n\nChecking whether a choice is free requires asking what everyday options the person had to give up while waiting for help."
+      ],
+      "stickyNote": "A legal right becomes a trap when society funds the exit but starves the stay.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Proponents view assisted dying primarily as relief from untreatable physical or psychological agony, not an economic substitute. If empirical audits showed that applicants seek the procedure almost exclusively for intractable medical pain regardless of their income, housing stability, or benefit levels, this critique of material deprivation would carry far less weight."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_1582d6035121:karl_popper": {
+      "thinkerId": "karl_popper",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "piecemeal social engineering"
+      ],
+      "headline": "Grand ideals hide whether a law relieves pain or hides neglect",
+      "textsReferenced": [
+        "The Open Society and Its Enemies"
+      ],
+      "reading": [
+        "After Nazi Germany annexed Austria in 1938, Karl Popper wrote from wartime exile in New Zealand to ask why sweeping plans for a better society so often mask human suffering.\n\nGrand blueprints promise an ideal good, making every unwanted outcome easy to excuse in the name of the larger vision. Popper proposed instead fixing specific, visible evils step by step so results can be tested and corrected—an approach he called *piecemeal social engineering*. Unlike disputes over ultimate moral perfection, concrete remedies allow citizens to see who is harmed and adjust course before damage spreads.",
+        "When public debate asks whether assisted dying is an act of mercy or a failure of care, both camps judge the entire program as a single moral emblem. That framing hides an institutional blind spot: a sweeping expansion of eligibility—such as extending access toward mental illness through lawmakers and courts—changes too many conditions at once to isolate why requests rise. Under piecemeal social engineering, lawmakers would separate clinical relief from neglected living conditions by testing specific safeguards and tracking distinct harms.\n\nBecause the source material presents conflicting reader opinions rather than case-level audits, outsiders cannot tell from overall daily totals how often untreatable suffering drives a request versus missing support. Treating a complex policy as one grand moral verdict shields specific administrative failures—like delayed mental health treatment or narrow eligibility reviews—from targeted correction."
+      ],
+      "stickyNote": "Debating a policy as a single moral symbol hides the specific failures institutions could actually fix.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The deadlock may reflect an irreconcilable moral conflict over whether the state should ever authorize assisted death, not poor policy design. If opponents reject the practice on absolute principle even when clinical safeguards and social services are fully funded, incremental adjustments and clearer error tracking would never resolve the dispute."
+      },
+      "passageKey": "q7",
+      "position": 2
+    },
+    "news_1582d6035121:max_weber": {
+      "thinkerId": "max_weber",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "instrumental rationalization"
+      ],
+      "headline": "Clean legal rules cannot settle what a life needs",
+      "textsReferenced": [
+        "Economy and Society"
+      ],
+      "reading": [
+        "In late imperial Germany, Max Weber watched modern ministries, courts, and hospitals replace personal patronage with written rules and specialized offices. He studied how large states govern millions of strangers reliably.\n\nWeber observed that modern institutions excel by organizing work around calculable procedures, clear files, and predictable steps rather than ultimate moral purposes. He called this shift toward efficient means over human ends *instrumental rationalization*. An agency designed for procedural precision treats messy human suffering by translating it into formal eligibility criteria—assuming that impersonal administration can stay neutral toward the underlying moral dispute.",
+        "Public debate over Canada's assisted dying law increasingly turns on scale—with discussion noting nearly 50 deaths a day—and on courts weighing eligibility for people with mental illness. From a Weberian perspective, turning life-and-death relief into a standardized legal program assumes that clear rules can neutrally separate genuine medical mercy from social abandonment.\n\nWithin Weber's own theory, impersonal administration offers a strong defense: strict, uniform procedures protect vulnerable applicants from the arbitrary whims or prejudices of individual doctors and politicians. Yet the Canadian dispute strains that protection. Instrumental rationalization makes an eligibility checklist fast and unambiguous, while open-ended psychiatric care or supportive housing remains slow, bespoke, and hard to standardize.\n\nEven when administrators follow every legal rule faithfully, procedural efficiency cannot tell whether an approved file reflects autonomous relief or an institution finding it simpler to process an exit than to coordinate lifelong care—before an irreversible decision takes place."
+      ],
+      "stickyNote": "When one option fits a clean checklist and another requires messy lifelong support, neutral procedures tilt the choice.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "The friction around assisted dying may come from physician discretion and unsettled judicial boundaries rather than rigid administrative routine. If closer study of reader and clinical accounts showed doctors making individualized, value-laden judgments that vary widely from case to case, the program's contested outcomes would stem from informal professional authority rather than impersonal bureaucratic standardization."
+      },
+      "passageKey": "q7",
+      "position": 3
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "story": {
+    "id": "news_86949dad3a8d",
+    "title": "As the Alps Get Warmer, Resorts Build New Lifts to Keep Skiing Alive",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2026/12/25/travel/alps-skiing-climate-change.html",
+    "publishedAt": "2027-01-01T21:51:22.000Z",
+    "addedAt": "2027-01-01T23:50:14.181Z",
+    "snippet": "Alpine ski resorts are constructing new, higher-altitude lift infrastructure to adapt to rising temperatures and diminishing snow cover. This adaptation strategy suggests that traditional lower-altitude winter tourism models are becoming economically and environmentally unsustainable due to climate change.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "science",
+      "topic": "climate-change",
+      "region": "europe",
+      "ai": false,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "emerging",
+      "section": "science",
+      "structure": "science"
+    },
+    "thinkerIds": [
+      "ester_boserup",
+      "niccolo_machiavelli",
+      "gilles_deleuze"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "As the Alps Get Warmer, Resorts Build New Lifts to Keep Skiing Alive",
+    "structure": "science",
+    "newsSummary": "Alpine ski resorts are constructing new, higher-altitude lift infrastructure to adapt to rising temperatures and diminishing snow cover. This adaptation strategy suggests that traditional lower-altitude winter tourism models are becoming economically and environmentally unsustainable due to climate change.",
+    "recommended": [
+      {
+        "thinkerId": "ester_boserup",
+        "domain": "Political economy",
+        "name": "Ester Boserup",
+        "lifespan": "1910–1999",
+        "discipline": "Economics",
+        "country": "Denmark",
+        "school": "Population & Development",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/ester_boserup.jpg",
+        "hook": "Climbing higher works only while there is more mountain left",
+        "whySelected": "Shrinking lower-slope snow pushes resorts to pour heavy capital into higher terrain, paying more per skiable day against a fixed physical mountain ceiling that warming may still outpace."
+      },
+      {
+        "thinkerId": "niccolo_machiavelli",
+        "domain": "Strategy and politics",
+        "name": "Niccolò Machiavelli",
+        "lifespan": "1469–1527",
+        "discipline": "Political Theory",
+        "country": "Italy",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": false,
+        "isGiant": true,
+        "portrait": "/portraits/niccolo_machiavelli.jpg",
+        "hook": "Old winners keep pouring concrete when the weather changes",
+        "whySelected": "Faced with balmier winters, winter-dependent businesses repeat the heavy construction that once enriched them because shifting away from skiing threatens established local winners, even if altitude proves insufficient."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "Why moving the boundary never brings back a stable place",
+        "whySelected": "Moving lifts uphill treats high peaks like a stable new sanctuary, yet shifting snow lines may trap towns in perpetual technical adjustments and recurring municipal expense rather than permanent safety."
+      }
+    ],
+    "watch": {
+      "supports": "If snow-starved resorts raise lift ticket prices and pack skiers onto narrow upper runs while delaying non-winter tourism budgets, that pattern would favor Boserup's scarcity-driven intensification and Machiavelli's incumbent resistance.",
+      "weakens": "If resorts use revenue from upper-mountain lifts to fund four-season trails while operating the new high slopes without ongoing snowmaking or rerouting, that outcome would undermine Machiavelli's rigidity and Deleuze's perpetual adjustment."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why build expensive lifts higher up a warming mountain instead of changing the business? Boserup sees shrinking snow forcing operators to squeeze shrinking cold terrain harder, challenging the belief that valley resorts stay permanently anchored. Machiavelli shows why that intensification takes a concrete form: ski-era winners resist non-snow models that threaten current revenues. Deleuze adds that moving uphill never restores a stable refuge, turning temporary survival into endless technical upkeep against a fixed peak.",
+    "counterevidence": "If snow-starved resorts raise lift ticket prices and pack skiers onto narrow upper runs while delaying non-winter tourism budgets, that pattern would favor Boserup's scarcity-driven intensification and Machiavelli's incumbent resistance. If resorts use revenue from upper-mountain lifts to fund four-season trails while operating the new high slopes without ongoing snowmaking or rerouting, that outcome would undermine Machiavelli's rigidity and Deleuze's perpetual adjustment.",
+    "sharedBlindSpot": "All three essays overlook fragile high-altitude alpine ecosystems and environmental regulators, treating mountain peaks merely as a physical height limit or budget problem rather than living terrain damaged by concentrated crowds and heavy machinery."
+  },
+  "readings": {
+    "news_86949dad3a8d:ester_boserup": {
+      "thinkerId": "ester_boserup",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "agricultural intensification"
+      ],
+      "headline": "Climbing higher works only while there is more mountain left",
+      "textsReferenced": [
+        "The Conditions of Agricultural Growth"
+      ],
+      "reading": [
+        "In mid-twentieth-century development economics, experts feared rising populations in agrarian nations would outrun fixed food supplies. Danish economist Ester Boserup reversed that assumption after studying farming systems across Asia and Europe.\n\nScarcity does not simply starve communities; it pushes producers to work remaining land harder, a process called *agricultural intensification*. Farmers shorten rest periods, add irrigation, and invest heavy labor to squeeze harvest from smaller plots. Yet total output rises at a steep price: each unit produced demands greater effort and capital than the easy yields of abundant land.",
+        "Alpine resort operators once treated winter snow lines as a dependable natural endowment. As warming winters shrink lower-altitude snow cover, operators are building new lifts to reach higher, colder slopes, challenging the belief that traditional village resorts can remain permanently anchored in place.\n\nLike farmers pressed onto scarcer fertile ground, ski towns are practicing agricultural intensification in reverse—concentrating capital and crowds onto shrinking cold-weather terrain. Resort owners and local municipalities pay upfront for expensive high-altitude engineering just to preserve yesterday's skiable days, while skiers face narrower, busier runs and higher ticket costs to cover that investment. Lower-valley hoteliers and workers risk losing visitors who bypass snowless base villages.\n\nUnlike soil, which farmers can replenish with fertilizer and labor, mountain peaks have a fixed physical ceiling. Intensifying lift construction buys time, yet Reporting notes it may not be enough if warming reaches the highest ridges."
+      ],
+      "stickyNote": "Spending more effort to extract value from shrinking terrain often signals decline disguised as expansion.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "New lifts could instead reflect standard luxury competition, where wealthy resorts upgrade peak access to attract premium international tourists regardless of low-slope weather. If profitable snow-rich resorts are building high-altitude lifts at the same pace as snow-starved ones, market positioning rather than environmental scarcity would better explain the construction."
+      },
+      "passageKey": "study45",
+      "position": 1
+    },
+    "news_86949dad3a8d:niccolo_machiavelli": {
+      "thinkerId": "niccolo_machiavelli",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "resistance to reform"
+      ],
+      "headline": "Old winners keep pouring concrete when the weather changes",
+      "textsReferenced": [
+        "The Prince"
+      ],
+      "reading": [
+        "In early sixteenth-century Florence, Niccolò Machiavelli served a fragile republic surrounded by invading armies and shifting alliances before exile forced him to dissect why Italian rulers kept losing their states.\n\nHe observed that leaders thrive when their habitual methods match the demands of the moment, yet ruin follows when circumstances turn and their playbook stays fixed. What worked in stable times becomes a trap because past success trains people to trust one familiar tool. He also noted a structural brake on change: *resistance to reform* arises because anyone who profited under the old order fights to preserve it, while beneficiaries of a new model offer only lukewarm support until it succeeds.",
+        "Building ski lifts into higher alpine zones breaks with decades of expanding outward from valley villages, yet it shows how fiercely old tactics persist. Faced with balmier winters and dwindling snow, operators answer an environmental shift with their standard industrial method: heavy capital construction to secure skiable snow. Machiavelli's original focus was statecraft, where rulers govern people rather than temperature.\n\nStill, the institutional trap transfers: an organization repeats the exact maneuver that once made it rich, even when outside conditions change. Resort economies rely on hoteliers, lift builders, and gear merchants who prospered under snow-dependent tourism. Pivoting to four-season or non-ski mountain recreation threatens those established revenues, creating intense resistance to reform.\n\nBy building upward instead of reinventing their business model, resorts double down on fixed winter hardware—a gamble that reporting notes may not be enough if warming continues to outpace altitude."
+      ],
+      "stickyNote": "Institutions rarely fail for lack of effort; they fail by perfecting yesterday's answer to a new problem.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Building higher lifts might be a calculated transitional bridge rather than institutional rigidity. If operators use remaining years of high-altitude snow revenue to pay down debt while actively funding year-round hiking, biking, or summer tourism infrastructure, the construction would represent deliberate, staged diversification rather than blind loyalty to an old playbook."
+      },
+      "passageKey": "study72",
+      "position": 2
+    },
+    "news_86949dad3a8d:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "continuous modulation",
+        "enclosure"
+      ],
+      "headline": "Why moving the boundary never brings back a stable place",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "In 1990 Paris, Gilles Deleuze observed traditional postwar institutions—factories, schools, and hospitals—losing their fixed walls as computers and flexible corporate management reshaped French public life.\n\nHe distinguished older enclosed institutions, which acted like rigid molds with clear beginnings and endings, from newer systems built on *continuous modulation*. Instead of operating inside stable boundaries, modern systems constantly adjust rules, prices, and technical access to keep activity running amid shifting conditions. What once finished at a fixed threshold becomes an endless process of recalibration.",
+        "Pushing ski lifts to higher elevations treats the upper mountain like a stable new *enclosure*, a reliable refuge where old winter routines can simply resume. In reality, dwindling snow pushes resorts out of fixed seasonal sites and into *continuous modulation*. Deleuze originally tracked how corporations and digital networks manage people, whereas resort operators must contend with atmospheric physics that no manager controls.\n\nStill, the operational shift hits local communities directly. Instead of relying on a dependable snow line, mountain towns enter a regime of perpetual adjustment—rerouting lifts, concentrating skiers onto narrower upper slopes, and financing ongoing technical fixes just to stay open. Tourists wait at mechanical bottlenecks to reach shrinking snow, while residents and municipal budgets bear the financial risk of infrastructure that warming winters may still outpace.\n\nStakeholders must reconsider whether high peaks offer a permanent haven or merely an expensive, ongoing upkeep requirement."
+      ],
+      "stickyNote": "When an environment stops holding still, building a higher wall turns a one-time fix into permanent maintenance.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "High-altitude construction might represent a one-time geographic relocation rather than endless technical adjustment. If temperatures stabilize below the new upper-slope threshold and allow resorts to operate passively for decades without further engineering, snowmaking, or terrain shifts, the new lifts would successfully establish a durable site rather than trapping towns in perpetual recalibration."
+      },
+      "passageKey": "study11",
+      "position": 3
+    }
+  }
+}

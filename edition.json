@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T19:57:21.704Z",
+  "generatedAt": "2027-01-01T23:50:14.181Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
   "lastRefreshAdded": 5,
-  "totalStories": 217,
+  "totalStories": 222,
   "categories": [
     "All",
     "World",
@@ -13,15 +13,24 @@
     "Tech"
   ],
   "featuredThinkerIds": [
-    "james_c_scott",
-    "thomas_schelling",
-    "david_hume",
     "rene_girard",
-    "gilles_deleuze",
-    "jane_jacobs",
+    "claude_levi_strauss",
+    "friedrich_nietzsche",
+    "simone_de_beauvoir",
     "karl_popper",
-    "peter_sloterdijk",
+    "max_weber",
+    "thomas_schelling",
+    "nagarjuna",
+    "michel_foucault",
+    "albert_hirschman",
+    "bronislaw_malinowski",
+    "ester_boserup",
     "niccolo_machiavelli",
+    "gilles_deleuze",
+    "james_c_scott",
+    "david_hume",
+    "jane_jacobs",
+    "peter_sloterdijk",
     "edgar_morin",
     "margaret_mead",
     "simone_weil",
@@ -32,13 +41,10 @@
     "soren_kierkegaard",
     "erving_goffman",
     "maimonides",
-    "max_weber",
     "mary_douglas",
     "ludwig_wittgenstein",
     "franz_boas",
-    "simone_de_beauvoir",
     "john_maynard_keynes",
-    "friedrich_nietzsche",
     "marcel_mauss",
     "ibn_khaldun",
     "thomas_hobbes",
@@ -50,18 +56,13 @@
     "john_locke",
     "sun_tzu",
     "joseph_schumpeter",
-    "bronislaw_malinowski",
     "thomas_malthus",
     "aristotle",
     "vyasa",
-    "michel_foucault",
     "baruch_spinoza",
     "alexis_de_tocqueville",
-    "albert_hirschman",
-    "ester_boserup",
     "frantz_fanon",
     "friedrich_hayek",
-    "claude_levi_strauss",
     "john_rawls",
     "adam_smith",
     "marcus_aurelius",
@@ -74,48 +75,11 @@
     "rene_descartes",
     "stanley_milgram",
     "marshall_mcluhan",
-    "nagarjuna",
     "plato"
   ],
   "thinkerStoryMap": {
-    "james_c_scott": [
-      "news_60c63c9e6e40",
-      "news_aefd940150bf",
-      "news_4d17c9ded033",
-      "news_3e64b829b7f5",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_b95d23b86cd5",
-      "news_ba3c8ccb5fea",
-      "news_0c0c7715bcc5",
-      "news_83cc098c403c",
-      "news_1a527e21ae66",
-      "news_02c2637af5a5",
-      "news_e5607095ca14"
-    ],
-    "thomas_schelling": [
-      "news_60c63c9e6e40",
-      "news_b148e765d6f7",
-      "news_0521a4231da5",
-      "news_6a70e6fd2eeb",
-      "news_896856b97b47",
-      "news_7221fad8dffe",
-      "news_4aeeb1e36c83"
-    ],
-    "david_hume": [
-      "news_60c63c9e6e40",
-      "news_a79b09eb6d07",
-      "news_4362f237d3bd",
-      "news_7b4868e1fabf",
-      "news_4aeeb1e36c83",
-      "news_f60ff2d7d437",
-      "news_565b8ed323a7",
-      "news_3805da82242f",
-      "news_2f14c1ac64c2",
-      "news_cc0925ff7d5b",
-      "news_373c6fb08155"
-    ],
     "rene_girard": [
+      "news_91c5b504475c",
       "news_f548f228fcf8",
       "news_1d867955302d",
       "news_641deb86ac1b",
@@ -144,32 +108,47 @@
       "news_680f66eaa28b",
       "news_3026155f49ff"
     ],
-    "gilles_deleuze": [
-      "news_f548f228fcf8",
-      "news_dd0d672c58dd",
-      "news_c2bcb72f3f37",
-      "news_aefd940150bf",
-      "news_3e64b829b7f5",
-      "news_b2ddf19a0b91",
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
+    "claude_levi_strauss": [
+      "news_91c5b504475c",
+      "news_a06451c7da39",
+      "news_0ce9bbc305fb",
+      "news_7826bde6e606",
+      "news_181ac8bd8faa",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_d51bca0e9a9a",
+      "news_2ba05b27d445"
     ],
-    "jane_jacobs": [
-      "news_f548f228fcf8",
-      "news_7f89d8d4eade",
-      "news_f1a8d9a6aed3"
+    "friedrich_nietzsche": [
+      "news_91c5b504475c",
+      "news_a978adca15c0",
+      "news_c983a8f4cf63",
+      "news_181ac8bd8faa",
+      "news_d8e0f8434b59",
+      "news_6b3a340a1969",
+      "news_c2295ad9baef",
+      "news_ea77a38d589a",
+      "news_7b19124d3a38",
+      "news_8aa2c56dfd89",
+      "news_0f1c0c12bca8",
+      "news_2ba05b27d445",
+      "news_debeca363ed9",
+      "news_9cf552e23663",
+      "news_c6d02b705737",
+      "news_3bdfe4c0afce"
+    ],
+    "simone_de_beauvoir": [
+      "news_1582d6035121",
+      "news_6108d68b64cf",
+      "news_b1e4cb13124b",
+      "news_024ff453978a",
+      "news_cdc8ec20d06f",
+      "news_1f6c9809066b",
+      "news_fd71f9023329",
+      "news_3bdfe4c0afce"
     ],
     "karl_popper": [
+      "news_1582d6035121",
       "news_387ff5ace4e4",
       "news_b0646a3e9b71",
       "news_c2bcb72f3f37",
@@ -206,17 +185,130 @@
       "news_ed470ac94601",
       "news_680f66eaa28b"
     ],
-    "peter_sloterdijk": [
-      "news_387ff5ace4e4",
+    "max_weber": [
+      "news_1582d6035121",
+      "news_b0646a3e9b71",
+      "news_bef041d93398",
+      "news_23dfd5a5903c",
+      "news_f736ddc8abd9",
+      "news_4ea2e534eed6",
+      "news_b8ac8cb84ffb",
+      "news_cc6b9b0a3f66",
+      "news_6d2161ebfdea",
+      "news_dee42bd0a43f",
+      "news_a0eeaf142823",
+      "news_a756711a9ee4",
+      "news_c5b7fd78c6fe",
+      "news_fd71f9023329",
+      "news_6c4df83b7c1f",
+      "news_eaebce610c0e",
+      "news_9dc83024d562",
+      "news_c2ef8a6d19b9",
+      "news_ff1e0c3261ee",
+      "news_e5923a404bad",
+      "news_c3020f8df528",
+      "news_8592ab5b8b06",
+      "news_80c73472b5e0",
+      "news_49f821c44566"
+    ],
+    "thomas_schelling": [
+      "news_a06451c7da39",
+      "news_60c63c9e6e40",
       "news_b148e765d6f7",
-      "news_1ee91c1af99a",
+      "news_0521a4231da5",
+      "news_6a70e6fd2eeb",
+      "news_896856b97b47",
+      "news_7221fad8dffe",
+      "news_4aeeb1e36c83"
+    ],
+    "nagarjuna": [
+      "news_a06451c7da39",
+      "news_747527e5b3eb",
+      "news_02c2637af5a5"
+    ],
+    "michel_foucault": [
+      "news_8ad22046d17e",
+      "news_4362f237d3bd",
+      "news_d59a0749b94f",
+      "news_cd08b46b4445",
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "albert_hirschman": [
+      "news_8ad22046d17e",
+      "news_90aad0adbd46",
+      "news_5a22b9f64916",
+      "news_a1262b139d80",
       "news_f1a8d9a6aed3",
-      "news_b50b506ce6da",
-      "news_e2fba54385df",
-      "news_60e65a36dd50",
-      "news_7ec9ad69672d"
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "bronislaw_malinowski": [
+      "news_8ad22046d17e",
+      "news_f76c0b1a5aca",
+      "news_90aad0adbd46",
+      "news_23dfd5a5903c",
+      "news_839037381cdf",
+      "news_4fda262cc2a9",
+      "news_05f461b2e565",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_70fde036e144",
+      "news_f99227bea280",
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "ester_boserup": [
+      "news_86949dad3a8d",
+      "news_83c9723e1065",
+      "news_b95d23b86cd5",
+      "news_aacb1c1ec0f6",
+      "news_2b1212342fe2"
     ],
     "niccolo_machiavelli": [
+      "news_86949dad3a8d",
       "news_387ff5ace4e4",
       "news_1d867955302d",
       "news_a79b09eb6d07",
@@ -252,6 +344,70 @@
       "news_1416b84769b4",
       "news_333039a998e2",
       "news_10c8d488984e"
+    ],
+    "gilles_deleuze": [
+      "news_86949dad3a8d",
+      "news_f548f228fcf8",
+      "news_dd0d672c58dd",
+      "news_c2bcb72f3f37",
+      "news_aefd940150bf",
+      "news_3e64b829b7f5",
+      "news_b2ddf19a0b91",
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "james_c_scott": [
+      "news_60c63c9e6e40",
+      "news_aefd940150bf",
+      "news_4d17c9ded033",
+      "news_3e64b829b7f5",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_b95d23b86cd5",
+      "news_ba3c8ccb5fea",
+      "news_0c0c7715bcc5",
+      "news_83cc098c403c",
+      "news_1a527e21ae66",
+      "news_02c2637af5a5",
+      "news_e5607095ca14"
+    ],
+    "david_hume": [
+      "news_60c63c9e6e40",
+      "news_a79b09eb6d07",
+      "news_4362f237d3bd",
+      "news_7b4868e1fabf",
+      "news_4aeeb1e36c83",
+      "news_f60ff2d7d437",
+      "news_565b8ed323a7",
+      "news_3805da82242f",
+      "news_2f14c1ac64c2",
+      "news_cc0925ff7d5b",
+      "news_373c6fb08155"
+    ],
+    "jane_jacobs": [
+      "news_f548f228fcf8",
+      "news_7f89d8d4eade",
+      "news_f1a8d9a6aed3"
+    ],
+    "peter_sloterdijk": [
+      "news_387ff5ace4e4",
+      "news_b148e765d6f7",
+      "news_1ee91c1af99a",
+      "news_f1a8d9a6aed3",
+      "news_b50b506ce6da",
+      "news_e2fba54385df",
+      "news_60e65a36dd50",
+      "news_7ec9ad69672d"
     ],
     "edgar_morin": [
       "news_9b4343dc2748",
@@ -378,31 +534,6 @@
     "maimonides": [
       "news_31b46d802210"
     ],
-    "max_weber": [
-      "news_b0646a3e9b71",
-      "news_bef041d93398",
-      "news_23dfd5a5903c",
-      "news_f736ddc8abd9",
-      "news_4ea2e534eed6",
-      "news_b8ac8cb84ffb",
-      "news_cc6b9b0a3f66",
-      "news_6d2161ebfdea",
-      "news_dee42bd0a43f",
-      "news_a0eeaf142823",
-      "news_a756711a9ee4",
-      "news_c5b7fd78c6fe",
-      "news_fd71f9023329",
-      "news_6c4df83b7c1f",
-      "news_eaebce610c0e",
-      "news_9dc83024d562",
-      "news_c2ef8a6d19b9",
-      "news_ff1e0c3261ee",
-      "news_e5923a404bad",
-      "news_c3020f8df528",
-      "news_8592ab5b8b06",
-      "news_80c73472b5e0",
-      "news_49f821c44566"
-    ],
     "mary_douglas": [
       "news_b0646a3e9b71",
       "news_4970fd73c487",
@@ -434,37 +565,11 @@
       "news_6de7c5a19744",
       "news_18b5a17372f2"
     ],
-    "simone_de_beauvoir": [
-      "news_6108d68b64cf",
-      "news_b1e4cb13124b",
-      "news_024ff453978a",
-      "news_cdc8ec20d06f",
-      "news_1f6c9809066b",
-      "news_fd71f9023329",
-      "news_3bdfe4c0afce"
-    ],
     "john_maynard_keynes": [
       "news_c2bcb72f3f37",
       "news_aaeff3489c01",
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
-    ],
-    "friedrich_nietzsche": [
-      "news_a978adca15c0",
-      "news_c983a8f4cf63",
-      "news_181ac8bd8faa",
-      "news_d8e0f8434b59",
-      "news_6b3a340a1969",
-      "news_c2295ad9baef",
-      "news_ea77a38d589a",
-      "news_7b19124d3a38",
-      "news_8aa2c56dfd89",
-      "news_0f1c0c12bca8",
-      "news_2ba05b27d445",
-      "news_debeca363ed9",
-      "news_9cf552e23663",
-      "news_c6d02b705737",
-      "news_3bdfe4c0afce"
     ],
     "marcel_mauss": [
       "news_a978adca15c0",
@@ -604,36 +709,6 @@
       "news_e39b10e31a54",
       "news_4e5fa57ca4c8"
     ],
-    "bronislaw_malinowski": [
-      "news_f76c0b1a5aca",
-      "news_90aad0adbd46",
-      "news_23dfd5a5903c",
-      "news_839037381cdf",
-      "news_4fda262cc2a9",
-      "news_05f461b2e565",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_70fde036e144",
-      "news_f99227bea280",
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "thomas_malthus": [
       "news_4469a61aff98",
       "news_bca29f4c702f"
@@ -671,34 +746,6 @@
     "vyasa": [
       "news_bd974959a708"
     ],
-    "michel_foucault": [
-      "news_4362f237d3bd",
-      "news_d59a0749b94f",
-      "news_cd08b46b4445",
-      "news_5445b4c2d962",
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
     "baruch_spinoza": [
       "news_b1e4cb13124b",
       "news_70fde036e144",
@@ -709,25 +756,6 @@
       "news_b1e4cb13124b",
       "news_2365eb09e71c",
       "news_b8ac8cb84ffb"
-    ],
-    "albert_hirschman": [
-      "news_90aad0adbd46",
-      "news_5a22b9f64916",
-      "news_a1262b139d80",
-      "news_f1a8d9a6aed3",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
-    ],
-    "ester_boserup": [
-      "news_83c9723e1065",
-      "news_b95d23b86cd5",
-      "news_aacb1c1ec0f6",
-      "news_2b1212342fe2"
     ],
     "frantz_fanon": [
       "news_4270f569e6a3",
@@ -744,15 +772,6 @@
       "news_7f89d8d4eade",
       "news_05f461b2e565",
       "news_e39b10e31a54"
-    ],
-    "claude_levi_strauss": [
-      "news_0ce9bbc305fb",
-      "news_7826bde6e606",
-      "news_181ac8bd8faa",
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_d51bca0e9a9a",
-      "news_2ba05b27d445"
     ],
     "john_rawls": [
       "news_1ee91c1af99a",
@@ -845,10 +864,6 @@
       "news_81582fa7ba10",
       "news_e5607095ca14"
     ],
-    "nagarjuna": [
-      "news_747527e5b3eb",
-      "news_02c2637af5a5"
-    ],
     "plato": [
       "news_c82eef00548e",
       "news_f0e1c23f0868",
@@ -857,6 +872,143 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_91c5b504475c",
+      "title": "Ian Charleson: The Life and Legacy of the Actor Behind the New Biopic Elsinore",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmrly355k56ko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T09:22:34.000Z",
+      "addedAt": "2027-01-01T23:50:14.181Z",
+      "snippet": "The life of Scottish actor Ian Charleson is being revisited in the upcoming biopic Elsinore starring Andrew Scott. Charleson, who gained fame in Chariots of Fire, died from AIDS in 1990 shortly after an acclaimed final performance as Hamlet.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "biography",
+        "region": "europe",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "rene_girard",
+        "claude_levi_strauss",
+        "friedrich_nietzsche"
+      ]
+    },
+    {
+      "id": "news_1582d6035121",
+      "title": "The Debate Over Medical Assistance in Dying",
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/the-debate-over-medical-assistance-in-dying-3db2bf16?mod=rss_worldnews",
+      "publishedAt": "2027-01-01T16:58:00.000Z",
+      "addedAt": "2027-01-01T23:50:14.181Z",
+      "snippet": "Public discourse in Canada is increasingly polarized over the expansion and ethical implications of the Medical Assistance in Dying program. The debate centers on whether the program provides compassionate relief or functions as a coercive alternative to adequate social support.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "medical-ethics",
+        "region": "other-americas",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "simone_de_beauvoir",
+        "karl_popper",
+        "max_weber"
+      ]
+    },
+    {
+      "id": "news_a06451c7da39",
+      "title": "Soap film ripples provide a low-cost model for quantum vortex behavior",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
+      "publishedAt": "2027-01-01T19:01:50.000Z",
+      "addedAt": "2027-01-01T23:50:14.181Z",
+      "snippet": "Researchers at Tsinghua University demonstrated that soap film ripples mathematically mirror the behavior of quantum vortexes. This tabletop method allows physicists to study complex quantum fluid dynamics without the extreme temperature requirements of traditional experiments.",
+      "category": "Tech",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "quantum-physics",
+        "region": "global",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "claude_levi_strauss",
+        "thomas_schelling",
+        "nagarjuna"
+      ]
+    },
+    {
+      "id": "news_8ad22046d17e",
+      "title": "Trump's Ban on Payments to Somalia May Backfire",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2027/01/01/business/economy/somalia-trump-remittances-ban.html",
+      "publishedAt": "2027-01-01T10:02:02.000Z",
+      "addedAt": "2027-01-01T23:50:14.181Z",
+      "snippet": "President Trump signed an executive order on December 31, 2026, prohibiting nearly all remittances from the U.S. to Somalia to block terrorist financing. Experts warn this move will likely drive financial flows into untraceable underground networks, potentially destabilizing the Somali economy.",
+      "category": "Economy",
+      "editorial": {
+        "energy": false,
+        "theme": "power",
+        "topic": "financial-sanctions",
+        "region": "middle-east",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "emerging": true,
+        "change": "access",
+        "selectionPath": "random",
+        "section": "power",
+        "structure": "chain"
+      },
+      "thinkerIds": [
+        "michel_foucault",
+        "albert_hirschman",
+        "bronislaw_malinowski"
+      ]
+    },
+    {
+      "id": "news_86949dad3a8d",
+      "title": "As the Alps Get Warmer, Resorts Build New Lifts to Keep Skiing Alive",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/25/travel/alps-skiing-climate-change.html",
+      "publishedAt": "2027-01-01T21:51:22.000Z",
+      "addedAt": "2027-01-01T23:50:14.181Z",
+      "snippet": "Alpine ski resorts are constructing new, higher-altitude lift infrastructure to adapt to rising temperatures and diminishing snow cover. This adaptation strategy suggests that traditional lower-altitude winter tourism models are becoming economically and environmentally unsustainable due to climate change.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "science",
+        "topic": "climate-change",
+        "region": "europe",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "emerging",
+        "section": "science",
+        "structure": "science"
+      },
+      "thinkerIds": [
+        "ester_boserup",
+        "niccolo_machiavelli",
+        "gilles_deleuze"
+      ]
+    },
     {
       "id": "news_60c63c9e6e40",
       "title": "When glaciers collapse, minutes matter. Can AI improve disaster warnings?",
@@ -5501,10 +5653,549 @@
           "max_weber"
         ],
         "edit": null
+      },
+      "news_e85a57f44ae0": {
+        "expires": 1798934223540,
+        "fingerprint": "21366ee95c519e8bebb3409e772ce264f14da2428f5222a96d23fa26f791749e",
+        "route": {
+          "englishTitle": "Louie Perez, Co-Founder of Los Lobos, Dies at 73",
+          "newsSummary": "Louie Perez, the primary lyricist and multi-instrumentalist for Los Lobos, died on December 31, 2026, following a stroke. His fifty-year partnership with David Hidalgo defined the band's fusion of Mexican folk traditions with American rock and roll.",
+          "tension": "How does a band maintain its foundational identity and cultural resonance when the primary lyricist who bridged disparate musical worlds is lost?",
+          "candidates": [
+            {
+              "id": "bronislaw_malinowski",
+              "role": "recommended",
+              "hook": "Ceremonial exchange builds trust for ordinary commerce",
+              "reason": "The band's early years playing local weddings created the social trust and community roots necessary for their later global success, illustrating how informal local networks sustain professional institutions.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "claude_levi_strauss",
+              "role": "recommended",
+              "hook": "Bricolage repurposes fragments into new cultural narratives",
+              "reason": "Perez practiced musical bricolage by repurposing inherited Mexican folk fragments into rock structures, creating a new identity that was neither purely traditional nor purely American.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 85
+            },
+            {
+              "id": "margaret_mead",
+              "role": "recommended",
+              "hook": "Cultural change shifts how generations teach one another",
+              "reason": "As Chicano rock moved from local East Los Angeles venues to global stages, the expectations for how artists represent their heritage shifted, forcing the band to navigate between preserving tradition and adapting to new audiences.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 80,
+              "contrast": 75
+            },
+            {
+              "id": "clifford_geertz",
+              "role": "recommended",
+              "hook": "Thick description reveals layered local codes",
+              "reason": "The band's lyrics functioned as thick description, translating the specific cultural signals of the Mexican American experience into a language accessible to a global audience.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 60,
+              "contrast": 70
+            },
+            {
+              "id": "friedrich_nietzsche",
+              "role": "recommended",
+              "hook": "Art seeks expression from an abundance of feeling",
+              "reason": "Perez's songwriting demonstrates how an artist uses creative expression to transform the specific suffering and vitality of a community into a durable, shared cultural value.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 65,
+              "specificity": 60,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "max_weber",
+              "role": "recommended",
+              "hook": "Charisma strains to stabilize into routine",
+              "reason": "The band's transition from local wedding performers to Grammy winners illustrates the routinization of their initial creative charisma into a sustained, professionalized musical institution.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 75,
+              "originality": 65,
+              "contrast": 60
+            },
+            {
+              "id": "frantz_fanon",
+              "role": "blindsided",
+              "hook": "Authentic renewal avoids museumized nostalgia",
+              "reason": "The assumption that cultural identity is a static heritage struggles here; Perez's work shows that identity is forged dynamically through contemporary struggle, not by retreating into folklore.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 85,
+              "specificity": 90,
+              "originality": 80,
+              "contrast": 85
+            },
+            {
+              "id": "rene_girard",
+              "role": "blindsided",
+              "hook": "Mimetic desire turns models into obstacles",
+              "reason": "The assumption that artistic success is purely individual struggles against the reality that Perez and Hidalgo's partnership was a mutually reinforcing cycle of mimetic inspiration that defined their trajectory.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 75,
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 80
+            },
+            {
+              "id": "thomas_schelling",
+              "role": "blindsided",
+              "hook": "Modest preferences yield stark collective patterns",
+              "reason": "The assumption that musical genres are distinct categories struggles here; the band's success emerged from the intersection of modest, local preferences that unexpectedly created a new, widespread cultural pattern.",
+              "steps": [
+                1
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 75
+            },
+            {
+              "id": "aristotle",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Habitual practice as the foundation of artistic identity",
+              "reason": "Pérez's 50-year partnership with David Hidalgo reflects the Aristotelian view that character and skill are formed through repeated, long-term practice rather than isolated events.",
+              "mechanism": "The transition from playing local weddings to global stages illustrates how consistent, habituated performance (hexis) creates the stability required for a lasting musical legacy.",
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "confucius",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Rectification of names in the Chicano rock canon",
+              "reason": "Pérez's role as the 'primary lyricist' for Los Lobos aligns with the Confucian emphasis on titles corresponding to real responsibilities; his death highlights the void left when a foundational 'name' is removed from the band's structure.",
+              "mechanism": "The band's evolution from local performers to Grammy winners demonstrates how maintaining 'rightness' (yi) in their cultural expression preserved their public trust (xin) over five decades.",
+              "specificity": 80,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "alexis_de_tocqueville",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The band as a voluntary association",
+              "reason": "Los Lobos began as a local East L.A. group, embodying Tocqueville's observation that citizens learn to cooperate through independent associations outside of state or institutional control.",
+              "mechanism": "The band's survival and success represent the power of civil association to bridge cultural experiences, turning local community roots into a global voice.",
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "marshall_mcluhan",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "The medium of the folk-rock hybrid",
+              "reason": "Pérez's work bridged Mexican folk and American rock, acting as a medium that extended the Mexican American experience to a global audience, fundamentally changing how that experience was perceived.",
+              "mechanism": "By blending traditional folk with rock, Pérez utilized a new 'medium' that reorganized the listener's sensory understanding of Chicano identity.",
+              "specificity": 80,
+              "originality": 90,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "vyasa",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Duty amidst health setbacks",
+              "reason": "Pérez continued to contribute to the band despite a heart attack in June 2026, reflecting the Bhagavad Gita's focus on fulfilling one's duty (dharma) regardless of personal physical outcomes.",
+              "mechanism": "The detachment from the 'fruits of work' allowed Pérez to maintain his role as a primary lyricist even as his physical capacity for touring diminished.",
+              "specificity": 90,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            },
+            {
+              "id": "baruch_spinoza",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "The imitation of affects in songwriting",
+              "reason": "Pérez's lyrics resonated because they tapped into the 'imitation of affects,' where listeners feel the emotions of the Mexican American experience through the band's music.",
+              "mechanism": "By articulating shared cultural struggles, Pérez allowed the audience to identify with the band, spreading a sense of solidarity through the music.",
+              "specificity": 70,
+              "originality": 75,
+              "contrast": 65,
+              "role": "recommended"
+            },
+            {
+              "id": "adam_smith",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Specialization in the creative process",
+              "reason": "The 50-year partnership between Pérez and Hidalgo mirrors Smith's theory of specialization, where the division of labor—lyricist vs. instrumentalist—increased the band's overall productivity and artistic output.",
+              "mechanism": "The band's success in winning four Grammys is a direct consequence of this specialized, long-term collaboration that allowed them to master their craft.",
+              "specificity": 75,
+              "originality": 60,
+              "contrast": 70,
+              "role": "recommended"
+            },
+            {
+              "id": "marcus_aurelius",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": true,
+              "hook": "Separating health from artistic agency",
+              "reason": "Pérez's ability to continue working after his June 2026 heart attack demonstrates the Stoic practice of separating one's internal judgment and creative duty from external physical shocks.",
+              "mechanism": "By focusing on the 'common good' of the band's music, Pérez maintained his agency despite the limitations imposed by his health.",
+              "specificity": 85,
+              "originality": 80,
+              "contrast": 75,
+              "role": "recommended"
+            },
+            {
+              "id": "jean_jacques_rousseau",
+              "steps": [
+                1,
+                2,
+                3
+              ],
+              "human": false,
+              "hook": "Authenticity against the 'will of all'",
+              "reason": "Pérez's career represents a departure from the 'will of all' (commercial pop trends) toward a more authentic expression of the Chicano experience, resisting the pressure to conform to mainstream expectations.",
+              "mechanism": "The band's evolution from local weddings to global recognition shows how maintaining a 'general will' for cultural truth can lead to lasting, rather than fleeting, success.",
+              "specificity": 70,
+              "originality": 85,
+              "contrast": 80,
+              "role": "recommended"
+            }
+          ],
+          "structure": "culture",
+          "questions": [
+            "How did the social convention of playing local East Los Angeles weddings provide the foundational repertoire and audience connection for Los Lobos?",
+            "In what ways did Louie Pérez's departure from the norm of standard rock songwriting by integrating traditional Mexican folk elements redefine the band's artistic trajectory?",
+            "How do changing expectations for Chicano rock artists influence the way audiences and critics now perceive the legacy of songwriters who bridge distinct cultural experiences for a global stage?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "frantz_fanon",
+            "role": "blindsided",
+            "hook": "Authentic renewal avoids museumized nostalgia",
+            "reason": "The assumption that cultural identity is a static heritage struggles here; Perez's work shows that identity is forged dynamically through contemporary struggle, not by retreating into folklore.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 80,
+            "contrast": 85,
+            "rank": 82,
+            "underused": true
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "Ceremonial exchange builds trust for ordinary commerce",
+            "reason": "The band's early years playing local weddings created the social trust and community roots necessary for their later global success, illustrating how informal local networks sustain professional institutions.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 80,
+            "underused": false
+          },
+          {
+            "id": "bronislaw_malinowski",
+            "role": "recommended",
+            "hook": "Local rituals build the trust for commerce",
+            "reason": "The band's early years playing weddings provided the imponderabilia of actual life—the informal, face-to-face social bonds that sustained their identity before they reached a global stage.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 80,
+            "underused": false
+          },
+          {
+            "id": "clifford_geertz",
+            "role": "recommended",
+            "hook": "Thick description reveals the wink in music",
+            "reason": "A song like La Bamba is not just a melody; it is a coded signal of cultural belonging that requires thick description to understand why it resonated so deeply within the East Los Angeles community.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 90,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 76.16666666666667,
+            "underused": false
+          },
+          {
+            "id": "margaret_mead",
+            "role": "recommended",
+            "hook": "Cultural shifts change how we view legacy",
+            "reason": "As the Mexican American experience moves from a localized subculture to a recognized part of the global canon, the expectations for how artists represent that heritage evolve, recontextualizing Perez's work for new generations.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 80,
+            "originality": 85,
+            "contrast": 70,
+            "rank": 75.25,
+            "underused": true
+          },
+          {
+            "id": "claude_levi_strauss",
+            "role": "recommended",
+            "hook": "Bricolage repurposes fragments into new cultural narratives",
+            "reason": "Perez practiced musical bricolage by repurposing inherited Mexican folk fragments into rock structures, creating a new identity that was neither purely traditional nor purely American.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 85,
+            "rank": 73.91666666666667,
+            "underused": false
+          },
+          {
+            "id": "rene_girard",
+            "role": "recommended",
+            "hook": "Imitation drives the desire for cultural prestige",
+            "reason": "The band's trajectory illustrates how artists navigate mimetic desire, where the prestige of American rock models initially dictates the band's path, only for them to later become the models that others imitate.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 85,
+            "rank": 73.25,
+            "underused": false
+          },
+          {
+            "id": "claude_levi_strauss",
+            "role": "recommended",
+            "hook": "Bricolage creates new meaning from inherited fragments",
+            "reason": "Perez repurposed fragments of Mexican folk music and American rock into a new narrative, demonstrating how artists use bricolage to resolve the tension between two distinct cultural identities.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 85,
+            "originality": 70,
+            "contrast": 75,
+            "rank": 72.91666666666667,
+            "underused": false
+          },
+          {
+            "id": "margaret_mead",
+            "role": "recommended",
+            "hook": "Cultural change shifts how generations teach one another",
+            "reason": "As Chicano rock moved from local East Los Angeles venues to global stages, the expectations for how artists represent their heritage shifted, forcing the band to navigate between preserving tradition and adapting to new audiences.",
+            "steps": [
+              3
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 72.5,
+            "underused": true
+          },
+          {
+            "id": "rene_girard",
+            "role": "blindsided",
+            "hook": "Mimetic desire turns models into obstacles",
+            "reason": "The assumption that artistic success is purely individual struggles against the reality that Perez and Hidalgo's partnership was a mutually reinforcing cycle of mimetic inspiration that defined their trajectory.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 70.75,
+            "underused": false
+          },
+          {
+            "id": "albert_hirschman",
+            "role": "recommended",
+            "hook": "Voice remains when exit is not an option",
+            "reason": "Perez chose to use his voice to articulate the Mexican American experience within the band rather than exiting to pursue a more conventional, less culturally specific solo career.",
+            "steps": [
+              2
+            ],
+            "human": true,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 65,
+            "contrast": 80,
+            "rank": 69.01923076923077,
+            "underused": false
+          },
+          {
+            "id": "michel_foucault",
+            "role": "recommended",
+            "hook": "Episteme shapes what registers as credible art",
+            "reason": "The shift in how critics and audiences perceive Chicano rock reflects a change in the underlying episteme, where the criteria for what constitutes a legitimate American musical contribution have expanded.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 70,
+            "contrast": 65,
+            "rank": 68.41666666666667,
+            "underused": false
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Charisma strains to stabilize into routine",
+            "reason": "The band's transition from local wedding performers to Grammy winners illustrates the routinization of their initial creative charisma into a sustained, professionalized musical institution.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 65,
+            "contrast": 60,
+            "rank": 67.5,
+            "underused": false
+          },
+          {
+            "id": "max_weber",
+            "role": "recommended",
+            "hook": "Routinization of charisma in long-term partnerships",
+            "reason": "The fifty-year partnership between Perez and Hidalgo represents the stabilization of creative charisma into a professionalized, enduring institutional structure that survived decades of industry change.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 70,
+            "specificity": 75,
+            "originality": 65,
+            "contrast": 60,
+            "rank": 63.5,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "bronislaw_malinowski": {
+            "thinkerId": "bronislaw_malinowski",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "Kula exchange"
+            ],
+            "headline": "Neighborhood weddings built the trust behind a global band",
+            "textsReferenced": [
+              "Argonauts of the Western Pacific"
+            ],
+            "reading": [
+              "During the First World War, Polish-born anthropologist Bronisław Malinowski pitched his tent among Trobriand Islanders in New Guinea. He watched villagers sail hazardous waters just to trade shell necklaces and armbands that nobody wore for long or sold for food.\n\nMalinowski realized these ceremonial circuits, known as *Kula exchange*, were far from wasteful. By committing to lifelong, non-commercial obligations, partners built the mutual trust and durable alliances required before ordinary trade or risky ventures could succeed. Formal achievement often rests on seemingly modest rituals that bind people together long before money or fame enters the picture.",
+              "Before winning Grammy Awards, Louie Pérez and his bandmates spent years playing East Los Angeles weddings. A wedding gig looks like routine service work compared to a major record contract, yet it operates through a mechanism similar to Kula exchange. Neighborhood families entrust a band with a milestone celebration, and the musicians pay the cost of setting aside immediate rock-star ambitions to master traditional Mexican folk songs that elders and young guests alike expect to hear.\n\nThat repeated local obligation gave Pérez and collaborator David Hidalgo an enduring social anchor and a shared musical vocabulary. Unlike island traders bound permanently to the same overseas partners, touring musicians eventually step outside their neighborhood circuit into commercial markets where audiences owe them no loyalty. Even so, listeners who later bought global hits gained songs shaped by decades of face-to-face accountability to East L.A. families rather than studio guesswork."
+            ],
+            "stickyNote": "Modest community obligations often build the shared trust and fluency that ambitious professional careers later spend.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Local weddings may have served primarily as paid rehearsal time rather than trust-building ritual. If Los Lobos succeeded mainly because repetitive gigs sharpened their technical versatility and songwriting craft—skills transferable anywhere regardless of community ties—then technical apprenticeship, not social obligation, explains how they bridged folk music and American rock."
+            },
+            "passageKey": "q8",
+            "position": 1
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
       }
     },
     "day": "2027-01-01",
-    "spent": 2184985,
+    "spent": 3362085,
     "rejected": {}
   }
 }
