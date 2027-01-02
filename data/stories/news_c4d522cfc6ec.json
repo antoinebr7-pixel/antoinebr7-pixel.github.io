@@ -1,0 +1,157 @@
+{
+  "story": {
+    "id": "news_c4d522cfc6ec",
+    "title": "Getting Back What the Nazis Stole",
+    "source": "The New Yorker",
+    "url": "https://www.newyorker.com/news/the-weekend-essay/getting-back-what-the-nazis-stole",
+    "publishedAt": "2027-01-02T11:00:00.000Z",
+    "addedAt": "2027-01-02T19:51:48.617Z",
+    "snippet": "The Arolsen Archives' #StolenMemory campaign is actively locating descendants of concentration camp prisoners to return confiscated personal belongings. This initiative facilitates the repatriation of items held in German archives, potentially offering closure to families affected by long-standing, intergenerational trauma.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "culture",
+      "topic": "restitution",
+      "region": "europe",
+      "ai": false,
+      "structural": false,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "culture",
+      "structure": "culture"
+    },
+    "thinkerIds": [
+      "simone_weil",
+      "mary_douglas",
+      "james_c_scott"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "Getting Back What the Nazis Stole",
+    "structure": "culture",
+    "newsSummary": "The Arolsen Archives' #StolenMemory campaign is actively locating descendants of concentration camp prisoners to return confiscated personal belongings. This initiative facilitates the repatriation of items held in German archives, potentially offering closure to families affected by long-standing, intergenerational trauma.",
+    "recommended": [
+      {
+        "thinkerId": "simone_weil",
+        "domain": "Ethics and freedom",
+        "name": "Simone Weil",
+        "lifespan": "1909–1943",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Existentialism & Critique of Modernity",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/simone_weil.jpg",
+        "hook": "Unclaimed obligations do not expire when survivors stay quiet",
+        "whySelected": "Returning a confiscated watch without waiting for a formal claim fulfills an active obligation to restore historical links, though whether it heals or reopens grief remains unknown."
+      },
+      {
+        "thinkerId": "mary_douglas",
+        "domain": "Anthropology",
+        "name": "Mary Douglas",
+        "lifespan": "1921–2007",
+        "discipline": "Anthropology",
+        "country": "United Kingdom",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/mary_douglas.jpg",
+        "hook": "When an archive empties its vaults into living rooms",
+        "whySelected": "Moving a prisoner's watch from archival storage into a son's home turns a cataloged specimen into unsettling matter out of place that disrupts private family silence."
+      },
+      {
+        "thinkerId": "james_c_scott",
+        "domain": "Society and institutions",
+        "name": "James C. Scott",
+        "lifespan": "1936–2024",
+        "discipline": "Anthropology",
+        "country": "United States",
+        "school": "Anthropology & Mimetic Theory",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/james_c_scott.jpg",
+        "hook": "Can an enemy’s ledger help a family find what silence hid?",
+        "whySelected": "Volunteers repurpose rigid Nazi property ledgers into a bridge across family silence, though it remains unknown whether revisiting a sealed past brings comfort or fresh distress."
+      }
+    ],
+    "watch": {
+      "supports": "If descendants who receive unprompted artifacts begin investigating suppressed wartime histories and sharing them within the household, that shift would favor Douglas's view that crossing institutional boundaries forces families to reorganize private silence.",
+      "weakens": "If heirs mostly treat returned watches as ordinary legal property or donated museum pieces without revisiting family trauma, custodial property transfer would explain the campaign better than Weil's account of answering moral uprootedness."
+    },
+    "relationship": "complementary",
+    "disagreement": "What happens when a confiscated watch outlives a survivor's silence? James C. Scott shows how hostile camp ledgers inadvertently preserved personal traces that families suppressed. Simone Weil explains why volunteers actively track down heirs rather than waiting for legal claims, treating historical repair as an unasked duty. Yet Mary Douglas reveals the cost: moving artifacts from public vaults into living rooms unsettles the domestic boundaries that keep inherited trauma manageable.",
+    "counterevidence": "If descendants who receive unprompted artifacts begin investigating suppressed wartime histories and sharing them within the household, that shift would favor Douglas's view that crossing institutional boundaries forces families to reorganize private silence. If heirs mostly treat returned watches as ordinary legal property or donated museum pieces without revisiting family trauma, custodial property transfer would explain the campaign better than Weil's account of answering moral uprootedness.",
+    "sharedBlindSpot": "All three essays focus on archives, state ledgers, and descendants while overlooking the unpaid volunteers whose motives, emotional labor, and local cemetery searches determine which forgotten items actually reach living families."
+  },
+  "readings": {
+    "news_c4d522cfc6ec:simone_weil": {
+      "thinkerId": "simone_weil",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "obligation",
+        "uprootedness"
+      ],
+      "headline": "Unclaimed obligations do not expire when survivors stay quiet",
+      "textsReferenced": [
+        "The Need for Roots"
+      ],
+      "reading": [
+        "Working for the Free French resistance in London during 1943, Simone Weil drafted a blueprint for rebuilding a devastated Europe after Nazi occupation. She saw entire populations stripped of their homes, histories, and civic ties.\n\nWeil argued that societies decay when legal systems wait for victims to demand abstract rights. A claim means nothing unless someone else accepts an active *obligation* to meet concrete needs of the soul, including a living link to the past. Military conquest destroys those links, producing a moral and historical *uprootedness* that outlasts the war itself.",
+        "Franciszek Kękuś spoke of Auschwitz only once over breakfast, then spent decades trying to forget after post-war electroshock therapy. Standard restitution rules rely on survivors or heirs to file formal claims, turning family silence into a quiet forfeit. Weil’s concept of obligation reverses that burden.\n\nBecause the son did not even know a watch had been confiscated, his legal right to reclaim it sat inert in a German vault. By leaving a plastic-sleeved letter at a Kraków headstone, Arolsen Archives volunteers treat historical continuity as a duty owed regardless of whether anyone asks. Returning a physical relic counters the uprootedness engineered by camp administrators who stripped prisoners of personal identity.\n\nYet an archive cannot undo eighty years of silence. This unprompted duty breaches protective family conventions, though it remains unknown whether receiving the watch heals heirs or reopens grief."
+      ],
+      "stickyNote": "Rights wait for victims to speak, while obligations seek out families that trauma kept silent.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A competing explanation treats the campaign more plainly as property restitution delayed by Cold War borders and sparse digitization rather than a moral answer to uprootedness. If descendants mostly view returned watches as ordinary heirlooms or bureaucratic curiosities without revisiting suppressed family history, logistical access would explain the project better than Weil's account of spiritual need."
+      },
+      "passageKey": "q6",
+      "position": 1
+    },
+    "news_c4d522cfc6ec:mary_douglas": {
+      "thinkerId": "mary_douglas",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "classification",
+        "matter out of place"
+      ],
+      "headline": "When an archive empties its vaults into living rooms",
+      "textsReferenced": [
+        "Purity and Danger"
+      ],
+      "reading": [
+        "Writing in Britain during the 1960s, anthropologist Mary Douglas studied how communities from central Africa to modern London use everyday hygiene rules and taboos to organize social life.\n\nShe argued that groups create stability through *classification*, sorting people, memories, and possessions into distinct compartments. When something crosses those lines, it becomes *matter out of place*—not inherently foul, just unsettling to an accepted arrangement. Because every neat category leaves awkward leftovers, items that bridge separate worlds carry an unexpected power to disrupt and remake the order that excluded them.",
+        "Archives typically preserve historical artifacts by sealing them inside climate-controlled storage, safely separating state violence from ordinary domestic life. By placing a plastic-sleeved notice beside a family headstone to return a confiscated watch, Arolsen Archives volunteers deliberately break that institutional containment.\n\nUnder standard preservation norms, camp relics remain public evidence while domestic mourning stays private. Moving the watch from a German repository into a Polish son's hands makes it matter out of place within both systems. Inside an archive, the watch is one cataloged specimen among many; inside a living home, it disrupts an ordinary classification that kept wartime terror sealed inside an unspoken past.\n\nThe campaign departs from traditional curation by refusing to let museum boundaries tidy away unresolved history. Returning the watch forces living households to reorganize how they classify a relative's silence, shifting stolen belongings from static historical records back into unfinished family life."
+      ],
+      "stickyNote": "An archive keeps history safely sorted until its artifacts walk back into someone's house.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A simpler institutional explanation is resource management and shifting professional ethics rather than symbolic boundary crossing. Custodians holding personal effects with identifiable heirs may view permanent storage as an improper retention of private property. If archivists return watches primarily to resolve clear ownership claims rather than to unsettle public and private categories, custodial duty explains the departure better."
+      },
+      "passageKey": "q6",
+      "position": 2
+    },
+    "news_c4d522cfc6ec:james_c_scott": {
+      "thinkerId": "james_c_scott",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "state legibility"
+      ],
+      "headline": "Can an enemy’s ledger help a family find what silence hid?",
+      "textsReferenced": [
+        "Seeing Like a State"
+      ],
+      "reading": [
+        "Writing in the late twentieth century after witnessing failed authoritarian modernisation schemes from Soviet collective farms to planned cities, political scientist James C. Scott asked why grand state projects so often crush everyday life.\n\nGovernments cannot tax, conscript, or police messy communities until they strip people and landscapes down to uniform, countable records—an administrative grip Scott calls *state legibility*. Like a map that records taxable acreage while omitting shared grazing customs, official ledgers capture only what rulers want to extract or control, erasing the local knowledge and personal histories that fail to fit the grid.",
+        "When Nazi camp administrators confiscated a prisoner's watch and tagged it by name, state legibility reduced a Kraków life to catalogued property and captive labor. Yet that rigid inventory created a paper trail that outlived the regime, unexpectedly shifting what descendants can learn when survivors choose silence.\n\nFor Franciszek Kękuś's son, knowing only of one tense breakfast confession and a wartime arrest meant accepting a permanent boundary around his father's past. While volunteers absorb the labor of tracing graves, the son gains an unasked-for opportunity to revisit his father's life—and bears the emotional cost of reopening a sealed history.\n\nUnlike land registries designed merely to tax subjects, concentration camp files served mass murder and total dispossession. Even so, local volunteers can repurpose those hostile ledgers, turning an instrument of state erasure into an unexpected bridge across family silence. Whether receiving the watch brings comfort or fresh distress remains unknown."
+      ],
+      "stickyNote": "Bureaucracies record people in order to control them, yet those cold ledgers sometimes preserve the only trace of silenced lives.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "A psychological account of trauma survival may explain the son's shifting expectations better than administrative record-keeping. Survivors often compartmentalize camp memories to shield children, leaving material artifacts as neutral entry points once parents pass away. If descendants welcome a family member's newly uncovered diary just as readily as an archivist's state inventory, generational distance drives the change rather than inverted state records."
+      },
+      "passageKey": "q2",
+      "position": 3
+    }
+  }
+}
