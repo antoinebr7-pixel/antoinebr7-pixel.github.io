@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T23:50:14.181Z",
+  "generatedAt": "2027-01-02T04:04:02.562Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 5,
-  "totalStories": 222,
+  "lastRefreshAdded": 2,
+  "totalStories": 224,
   "categories": [
     "All",
     "World",
@@ -13,7 +13,12 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "joseph_schumpeter",
+    "ibn_khaldun",
     "rene_girard",
+    "michel_foucault",
+    "daniel_kahneman",
+    "marcus_aurelius",
     "claude_levi_strauss",
     "friedrich_nietzsche",
     "simone_de_beauvoir",
@@ -21,7 +26,6 @@
     "max_weber",
     "thomas_schelling",
     "nagarjuna",
-    "michel_foucault",
     "albert_hirschman",
     "bronislaw_malinowski",
     "ester_boserup",
@@ -36,7 +40,6 @@
     "simone_weil",
     "karl_marx",
     "hannah_arendt",
-    "daniel_kahneman",
     "laozi",
     "soren_kierkegaard",
     "erving_goffman",
@@ -46,7 +49,6 @@
     "franz_boas",
     "john_maynard_keynes",
     "marcel_mauss",
-    "ibn_khaldun",
     "thomas_hobbes",
     "carl_von_clausewitz",
     "clifford_geertz",
@@ -55,7 +57,6 @@
     "thomas_aquinas",
     "john_locke",
     "sun_tzu",
-    "joseph_schumpeter",
     "thomas_malthus",
     "aristotle",
     "vyasa",
@@ -65,7 +66,6 @@
     "friedrich_hayek",
     "john_rawls",
     "adam_smith",
-    "marcus_aurelius",
     "confucius",
     "michel_serres",
     "carl_jung",
@@ -78,7 +78,49 @@
     "plato"
   ],
   "thinkerStoryMap": {
+    "joseph_schumpeter": [
+      "news_68444c37047e",
+      "news_f76c0b1a5aca",
+      "news_4270f569e6a3",
+      "news_c226af966fa2",
+      "news_b2ddf19a0b91",
+      "news_81582fa7ba10",
+      "news_e39b10e31a54",
+      "news_4e5fa57ca4c8"
+    ],
+    "ibn_khaldun": [
+      "news_68444c37047e",
+      "news_78ab34e69d4a",
+      "news_90aad0adbd46",
+      "news_c345b5c398f5",
+      "news_5a22b9f64916",
+      "news_c1bbba7c6990",
+      "news_0c0c7715bcc5",
+      "news_b22710d2efc7",
+      "news_cc6b9b0a3f66",
+      "news_ea77a38d589a",
+      "news_c231dc40c468",
+      "news_f0d73489c9f7",
+      "news_fc81df095e11",
+      "news_81166b41557d",
+      "news_1f6c9809066b",
+      "news_6f436c663a19",
+      "news_7ec9ad69672d",
+      "news_edaf76629e27",
+      "news_79fecba76e51",
+      "news_80c73472b5e0",
+      "news_1416b84769b4",
+      "news_de3b94baebac",
+      "news_9b646e5d89c7",
+      "news_0b8d2f355d61",
+      "news_333039a998e2",
+      "news_b9a9ce8e0689",
+      "news_3bdfe4c0afce",
+      "news_ce7faf18797b",
+      "news_3026155f49ff"
+    ],
     "rene_girard": [
+      "news_68444c37047e",
       "news_91c5b504475c",
       "news_f548f228fcf8",
       "news_1d867955302d",
@@ -107,6 +149,58 @@
       "news_f6591f923ff3",
       "news_680f66eaa28b",
       "news_3026155f49ff"
+    ],
+    "michel_foucault": [
+      "news_b8636a30cca1",
+      "news_8ad22046d17e",
+      "news_4362f237d3bd",
+      "news_d59a0749b94f",
+      "news_cd08b46b4445",
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "daniel_kahneman": [
+      "news_b8636a30cca1",
+      "news_dd0d672c58dd",
+      "news_4362f237d3bd",
+      "news_81582fa7ba10",
+      "news_aacb1c1ec0f6",
+      "news_1c3b2d69c72f"
+    ],
+    "marcus_aurelius": [
+      "news_b8636a30cca1",
+      "news_d59a0749b94f",
+      "news_4bb09ca6a90a",
+      "news_f0d73489c9f7",
+      "news_d51bca0e9a9a",
+      "news_9860c284886b",
+      "news_edaf76629e27",
+      "news_cca57dc957f0",
+      "news_ddeb7c0f6f1f",
+      "news_3b340bc77779",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
     ],
     "claude_levi_strauss": [
       "news_91c5b504475c",
@@ -225,35 +319,6 @@
       "news_a06451c7da39",
       "news_747527e5b3eb",
       "news_02c2637af5a5"
-    ],
-    "michel_foucault": [
-      "news_8ad22046d17e",
-      "news_4362f237d3bd",
-      "news_d59a0749b94f",
-      "news_cd08b46b4445",
-      "news_5445b4c2d962",
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
     ],
     "albert_hirschman": [
       "news_8ad22046d17e",
@@ -494,13 +559,6 @@
       "news_ed5c6b1c80df",
       "news_e4e0c536b220"
     ],
-    "daniel_kahneman": [
-      "news_dd0d672c58dd",
-      "news_4362f237d3bd",
-      "news_81582fa7ba10",
-      "news_aacb1c1ec0f6",
-      "news_1c3b2d69c72f"
-    ],
     "laozi": [
       "news_a79b09eb6d07",
       "news_83c9723e1065",
@@ -576,36 +634,6 @@
       "news_c226af966fa2",
       "news_0521a4231da5",
       "news_aacb1c1ec0f6"
-    ],
-    "ibn_khaldun": [
-      "news_78ab34e69d4a",
-      "news_90aad0adbd46",
-      "news_c345b5c398f5",
-      "news_5a22b9f64916",
-      "news_c1bbba7c6990",
-      "news_0c0c7715bcc5",
-      "news_b22710d2efc7",
-      "news_cc6b9b0a3f66",
-      "news_ea77a38d589a",
-      "news_c231dc40c468",
-      "news_f0d73489c9f7",
-      "news_fc81df095e11",
-      "news_81166b41557d",
-      "news_1f6c9809066b",
-      "news_6f436c663a19",
-      "news_7ec9ad69672d",
-      "news_edaf76629e27",
-      "news_79fecba76e51",
-      "news_80c73472b5e0",
-      "news_1416b84769b4",
-      "news_de3b94baebac",
-      "news_9b646e5d89c7",
-      "news_0b8d2f355d61",
-      "news_333039a998e2",
-      "news_b9a9ce8e0689",
-      "news_3bdfe4c0afce",
-      "news_ce7faf18797b",
-      "news_3026155f49ff"
     ],
     "thomas_hobbes": [
       "news_78ab34e69d4a",
@@ -700,15 +728,6 @@
       "news_aaeff3489c01",
       "news_839037381cdf"
     ],
-    "joseph_schumpeter": [
-      "news_f76c0b1a5aca",
-      "news_4270f569e6a3",
-      "news_c226af966fa2",
-      "news_b2ddf19a0b91",
-      "news_81582fa7ba10",
-      "news_e39b10e31a54",
-      "news_4e5fa57ca4c8"
-    ],
     "thomas_malthus": [
       "news_4469a61aff98",
       "news_bca29f4c702f"
@@ -792,19 +811,6 @@
       "news_1a527e21ae66",
       "news_e2aca2abddcc"
     ],
-    "marcus_aurelius": [
-      "news_d59a0749b94f",
-      "news_4bb09ca6a90a",
-      "news_f0d73489c9f7",
-      "news_d51bca0e9a9a",
-      "news_9860c284886b",
-      "news_edaf76629e27",
-      "news_cca57dc957f0",
-      "news_ddeb7c0f6f1f",
-      "news_3b340bc77779",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "confucius": [
       "news_c345b5c398f5",
       "news_4bb09ca6a90a",
@@ -872,6 +878,60 @@
     ]
   },
   "stories": [
+    {
+      "id": "news_68444c37047e",
+      "title": "China’s AI data center boom is drawing in non-tech companies — and debt",
+      "source": "Rest of World",
+      "url": "https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/",
+      "publishedAt": "2026-12-28T11:00:06.000Z",
+      "addedAt": "2027-01-02T04:04:02.562Z",
+      "snippet": "Struggling Chinese firms in traditional sectors are pivoting to AI infrastructure by taking on significant debt to purchase computing hardware. This speculative rush has led to project cancellations and rising liability-to-asset ratios, highlighting risks of wasted capital and market imbalances.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "ai-investment",
+        "region": "asia",
+        "ai": true,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "joseph_schumpeter",
+        "ibn_khaldun",
+        "rene_girard"
+      ]
+    },
+    {
+      "id": "news_b8636a30cca1",
+      "title": "Fitness trackers substitute scores for health goals, stressing users and undermining their judgment",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/fitness-trackers-substitute-scores-for-health-goals-stressing-users-and-undermining-their-judgment-297602",
+      "publishedAt": "2026-12-28T15:13:33.000Z",
+      "addedAt": "2027-01-02T04:04:02.562Z",
+      "snippet": "Fitness tracker usage among American adults grew 58% since 2019, reaching 107 million users in 2024. These devices increasingly prioritize quantified scores over subjective health, despite studies showing limited accuracy in tracking specific physiological states like sleep quality.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "health-tech",
+        "region": "global",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "michel_foucault",
+        "daniel_kahneman",
+        "marcus_aurelius"
+      ]
+    },
     {
       "id": "news_91c5b504475c",
       "title": "Ian Charleson: The Life and Legacy of the Actor Behind the New Biopic Elsinore",
@@ -6195,7 +6255,7 @@
       }
     },
     "day": "2027-01-01",
-    "spent": 3362085,
+    "spent": 3781038,
     "rejected": {}
   }
 }

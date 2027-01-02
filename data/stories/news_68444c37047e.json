@@ -1,0 +1,155 @@
+{
+  "story": {
+    "id": "news_68444c37047e",
+    "title": "China’s AI data center boom is drawing in non-tech companies — and debt",
+    "source": "Rest of World",
+    "url": "https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/",
+    "publishedAt": "2026-12-28T11:00:06.000Z",
+    "addedAt": "2027-01-02T04:04:02.562Z",
+    "snippet": "Struggling Chinese firms in traditional sectors are pivoting to AI infrastructure by taking on significant debt to purchase computing hardware. This speculative rush has led to project cancellations and rising liability-to-asset ratios, highlighting risks of wasted capital and market imbalances.",
+    "category": "World",
+    "editorial": {
+      "energy": false,
+      "theme": "economy",
+      "topic": "ai-investment",
+      "region": "asia",
+      "ai": true,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "random",
+      "section": "economy",
+      "structure": "economy"
+    },
+    "thinkerIds": [
+      "joseph_schumpeter",
+      "ibn_khaldun",
+      "rene_girard"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "China’s AI data center boom is drawing in non-tech companies — and debt",
+    "structure": "economy",
+    "newsSummary": "Struggling Chinese firms in traditional sectors are pivoting to AI infrastructure by taking on significant debt to purchase computing hardware. This speculative rush has led to project cancellations and rising liability-to-asset ratios, highlighting risks of wasted capital and market imbalances.",
+    "recommended": [
+      {
+        "thinkerId": "joseph_schumpeter",
+        "domain": "Political economy",
+        "name": "Joseph Schumpeter",
+        "lifespan": "1883–1950",
+        "discipline": "Economics",
+        "country": "Austria",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/joseph_schumpeter.jpg",
+        "hook": "Buying new machines rarely rescues an exhausted business model",
+        "whySelected": "Struggling firms chasing scarce growth mistake borrowed servers for innovation, because lasting advantage requires the organizational skill to put new tools to productive work."
+      },
+      {
+        "thinkerId": "ibn_khaldun",
+        "domain": "Society and institutions",
+        "name": "Ibn Khaldun",
+        "lifespan": "1332–1406",
+        "discipline": "Political Theory",
+        "country": "Tunisia",
+        "school": "Political Realism & Social Contract",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/ibn_khaldun.jpg",
+        "hook": "Borrowing for a boom hollows out the core that pays",
+        "whySelected": "Piling heavy debt onto slowing legacy firms to buy servers weakens their financial cushion, shifting immediate risk to creditors and shareholders if rental demand disappoints."
+      }
+    ],
+    "blindsided": {
+      "thinkerId": "rene_girard",
+      "domain": "Psychology",
+      "name": "René Girard",
+      "lifespan": "1923–2015",
+      "discipline": "Anthropology",
+      "country": "France",
+      "school": "Anthropology & Mimetic Theory",
+      "isPolymath": false,
+      "isGiant": false,
+      "portrait": "/portraits/rene_girard.jpg",
+      "hook": "What happens when every factory wants to become a server farm?",
+      "whyBlindsided": "Imitating prestigious tech pioneers pulls outsiders into server orders, though physical chip shortages and basic-computing gluts quickly halt pure social contagion with idle machines."
+    },
+    "watch": {
+      "supports": "If indebted entrants like Goldlok and Kanghui struggle to rent out basic servers and divert legacy cash flow to service loans, that outcome would favor Schumpeter's and Ibn Khaldun's warnings about leveraged diversification without operational mastery.",
+      "weakens": "If non-tech entrants hire outside operators, secure multi-year computing tenants, and steadily pay down their expanded debt from server rents, that result would weaken Schumpeter's organizational-skill requirement and favor viewing data centers as leasable infrastructure."
+    },
+    "relationship": "complementary",
+    "disagreement": "Why would toymakers and medicine firms borrow heavily to build AI data centers without technical expertise? Schumpeter sees managers mistaking purchased servers for productive reorganization as traditional growth dries up. Girard explains why unrelated firms make that mistake simultaneously by copying prestigious tech leaders, though physical chip shortages halt pure imitation with oversupplied lower-tier hardware. Ibn Khaldun shows the financial trap: heavy debt leaves shrinking core businesses, creditors, and shareholders holding the bill.",
+    "counterevidence": "If indebted entrants like Goldlok and Kanghui struggle to rent out basic servers and divert legacy cash flow to service loans, that outcome would favor Schumpeter's and Ibn Khaldun's warnings about leveraged diversification without operational mastery. If non-tech entrants hire outside operators, secure multi-year computing tenants, and steadily pay down their expanded debt from server rents, that result would weaken Schumpeter's organizational-skill requirement and favor viewing data centers as leasable infrastructure.",
+    "sharedBlindSpot": "None of the three essays examines the lenders and credit policies underwriting nearly 80 percent liability-to-asset ratios, leaving unclear why banks or bondholders finance speculative server purchases by struggling non-tech firms."
+  },
+  "readings": {
+    "news_68444c37047e:joseph_schumpeter": {
+      "thinkerId": "joseph_schumpeter",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "creative destruction"
+      ],
+      "headline": "Buying new machines rarely rescues an exhausted business model",
+      "textsReferenced": [
+        "Capitalism, Socialism and Democracy"
+      ],
+      "reading": [
+        "Writing in the United States during the Second World War, the Austrian economist Joseph Schumpeter watched massive industrial corporations reshape global markets after the Great Depression. Economists around him treated market competition mainly as a polite contest over price among identical shops.\n\nSchumpeter argued that capitalism never stays stationary. Real economic motion comes when entrepreneurs recombine labor, credit, and tools into new production methods, new markets, or new forms of organization. That upheaval, which he called *creative destruction*, continuously wipes out older firms from within while building new ones.\n\nCrucially, buying modern equipment alone does not create advantage; the firm must possess the organizational skill to put scarce resources to genuinely productive new work.",
+        "Scarcity of growth in older industries—such as a struggling traditional pharmaceutical business—pushes established managers to hunt for scarce profit opportunities elsewhere. Yet borrowing money to buy servers mistakes owning hardware for *creative destruction*."
+      ],
+      "stickyNote": "Borrowing to buy a boom’s tools cannot substitute for knowing how to run them.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Computing clusters could function more like commercial real estate than frontier software research, allowing outsiders with access to credit, land, or power contracts to hire technical operators and earn steady rent. This alternative explanation gains ground if non-tech entrants secure long-term tenants and service their debt without building internal engineering teams."
+      },
+      "passageKey": "royal1",
+      "position": 1
+    },
+    "news_68444c37047e:ibn_khaldun": {
+      "thinkerId": "ibn_khaldun",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "late-stage fiscal gamble"
+      ],
+      "headline": "Borrowing for a boom hollows out the core that pays",
+      "textsReferenced": [
+        "The Muqaddimah"
+      ],
+      "reading": [
+        "Fourteenth-century North Africa saw ruling houses rise from austere desert alliances only to collapse within a few generations after settling in wealthy cities. Serving rival courts from Tunis to Cairo, the historian and statesman Ibn Khaldun sought the structural laws behind why established powers exhaust their own foundations.\n\nIn his analysis of sovereign states, a regime builds early strength through disciplined restraint and mutual sacrifice, which he termed *group feeling*. Once settled in comfort, rulers face mounting expenses while their original vigor fades. Rather than rebuild their productive base, late-stage leaders turn to heavy taxation and hired outsiders to buy survival, hollowing out the treasury they depend on.",
+        "Adapting to a slowing economy by piling debt onto an existing balance sheet mirrors that late-stage fiscal gamble. Toymaker Goldlok expects its liability-to-asset ratio to nearly double toward 80 percent as it borrows to fund computing clusters, while a money-losing medicine maker is pushing its debt burden to a similar height.\n\nUnlike a sovereign dynasty taxing subjects, a private company controls only its corporate credit and cash flow. Yet the self-defeating mechanism operates through the same pressure: executives trade the patient discipline of their core enterprise for borrowed capacity in an unfamiliar boom. That adaptation shifts immediate risk onto creditors and shareholders, who lose financial cushion while waiting for server rentals that may face an oversupply of basic computing power.\n\nIf rental demand falls short or hardware deliveries stall, the company is left servicing heavy debt with the very legacy business it tried to escape, whereas a state can coerce new revenue before collapsing."
+      ],
+      "stickyNote": "Chasing new revenue with heavy debt often weakens the only business left to pay the bill.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Leveraged diversification can be a rational capital allocation when an older sector enters permanent decline and credit is available for growing infrastructure. This explanation would outshine a story of institutional exhaustion if heavily indebted entrants like Goldlok secure reliable computing tenants, pay down their loans from rental cash flow, and outperform peers that conserved cash in shrinking legacy markets."
+      },
+      "passageKey": "q8",
+      "position": 2
+    },
+    "news_68444c37047e:rene_girard": {
+      "thinkerId": "rene_girard",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "mediator of desire"
+      ],
+      "headline": "What happens when every factory wants to become a server farm?",
+      "textsReferenced": [
+        "Deceit, Desire, and the Novel"
+      ],
+      "reading": [
+        "Teaching European literature at mid-century American universities, René Girard noticed that classic novels rarely depict desire as a straight line between a person and an object. Written during a postwar consumer boom that celebrated individual choice, his 1961 study argued that ambition is intensely social.\n\nPeople learn what to want by watching an admired model, a guide Girard called the *mediator of desire*. Instead of calculating an item's practical utility in isolation, imitators chase the prestige attached to whoever already wants it. When many actors copy the same prestigious model at once, competition detaches from underlying usefulness and pulls rivals toward the very same prize.",
+        "When an urban sanitation firm, an MSG producer, and a kitchen appliance maker all pivot toward AI servers, prestige helps explain the stampede. Looking to tech pioneers as a *mediator of desire*, non-tech managers copy the signal of vitality rather than matching investments to their own operations. Hardware sellers capture early order demand while latecomer balance sheets absorb the debt—until deals unravel, as when Entive Smart terminated one computing contract and slashed another.\n\nYet Girard's theory rests on an object whose value is mainly social, allowing escalating imitation to manufacture its own fever. A Girardian could reply that early prestige still blinds executives before contracts fail, and long-term loan outcomes remain unknown. Even so, China's documented chip market resists pure psychological contagion: advanced AI processors remain genuinely scarce while less capable computing power faces oversupply.\n\nLatecomers borrowing for lower-tier clusters hit an immediate engineering wall, leaving lenders and shareholders exposed to idle machines that no amount of shared enthusiasm can upgrade."
+      ],
+      "stickyNote": "Copying a prestigious leader turns a shortage of frontier tools into a glut of second-tier imitations.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Corporate boards may be responding to targeted local credit incentives or stock-market valuation premiums rather than imitating tech-sector prestige. This financial incentive explanation would be more robust if filings show entrants borrowed at subsidized rates or gained immediate equity boosts upon announcing data center plans, regardless of whether peers did the same."
+      },
+      "passageKey": "q6",
+      "position": 3
+    }
+  }
+}
