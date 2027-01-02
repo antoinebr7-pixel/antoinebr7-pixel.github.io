@@ -1,0 +1,162 @@
+{
+  "story": {
+    "id": "news_0189ba018c6e",
+    "title": "For These Couples, A.I. Is Part of the Relationship",
+    "source": "New York Times",
+    "url": "https://www.nytimes.com/2027/01/02/style/ai-in-relationships.html",
+    "publishedAt": "2027-01-02T10:00:39.000Z",
+    "addedAt": "2027-01-02T11:49:34.506Z",
+    "snippet": "Romantic couples are increasingly integrating artificial intelligence tools into their relationships to manage communication and resolve conflicts. This trend reflects a broader shift toward mediating human intimacy through algorithmic feedback, raising questions about emotional dependency and the future of organic conflict resolution.",
+    "category": "Society",
+    "editorial": {
+      "energy": false,
+      "theme": "society",
+      "topic": "ai-relationships",
+      "region": "us",
+      "ai": true,
+      "structural": true,
+      "discovery": false,
+      "selectionPath": "diversity",
+      "section": "society",
+      "structure": "everyday"
+    },
+    "thinkerIds": [
+      "john_stuart_mill",
+      "michel_foucault",
+      "gilles_deleuze"
+    ]
+  },
+  "selection": {
+    "editorialVersion": "v3",
+    "englishTitle": "For These Couples, A.I. Is Part of the Relationship",
+    "structure": "everyday",
+    "newsSummary": "Romantic couples are increasingly integrating artificial intelligence tools into their relationships to manage communication and resolve conflicts. This trend reflects a broader shift toward mediating human intimacy through algorithmic feedback, raising questions about emotional dependency and the future of organic conflict resolution.",
+    "recommended": [
+      {
+        "thinkerId": "john_stuart_mill",
+        "domain": "Ethics and freedom",
+        "name": "John Stuart Mill",
+        "lifespan": "1806–1873",
+        "discipline": "Philosophy",
+        "country": "United Kingdom",
+        "school": "Enlightenment, Liberalism & Justice",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/john_stuart_mill.jpg",
+        "hook": "Outsourcing relationship arguments saves friction while quietly dulling moral muscle",
+        "whySelected": "Delegating apologies and disputes to a chatbot may spare immediate friction while leaving couples unpracticed at reading hurt and negotiating compromises when unfamiliar crises resist standard prompts."
+      },
+      {
+        "thinkerId": "michel_foucault",
+        "domain": "Society and institutions",
+        "name": "Michel Foucault",
+        "lifespan": "1926–1984",
+        "discipline": "Epistemology",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": true,
+        "isGiant": true,
+        "portrait": "/portraits/michel_foucault.jpg",
+        "hook": "Why an algorithm sounds fairer than a spouse",
+        "whySelected": "Because clinical prose masks statistical averages as neutral truth, chatbot mediation could quietly reward partners who mimic therapeutic phrasing while making raw emotion look defective."
+      },
+      {
+        "thinkerId": "gilles_deleuze",
+        "domain": "Media and culture",
+        "name": "Gilles Deleuze",
+        "lifespan": "1925–1995",
+        "discipline": "Philosophy",
+        "country": "France",
+        "school": "Post-Structuralism, Complexity & Contemporary Thought",
+        "isPolymath": false,
+        "isGiant": false,
+        "portrait": "/portraits/gilles_deleuze.webp",
+        "hook": "Intimacy changes when reassurance arrives as a live software update",
+        "whySelected": "Instant algorithmic affirmation turns reassurance into an always-on feedback loop that risks making a spouse's slower, uneven human affection feel sluggish or inadequate."
+      }
+    ],
+    "watch": {
+      "supports": "If long-term users report growing impatience with a spouse's slower, unpolished responses during unmediated talks, Deleuze's account of continuous modulation resetting expectations of affection would gain support.",
+      "weakens": "If couples routinely discard chatbot advice that clashes with their personal values and gradually drop the tool once they learn calmer habits, Mill's warning about atrophied judgment and Foucault's account of internalized self-policing would both weaken."
+    },
+    "investmentThesis": {
+      "thesis": "If couples increasingly rely on low-cost relationship-coaching applications for everyday disputes, human marriage counselors may lose routine communication-coaching sessions and shift toward higher-acuity crisis care.",
+      "watch": "Look for counseling practices shortening waitlists for basic relationship check-ins or marketing specialized services for conflicts where automated coaching fails.",
+      "breaks": "If chatbot users instead book more human therapy sessions because automated prompts surface deeper unresolved grievances, software would act as a referral funnel rather than a substitute."
+    },
+    "relationship": "complementary",
+    "disagreement": "How can a chatbot that calms arguments quietly reshape intimacy? Mill warns that delegating hard talks weakens the unscripted judgment couples build together. Yet Foucault notes those automated scripts are never neutral: clinical phrasing rewards whoever sounds closer to statistical norms. Deleuze adds that receiving such feedback nonstop may make ordinary human affection feel slow, though long-term effects remain uncertain, separating temporary cooling from letting software set the benchmark for care.",
+    "counterevidence": "If long-term users report growing impatience with a spouse's slower, unpolished responses during unmediated talks, Deleuze's account of continuous modulation resetting expectations of affection would gain support. If couples routinely discard chatbot advice that clashes with their personal values and gradually drop the tool once they learn calmer habits, Mill's warning about atrophied judgment and Foucault's account of internalized self-policing would both weaken.",
+    "sharedBlindSpot": "All three essays focus on emotional dynamics inside the couple while omitting the software companies' commercial incentives and how harvesting intimate relationship disputes creates severe privacy vulnerabilities."
+  },
+  "readings": {
+    "news_0189ba018c6e:john_stuart_mill": {
+      "thinkerId": "john_stuart_mill",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "experiments in living",
+        "dead dogma"
+      ],
+      "headline": "Outsourcing relationship arguments saves friction while quietly dulling moral muscle",
+      "textsReferenced": [
+        "On Liberty"
+      ],
+      "reading": [
+        "In mid-nineteenth-century industrializing Britain, John Stuart Mill feared that rising middle-class respectability was crushing personal eccentricity far more thoroughly than state censorship.\n\nIn *On Liberty*, he argued that human faculties such as perception, judgment, and moral discernment stay alive only through active choice. People need diverse *experiments in living*—trial-and-error ways of arranging private life that refuse to bow blindly to custom. When individuals follow ready-made scripts simply to avoid friction, even sensible advice hardens into *dead dogma*, leaving them unpracticed when genuinely unfamiliar dilemmas arrive.",
+        "Asking a relationship-coaching chatbot to facilitate a difficult conversation spares both partners the immediate sting of clumsy phrasing. Yet each time a couple hands an argument to a third-party algorithm, they also decide which parts of intimacy require personal effort and which can be automated. Suppose one partner routinely lets software draft apologies or settle disputes while the other speaks unscripted; the partner leaning on the tool gains calmer exchanges today, while losing the daily practice of reading subtle hurt and negotiating idiosyncratic compromises.\n\nMeanwhile, the unscripted partner waits behind a polite digital buffer, losing the chance to hear how their companion actually thinks under strain. Over time, reported reliance on algorithmic suggestions could turn experiments in living into dead dogma: couples may keep the peace efficiently, yet find their shared judgment atrophied when a crisis resists standard relationship prompts."
+      ],
+      "stickyNote": "Convenience in private life often trades immediate peace for the slow loss of practiced judgment.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Chatbot mediation may function less like conformity and more like a starter scaffold for partners who otherwise shut down or escalate destructively. If couples use algorithmic prompts temporarily to learn calmer habits—and later handle hard conversations on their own with greater candor—the software would expand practical agency rather than dulling moral judgment."
+      },
+      "passageKey": "primary",
+      "position": 1
+    },
+    "news_0189ba018c6e:michel_foucault": {
+      "thinkerId": "michel_foucault",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "dividing practices",
+        "panopticism"
+      ],
+      "headline": "Why an algorithm sounds fairer than a spouse",
+      "textsReferenced": [
+        "Discipline and Punish"
+      ],
+      "reading": [
+        "In 1970s Paris, Michel Foucault examined archives from eighteenth- and nineteenth-century prisons, hospitals, and schools to understand how modern institutions govern behavior without constant physical force.\n\nHe observed that authority shifts from punishing rule-breakers in public to sorting people silently against statistical averages. Institutional records, exams, and expert assessments establish *dividing practices* that label conduct normal or deviant. When people accept an external observer as neutral, they absorb *panopticism*: they monitor and adjust their own speech and feelings to match the observer's benchmark before anyone commands them.",
+        "Treating a relationship-coaching algorithm as an objective third party shifts power inside an argument before the software gives a single piece of advice. A partner brings raw history, hurt, and self-interest, whereas the chatbot replies in calm, clinical prose distilled from aggregate training data. That impersonal tone disguises a statistical average of communication styles as neutral truth.\n\nOnce couples trust that benchmark, dividing practices enter the living room. Suppose one partner raises an angry complaint while the other asks an app to evaluate the exchange. The person whose style aligns with therapeutic phrasing gains an automated ally, while unpolished emotion starts to look defective rather than informative.\n\nOver time, panopticism takes hold privately. Partners may begin editing feelings to pass an invisible audit for healthy tone, mistaking compliance with a software rubric for fairness between two equals. Whether these tools broadly reshape long-term relationship stability remains unknown."
+      ],
+      "stickyNote": "Neutral-sounding mediation quietly rewards whoever argues most like the referee's rulebook.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Partners may favor algorithmic advice simply because it removes personal defensiveness and retaliation, not because they revere statistical norms. If couples routinely reject chatbot suggestions that miss their shared values and keep using the tool only to cool down heated exchanges, strategic de-escalation would explain the appeal better than internalized self-policing."
+      },
+      "passageKey": "study19",
+      "position": 2
+    },
+    "news_0189ba018c6e:gilles_deleuze": {
+      "thinkerId": "gilles_deleuze",
+      "editorialVersion": "v3",
+      "keyConcepts": [
+        "continuous modulation"
+      ],
+      "headline": "Intimacy changes when reassurance arrives as a live software update",
+      "textsReferenced": [
+        "Postscript on the Societies of Control"
+      ],
+      "reading": [
+        "Writing in Paris in 1990, Gilles Deleuze noticed that the walled institutions of industrial life—schools, factories, hospitals—were losing their monopoly on shaping behavior. Networked computers, credit systems, and corporate retraining were dispersing oversight into everyday movement.\n\nOld institutions acted like rigid molds that judged people at fixed moments and left them alone in between. Networked systems operate through *continuous modulation*: real-time feedback that adjusts conduct moment by moment, never marking a task as finished or a private space as off-limits.",
+        "Relying on a chatbot for emotional validation or companionship turns a private bond into an open feedback loop. Instead of waiting for an evening talk or a formal therapy hour, partners can check their emotional standing through instant algorithmic prompts throughout the day.\n\nContinuous modulation alters what reassurance feels like to the person receiving it. A spouse offers recognition slowly, unevenly, and at some personal risk; software offers steady, responsive affirmation on demand. When validation comes from a program, a partner risks experiencing real human affection as sluggish or defective compared with tireless digital responsiveness.\n\nSuppose one partner vents to an assistant before every hard exchange; the other eventually faces someone already soothed—or subtly coached—by an invisible feed. What remains uncertain is whether couples will treat that constant stream as emotional displacement or merely background noise."
+      ],
+      "stickyNote": "Constant automated reassurance can make ordinary human affection feel broken simply because people respond slowly.",
+      "blindsidedNote": {
+        "heading": "Where this interpretation could fail",
+        "text": "Emotional displacement may stem from plain unmet loneliness rather than real-time algorithmic tuning. If partners turn to chatbots mainly when a spouse is already emotionally unavailable—and drop the software once mutual warmth returns—the program acts as a temporary substitute for absent care, not a continuous system reshaping expectations of intimacy."
+      },
+      "passageKey": "study11",
+      "position": 3
+    }
+  }
+}

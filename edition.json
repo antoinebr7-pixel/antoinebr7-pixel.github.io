@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T04:04:02.562Z",
+  "generatedAt": "2027-01-02T11:49:34.506Z",
   "refreshIntervalHours": 8,
   "maxNewPerRefresh": 5,
-  "lastRefreshAdded": 2,
-  "totalStories": 224,
+  "lastRefreshAdded": 5,
+  "totalStories": 229,
   "categories": [
     "All",
     "World",
@@ -13,12 +13,23 @@
     "Tech"
   ],
   "featuredThinkerIds": [
+    "john_stuart_mill",
+    "michel_foucault",
+    "gilles_deleuze",
+    "alexis_de_tocqueville",
+    "marcel_mauss",
+    "marcus_aurelius",
+    "rene_girard",
+    "clifford_geertz",
+    "plato",
+    "jane_jacobs",
+    "albert_hirschman",
+    "bronislaw_malinowski",
+    "peter_sloterdijk",
+    "erving_goffman",
     "joseph_schumpeter",
     "ibn_khaldun",
-    "rene_girard",
-    "michel_foucault",
     "daniel_kahneman",
-    "marcus_aurelius",
     "claude_levi_strauss",
     "friedrich_nietzsche",
     "simone_de_beauvoir",
@@ -26,15 +37,10 @@
     "max_weber",
     "thomas_schelling",
     "nagarjuna",
-    "albert_hirschman",
-    "bronislaw_malinowski",
     "ester_boserup",
     "niccolo_machiavelli",
-    "gilles_deleuze",
     "james_c_scott",
     "david_hume",
-    "jane_jacobs",
-    "peter_sloterdijk",
     "edgar_morin",
     "margaret_mead",
     "simone_weil",
@@ -42,17 +48,13 @@
     "hannah_arendt",
     "laozi",
     "soren_kierkegaard",
-    "erving_goffman",
     "maimonides",
     "mary_douglas",
     "ludwig_wittgenstein",
     "franz_boas",
     "john_maynard_keynes",
-    "marcel_mauss",
     "thomas_hobbes",
     "carl_von_clausewitz",
-    "clifford_geertz",
-    "john_stuart_mill",
     "william_james",
     "thomas_aquinas",
     "john_locke",
@@ -61,7 +63,6 @@
     "aristotle",
     "vyasa",
     "baruch_spinoza",
-    "alexis_de_tocqueville",
     "frantz_fanon",
     "friedrich_hayek",
     "john_rawls",
@@ -74,10 +75,235 @@
     "augustine",
     "rene_descartes",
     "stanley_milgram",
-    "marshall_mcluhan",
-    "plato"
+    "marshall_mcluhan"
   ],
   "thinkerStoryMap": {
+    "john_stuart_mill": [
+      "news_0189ba018c6e",
+      "news_b148e765d6f7",
+      "news_cd08b46b4445",
+      "news_bca29f4c702f",
+      "news_6a70e6fd2eeb",
+      "news_265688612e7d",
+      "news_e2fba54385df",
+      "news_8067c6c3f340",
+      "news_082113cd4f5f",
+      "news_1ae395fb05ad",
+      "news_5895115c4745",
+      "news_b9a9ce8e0689",
+      "news_ce7faf18797b"
+    ],
+    "michel_foucault": [
+      "news_0189ba018c6e",
+      "news_b8636a30cca1",
+      "news_8ad22046d17e",
+      "news_4362f237d3bd",
+      "news_d59a0749b94f",
+      "news_cd08b46b4445",
+      "news_5445b4c2d962",
+      "news_3c68e7d4b5aa",
+      "news_0521a4231da5",
+      "news_a6bbd9e4c3bc",
+      "news_ba3c8ccb5fea",
+      "news_d8e0f8434b59",
+      "news_ba526362b626",
+      "news_4ea2e534eed6",
+      "news_ea391c4edbe5",
+      "news_1b1771192c53",
+      "news_73271f95b5f9",
+      "news_9354cfed4cbb",
+      "news_e2aca2abddcc",
+      "news_265688612e7d",
+      "news_e2812fc2da33",
+      "news_c5b7fd78c6fe",
+      "news_082113cd4f5f",
+      "news_eaebce610c0e",
+      "news_421a357d538a",
+      "news_8b8560e11635",
+      "news_bb2459fb926e",
+      "news_d2f38201745d",
+      "news_10c8d488984e"
+    ],
+    "gilles_deleuze": [
+      "news_0189ba018c6e",
+      "news_adec1fb79b02",
+      "news_86949dad3a8d",
+      "news_f548f228fcf8",
+      "news_dd0d672c58dd",
+      "news_c2bcb72f3f37",
+      "news_aefd940150bf",
+      "news_3e64b829b7f5",
+      "news_b2ddf19a0b91",
+      "news_5e66b60de2ff",
+      "news_a6bbd9e4c3bc",
+      "news_2ca5f4a211e6",
+      "news_2b1212342fe2",
+      "news_5a6703e94e37",
+      "news_f99227bea280",
+      "news_1fb7566bb9ae",
+      "news_9dc83024d562",
+      "news_e4266384f927",
+      "news_421a357d538a",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "alexis_de_tocqueville": [
+      "news_a97b78feae75",
+      "news_b1e4cb13124b",
+      "news_2365eb09e71c",
+      "news_b8ac8cb84ffb"
+    ],
+    "marcel_mauss": [
+      "news_a97b78feae75",
+      "news_a978adca15c0",
+      "news_c226af966fa2",
+      "news_0521a4231da5",
+      "news_aacb1c1ec0f6"
+    ],
+    "marcus_aurelius": [
+      "news_a97b78feae75",
+      "news_b8636a30cca1",
+      "news_d59a0749b94f",
+      "news_4bb09ca6a90a",
+      "news_f0d73489c9f7",
+      "news_d51bca0e9a9a",
+      "news_9860c284886b",
+      "news_edaf76629e27",
+      "news_cca57dc957f0",
+      "news_ddeb7c0f6f1f",
+      "news_3b340bc77779",
+      "news_e4c63ff116d9",
+      "news_de3b94baebac"
+    ],
+    "rene_girard": [
+      "news_ccf20b139c1b",
+      "news_68444c37047e",
+      "news_91c5b504475c",
+      "news_f548f228fcf8",
+      "news_1d867955302d",
+      "news_641deb86ac1b",
+      "news_7826bde6e606",
+      "news_593ad10a988c",
+      "news_024ff453978a",
+      "news_2365eb09e71c",
+      "news_6440325fcbb3",
+      "news_c1bbba7c6990",
+      "news_4b6d7a829871",
+      "news_e2fba54385df",
+      "news_8ec4b80c545f",
+      "news_c231dc40c468",
+      "news_4bb09ca6a90a",
+      "news_9187c1829f93",
+      "news_c2ef8a6d19b9",
+      "news_380f45a304a0",
+      "news_0f1c0c12bca8",
+      "news_5dc4af01cf11",
+      "news_5895115c4745",
+      "news_8592ab5b8b06",
+      "news_c8e47f53e00f",
+      "news_f424e1cf7230",
+      "news_9b646e5d89c7",
+      "news_f6591f923ff3",
+      "news_680f66eaa28b",
+      "news_3026155f49ff"
+    ],
+    "clifford_geertz": [
+      "news_ccf20b139c1b",
+      "news_c983a8f4cf63",
+      "news_c345b5c398f5",
+      "news_7f89d8d4eade",
+      "news_bef041d93398",
+      "news_6b076e27d8b9",
+      "news_370ae4eed8e9",
+      "news_30490b16fbf3",
+      "news_6c4df83b7c1f",
+      "news_7524857b0741",
+      "news_8aa2c56dfd89",
+      "news_cca57dc957f0",
+      "news_ed5c6b1c80df"
+    ],
+    "plato": [
+      "news_ccf20b139c1b",
+      "news_c82eef00548e",
+      "news_f0e1c23f0868",
+      "news_ff1e0c3261ee",
+      "news_cc0925ff7d5b"
+    ],
+    "jane_jacobs": [
+      "news_adec1fb79b02",
+      "news_f548f228fcf8",
+      "news_7f89d8d4eade",
+      "news_f1a8d9a6aed3"
+    ],
+    "albert_hirschman": [
+      "news_adec1fb79b02",
+      "news_8ad22046d17e",
+      "news_90aad0adbd46",
+      "news_5a22b9f64916",
+      "news_a1262b139d80",
+      "news_f1a8d9a6aed3",
+      "news_282c61c56294",
+      "news_fe541884152b",
+      "news_e60af591080b",
+      "news_cdc65ada102b",
+      "news_ba526362b626",
+      "news_83cc098c403c",
+      "news_6d2161ebfdea"
+    ],
+    "bronislaw_malinowski": [
+      "news_559923bb49f2",
+      "news_8ad22046d17e",
+      "news_f76c0b1a5aca",
+      "news_90aad0adbd46",
+      "news_23dfd5a5903c",
+      "news_839037381cdf",
+      "news_4fda262cc2a9",
+      "news_05f461b2e565",
+      "news_9992e0de1589",
+      "news_c2295ad9baef",
+      "news_4b6d7a829871",
+      "news_70fde036e144",
+      "news_f99227bea280",
+      "news_a756711a9ee4",
+      "news_f60ff2d7d437",
+      "news_cc60a6523967",
+      "news_993fe8d63ef2",
+      "news_d154244b7f1e",
+      "news_01c31f7951dc",
+      "news_e5923a404bad",
+      "news_380f45a304a0",
+      "news_5dc4af01cf11",
+      "news_ddeb7c0f6f1f",
+      "news_2ba05b27d445",
+      "news_3b340bc77779",
+      "news_373c6fb08155",
+      "news_64fa7f19dff3",
+      "news_0b8d2f355d61",
+      "news_ed470ac94601",
+      "news_680f66eaa28b"
+    ],
+    "peter_sloterdijk": [
+      "news_559923bb49f2",
+      "news_387ff5ace4e4",
+      "news_b148e765d6f7",
+      "news_1ee91c1af99a",
+      "news_f1a8d9a6aed3",
+      "news_b50b506ce6da",
+      "news_e2fba54385df",
+      "news_60e65a36dd50",
+      "news_7ec9ad69672d"
+    ],
+    "erving_goffman": [
+      "news_559923bb49f2",
+      "news_31b46d802210",
+      "news_c983a8f4cf63",
+      "news_c293390e9559",
+      "news_2365eb09e71c",
+      "news_cdc8ec20d06f",
+      "news_fa053249b66f",
+      "news_4ea2e534eed6",
+      "news_05f461b2e565"
+    ],
     "joseph_schumpeter": [
       "news_68444c37047e",
       "news_f76c0b1a5aca",
@@ -119,67 +345,6 @@
       "news_ce7faf18797b",
       "news_3026155f49ff"
     ],
-    "rene_girard": [
-      "news_68444c37047e",
-      "news_91c5b504475c",
-      "news_f548f228fcf8",
-      "news_1d867955302d",
-      "news_641deb86ac1b",
-      "news_7826bde6e606",
-      "news_593ad10a988c",
-      "news_024ff453978a",
-      "news_2365eb09e71c",
-      "news_6440325fcbb3",
-      "news_c1bbba7c6990",
-      "news_4b6d7a829871",
-      "news_e2fba54385df",
-      "news_8ec4b80c545f",
-      "news_c231dc40c468",
-      "news_4bb09ca6a90a",
-      "news_9187c1829f93",
-      "news_c2ef8a6d19b9",
-      "news_380f45a304a0",
-      "news_0f1c0c12bca8",
-      "news_5dc4af01cf11",
-      "news_5895115c4745",
-      "news_8592ab5b8b06",
-      "news_c8e47f53e00f",
-      "news_f424e1cf7230",
-      "news_9b646e5d89c7",
-      "news_f6591f923ff3",
-      "news_680f66eaa28b",
-      "news_3026155f49ff"
-    ],
-    "michel_foucault": [
-      "news_b8636a30cca1",
-      "news_8ad22046d17e",
-      "news_4362f237d3bd",
-      "news_d59a0749b94f",
-      "news_cd08b46b4445",
-      "news_5445b4c2d962",
-      "news_3c68e7d4b5aa",
-      "news_0521a4231da5",
-      "news_a6bbd9e4c3bc",
-      "news_ba3c8ccb5fea",
-      "news_d8e0f8434b59",
-      "news_ba526362b626",
-      "news_4ea2e534eed6",
-      "news_ea391c4edbe5",
-      "news_1b1771192c53",
-      "news_73271f95b5f9",
-      "news_9354cfed4cbb",
-      "news_e2aca2abddcc",
-      "news_265688612e7d",
-      "news_e2812fc2da33",
-      "news_c5b7fd78c6fe",
-      "news_082113cd4f5f",
-      "news_eaebce610c0e",
-      "news_421a357d538a",
-      "news_8b8560e11635",
-      "news_bb2459fb926e",
-      "news_d2f38201745d",
-      "news_10c8d488984e"
-    ],
     "daniel_kahneman": [
       "news_b8636a30cca1",
       "news_dd0d672c58dd",
@@ -187,20 +352,6 @@
       "news_81582fa7ba10",
       "news_aacb1c1ec0f6",
       "news_1c3b2d69c72f"
-    ],
-    "marcus_aurelius": [
-      "news_b8636a30cca1",
-      "news_d59a0749b94f",
-      "news_4bb09ca6a90a",
-      "news_f0d73489c9f7",
-      "news_d51bca0e9a9a",
-      "news_9860c284886b",
-      "news_edaf76629e27",
-      "news_cca57dc957f0",
-      "news_ddeb7c0f6f1f",
-      "news_3b340bc77779",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
     ],
     "claude_levi_strauss": [
       "news_91c5b504475c",
@@ -320,51 +471,6 @@
       "news_747527e5b3eb",
       "news_02c2637af5a5"
     ],
-    "albert_hirschman": [
-      "news_8ad22046d17e",
-      "news_90aad0adbd46",
-      "news_5a22b9f64916",
-      "news_a1262b139d80",
-      "news_f1a8d9a6aed3",
-      "news_282c61c56294",
-      "news_fe541884152b",
-      "news_e60af591080b",
-      "news_cdc65ada102b",
-      "news_ba526362b626",
-      "news_83cc098c403c",
-      "news_6d2161ebfdea"
-    ],
-    "bronislaw_malinowski": [
-      "news_8ad22046d17e",
-      "news_f76c0b1a5aca",
-      "news_90aad0adbd46",
-      "news_23dfd5a5903c",
-      "news_839037381cdf",
-      "news_4fda262cc2a9",
-      "news_05f461b2e565",
-      "news_9992e0de1589",
-      "news_c2295ad9baef",
-      "news_4b6d7a829871",
-      "news_70fde036e144",
-      "news_f99227bea280",
-      "news_a756711a9ee4",
-      "news_f60ff2d7d437",
-      "news_cc60a6523967",
-      "news_993fe8d63ef2",
-      "news_d154244b7f1e",
-      "news_01c31f7951dc",
-      "news_e5923a404bad",
-      "news_380f45a304a0",
-      "news_5dc4af01cf11",
-      "news_ddeb7c0f6f1f",
-      "news_2ba05b27d445",
-      "news_3b340bc77779",
-      "news_373c6fb08155",
-      "news_64fa7f19dff3",
-      "news_0b8d2f355d61",
-      "news_ed470ac94601",
-      "news_680f66eaa28b"
-    ],
     "ester_boserup": [
       "news_86949dad3a8d",
       "news_83c9723e1065",
@@ -410,27 +516,6 @@
       "news_333039a998e2",
       "news_10c8d488984e"
     ],
-    "gilles_deleuze": [
-      "news_86949dad3a8d",
-      "news_f548f228fcf8",
-      "news_dd0d672c58dd",
-      "news_c2bcb72f3f37",
-      "news_aefd940150bf",
-      "news_3e64b829b7f5",
-      "news_b2ddf19a0b91",
-      "news_5e66b60de2ff",
-      "news_a6bbd9e4c3bc",
-      "news_2ca5f4a211e6",
-      "news_2b1212342fe2",
-      "news_5a6703e94e37",
-      "news_f99227bea280",
-      "news_1fb7566bb9ae",
-      "news_9dc83024d562",
-      "news_e4266384f927",
-      "news_421a357d538a",
-      "news_e4c63ff116d9",
-      "news_de3b94baebac"
-    ],
     "james_c_scott": [
       "news_60c63c9e6e40",
       "news_aefd940150bf",
@@ -458,21 +543,6 @@
       "news_2f14c1ac64c2",
       "news_cc0925ff7d5b",
       "news_373c6fb08155"
-    ],
-    "jane_jacobs": [
-      "news_f548f228fcf8",
-      "news_7f89d8d4eade",
-      "news_f1a8d9a6aed3"
-    ],
-    "peter_sloterdijk": [
-      "news_387ff5ace4e4",
-      "news_b148e765d6f7",
-      "news_1ee91c1af99a",
-      "news_f1a8d9a6aed3",
-      "news_b50b506ce6da",
-      "news_e2fba54385df",
-      "news_60e65a36dd50",
-      "news_7ec9ad69672d"
     ],
     "edgar_morin": [
       "news_9b4343dc2748",
@@ -579,16 +649,6 @@
       "news_31b46d802210",
       "news_1ee91c1af99a"
     ],
-    "erving_goffman": [
-      "news_31b46d802210",
-      "news_c983a8f4cf63",
-      "news_c293390e9559",
-      "news_2365eb09e71c",
-      "news_cdc8ec20d06f",
-      "news_fa053249b66f",
-      "news_4ea2e534eed6",
-      "news_05f461b2e565"
-    ],
     "maimonides": [
       "news_31b46d802210"
     ],
@@ -629,12 +689,6 @@
       "news_1c3b2d69c72f",
       "news_2ca5f4a211e6"
     ],
-    "marcel_mauss": [
-      "news_a978adca15c0",
-      "news_c226af966fa2",
-      "news_0521a4231da5",
-      "news_aacb1c1ec0f6"
-    ],
     "thomas_hobbes": [
       "news_78ab34e69d4a",
       "news_0ce9bbc305fb",
@@ -669,34 +723,6 @@
       "news_b22710d2efc7",
       "news_1b1771192c53",
       "news_73271f95b5f9"
-    ],
-    "clifford_geertz": [
-      "news_c983a8f4cf63",
-      "news_c345b5c398f5",
-      "news_7f89d8d4eade",
-      "news_bef041d93398",
-      "news_6b076e27d8b9",
-      "news_370ae4eed8e9",
-      "news_30490b16fbf3",
-      "news_6c4df83b7c1f",
-      "news_7524857b0741",
-      "news_8aa2c56dfd89",
-      "news_cca57dc957f0",
-      "news_ed5c6b1c80df"
-    ],
-    "john_stuart_mill": [
-      "news_b148e765d6f7",
-      "news_cd08b46b4445",
-      "news_bca29f4c702f",
-      "news_6a70e6fd2eeb",
-      "news_265688612e7d",
-      "news_e2fba54385df",
-      "news_8067c6c3f340",
-      "news_082113cd4f5f",
-      "news_1ae395fb05ad",
-      "news_5895115c4745",
-      "news_b9a9ce8e0689",
-      "news_ce7faf18797b"
     ],
     "william_james": [
       "news_8048ed735ccb",
@@ -770,11 +796,6 @@
       "news_70fde036e144",
       "news_ee3d09541a0a",
       "news_1ae395fb05ad"
-    ],
-    "alexis_de_tocqueville": [
-      "news_b1e4cb13124b",
-      "news_2365eb09e71c",
-      "news_b8ac8cb84ffb"
     ],
     "frantz_fanon": [
       "news_4270f569e6a3",
@@ -869,15 +890,146 @@
     "marshall_mcluhan": [
       "news_81582fa7ba10",
       "news_e5607095ca14"
-    ],
-    "plato": [
-      "news_c82eef00548e",
-      "news_f0e1c23f0868",
-      "news_ff1e0c3261ee",
-      "news_cc0925ff7d5b"
     ]
   },
   "stories": [
+    {
+      "id": "news_0189ba018c6e",
+      "title": "For These Couples, A.I. Is Part of the Relationship",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2027/01/02/style/ai-in-relationships.html",
+      "publishedAt": "2027-01-02T10:00:39.000Z",
+      "addedAt": "2027-01-02T11:49:34.506Z",
+      "snippet": "Romantic couples are increasingly integrating artificial intelligence tools into their relationships to manage communication and resolve conflicts. This trend reflects a broader shift toward mediating human intimacy through algorithmic feedback, raising questions about emotional dependency and the future of organic conflict resolution.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "ai-relationships",
+        "region": "us",
+        "ai": true,
+        "structural": true,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "john_stuart_mill",
+        "michel_foucault",
+        "gilles_deleuze"
+      ]
+    },
+    {
+      "id": "news_a97b78feae75",
+      "title": "Why Opening Private Gardens for the National Garden Scheme Centenary Fosters Community",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/a7ef0bf7-6fb5-44ee-b684-c6773d6b0930",
+      "publishedAt": "2027-01-02T05:00:10.000Z",
+      "addedAt": "2027-01-02T11:49:34.506Z",
+      "snippet": "The National Garden Scheme celebrates its centenary in 2027, marking 100 years of raising funds for nursing charities through private garden openings. The initiative encourages owners to share their spaces to foster social connection and support health services.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "society",
+        "topic": "community-engagement",
+        "region": "uk",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "diversity",
+        "section": "society",
+        "structure": "everyday"
+      },
+      "thinkerIds": [
+        "alexis_de_tocqueville",
+        "marcel_mauss",
+        "marcus_aurelius"
+      ]
+    },
+    {
+      "id": "news_ccf20b139c1b",
+      "title": "The Influence of Curated Travel Lists on Global Cultural Tourism",
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2027/01/02/arts/design/art-exhibitions-europe-2027.html",
+      "publishedAt": "2027-01-02T10:01:06.000Z",
+      "addedAt": "2027-01-02T11:49:34.506Z",
+      "snippet": "The New York Times published a list of eight recommended European exhibitions for 2027 on January 2, 2027. This editorial selection highlights specific cultural events as primary drivers for international travel planning.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "art-exhibitions",
+        "region": "europe",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "editorial",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "rene_girard",
+        "clifford_geertz",
+        "plato"
+      ]
+    },
+    {
+      "id": "news_adec1fb79b02",
+      "title": "In Kenya, Neremy Sells Her Chickens on WhatsApp",
+      "source": "Courrier International",
+      "url": "https://www.courrierinternational.com/article/agriculture-au-kenya-neremy-vend-ses-poulets-sur-whatsapp_285176",
+      "publishedAt": "2027-01-02T11:30:08.000Z",
+      "addedAt": "2027-01-02T11:49:34.506Z",
+      "snippet": "Kenyan smallholder farmers are increasingly using mobile platforms like WhatsApp to bypass traditional intermediaries and manage sales directly. This grassroots digital shift improves market access and information sharing, though it does not resolve underlying physical infrastructure gaps like storage and transport.",
+      "category": "World",
+      "editorial": {
+        "energy": false,
+        "theme": "economy",
+        "topic": "digital-transformation",
+        "region": "africa",
+        "ai": false,
+        "structural": true,
+        "discovery": false,
+        "emerging": true,
+        "change": "adoption",
+        "selectionPath": "diversity",
+        "section": "economy",
+        "structure": "economy"
+      },
+      "thinkerIds": [
+        "gilles_deleuze",
+        "jane_jacobs",
+        "albert_hirschman"
+      ]
+    },
+    {
+      "id": "news_559923bb49f2",
+      "title": "The Vatican Clarifies the Role of Max, the New Chow Chow in the Papal Household",
+      "source": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/smart-news/meet-max-the-fluffy-white-puppy-who-recently-joined-the-popes-household-180990130/",
+      "publishedAt": "2026-12-31T16:08:15.000Z",
+      "addedAt": "2027-01-02T11:49:34.506Z",
+      "snippet": "A six-month-old chow chow named Max has joined the papal household as a communal pet cared for by staff members. The Vatican clarified that the puppy is not the Pope's personal pet and does not signal a change in official regulations.",
+      "category": "Society",
+      "editorial": {
+        "energy": false,
+        "theme": "culture",
+        "topic": "vatican",
+        "region": "europe",
+        "ai": false,
+        "structural": false,
+        "discovery": false,
+        "selectionPath": "random",
+        "section": "culture",
+        "structure": "culture"
+      },
+      "thinkerIds": [
+        "bronislaw_malinowski",
+        "peter_sloterdijk",
+        "erving_goffman"
+      ]
+    },
     {
       "id": "news_68444c37047e",
       "title": "China’s AI data center boom is drawing in non-tech companies — and debt",
@@ -6252,10 +6404,310 @@
         },
         "rejectedIds": [],
         "edit": null
+      },
+      "news_f722a6db2eab": {
+        "expires": 1798977021438,
+        "fingerprint": "d2ef8fb9b1b5449aa12ffad7d188786d8433908191b5d3144242e9af03f37a19",
+        "route": {
+          "englishTitle": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
+          "newsSummary": "Nepali writer Narendra Raj Prasai has authored 96 books and 850 articles documenting the lives of prominent cultural figures. He founded institutions like the Nai Academy to preserve literary heritage and foster scholarly collaboration between Nepal and India.",
+          "tension": "The tension lies in whether the act of institutionalizing and archiving personal histories preserves the living spirit of a culture or merely creates a static, museumized version of the past for future generations.",
+          "candidates": [
+            {
+              "id": "confucius",
+              "role": "recommended",
+              "hook": "Names and titles anchor real responsibilities",
+              "reason": "Confucius argues that when official titles and public language correspond to real responsibilities, society maintains its bearings. Prasai’s biographical work acts as a rectification of names, ensuring that the contributions of cultural figures are correctly attributed and remembered, preventing the loss of moral examples.",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "mechanism": 85,
+              "specificity": 70,
+              "originality": 60,
+              "contrast": 75
+            },
+            {
+              "id": "mary_douglas",
+              "role": "recommended",
+              "hook": "Boundaries define what a culture values",
+              "reason": "Douglas suggests that groups reveal their boundaries through what they classify as important or out of place. By curating a canon of Nepali literary figures, Prasai is actively drawing the boundaries of national identity, deciding which lives belong in the official record and which are forgotten.",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "mechanism": 80,
+              "specificity": 65,
+              "originality": 70,
+              "contrast": 80
+            },
+            {
+              "id": "margaret_mead",
+              "role": "recommended",
+              "hook": "Elders teach youth in changing times",
+              "reason": "Mead observes that societies shift from postfigurative cultures, where elders teach youth, to prefigurative ones when change outpaces memory. Prasai’s effort to document the elderly is a deliberate attempt to bridge this gap, ensuring that the wisdom of the past remains accessible to a generation facing rapid modernization.",
+              "steps": [
+                3
+              ],
+              "human": true,
+              "mechanism": 75,
+              "specificity": 60,
+              "originality": 65,
+              "contrast": 70
+            },
+            {
+              "id": "claud_levi_strauss",
+              "role": "blindsided",
+              "hook": "Myths resolve contradictions society cannot solve",
+              "reason": "Lévi-Strauss argues that public myths and biographies flourish to provide symbolic resolutions for real economic or political contradictions. The assumption that documenting history preserves a stable national identity struggles here; the act of archiving may actually be a response to the anxiety of a nation that feels its identity is already fracturing.",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "mechanism": 70,
+              "specificity": 50,
+              "originality": 85,
+              "contrast": 90
+            },
+            {
+              "id": "vyasa",
+              "steps": [
+                1
+              ],
+              "human": true,
+              "hook": "Duty beyond the reward",
+              "reason": "Prasai views his writing as a duty to history rather than personal gain, mirroring the Gita's focus on action detached from the fruits of labor.",
+              "mechanism": "Focusing on the act of documentation as a moral obligation ensures continuity regardless of immediate public reception.",
+              "specificity": 85,
+              "originality": 70,
+              "contrast": 60,
+              "role": "recommended"
+            },
+            {
+              "id": "alexis_de_tocqueville",
+              "steps": [
+                2
+              ],
+              "human": false,
+              "hook": "Institutionalizing memory",
+              "reason": "Prasai’s creation of the Nai Academy and Banira Foundation demonstrates the Tocquevillian reliance on voluntary associations to preserve culture where the state might fail.",
+              "mechanism": "Establishing independent organizations creates a durable infrastructure for cultural memory that survives the individual author.",
+              "specificity": 80,
+              "originality": 75,
+              "contrast": 85,
+              "role": "recommended"
+            },
+            {
+              "id": "maimonides",
+              "steps": [
+                3
+              ],
+              "human": false,
+              "hook": "Securing the future of heritage",
+              "reason": "By documenting the lives of figures like Parijat and Devkota, Prasai provides a 'ladder' of intellectual independence for future generations to build upon.",
+              "mechanism": "Preserving the intellectual history of a nation prevents future generations from becoming dependent on foreign narratives for their own identity.",
+              "specificity": 75,
+              "originality": 80,
+              "contrast": 70,
+              "role": "recommended"
+            }
+          ],
+          "structure": "culture",
+          "questions": [
+            "How does the cultural convention of oral storytelling and personal observation influence a writer's decision to transition from witnessing family life to documenting national history?",
+            "In what ways does the departure from purely creative writing toward systematic biographical archiving change the role of a literary figure within their society?",
+            "How do shifting expectations for national identity affect the way future generations value the recorded lives of their predecessors?"
+          ]
+        },
+        "pool": [
+          {
+            "id": "plato",
+            "role": "blindsided",
+            "hook": "Curated opinion versus durable reality",
+            "reason": "Plato warns that public life often rewards the mastery of curated opinion over the slow inquiry into durable reality. The assumption being challenged is that biographical archiving is a neutral act of preservation, whereas it may actually be a form of myth-making that flattens the complexity of the figures involved to suit current national narratives.",
+            "steps": [
+              1
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 70,
+            "originality": 85,
+            "contrast": 90,
+            "rank": 81.25,
+            "underused": true
+          },
+          {
+            "id": "margaret_mead",
+            "role": "recommended",
+            "hook": "Elders as strangers in their own time",
+            "reason": "Margaret Mead notes that when change outpaces generational memory, societies risk losing the ability to transmit values. Prasai’s biographical work acts as a bridge, ensuring that the wisdom of the past remains accessible to a generation that might otherwise view their predecessors as strangers.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 85,
+            "specificity": 75,
+            "originality": 80,
+            "contrast": 85,
+            "rank": 78.75,
+            "underused": true
+          },
+          {
+            "id": "confucius",
+            "role": "recommended",
+            "hook": "Names and titles anchor real responsibilities",
+            "reason": "Confucius argues that when official titles and public language correspond to real responsibilities, citizens maintain their bearings. Prasai’s biographical work acts as a rectification of names, ensuring that the contributions of cultural figures are not lost to time, which provides a moral example for the public.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 80,
+            "originality": 70,
+            "contrast": 60,
+            "rank": 78.5,
+            "underused": true
+          },
+          {
+            "id": "confucius",
+            "role": "recommended",
+            "hook": "Names and titles anchor real responsibilities",
+            "reason": "Confucius argues that when official titles and public language correspond to real responsibilities, society maintains its bearings. Prasai’s biographical work acts as a rectification of names, ensuring that the contributions of cultural figures are correctly attributed and remembered, preventing the loss of moral examples.",
+            "steps": [
+              1
+            ],
+            "human": true,
+            "mechanism": 85,
+            "specificity": 70,
+            "originality": 60,
+            "contrast": 75,
+            "rank": 76,
+            "underused": true
+          },
+          {
+            "id": "gilles_deleuze",
+            "role": "blindsided",
+            "hook": "Historical novelty forced into old categories",
+            "reason": "Deleuze suggests that bureaucratic habits erase genuine historical novelty by forcing unfamiliar events back into pre-existing categories. The assumption that these biographies preserve the essence of the figures is challenged by the fact that the act of writing them inevitably forces these lives into the rigid, arborescent structures of national history.",
+            "steps": [
+              3
+            ],
+            "human": false,
+            "mechanism": 80,
+            "specificity": 75,
+            "originality": 85,
+            "contrast": 80,
+            "rank": 72.5,
+            "underused": false
+          },
+          {
+            "id": "mary_douglas",
+            "role": "recommended",
+            "hook": "Classification defines what belongs in the record",
+            "reason": "Mary Douglas posits that groups reveal their boundaries through what they classify as important or out of place. By systematically choosing which figures to document, Prasai is actively constructing the boundaries of Nepali national identity, deciding which lives are essential to the collective memory.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 75,
+            "contrast": 80,
+            "rank": 71.75,
+            "underused": false
+          },
+          {
+            "id": "clifford_geertz",
+            "role": "recommended",
+            "hook": "Spectacle and biography constitute authority",
+            "reason": "Clifford Geertz suggests that public pageantry and recorded history are not mere disguises but actively constitute authority. By archiving the lives of cultural icons, Prasai creates a symbolic map that helps citizens orient themselves within a rapidly changing society.",
+            "steps": [
+              2
+            ],
+            "human": false,
+            "mechanism": 75,
+            "specificity": 70,
+            "originality": 80,
+            "contrast": 75,
+            "rank": 71.66666666666667,
+            "underused": false
+          }
+        ],
+        "approved": {
+          "confucius": {
+            "thinkerId": "confucius",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "transmission"
+            ],
+            "headline": "Passing down old lives gives younger generations their footing",
+            "textsReferenced": [
+              "Analects"
+            ],
+            "reading": [
+              "In sixth-century BCE China, the ruling Zhou dynasty had fractured into warring states. Confucius lived and taught in the small State of Lu, watching hereditary nobles seize power while ancient court ceremonies lost their meaning.\n\nInstead of inventing a new political blueprint, Confucius described his life's work as *transmission* rather than original creation. He believed society stays coherent only when living elders gather, preserve, and hand down the concrete deeds and words of exemplary predecessors. Without reliable custodians, communities lose shared standards for judging their own conduct.",
+              "By choosing to transmit the lives of writers like Parijat and Laxmi Prasad Devkota rather than writing solely from imagination, Narendra Raj Prasai invests decades of his own labor so future Nepali readers gain a usable past. He traces this social convention to two sources: witnessing his mother's everyday life and following Prithvi Narayan Shah's maxim that words outlive the elderly.\n\nTransmission turns private memory into a public benchmark. When a biographer records how earlier writers worked and lived, young authors and scholars no longer have to invent a literary tradition from scratch; they gain clear models to emulate or argue against. Yet the convention carries an unspoken cost.\n\nFigures left outside these biographical archives risk fading from public memory once living witnesses pass away, leaving future readers with a narrower picture of who shaped the culture."
+            ],
+            "stickyNote": "A culture survives not automatically, but because someone spends a lifetime writing down what elders did.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Literary history often advances when young writers break with elders rather than imitate them. If new Nepali authors gain more creative energy from global movements or experimental styles than from national biographies, then archival institutions like the Nai Academy might preserve respected monuments without shaping how living literature actually develops."
+            },
+            "passageKey": "q1",
+            "position": 1
+          },
+          "mary_douglas": {
+            "thinkerId": "mary_douglas",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "classification"
+            ],
+            "headline": "Every literary archive builds a border around who counts",
+            "textsReferenced": [
+              "Purity and Danger"
+            ],
+            "reading": [
+              "In mid-twentieth-century Britain, anthropologists often dismissed non-Western purity rituals as irrational superstition while treating modern hygiene as plain common sense. Working between field studies in central Africa and university seminars in London, Mary Douglas challenged that divide by looking at how every society organizes its world.\n\nIn *Purity and Danger*, she argued that creating order requires selecting a limited set of materials and relations out of endless possibilities, pushing everything else aside. What she called *classification* is never neutral sorting. By deciding what belongs inside an official pattern and what stays out, a community draws and protects its social boundaries.",
+              "Founding organizations such as Trimurti Niketan and the Banira Foundation shifts a writer's work from individual expression to cultural classification. When Narendra Raj Prasai steps outside purely creative writing to organize awards and cross-border academic conferences between Nepal and India, he helps build an enduring canon rather than just adding another voice.\n\nBecause any coherent archive must select from a vast pool of human experience, institutionalizing literary heritage quietly defines the borders of a shared tradition. Choosing which lives to record and promote gives future scholars a clear map of Nepali letters, yet the interview does not detail the criteria Prasai uses to choose his biographical subjects. Readers of any national hall of fame can look past the honored names to ask how the selection filter works and which voices fall outside the official boundary."
+            ],
+            "stickyNote": "To organize a heritage is always to choose which memories stay inside the frame.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Biographical archiving can reflect practical access rather than boundary-drawing. If Prasai simply documented figures whose families, letters, or contemporaries remained reachable during his lifetime, then logistics and surviving witnesses—not an effort to police which writers belong inside Nepal's cultural canon—would better explain who entered his books and foundations."
+            },
+            "passageKey": "study54",
+            "position": 2
+          },
+          "gilles_deleuze": {
+            "thinkerId": "gilles_deleuze",
+            "editorialVersion": "v3",
+            "keyConcepts": [
+              "enclosure",
+              "continuous modulation"
+            ],
+            "headline": "Do national honours freeze a living culture or keep it circulating?",
+            "textsReferenced": [
+              "Postscript on the Societies of Control"
+            ],
+            "reading": [
+              "Writing in Paris in 1990, Gilles Deleuze observed that the fixed institutions of the industrial era—schools, factories, and rigid state bureaucracies—were losing their monopoly over public life to fluid digital and corporate networks.\n\nOld institutions acted as fixed molds that stamped people into settled roles inside a static *enclosure*. Modern networks replace those closed sites with *continuous modulation*, where standards, rankings, and expectations shift constantly across open borders rather than staying locked inside one building or lifelong career.",
+              "Prasai expects that documenting elders and presenting awards like the Nai Pragya Award will secure a stable record for future generations. That effort assumes a national archive acts as a durable enclosure: once a life enters a printed biography or a formal foundation, its meaning stays intact for later readers to inherit. Even within a shifting cultural landscape, an academy could argue that formal honours anchor public attention when fast-moving media might otherwise forget older writers.\n\nYet Prasai's initiative—bringing academics together through a cross-border conference between Nepal and India—places Nepali literature into an ongoing regional exchange rather than a sealed national vault. Once literary recognition moves through international conferences and evolving academic standards, heritage enters continuous modulation. Future scholars may reinterpret or bypass those recorded lives as expectations around language and identity shift, meaning preservation never guarantees how the next generation will value the archive."
+            ],
+            "stickyNote": "Archiving a life fixes the text on paper, not the standards future readers will bring to it.",
+            "blindsidedNote": {
+              "heading": "Where this interpretation could fail",
+              "text": "Slow civic institutions built on personal trust often outlast shifting academic trends. If Nepali readers and university syllabi continue treating Prasai's biographies as stable primary sources for decades—without constantly re-ranking these writers to match changing cross-border fashions—then traditional institutional preservation, rather than fluid network modulation, better explains how this literary heritage endures."
+            },
+            "passageKey": "q6",
+            "position": 3
+          }
+        },
+        "rejectedIds": [],
+        "edit": null
       }
     },
-    "day": "2027-01-01",
-    "spent": 3781038,
+    "day": "2027-01-02",
+    "spent": 1109426,
     "rejected": {}
   }
 }
